@@ -1,0 +1,43 @@
+# Publishes a release prepared as a draft, so that the release is authored by github-actions, not by a person.
+# Run by hand: Actions -> "Publish release" -> Run workflow -> tag (for example v0.1.0).
+name: Publish release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag of the draft release to publish"
+        required: true
+        default: "v0.1.0"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Find the draft
+        id: draft
+        run: |
+          set -euo pipefail
+          json=$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate --jq "[.[] | select(.draft and .tag_name == \"${TAG}\")] | first")
+          test "$json" != "null" || { echo "No draft release for ${TAG}"; exit 1; }
+          echo "id=$(jq -r .id <<<"$json")" >> "$GITHUB_OUTPUT"
+          jq -r .name <<<"$json" > title.txt
+          jq -r .body <<<"$json" > notes.md
+      - name: Download the draft's files
+        run: |
+          set -euo pipefail
+          mkdir assets
+          gh api "repos/${GITHUB_REPOSITORY}/releases/${{ steps.draft.outputs.id }}/assets" --jq '.[] | "\(.id) \(.name)"' |
+          while read -r id name; do
+            gh api -H "Accept: application/octet-stream" "repos/${GITHUB_REPOSITORY}/releases/assets/${id}" > "assets/${name}"
+          done
+          ls -la assets
+          cd assets && sha256sum -c SHA256SUMS
+      - name: Publish as github-actions and remove the draft
+        run: |
+          set -euo pipefail
+          gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/${{ steps.draft.outputs.id }}"
+          gh release create "${TAG}" assets/* --repo "${GITHUB_REPOSITORY}" --verify-tag --title "$(cat title.txt)" --notes-file notes.md
