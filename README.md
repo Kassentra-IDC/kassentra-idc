@@ -77,6 +77,16 @@ Kassentra IDC is a set of separate parts that talk through one open protocol (MC
 
 A new ability is a new tool on the server and the service: every AI client sees it at once, with no update of Claude, ChatGPT or the app. This is how the project grows: more devices, more tools, more ways to keep control, without rebuilding what already works.
 
+## The phone app
+
+Your remote for everything: the access timer and «Stop», approvals, servers and machines, live health of every computer.
+
+<p align="center">
+  <img src="assets/screenshots/app-home-en.webp" width="32%" alt="Home: access timer">
+  <img src="assets/screenshots/app-access-en.webp" width="32%" alt="AI access: servers and machines">
+  <img src="assets/screenshots/app-machines-en.webp" width="32%" alt="Machines: live status">
+</p>
+
 ## The setup wizard
 
 One wizard for Windows, Linux and SteamOS, in 8 languages. No administrator rights needed.
