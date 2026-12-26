@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="assets/branding/logo.webp" alt="Kassentra IDC — Intelligent Device Control" width="640">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/branding/logo-dark.webp">
+  <img src="assets/branding/logo-light.webp" alt="Kassentra IDC — Intelligent Device Control" width="600">
+</picture>
 
 ### Ваш ИИ. Ваши компьютеры. Ваши правила.
 
