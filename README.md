@@ -152,6 +152,8 @@ The Android app is signed with the certificate `AC:09:AD:F7:15:85:2E:B6:51:31:81
 
 ## Support the project
 
+⭐ **The easiest way to help: star the repo.** It takes a second and helps other people find the project.
+
 Kassentra IDC is free and made by one person in his free time. If it saves you time or money and you want it to keep growing, you can support the author. Any amount helps and is truly appreciated.
 
 | Network | Coins | Address |
