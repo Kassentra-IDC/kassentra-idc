@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Вкладки та розділи -->
+    <string name="file_tab_machine">Комп\'ютер</string>
+    <string name="file_tab_phone">Цей телефон</string>
+    <string name="file_section_folders">Окремі теки</string>
+
+    <!-- Дії -->
+    <string name="file_action_up">Вгору</string>
+    <string name="file_action_home">Додому</string>
+    <string name="file_action_new_folder">Нова тека</string>
+    <string name="file_action_create">Створити</string>
+    <string name="file_action_download">Завантажити</string>
+    <string name="file_action_folder">Тека</string>
+    <string name="file_action_upload_here">Вивантажити сюди</string>
+    <string name="file_action_hide_system">Сховати системні файли</string>
+    <string name="file_action_show_hidden">Показати приховані</string>
+    <string name="file_action_more">Ще</string>
+    <string name="file_action_to_top">Нагору</string>
+    <string name="file_action_show_hidden_folders">Показати приховані</string>
+    <string name="file_action_to_phone_folder">У теку «%1$s» на телефоні</string>
+    <string name="file_action_to_machine">На комп\'ютер…</string>
+    <string name="file_action_send_here">Надіслати сюди</string>
+    <string name="file_action_choose_folder">Вибрати теку на телефоні</string>
+    <string name="file_action_another_folder">Інша тека</string>
+    <string name="file_action_open_phone_access">Відкрити доступ до пам\'яті телефона</string>
+    <string name="file_action_remove_access">Прибрати доступ до «%1$s»</string>
+    <string name="file_action_really_remove_access">Підтвердити зняття доступу до «%1$s»</string>
+    <string name="file_action_share_text">Поділитися текстом</string>
+    <string name="file_action_discard">Скасувати зміни</string>
+    <string name="file_action_saving">Збереження…</string>
+
+    <!-- Поля введення -->
+    <string name="file_field_new_folder_name">Назва нової теки</string>
+    <string name="file_field_new_name">Нова назва</string>
+
+    <!-- Що робить екран -->
+    <string name="file_note_creating_folder">Створення теки…</string>
+    <string name="file_note_folder_created">Теку створено: %1$s</string>
+    <string name="file_note_renaming">Перейменування…</string>
+    <string name="file_note_renamed_to">Перейменовано на %1$s</string>
+    <string name="file_note_deleting">Видалення…</string>
+    <string name="file_note_deleted">Видалено: %1$s</string>
+
+    <!-- Телефон -->
+    <string name="file_phone_storage">Пам\'ять телефона</string>
+    <string name="file_phone_root">Телефон</string>
+    <string name="file_phone_storage_caption">Один раз дозвольте доступ — і тут з\'являться усі теки телефона: Download, DCIM, Documents та інші. Файли можна відкривати, перейменовувати, видаляти та переносити між телефоном і комп\'ютером.</string>
+    <string name="file_phone_access_hint">Відкриються налаштування Android. Увімкніть «Доступ до всіх файлів» для Kassentra IDC і поверніться. Вимкнути доступ можна там будь-коли.</string>
+    <string name="file_phone_folders_title">Файли на цьому телефоні</string>
+    <string name="file_phone_folders_caption">Виберіть теку, до якої застосунок матиме доступ, — наприклад Documents, DCIM, Pictures або власну теку. Android запам\'ятає вибір, а інші файли телефона застосунок не бачить. Android не дозволяє надати доступ до всього кореня пам\'яті чи всієї теки Download. Виберіть теку всередині них.</string>
+    <string name="file_remove_access_note">Файли не видаляються. Застосунок просто перестає бачити цю теку.</string>
+    <string name="file_to_machine_note">«На комп\'ютер…» відкриє вибір теки на комп\'ютері. Файл із такою самою назвою ніколи не замінюється.</string>
+
+    <!-- Вибір теки на комп'ютері -->
+    <string name="file_dialog_where_to_machine">Куди надіслати на комп\'ютері</string>
+    <string name="file_dialog_file">Файл: %1$s</string>
+    <string name="file_dialog_no_folders">Усередині немає тек. Можна надіслати сюди.</string>
+    <string name="file_dialog_will_be_saved">Файл буде збережено як %1$s. Якщо файл із такою назвою вже є, до назви копії додасться «(2)».</string>
+
+    <!-- Стани -->
+    <string name="file_folder_empty">Тека порожня.</string>
+    <string name="file_list_truncated">Показано перші 500. Решту відкрийте в терміналі.</string>
+    <string name="file_list_truncated_short">Показано перші 500.</string>
+    <string name="file_too_big_for_editor">Понад 5 МБ — у редакторі не відкриється, але можете завантажити.</string>
+    <string name="file_card_open_hint">Текст і код відкриваються в редакторі (UTF-8).</string>
+
+    <!-- Рядок відомостей під файлом -->
+    <string name="file_kind_folder">Тека</string>
+    <string name="file_kind_text">Текст</string>
+    <string name="file_kind_config">Конфігурація</string>
+    <string name="file_kind_log">Журнал</string>
+    <string name="file_meta_pair">%1$s · %2$s</string>
+    <string name="file_size_only">%1$s</string>
+    <string name="file_items_hidden">приховано: %1$d</string>
+
+    <!-- Помилки -->
+    <string name="file_error_no_such_file">Немає такого файла або теки</string>
+    <string name="file_error_permission_denied">Немає дозволу</string>
+    <string name="file_error_machine_refused">Комп\'ютер відхилив операцію</string>
+    <string name="file_error_is_folder">Це тека</string>
+    <string name="file_error_too_big">Файл займає %1$s — це забагато для редактора. Завантажте його.</string>
+    <string name="file_error_not_text">Це двійковий файл — редактор відкриває текст у UTF-8. Завантажте його, щоб побачити вміст.</string>
+    <string name="file_error_not_utf8">Файл не в кодуванні UTF-8</string>
+    <string name="file_error_name_exists">Така назва вже зайнята</string>
+    <string name="file_error_folder_not_empty">Тека не порожня. Видаляти можна лише порожні теки.</string>
+    <string name="file_error_save_failed">Не вдалося зберегти</string>
+    <string name="file_error_create_folder">Не вдалося створити теку «%1$s». Можливо, така назва вже зайнята.</string>
+    <string name="file_error_create_on_phone">Телефон не дозволив створити «%1$s»</string>
+    <string name="file_error_rename_failed">Не вдалося перейменувати</string>
+    <string name="file_error_rename_taken">Не вдалося перейменувати. Можливо, назва вже зайнята.</string>
+    <string name="file_error_delete_failed">Не вдалося видалити</string>
+    <string name="file_error_no_app">Немає застосунку, який відкриває такі файли.</string>
+    <string name="file_error_no_folder_access">Телефон не дав доступ до цієї теки.</string>
+    <string name="file_error_folder_access">Немає доступу до теки: %1$s</string>
+
+    <!-- Редактор -->
+    <string name="file_editor_not_open">Файл не відкрито</string>
+    <string name="file_editor_hint">Відкрийте текстовий файл у розділі «Машини → Файли» — він з\'явиться тут для редагування.</string>
+    <string name="file_editor_saved">Збережено на комп\'ютері</string>
+    <string name="file_editor_changed_title">Файл змінився на комп\'ютері</string>
+    <string name="file_editor_changed_body">Після відкриття його змінили (інша програма або ШІ). Вашу правку не збережено.</string>
+    <string name="file_editor_load_from_machine">Завантажити з комп\'ютера</string>
+    <string name="file_editor_overwrite_mine">Перезаписати своєю версією</string>
+    <string name="file_editor_meta">UTF-8 · %1$s</string>
+    <string name="file_editor_meta_dirty">UTF-8 · %1$s · є незбережені зміни</string>
+    <string name="file_editor_open_any">Відкривається будь-який текстовий файл і будь-який код у UTF-8: txt, md, json, xml, yaml, kt, py, js, sh, конфігурації, журнали та файли без розширення. Двійковий файл визначається за вмістом, а не за назвою.</string>
+    <string name="file_editor_search">Пошук у файлі</string>
+    <string name="file_editor_search_prev">Назад</string>
+    <string name="file_editor_search_next">Далі</string>
+    <string name="file_editor_search_counter">%1$d / %2$d</string>
+    <string name="file_editor_unsaved_title">Є незбережені зміни</string>
+    <string name="file_editor_unsaved_body">Файл змінено, але зміни ще не збережено на комп\'ютері.</string>
+    <string name="file_editor_unsaved_discard">Не зберігати</string>
+    <string name="file_editor_unsaved_stay">Залишитися</string>
+
+    <!-- Розміри: одиницю вибирає мова -->
+    <string name="file_size_b">%1$d Б</string>
+    <string name="file_size_kb">%1$s КБ</string>
+    <string name="file_size_mb">%1$s МБ</string>
+    <string name="file_size_gb">%1$s ГБ</string>
+    <string name="file_size_tb">%1$s ТБ</string>
+
+    <!-- Лічильники -->
+    <plurals name="file_items_count">
+        <item quantity="one">%1$d елемент</item>
+        <item quantity="few">%1$d елементи</item>
+        <item quantity="many">%1$d елементів</item>
+        <item quantity="other">%1$d елемента</item>
+    </plurals>
+    <plurals name="file_editor_lines">
+        <item quantity="one">%1$d рядок</item>
+        <item quantity="few">%1$d рядки</item>
+        <item quantity="many">%1$d рядків</item>
+        <item quantity="other">%1$d рядка</item>
+    </plurals>
+
+    <!-- Notifications, whole folders and properties -->
+    <string name="file_notify_channel">Передавання файлів</string>
+    <string name="file_notify_downloading">Завантаження: %1$s</string>
+    <string name="file_notify_sending">Надсилання: %1$s</string>
+    <string name="file_notify_progress">%1$s із %2$s · файлів: %3$d із %4$d</string>
+    <string name="file_notify_progress_unknown">%1$s · файлів: %2$d із %3$d</string>
+    <string name="file_notify_downloaded_file">Файл завантажено: %1$s</string>
+    <string name="file_notify_downloaded_folder">Папку завантажено: %1$s, %2$s</string>
+    <string name="file_notify_sent_file">Файл надіслано на комп’ютер: %1$s</string>
+    <string name="file_notify_sent_files">Файли надіслано на комп’ютер: %1$d</string>
+    <string name="file_notify_sent_folder">Папку надіслано на комп’ютер: %1$s, %2$s</string>
+    <string name="file_notify_failed_download_file">Не вдалося завантажити файл: %1$s</string>
+    <string name="file_notify_failed_download_folder">Не вдалося завантажити папку: %1$s</string>
+    <string name="file_notify_failed_send_file">Не вдалося надіслати файл: %1$s</string>
+    <string name="file_notify_failed_send_folder">Не вдалося надіслати папку: %1$s</string>
+    <string name="file_notify_canceled">Передавання скасовано: %1$s</string>
+    <string name="file_notify_failed_list">Не передано: %1$s</string>
+    <string name="file_notify_skipped_list">Пропущено посилання: %1$s</string>
+    <string name="file_notify_saved_to">Збережено: %1$s</string>
+    <string name="file_notify_on_computer">На комп’ютері: %1$s</string>
+    <string name="file_action_download_folder">Завантажити цю папку</string>
+    <string name="file_action_send_folder">Надіслати цю папку на комп’ютер…</string>
+    <string name="file_action_properties">Властивості</string>
+    <string name="file_action_close">Закрити</string>
+    <string name="file_action_send">Надіслати</string>
+    <string name="file_folder_scanning">Рахую папку…</string>
+    <string name="file_folder_scan_summary">Файлів: %1$d · папок: %2$d · розмір: %3$s</string>
+    <string name="file_folder_scan_summary_limited">Файлів: не менше %1$d · папок: %2$d · розмір: не менше %3$s</string>
+    <string name="file_folder_links">Посилання буде пропущено: %1$d</string>
+    <string name="file_folder_large">Папка велика: понад 1 ГБ або понад 5000 файлів. Передавання може тривати. Продовжити?</string>
+    <string name="file_folder_deep_note">Папки глибше %1$d рівнів буде пропущено.</string>
+    <string name="file_folder_scan_limit">Папка дуже велика: підрахунок зупинено на %1$d елементах. Передавання матиме ті самі обмеження.</string>
+    <string name="file_folder_conflict">Якщо папка або файл із такою назвою вже є, до назви копії додасться «(2)».</string>
+    <string name="file_folder_download_title">Завантажити папку?</string>
+    <string name="file_folder_send_title">Надіслати папку на комп’ютер?</string>
+    <string name="file_transfer_busy">Передавання вже йде. Дочекайтеся кінця або скасуйте його в повідомленні.</string>
+    <string name="file_transfer_canceled">Передавання скасовано.</string>
+    <string name="file_result_title">Результат передавання</string>
+    <string name="file_result_counts">Передано: %1$d із %2$d файлів.</string>
+    <string name="file_result_failed">Не передано (%1$d):</string>
+    <string name="file_result_skipped">Пропущено посилання (%1$d):</string>
+    <string name="file_reason_too_deep">%1$s (занадто глибоко)</string>
+    <string name="file_reason_failed">%1$s: %2$s</string>
+    <string name="file_props_title">Властивості</string>
+    <string name="file_props_name">Ім’я</string>
+    <string name="file_props_path">Повний шлях</string>
+    <string name="file_props_type">Тип</string>
+    <string name="file_props_kind_file">Файл</string>
+    <string name="file_props_kind_link">Символічне посилання</string>
+    <string name="file_props_kind_other">Інше</string>
+    <string name="file_props_size">Розмір</string>
+    <string name="file_props_modified">Змінено</string>
+    <string name="file_props_accessed">Відкрито</string>
+    <string name="file_props_permissions">Права</string>
+    <string name="file_props_owner">Власник</string>
+    <string name="file_props_group">Група</string>
+    <string name="file_props_link_target">Вказує на</string>
+    <string name="file_props_hidden">Прихований</string>
+    <string name="file_props_hidden_yes">Починається з точки (прихований)</string>
+    <string name="file_props_hidden_no">Звичайне ім’я (видимий)</string>
+    <string name="file_props_counting">Рахую…</string>
+    <string name="file_props_stop_count">Зупинити підрахунок</string>
+    <string name="file_props_count_stopped">Підрахунок зупинено.</string>
+    <string name="file_props_count_limited">Підрахунок зупинено на межі.</string>
+    <string name="file_props_folder_value">%1$s · файлів: %2$d · папок: %3$d</string>
+    <string name="file_props_not_available">Недоступно</string>
+    <string name="file_props_error">Не вдалося прочитати властивості: %1$s</string>
+    <plurals name="file_files_count">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="few">%1$d файли</item>
+        <item quantity="many">%1$d файлів</item>
+        <item quantity="other">%1$d файла</item>
+    </plurals>
+    <string name="file_search_hint">Пошук за назвою</string>
+    <string name="file_search_deep">Шукати у вкладених теках</string>
+    <string name="file_search_clear">Скинути пошук</string>
+    <string name="file_search_running">Шукаю… переглянуто тек: %1$d</string>
+    <string name="file_search_found">Знайдено: %1$d</string>
+    <string name="file_search_found_limited">Показано перші %1$d. Уточніть назву.</string>
+    <string name="file_search_none">Нічого не знайдено в цій теці та вкладених.</string>
+    <string name="file_search_failed">Не вдалося відкрити тек: %1$d</string>
+    <string name="file_search_here_none">У цій теці збігів немає. Спробуйте пошук у вкладених теках.</string>
+</resources>

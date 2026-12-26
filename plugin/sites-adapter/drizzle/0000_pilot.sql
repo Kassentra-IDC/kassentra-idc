@@ -1,0 +1,1 @@
+CREATE TABLE pilot_jobs (id TEXT PRIMARY KEY, op TEXT NOT NULL CHECK(op IN ('rdc_list_devices','rdc_read_test_marker')), expires INTEGER NOT NULL, state TEXT NOT NULL CHECK(state IN ('pending','claimed','done')), outcome TEXT);

@@ -1,0 +1,19 @@
+{
+  "id": "linux_swap",
+  "kind": "linux",
+  "area": "memory",
+  "title": "linux swap",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Подкачка (swap)",
+    "en": "Swap",
+    "uk": "Підкачка (swap)"
+  }
+}

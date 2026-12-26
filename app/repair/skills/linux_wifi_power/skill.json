@@ -1,0 +1,22 @@
+{
+  "id": "linux_wifi_power",
+  "kind": "linux",
+  "area": "wifi",
+  "title": "Отключить энергосбережение wlan0",
+  "rights": [
+    "read",
+    "change",
+    "admin",
+    "network"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Отключить энергосбережение wlan0",
+    "en": "Turn off wlan0 power saving",
+    "uk": "Вимкнути енергозбереження wlan0"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "windows_ram",
+  "kind": "windows",
+  "area": "memory",
+  "title": "windows ram",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Память (ОЗУ)",
+    "en": "Memory (RAM)",
+    "uk": "Пам’ять (ОЗП)"
+  }
+}

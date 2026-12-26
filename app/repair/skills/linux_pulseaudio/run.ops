@@ -1,0 +1,4 @@
+snapshot linux_pulseaudio
+apply linux_pulseaudio
+verify linux_pulseaudio
+rollback linux_pulseaudio

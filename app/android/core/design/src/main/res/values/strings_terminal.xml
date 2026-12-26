@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Terminal screen -->
+    <string name="term_state_connecting">connecting…</string>
+    <string name="term_state_unavailable">Unavailable</string>
+    <string name="term_action_hide_metrics">Hide metrics</string>
+    <string name="term_action_show_metrics">Show metrics</string>
+    <string name="term_action_reconnect">Reconnect</string>
+    <string name="term_action_scroll_bottom">⤓ bottom</string>
+    <string name="term_action_clear">Clear</string>
+    <string name="term_action_really_clear">Confirm clear</string>
+    <string name="term_action_history">History</string>
+    <string name="term_section_metrics">Metrics</string>
+    <string name="term_metric_temp">TEMP</string>
+    <string name="term_notice_not_connected">No connection. Tap “Reconnect”.</string>
+    <string name="term_notice_no_multiline_paste">Multi-line paste is not available here: the program has no safe paste mode</string>
+    <string name="term_notice_template_saved">★ Template saved: %1$s</string>
+    <string name="term_notice_template_removed">Template removed: %1$s</string>
+    <string name="term_notice_copied_chars">Copied characters: %1$d</string>
+    <string name="term_notice_clipboard_empty">The clipboard is empty</string>
+    <string name="term_session_line">Session %1$s · %2$s</string>
+    <string name="term_session_control">control: input goes to the agent</string>
+    <string name="term_session_view">view only</string>
+
+    <!-- Templates and history -->
+    <string name="term_title_templates">Templates</string>
+    <string name="term_templates_hint">Tap to put the command on the prompt line without running it. Hold to delete. ★ — New template</string>
+    <string name="term_templates_empty">★ — New template</string>
+    <string name="term_title_history">Command history</string>
+    <string name="term_history_hint">Commands sent from templates or history</string>
+    <string name="term_history_empty">The history is empty</string>
+
+    <!-- tmux shortcuts -->
+    <string name="term_tmux_detach">Detach</string>
+    <string name="term_tmux_new_window">New window</string>
+    <string name="term_tmux_next_window">Next window</string>
+    <string name="term_tmux_prev_window">Previous window</string>
+    <string name="term_tmux_split_horizontal">Split ↔</string>
+    <string name="term_tmux_split_vertical">Split ↕</string>
+    <string name="term_tmux_next_pane">Next pane</string>
+    <string name="term_tmux_copy_mode">Copy mode</string>
+
+    <!-- AI agents -->
+    <string name="term_home_agents_title">AI agents working now</string>
+    <string name="term_home_agents_no_view">Started without a live session: it is listed but cannot be opened.</string>
+    <string name="term_shell">Shell</string>
+    <string name="term_agents_loading">Agents…</string>
+    <string name="term_agents_count">Agents (%1$d)</string>
+    <string name="term_agents_empty">No tmux sessions and no running agents.</string>
+    <string name="term_agents_list_error">Could not list: %1$s</string>
+    <string name="term_agents_help">“View” is read-only. “Control” sends your input to the agent. To leave a session, press Ctrl+B and then D (the agent keeps running).</string>
+    <string name="term_sessions_title">Sessions on this computer</string>
+    <string name="term_searching">Searching…</string>
+    <string name="term_action_view">View</string>
+    <string name="term_action_control">Control</string>
+    <string name="term_agent_line">%1$s · %2$s</string>
+    <string name="term_agent_status_line">%1$s · up %2$s</string>
+    <string name="term_agent_none">no agent running</string>
+    <string name="term_agent_outside_tmux">running outside tmux</string>
+    <string name="term_agent_working">working</string>
+    <string name="term_agent_waiting">waiting for input</string>
+    <string name="term_agent_stopped">stopped</string>
+    <string name="term_agent_not_in_tmux">Started outside tmux. There is no live session to attach to.</string>
+    <string name="term_uptime_days">%1$d d %2$d h</string>
+    <string name="term_uptime_hours">%1$d h %2$d min</string>
+    <string name="term_uptime_minutes">%1$d min</string>
+
+    <!-- Session states -->
+    <string name="term_session_ended">Session ended</string>
+    <string name="term_connection_lost">Connection lost</string>
+    <string name="term_error_connect_failed">Connection failed</string>
+
+    <!-- SSH errors -->
+    <string name="term_error_device_not_found">Computer not found</string>
+    <string name="term_error_no_address_or_user">No address or user is set</string>
+    <string name="term_error_key_not_confirmed">The host key is not confirmed yet. Open Home and check the fingerprint.</string>
+    <string name="term_error_key_rejected">The host key was not accepted. The connection was cancelled.</string>
+    <string name="term_error_host_key_changed">The host key changed. The connection is blocked.</string>
+    <string name="term_error_host_key_blocked">The host key changed. The connection is blocked.</string>
+    <string name="term_error_key_not_accepted">The computer did not accept the app key</string>
+    <string name="term_error_no_connection">No connection to the computer (LAN and Tailscale)</string>
+    <string name="term_error_connection_closed">Connection closed</string>
+    <string name="term_error_ssh">SSH error: %1$s</string>
+
+    <!-- Connection notes -->
+    <string name="term_note_network_changed">The network changed</string>
+    <string name="term_note_network_back">The network is back</string>
+    <string name="term_note_back_on_lan">Back on the LAN</string>
+    <string name="term_note_reconnected">%1$s · reconnected in %2$.1f s</string>
+
+    <!-- Route probe -->
+    <string name="term_probe_ok">✓ %1$s %2$s · %3$d ms · %4$s</string>
+    <string name="term_probe_needs_trust">⚠ %1$s %2$s: the host key is not confirmed yet (%3$s). Choose the computer and confirm it</string>
+    <string name="term_probe_host_changed">✗ %1$s %2$s: the host key changed. The connection is blocked</string>
+    <string name="term_probe_failed">✗ %1$s %2$s: %3$s</string>
+    <string name="term_probe_no_route">no connection over this address</string>
+    <string name="term_probe_no_address">✗ No address is set</string>
+
+    <!-- SMART -->
+    <string name="term_smart_unparsed">Could not parse the smartctl output</string>
+    <string name="term_smart_no_access">No access. Run smart-setup.sh with sudo.</string>
+    <string name="term_smart_unsupported">SMART is not supported by this computer or USB bridge</string>
+    <string name="term_metrics_cpu_ram">CPU %1$d%%  RAM %2$d%%</string>
+    <string name="term_metrics_cpu_ram_temp">CPU %1$d%%  RAM %2$d%%  %3$d°C</string>
+    <string name="term_connection_restored">Connection restored, a new session is open</string>
+    <string name="term_session_windows">Session windows (view only):</string>
+    <string name="term_agent_no_output">The agent writes its output to a log. Open its progress window, if the session has one.</string>
+</resources>

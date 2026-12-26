@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_watch">查看屏幕</string>
+    <string name="screen_short">屏幕</string>
+    <string name="screen_title">屏幕：%1$s</string>
+    <string name="screen_pause">暂停</string>
+    <string name="screen_resume">继续</string>
+    <string name="screen_close">关闭</string>
+    <string name="screen_retry">重试</string>
+    <string name="screen_fps">%1$s 帧/秒</string>
+    <string name="screen_waiting">正在等待第一帧…</string>
+    <string name="screen_paused">已暂停</string>
+    <string name="screen_hint">仅查看。双指缩放，双击复原。</string>
+    <string name="screen_err_no_desktop">这台机器上没有桌面：没有人登录图形会话。</string>
+    <string name="screen_err_no_tool">机器上没有截屏程序（spectacle、grim、gnome-screenshot 或 import）。</string>
+    <string name="screen_err_no_ffmpeg">机器需要 ffmpeg 来压缩画面。</string>
+    <string name="screen_err_capture">无法截取屏幕。系统可能禁止截屏。</string>
+    <string name="screen_err_windows">这台电脑上没有人登录 Windows，因此没有可显示的屏幕。请登录后重试。</string>
+    <string name="screen_err_os">暂不支持此系统。</string>
+    <string name="screen_err_connect">无法连接到机器：%1$s</string>
+</resources>

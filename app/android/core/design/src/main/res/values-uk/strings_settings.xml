@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_section_theme">Тема</string>
+    <string name="set_theme_name_kassentra">Темна</string>
+    <string name="set_theme_name_pearl">Світла</string>
+    <string name="set_theme_name_graphite">Як у телефоні</string>
+    <string name="set_theme_note_kassentra">Графіт і блакитний</string>
+    <string name="set_theme_note_light">Теплий білий і бірюза</string>
+    <string name="set_theme_note_graphite">Перемикається разом із темним режимом телефону</string>
+
+    <string name="set_home_caption">Що показувати першим після блоку «Доступ ШІ»</string>
+    <string name="set_segment_machine">Комп\'ютер</string>
+    <string name="set_segment_tasks">Задачі</string>
+
+    <string name="set_section_text_size">Розмір тексту</string>
+    <string name="set_size_small">Дрібний</string>
+    <string name="set_size_normal">Звичайний</string>
+    <string name="set_size_large">Крупний</string>
+    <string name="set_size_huge">Величезний</string>
+
+    <string name="set_section_terminal_text">Текст термінала</string>
+
+    <string name="set_section_language">Мова</string>
+    <string name="set_language_system">Як у системі</string>
+    <string name="set_language_en">English</string>
+    <string name="set_language_ru">Русский</string>
+    <string name="set_language_uk">Українська</string>
+    <string name="set_language_he">עברית</string>
+    <string name="set_language_es">Español</string>
+    <string name="set_language_pt_br">Português (Brasil)</string>
+    <string name="set_language_de">Deutsch</string>
+    <string name="set_language_fr">Français</string>
+    <string name="set_language_ar">العربية</string>
+    <string name="set_language_zh_hans">中文（简体）</string>
+</resources>

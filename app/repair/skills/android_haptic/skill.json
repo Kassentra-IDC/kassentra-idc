@@ -1,0 +1,21 @@
+{
+  "id": "android_haptic",
+  "kind": "android",
+  "area": "battery",
+  "title": "Отключить виброотклик",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Отключить виброотклик",
+    "en": "Turn off vibration feedback",
+    "uk": "Вимкнути вібровідгук"
+  }
+}

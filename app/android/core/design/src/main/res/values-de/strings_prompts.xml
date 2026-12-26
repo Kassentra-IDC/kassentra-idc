@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Die Prompt-Bibliothek: der Bildschirm -->
+    <string name="prompt_lib_caption">Fertige Aufgaben für KI-Agenten (Claude, Codex, MiniMax und andere). Füllen Sie die Felder aus, ergänzen Sie bei Bedarf einen Modus und kopieren Sie den Text anschließend oder geben Sie ihn an einen Agenten.</string>
+    <string name="prompt_language_ru">Russisch</string>
+    <string name="prompt_language_en">Englisch</string>
+    <string name="prompt_field_search">Suchen</string>
+    <string name="prompt_hint_search">Suche: Chat, Fehler, Backup…</string>
+    <string name="prompt_cat_all">Alle</string>
+    <string name="prompt_cat_mine">Meine</string>
+    <string name="prompt_cat_project">Projekt und Chats</string>
+    <string name="prompt_cat_dev">Entwicklung</string>
+    <string name="prompt_cat_quality">Qualität</string>
+    <string name="prompt_cat_docs">Dokumente</string>
+    <string name="prompt_cat_machine">Computer</string>
+    <string name="prompt_cat_git">Git</string>
+    <string name="prompt_cat_everyday">Alltag</string>
+    <string name="prompt_cat_modes">Modi</string>
+    <string name="prompt_action_new_prompt">Neuer Prompt</string>
+    <string name="prompt_empty_mine">Noch keine eigenen Prompts. Erstellen Sie einen oder tippen Sie bei einem fertigen Prompt auf „Zu meinen“, um ihn anzupassen.</string>
+    <string name="prompt_empty_none">Nichts gefunden.</string>
+
+    <!-- Die Prompt-Bibliothek: eine Karte mit einem Prompt -->
+    <string name="prompt_badge_mode">Modus</string>
+    <string name="prompt_prepend">Davor setzen:</string>
+    <string name="prompt_fields_empty">Leere Felder: %1$d. Sie bleiben als {{…}} im Text.</string>
+    <string name="prompt_action_to_agent">An einen Agenten</string>
+    <string name="prompt_action_to_mine">Zu meinen</string>
+
+    <!-- Die Prompt-Bibliothek: der Editor für Ihren eigenen Prompt -->
+    <string name="prompt_editor_title">Ihr Prompt</string>
+    <string name="prompt_field_title">Titel</string>
+    <string name="prompt_field_desc">Kurzbeschreibung</string>
+    <string name="prompt_field_body">Prompt-Text</string>
+    <string name="prompt_fields_hint">Schreiben Sie Felder zum Ausfüllen so: {{Feldname}} — die App fragt sie vor dem Kopieren ab.</string>
+</resources>

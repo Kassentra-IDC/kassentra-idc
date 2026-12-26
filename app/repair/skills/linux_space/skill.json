@@ -1,0 +1,19 @@
+{
+  "id": "linux_space",
+  "kind": "linux",
+  "area": "space",
+  "title": "linux space",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Свободное место",
+    "en": "Free space",
+    "uk": "Вільний простір"
+  }
+}

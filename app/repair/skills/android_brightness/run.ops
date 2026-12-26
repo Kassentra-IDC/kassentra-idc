@@ -1,0 +1,4 @@
+snapshot android_brightness
+apply android_brightness
+verify android_brightness
+rollback android_brightness

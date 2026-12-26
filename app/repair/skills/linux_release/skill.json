@@ -1,0 +1,19 @@
+{
+  "id": "linux_release",
+  "kind": "linux",
+  "area": "version",
+  "title": "linux release",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Версия Linux",
+    "en": "Linux version",
+    "uk": "Версія Linux"
+  }
+}

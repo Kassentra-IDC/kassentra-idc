@@ -1,0 +1,4 @@
+snapshot android_haptic
+apply android_haptic
+verify android_haptic
+rollback android_haptic

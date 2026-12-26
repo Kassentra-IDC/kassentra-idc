@@ -1,0 +1,19 @@
+{
+  "id": "linux_services",
+  "kind": "linux",
+  "area": "services",
+  "title": "linux services",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Службы с ошибками",
+    "en": "Failed services",
+    "uk": "Служби з помилками"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "windows_onedrive_startup",
+  "kind": "windows",
+  "area": "startup",
+  "title": "Отключить автозапуск OneDrive",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Отключить автозапуск OneDrive",
+    "en": "Turn off OneDrive at startup",
+    "uk": "Вимкнути автозапуск OneDrive"
+  }
+}

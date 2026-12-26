@@ -1,0 +1,20 @@
+{
+  "id": "android_wake",
+  "kind": "android",
+  "area": "power",
+  "title": "android wake",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Блокировки сна",
+    "en": "Wake locks",
+    "uk": "Блокування сну"
+  }
+}

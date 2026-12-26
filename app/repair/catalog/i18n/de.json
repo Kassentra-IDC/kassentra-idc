@@ -1,0 +1,1793 @@
+{
+  "pc_power": {
+    "title": "PC startet nicht",
+    "symptoms": [
+      "pc",
+      "startet",
+      "nicht"
+    ],
+    "advice": "Stromversorgung, Netzteil und Anzeigen prüfen, bevor Sie es erneut versuchen."
+  },
+  "pc_led": {
+    "title": "Power-LED blinkt",
+    "symptoms": [
+      "power-led",
+      "blinkt"
+    ],
+    "advice": "Stromversorgung, Netzteil und Anzeigen prüfen, bevor Sie es erneut versuchen."
+  },
+  "pc_charger": {
+    "title": "Laptop lädt nicht",
+    "symptoms": [
+      "laptop",
+      "lädt",
+      "nicht"
+    ],
+    "advice": "Stromversorgung, Netzteil und Anzeigen prüfen, bevor Sie es erneut versuchen."
+  },
+  "pc_dock": {
+    "title": "Dock liefert keinen Strom",
+    "symptoms": [
+      "dock",
+      "liefert",
+      "keinen",
+      "strom"
+    ],
+    "advice": "Stromversorgung, Netzteil und Anzeigen prüfen, bevor Sie es erneut versuchen."
+  },
+  "pc_fan": {
+    "title": "Lüfter ist im Leerlauf laut",
+    "symptoms": [
+      "lüfter",
+      "ist",
+      "im",
+      "leerlauf",
+      "laut"
+    ],
+    "advice": "Äußere Lüftungsöffnungen reinigen und Temperaturen im Leerlauf vergleichen."
+  },
+  "pc_hot": {
+    "title": "Laptop-Gehäuse wird heiß",
+    "symptoms": [
+      "laptop-gehäuse",
+      "wird",
+      "heiß"
+    ],
+    "advice": "Äußere Lüftungsöffnungen reinigen und Temperaturen im Leerlauf vergleichen."
+  },
+  "pc_throttle": {
+    "title": "CPU drosselt unter Last",
+    "symptoms": [
+      "cpu",
+      "drosselt",
+      "unter",
+      "last"
+    ],
+    "advice": "Äußere Lüftungsöffnungen reinigen und Temperaturen im Leerlauf vergleichen."
+  },
+  "pc_dust": {
+    "title": "Luftstrom ist schwach",
+    "symptoms": [
+      "luftstrom",
+      "ist",
+      "schwach"
+    ],
+    "advice": "Äußere Lüftungsöffnungen reinigen und Temperaturen im Leerlauf vergleichen."
+  },
+  "pc_ram": {
+    "title": "Teil des RAM fehlt",
+    "symptoms": [
+      "teil",
+      "des",
+      "ram",
+      "fehlt"
+    ],
+    "advice": "Installierten und erkannten RAM vergleichen. Einen Speichertest außerhalb des Systems einplanen."
+  },
+  "pc_ecc": {
+    "title": "Korrigierte ECC-Fehler",
+    "symptoms": [
+      "korrigierte",
+      "ecc-fehler"
+    ],
+    "advice": "Installierten und erkannten RAM vergleichen. Einen Speichertest außerhalb des Systems einplanen."
+  },
+  "pc_freeze": {
+    "title": "PC friert nach RAM-Aufrüstung ein",
+    "symptoms": [
+      "pc",
+      "friert",
+      "nach",
+      "ram-aufrüstung",
+      "ein"
+    ],
+    "advice": "Installierten und erkannten RAM vergleichen. Einen Speichertest außerhalb des Systems einplanen."
+  },
+  "pc_xmp": {
+    "title": "Abstürze mit XMP",
+    "symptoms": [
+      "abstürze",
+      "mit",
+      "xmp"
+    ],
+    "advice": "Installierten und erkannten RAM vergleichen. Einen Speichertest außerhalb des Systems einplanen."
+  },
+  "pc_gpu": {
+    "title": "Grafikkarte wird nicht erkannt",
+    "symptoms": [
+      "grafikkarte",
+      "wird",
+      "nicht",
+      "erkannt"
+    ],
+    "advice": "Anderen Monitor und anderes Kabel testen. Mit der integrierten Grafik vergleichen, falls vorhanden."
+  },
+  "pc_artifacts": {
+    "title": "Bunte Grafikfehler",
+    "symptoms": [
+      "bunte",
+      "grafikfehler"
+    ],
+    "advice": "Anderen Monitor und anderes Kabel testen. Mit der integrierten Grafik vergleichen, falls vorhanden."
+  },
+  "pc_black": {
+    "title": "Schwarzer Bildschirm in Spielen",
+    "symptoms": [
+      "schwarzer",
+      "bildschirm",
+      "in",
+      "spielen"
+    ],
+    "advice": "Anderen Monitor und anderes Kabel testen. Mit der integrierten Grafik vergleichen, falls vorhanden."
+  },
+  "pc_vram": {
+    "title": "Fehler im Videospeicher",
+    "symptoms": [
+      "fehler",
+      "im",
+      "videospeicher"
+    ],
+    "advice": "Anderen Monitor und anderes Kabel testen. Mit der integrierten Grafik vergleichen, falls vorhanden."
+  },
+  "pc_vrm": {
+    "title": "VRM überhitzt",
+    "symptoms": [
+      "vrm",
+      "überhitzt"
+    ],
+    "advice": "Stresstests stoppen. Kühlung und Stromversorgung prüfen lassen."
+  },
+  "pc_psu": {
+    "title": "Stromaussetzer unter Last",
+    "symptoms": [
+      "stromaussetzer",
+      "unter",
+      "last"
+    ],
+    "advice": "Stresstests stoppen. Kühlung und Stromversorgung prüfen lassen."
+  },
+  "pc_pump": {
+    "title": "Kühlpumpe bleibt stehen",
+    "symptoms": [
+      "kühlpumpe",
+      "bleibt",
+      "stehen"
+    ],
+    "advice": "Stresstests stoppen. Kühlung und Stromversorgung prüfen lassen."
+  },
+  "pc_coil": {
+    "title": "Netzteil knistert",
+    "symptoms": [
+      "netzteil",
+      "knistert"
+    ],
+    "advice": "Stresstests stoppen. Kühlung und Stromversorgung prüfen lassen."
+  },
+  "pc_logo": {
+    "title": "Bleibt beim Startlogo hängen",
+    "symptoms": [
+      "bleibt",
+      "beim",
+      "startlogo",
+      "hängen"
+    ],
+    "advice": "Letzten Bildschirm und Board-Leuchten fotografieren. Firmware nicht ändern."
+  },
+  "pc_cmos": {
+    "title": "CMOS-Uhr wird zurückgesetzt",
+    "symptoms": [
+      "cmos-uhr",
+      "wird",
+      "zurückgesetzt"
+    ],
+    "advice": "Letzten Bildschirm und Board-Leuchten fotografieren. Firmware nicht ändern."
+  },
+  "pc_irq": {
+    "title": "IRQ-Konflikt mit USB-Controller",
+    "symptoms": [
+      "irq-konflikt",
+      "mit",
+      "usb-controller"
+    ],
+    "advice": "Letzten Bildschirm und Board-Leuchten fotografieren. Firmware nicht ändern."
+  },
+  "pc_post": {
+    "title": "POST-Pieptöne und kein Bild",
+    "symptoms": [
+      "post-pieptöne",
+      "und",
+      "kein",
+      "bild"
+    ],
+    "advice": "Letzten Bildschirm und Board-Leuchten fotografieren. Firmware nicht ändern."
+  },
+  "pc_loop": {
+    "title": "Neustart vor dem Systemstart",
+    "symptoms": [
+      "neustart",
+      "vor",
+      "dem",
+      "systemstart"
+    ],
+    "advice": "Letzten Bildschirm und Board-Leuchten fotografieren. Firmware nicht ändern."
+  },
+  "pc_smart": {
+    "title": "SMART meldet einen Fehler",
+    "symptoms": [
+      "smart",
+      "meldet",
+      "einen",
+      "fehler"
+    ],
+    "advice": "Nicht mehr schreiben und wichtige Daten sichern, bevor Sie das Laufwerk tauschen."
+  },
+  "pc_ssd": {
+    "title": "Hoher SSD-Verschleiß",
+    "symptoms": [
+      "hoher",
+      "ssd-verschleiß"
+    ],
+    "advice": "Nicht mehr schreiben und wichtige Daten sichern, bevor Sie das Laufwerk tauschen."
+  },
+  "pc_hdd": {
+    "title": "Festplatte klickt",
+    "symptoms": [
+      "festplatte",
+      "klickt"
+    ],
+    "advice": "Nicht mehr schreiben und wichtige Daten sichern, bevor Sie das Laufwerk tauschen."
+  },
+  "pc_nvme": {
+    "title": "NVMe verschwindet unter Last",
+    "symptoms": [
+      "nvme",
+      "verschwindet",
+      "unter",
+      "last"
+    ],
+    "advice": "Nicht mehr schreiben und wichtige Daten sichern, bevor Sie das Laufwerk tauschen."
+  },
+  "pc_bad": {
+    "title": "Unlesbare Sektoren",
+    "symptoms": [
+      "unlesbare",
+      "sektoren"
+    ],
+    "advice": "Nicht mehr schreiben und wichtige Daten sichern, bevor Sie das Laufwerk tauschen."
+  },
+  "pc_full": {
+    "title": "Systemplatte ist voll",
+    "symptoms": [
+      "systemplatte",
+      "ist",
+      "voll"
+    ],
+    "advice": "Cache-Größen prüfen. Nur entbehrliche Dateien auswählen."
+  },
+  "pc_temp": {
+    "title": "Temporäre Dateien sammeln sich an",
+    "symptoms": [
+      "temporäre",
+      "dateien",
+      "sammeln",
+      "sich",
+      "an"
+    ],
+    "advice": "Cache-Größen prüfen. Nur entbehrliche Dateien auswählen."
+  },
+  "pc_cache": {
+    "title": "Paket-Cache wächst",
+    "symptoms": [
+      "paket-cache",
+      "wächst"
+    ],
+    "advice": "Cache-Größen prüfen. Nur entbehrliche Dateien auswählen."
+  },
+  "pc_thumb": {
+    "title": "Vorschaubild-Cache ist zu groß",
+    "symptoms": [
+      "vorschaubild-cache",
+      "ist",
+      "zu",
+      "groß"
+    ],
+    "advice": "Cache-Größen prüfen. Nur entbehrliche Dateien auswählen."
+  },
+  "pc_slow": {
+    "title": "Desktop reagiert langsam",
+    "symptoms": [
+      "desktop",
+      "reagiert",
+      "langsam"
+    ],
+    "advice": "Last vor und nach dem Schließen ungenutzter Anwendungen vergleichen."
+  },
+  "pc_cpu": {
+    "title": "Hohe CPU-Auslastung",
+    "symptoms": [
+      "hohe",
+      "cpu-auslastung"
+    ],
+    "advice": "Last vor und nach dem Schließen ungenutzter Anwendungen vergleichen."
+  },
+  "pc_leak": {
+    "title": "Speicherbedarf wächst mit der Zeit",
+    "symptoms": [
+      "speicherbedarf",
+      "wächst",
+      "mit",
+      "der",
+      "zeit"
+    ],
+    "advice": "Last vor und nach dem Schließen ungenutzter Anwendungen vergleichen."
+  },
+  "pc_swap": {
+    "title": "Zu viel Auslagerung",
+    "symptoms": [
+      "zu",
+      "viel",
+      "auslagerung"
+    ],
+    "advice": "Last vor und nach dem Schließen ungenutzter Anwendungen vergleichen."
+  },
+  "pc_browser": {
+    "title": "Browser-Tabs frieren ein",
+    "symptoms": [
+      "browser-tabs",
+      "frieren",
+      "ein"
+    ],
+    "advice": "Last vor und nach dem Schließen ungenutzter Anwendungen vergleichen."
+  },
+  "pc_login": {
+    "title": "Anmeldung dauert zu lange",
+    "symptoms": [
+      "anmeldung",
+      "dauert",
+      "zu",
+      "lange"
+    ],
+    "advice": "Autostart-Einträge prüfen und benötigte Synchronisation aktiv lassen."
+  },
+  "pc_startup": {
+    "title": "Unerwünschte Autostart-Programme",
+    "symptoms": [
+      "unerwünschte",
+      "autostart-programme"
+    ],
+    "advice": "Autostart-Einträge prüfen und benötigte Synchronisation aktiv lassen."
+  },
+  "pc_onedrive": {
+    "title": "OneDrive startet unerwartet",
+    "symptoms": [
+      "onedrive",
+      "startet",
+      "unerwartet"
+    ],
+    "advice": "Autostart-Einträge prüfen und benötigte Synchronisation aktiv lassen."
+  },
+  "pc_animation": {
+    "title": "Fensteranimationen ruckeln",
+    "symptoms": [
+      "fensteranimationen",
+      "ruckeln"
+    ],
+    "advice": "Reaktionszeit des Desktops ohne Animationen vergleichen."
+  },
+  "pc_desktop": {
+    "title": "Desktop-Effekte ruckeln",
+    "symptoms": [
+      "desktop-effekte",
+      "ruckeln"
+    ],
+    "advice": "Reaktionszeit des Desktops ohne Animationen vergleichen."
+  },
+  "pc_updates": {
+    "title": "Updates lassen sich nicht installieren",
+    "symptoms": [
+      "updates",
+      "lassen",
+      "sich",
+      "nicht",
+      "installieren"
+    ],
+    "advice": "Freien Speicher und offizielle Update-Historie prüfen, bevor Sie es erneut versuchen."
+  },
+  "pc_pending": {
+    "title": "Meldet wiederholt Neustart an",
+    "symptoms": [
+      "meldet",
+      "wiederholt",
+      "neustart",
+      "an"
+    ],
+    "advice": "Freien Speicher und offizielle Update-Historie prüfen, bevor Sie es erneut versuchen."
+  },
+  "pc_package": {
+    "title": "Paketverwaltung ist gesperrt",
+    "symptoms": [
+      "paketverwaltung",
+      "ist",
+      "gesperrt"
+    ],
+    "advice": "Freien Speicher und offizielle Update-Historie prüfen, bevor Sie es erneut versuchen."
+  },
+  "pc_repo": {
+    "title": "Repositorium-Signatur abgelehnt",
+    "symptoms": [
+      "repositorium-signatur",
+      "abgelehnt"
+    ],
+    "advice": "Freien Speicher und offizielle Update-Historie prüfen, bevor Sie es erneut versuchen."
+  },
+  "pc_steam": {
+    "title": "SteamOS-Update hängt",
+    "symptoms": [
+      "steamos-update",
+      "hängt"
+    ],
+    "advice": "Freien Speicher und offizielle Update-Historie prüfen, bevor Sie es erneut versuchen."
+  },
+  "pc_boot": {
+    "title": "Systemstart ist langsam",
+    "symptoms": [
+      "systemstart",
+      "ist",
+      "langsam"
+    ],
+    "advice": "Fehlerhafte Dienste mit dem letzten Start vergleichen. Wiederherstellungsmedien bereithalten."
+  },
+  "pc_service": {
+    "title": "Dienst scheitert beim Start",
+    "symptoms": [
+      "dienst",
+      "scheitert",
+      "beim",
+      "start"
+    ],
+    "advice": "Fehlerhafte Dienste mit dem letzten Start vergleichen. Wiederherstellungsmedien bereithalten."
+  },
+  "pc_shutdown": {
+    "title": "Herunterfahren dauert Minuten",
+    "symptoms": [
+      "herunterfahren",
+      "dauert",
+      "minuten"
+    ],
+    "advice": "Fehlerhafte Dienste mit dem letzten Start vergleichen. Wiederherstellungsmedien bereithalten."
+  },
+  "pc_loginloop": {
+    "title": "Anmeldebildschirm kommt immer zurück",
+    "symptoms": [
+      "anmeldebildschirm",
+      "kommt",
+      "immer",
+      "zurück"
+    ],
+    "advice": "Fehlerhafte Dienste mit dem letzten Start vergleichen. Wiederherstellungsmedien bereithalten."
+  },
+  "pc_hang": {
+    "title": "Desktop lädt nicht",
+    "symptoms": [
+      "desktop",
+      "lädt",
+      "nicht"
+    ],
+    "advice": "Fehlerhafte Dienste mit dem letzten Start vergleichen. Wiederherstellungsmedien bereithalten."
+  },
+  "pc_sleep": {
+    "title": "Geht bei Wiedergabe in Standby",
+    "symptoms": [
+      "geht",
+      "bei",
+      "wiedergabe",
+      "in",
+      "standby"
+    ],
+    "advice": "Ruhezeiten und Aufwachereignisse prüfen."
+  },
+  "pc_wake": {
+    "title": "Wacht ohne Eingabe auf",
+    "symptoms": [
+      "wacht",
+      "ohne",
+      "eingabe",
+      "auf"
+    ],
+    "advice": "Ruhezeiten und Aufwachereignisse prüfen."
+  },
+  "pc_drain": {
+    "title": "Akku entlädt im Standby",
+    "symptoms": [
+      "akku",
+      "entlädt",
+      "im",
+      "standby"
+    ],
+    "advice": "Ruhezeiten und Aufwachereignisse prüfen."
+  },
+  "pc_lid": {
+    "title": "Deckel-Aktion ist falsch",
+    "symptoms": [
+      "deckel-aktion",
+      "ist",
+      "falsch"
+    ],
+    "advice": "Ruhezeiten und Aufwachereignisse prüfen."
+  },
+  "pc_dns": {
+    "title": "DNS-Namen schlagen fehl",
+    "symptoms": [
+      "dns-namen",
+      "schlagen",
+      "fehl"
+    ],
+    "advice": "Verbindungsstatus, lokale Zeit und Einstellungen mit dem Netzinhaber prüfen."
+  },
+  "pc_dhcp": {
+    "title": "Keine DHCP-Adresse",
+    "symptoms": [
+      "keine",
+      "dhcp-adresse"
+    ],
+    "advice": "Verbindungsstatus, lokale Zeit und Einstellungen mit dem Netzinhaber prüfen."
+  },
+  "pc_vpn": {
+    "title": "VPN trennt die Verbindung",
+    "symptoms": [
+      "vpn",
+      "trennt",
+      "die",
+      "verbindung"
+    ],
+    "advice": "Verbindungsstatus, lokale Zeit und Einstellungen mit dem Netzinhaber prüfen."
+  },
+  "pc_lan": {
+    "title": "Ethernet-Verbindung bricht ab",
+    "symptoms": [
+      "ethernet-verbindung",
+      "bricht",
+      "ab"
+    ],
+    "advice": "Verbindungsstatus, lokale Zeit und Einstellungen mit dem Netzinhaber prüfen."
+  },
+  "pc_clock": {
+    "title": "Uhrensynchronisierung fehlgeschlagen",
+    "symptoms": [
+      "uhrensynchronisierung",
+      "fehlgeschlagen"
+    ],
+    "advice": "Verbindungsstatus, lokale Zeit und Einstellungen mit dem Netzinhaber prüfen."
+  },
+  "pc_ntfs": {
+    "title": "NTFS nach Stromausfall beschädigt",
+    "symptoms": [
+      "ntfs",
+      "nach",
+      "stromausfall",
+      "beschädigt"
+    ],
+    "advice": "Zuerst ein Datenträgerabbild sichern. Vor Dateisystemreparaturen Hilfe zur Datenrettung holen."
+  },
+  "pc_readonly": {
+    "title": "Dateisystem ist nur noch lesbar",
+    "symptoms": [
+      "dateisystem",
+      "ist",
+      "nur",
+      "noch",
+      "lesbar"
+    ],
+    "advice": "Zuerst ein Datenträgerabbild sichern. Vor Dateisystemreparaturen Hilfe zur Datenrettung holen."
+  },
+  "pc_raid": {
+    "title": "RAID degradiert",
+    "symptoms": [
+      "raid",
+      "degradiert"
+    ],
+    "advice": "Zuerst ein Datenträgerabbild sichern. Vor Dateisystemreparaturen Hilfe zur Datenrettung holen."
+  },
+  "pc_mount": {
+    "title": "Datenvolume lässt sich nicht einbinden",
+    "symptoms": [
+      "datenvolume",
+      "lässt",
+      "sich",
+      "nicht",
+      "einbinden"
+    ],
+    "advice": "Zuerst ein Datenträgerabbild sichern. Vor Dateisystemreparaturen Hilfe zur Datenrettung holen."
+  },
+  "pc_bitlocker": {
+    "title": "BitLocker-Wiederherstellungsbildschirm",
+    "symptoms": [
+      "bitlocker-wiederherstellungsbildschirm"
+    ],
+    "advice": "Zuerst ein Datenträgerabbild sichern. Vor Dateisystemreparaturen Hilfe zur Datenrettung holen."
+  },
+  "pc_bsod": {
+    "title": "Blauer Bildschirm",
+    "symptoms": [
+      "blauer bildschirm",
+      "BSOD"
+    ],
+    "advice": "Fehlercode ohne persönliche Angaben notieren. Offizielle Wiederherstellungswerkzeuge verwenden."
+  },
+  "pc_panic": {
+    "title": "Kernel-Panik",
+    "symptoms": [
+      "kernel-panik"
+    ],
+    "advice": "Fehlercode ohne persönliche Angaben notieren. Offizielle Wiederherstellungswerkzeuge verwenden."
+  },
+  "pc_grub": {
+    "title": "GRUB-Rettungsmodus erscheint",
+    "symptoms": [
+      "grub-rettungsmodus",
+      "erscheint"
+    ],
+    "advice": "Fehlercode ohne persönliche Angaben notieren. Offizielle Wiederherstellungswerkzeuge verwenden."
+  },
+  "pc_recovery": {
+    "title": "Endlosschleife der automatischen Reparatur",
+    "symptoms": [
+      "endlosschleife",
+      "der",
+      "automatischen",
+      "reparatur"
+    ],
+    "advice": "Fehlercode ohne persönliche Angaben notieren. Offizielle Wiederherstellungswerkzeuge verwenden."
+  },
+  "pc_driver": {
+    "title": "Treiber stürzt nach Update ab",
+    "symptoms": [
+      "treiber",
+      "stürzt",
+      "nach",
+      "update",
+      "ab"
+    ],
+    "advice": "Fehlercode ohne persönliche Angaben notieren. Offizielle Wiederherstellungswerkzeuge verwenden."
+  },
+  "android_charge": {
+    "title": "Handy lädt langsam",
+    "symptoms": [
+      "handy",
+      "lädt",
+      "langsam"
+    ],
+    "advice": "Gutes Kabel und passendes Netzteil testen. Stecker ansehen."
+  },
+  "android_cable": {
+    "title": "Laden bricht ab",
+    "symptoms": [
+      "laden",
+      "bricht",
+      "ab"
+    ],
+    "advice": "Gutes Kabel und passendes Netzteil testen. Stecker ansehen."
+  },
+  "android_fast": {
+    "title": "Schnellladen nicht verfügbar",
+    "symptoms": [
+      "schnellladen",
+      "nicht",
+      "verfügbar"
+    ],
+    "advice": "Gutes Kabel und passendes Netzteil testen. Stecker ansehen."
+  },
+  "android_qi": {
+    "title": "Kabelloses Laden fehlgeschlagen",
+    "symptoms": [
+      "kabelloses",
+      "laden",
+      "fehlgeschlagen"
+    ],
+    "advice": "Gutes Kabel und passendes Netzteil testen. Stecker ansehen."
+  },
+  "android_otg": {
+    "title": "USB-OTG funktioniert nicht",
+    "symptoms": [
+      "usb-otg",
+      "funktioniert",
+      "nicht"
+    ],
+    "advice": "OTG-Unterstützung prüfen und ein stromsparendes Zubehör direkt testen."
+  },
+  "android_flash": {
+    "title": "Handy erkennt USB-Stick nicht",
+    "symptoms": [
+      "handy",
+      "erkennt",
+      "usb-stick",
+      "nicht"
+    ],
+    "advice": "OTG-Unterstützung prüfen und ein stromsparendes Zubehör direkt testen."
+  },
+  "android_pad": {
+    "title": "TV-Box erkennt Gamepad nicht",
+    "symptoms": [
+      "tv-box",
+      "erkennt",
+      "gamepad",
+      "nicht"
+    ],
+    "advice": "OTG-Unterstützung prüfen und ein stromsparendes Zubehör direkt testen."
+  },
+  "android_touch": {
+    "title": "Tote Stellen am Touchscreen",
+    "symptoms": [
+      "tote",
+      "stellen",
+      "am",
+      "touchscreen"
+    ],
+    "advice": "Hülle abnehmen und mit einem Screenshot auf einem anderen Display vergleichen."
+  },
+  "android_ghost": {
+    "title": "Geisterberührungen",
+    "symptoms": [
+      "geisterberührungen"
+    ],
+    "advice": "Hülle abnehmen und mit einem Screenshot auf einem anderen Display vergleichen."
+  },
+  "android_oled": {
+    "title": "Einbrennen im OLED-Bildschirm",
+    "symptoms": [
+      "einbrennen",
+      "im",
+      "oled-bildschirm"
+    ],
+    "advice": "Hülle abnehmen und mit einem Screenshot auf einem anderen Display vergleichen."
+  },
+  "android_flicker": {
+    "title": "Bildschirm flackert bei wenig Helligkeit",
+    "symptoms": [
+      "bildschirm",
+      "flackert",
+      "bei",
+      "wenig",
+      "helligkeit"
+    ],
+    "advice": "Hülle abnehmen und mit einem Screenshot auf einem anderen Display vergleichen."
+  },
+  "android_proximity": {
+    "title": "Bildschirm bleibt nach Anruf dunkel",
+    "symptoms": [
+      "bildschirm",
+      "bleibt",
+      "nach",
+      "anruf",
+      "dunkel"
+    ],
+    "advice": "Hülle abnehmen und mit einem Screenshot auf einem anderen Display vergleichen."
+  },
+  "android_wear": {
+    "title": "Akku des Handys ist verschlissen",
+    "symptoms": [
+      "akku",
+      "des",
+      "handys",
+      "ist",
+      "verschlissen"
+    ],
+    "advice": "Nicht weiter laden, wenn Akku heiß oder aufgebläht ist. Akku von einer Werkstatt prüfen lassen."
+  },
+  "android_swollen": {
+    "title": "Akku ist aufgebläht",
+    "symptoms": [
+      "akku",
+      "ist",
+      "aufgebläht"
+    ],
+    "advice": "Nicht weiter laden, wenn Akku heiß oder aufgebläht ist. Akku von einer Werkstatt prüfen lassen."
+  },
+  "android_heat": {
+    "title": "Wird beim Laden heiß",
+    "symptoms": [
+      "wird",
+      "beim",
+      "laden",
+      "heiß"
+    ],
+    "advice": "Nicht weiter laden, wenn Akku heiß oder aufgebläht ist. Akku von einer Werkstatt prüfen lassen."
+  },
+  "android_drop": {
+    "title": "Schaltet bei 30 Prozent aus",
+    "symptoms": [
+      "schaltet",
+      "bei",
+      "30",
+      "prozent",
+      "aus"
+    ],
+    "advice": "Nicht weiter laden, wenn Akku heiß oder aufgebläht ist. Akku von einer Werkstatt prüfen lassen."
+  },
+  "android_water": {
+    "title": "Feuchtigkeitswarnung am USB-Anschluss",
+    "symptoms": [
+      "feuchtigkeitswarnung",
+      "am",
+      "usb-anschluss"
+    ],
+    "advice": "Zubehör abstecken. Beschädigte Hardware vor dem Einschalten prüfen lassen."
+  },
+  "android_broken": {
+    "title": "Display nach Sturz schwarz",
+    "symptoms": [
+      "display",
+      "nach",
+      "sturz",
+      "schwarz"
+    ],
+    "advice": "Zubehör abstecken. Beschädigte Hardware vor dem Einschalten prüfen lassen."
+  },
+  "android_tvheat": {
+    "title": "TV-Box schaltet bei Hitze aus",
+    "symptoms": [
+      "tv-box",
+      "schaltet",
+      "bei",
+      "hitze",
+      "aus"
+    ],
+    "advice": "Zubehör abstecken. Beschädigte Hardware vor dem Einschalten prüfen lassen."
+  },
+  "android_idle": {
+    "title": "Handy entlädt über Nacht",
+    "symptoms": [
+      "handy",
+      "entlädt",
+      "über",
+      "nacht"
+    ],
+    "advice": "Standby-Verbrauch und Bildschirmzeit in den Akku-Einstellungen vergleichen."
+  },
+  "android_screen": {
+    "title": "Bildschirm verbraucht zu viel Akku",
+    "symptoms": [
+      "bildschirm",
+      "verbraucht",
+      "zu",
+      "viel",
+      "akku"
+    ],
+    "advice": "Standby-Verbrauch und Bildschirmzeit in den Akku-Einstellungen vergleichen."
+  },
+  "android_standby": {
+    "title": "Tablet-Akku entlädt im Standby",
+    "symptoms": [
+      "tablet-akku",
+      "entlädt",
+      "im",
+      "standby"
+    ],
+    "advice": "Standby-Verbrauch und Bildschirmzeit in den Akku-Einstellungen vergleichen."
+  },
+  "android_timeout": {
+    "title": "Bildschirm bleibt zu lange an",
+    "symptoms": [
+      "bildschirm",
+      "bleibt",
+      "zu",
+      "lange",
+      "an"
+    ],
+    "advice": "Standby-Verbrauch und Bildschirmzeit in den Akku-Einstellungen vergleichen."
+  },
+  "android_rotation": {
+    "title": "Automatische Drehung ist aus",
+    "symptoms": [
+      "automatische",
+      "drehung",
+      "ist",
+      "aus"
+    ],
+    "advice": "Ausrichtungssperre prüfen und zwei Apps vergleichen."
+  },
+  "android_landscape": {
+    "title": "Tablet bleibt hochkant",
+    "symptoms": [
+      "tablet",
+      "bleibt",
+      "hochkant"
+    ],
+    "advice": "Ausrichtungssperre prüfen und zwei Apps vergleichen."
+  },
+  "android_sound": {
+    "title": "Unerwünschte Berührungstöne",
+    "symptoms": [
+      "unerwünschte",
+      "berührungstöne"
+    ],
+    "advice": "Berührungstöne und Vibration getrennt prüfen."
+  },
+  "android_vibration": {
+    "title": "Tastatur vibriert zu oft",
+    "symptoms": [
+      "tastatur",
+      "vibriert",
+      "zu",
+      "oft"
+    ],
+    "advice": "Berührungstöne und Vibration getrennt prüfen."
+  },
+  "android_space": {
+    "title": "Interner Speicher ist voll",
+    "symptoms": [
+      "interner",
+      "speicher",
+      "ist",
+      "voll"
+    ],
+    "advice": "App-Speicher prüfen. Nur den Cache in den Systemeinstellungen leeren."
+  },
+  "android_cache": {
+    "title": "App-Cache wächst",
+    "symptoms": [
+      "app-cache",
+      "wächst"
+    ],
+    "advice": "App-Speicher prüfen. Nur den Cache in den Systemeinstellungen leeren."
+  },
+  "android_install": {
+    "title": "App lässt sich nicht installieren",
+    "symptoms": [
+      "app",
+      "lässt",
+      "sich",
+      "nicht",
+      "installieren"
+    ],
+    "advice": "App-Speicher prüfen. Nur den Cache in den Systemeinstellungen leeren."
+  },
+  "android_lag": {
+    "title": "Android-Oberfläche ruckelt",
+    "symptoms": [
+      "android-oberfläche",
+      "ruckelt"
+    ],
+    "advice": "Reaktionszeit ohne Animationen vergleichen und freien RAM prüfen."
+  },
+  "android_tvlag": {
+    "title": "Menü der TV-Box ruckelt",
+    "symptoms": [
+      "menü",
+      "der",
+      "tv-box",
+      "ruckelt"
+    ],
+    "advice": "Reaktionszeit ohne Animationen vergleichen und freien RAM prüfen."
+  },
+  "android_switch": {
+    "title": "App-Wechsel ist langsam",
+    "symptoms": [
+      "app-wechsel",
+      "ist",
+      "langsam"
+    ],
+    "advice": "Reaktionszeit ohne Animationen vergleichen und freien RAM prüfen."
+  },
+  "android_windows": {
+    "title": "Fensterwechsel frieren ein",
+    "symptoms": [
+      "fensterwechsel",
+      "frieren",
+      "ein"
+    ],
+    "advice": "Reaktionszeit ohne Animationen vergleichen und freien RAM prüfen."
+  },
+  "android_wake": {
+    "title": "App verhindert Tiefschlaf",
+    "symptoms": [
+      "app",
+      "verhindert",
+      "tiefschlaf"
+    ],
+    "advice": "Hintergrundbeschränkungen und Benachrichtigungsrechte je App prüfen."
+  },
+  "android_notify": {
+    "title": "Benachrichtigungen kommen spät",
+    "symptoms": [
+      "benachrichtigungen",
+      "kommen",
+      "spät"
+    ],
+    "advice": "Hintergrundbeschränkungen und Benachrichtigungsrechte je App prüfen."
+  },
+  "android_alarm": {
+    "title": "Wecker klingelt nicht im Standby",
+    "symptoms": [
+      "wecker",
+      "klingelt",
+      "nicht",
+      "im",
+      "standby"
+    ],
+    "advice": "Hintergrundbeschränkungen und Benachrichtigungsrechte je App prüfen."
+  },
+  "android_sync": {
+    "title": "Hintergrundsynchronisierung stoppt",
+    "symptoms": [
+      "hintergrundsynchronisierung",
+      "stoppt"
+    ],
+    "advice": "Hintergrundbeschränkungen und Benachrichtigungsrechte je App prüfen."
+  },
+  "android_wifi": {
+    "title": "Handy verliert WLAN",
+    "symptoms": [
+      "handy",
+      "verliert",
+      "wlan"
+    ],
+    "advice": "Mit einem anderen vertrauenswürdigen Netz vergleichen und Verbindungsrechte prüfen."
+  },
+  "android_hotspot": {
+    "title": "Hotspot ohne Internet",
+    "symptoms": [
+      "hotspot",
+      "ohne",
+      "internet"
+    ],
+    "advice": "Mit einem anderen vertrauenswürdigen Netz vergleichen und Verbindungsrechte prüfen."
+  },
+  "android_cast": {
+    "title": "Übertragung auf den Fernseher scheitert",
+    "symptoms": [
+      "übertragung",
+      "auf",
+      "den",
+      "fernseher",
+      "scheitert"
+    ],
+    "advice": "Mit einem anderen vertrauenswürdigen Netz vergleichen und Verbindungsrechte prüfen."
+  },
+  "android_data": {
+    "title": "Mobile Daten nicht verfügbar",
+    "symptoms": [
+      "mobile",
+      "daten",
+      "nicht",
+      "verfügbar"
+    ],
+    "advice": "Mit einem anderen vertrauenswürdigen Netz vergleichen und Verbindungsrechte prüfen."
+  },
+  "android_ota": {
+    "title": "Systemupdate scheitert",
+    "symptoms": [
+      "systemupdate",
+      "scheitert"
+    ],
+    "advice": "Datensicherung der erreichbaren Daten. Offiziellen Support fragen, bevor Sie zurücksetzen."
+  },
+  "android_bootloop": {
+    "title": "Android startet in Schleife neu",
+    "symptoms": [
+      "android",
+      "startet",
+      "in",
+      "schleife",
+      "neu"
+    ],
+    "advice": "Datensicherung der erreichbaren Daten. Offiziellen Support fragen, bevor Sie zurücksetzen."
+  },
+  "android_recovery": {
+    "title": "Handy öffnet Wiederherstellungsmodus",
+    "symptoms": [
+      "handy",
+      "öffnet",
+      "wiederherstellungsmodus"
+    ],
+    "advice": "Datensicherung der erreichbaren Daten. Offiziellen Support fragen, bevor Sie zurücksetzen."
+  },
+  "android_system": {
+    "title": "Systemoberfläche stürzt immer ab",
+    "symptoms": [
+      "systemoberfläche",
+      "stürzt",
+      "immer",
+      "ab"
+    ],
+    "advice": "Datensicherung der erreichbaren Daten. Offiziellen Support fragen, bevor Sie zurücksetzen."
+  },
+  "android_encrypt": {
+    "title": "Verschlüsselter Speicher nicht zugänglich",
+    "symptoms": [
+      "verschlüsselter",
+      "speicher",
+      "nicht",
+      "zugänglich"
+    ],
+    "advice": "Datensicherung der erreichbaren Daten. Offiziellen Support fragen, bevor Sie zurücksetzen."
+  },
+  "android_tvboot": {
+    "title": "TV-Box hängt beim Logo",
+    "symptoms": [
+      "tv-box",
+      "hängt",
+      "beim",
+      "logo"
+    ],
+    "advice": "Datensicherung der erreichbaren Daten. Offiziellen Support fragen, bevor Sie zurücksetzen."
+  },
+  "wireless_noise": {
+    "title": "USB-3-Störung am 2.4-GHz-Empfänger",
+    "symptoms": [
+      "usb-3-störung",
+      "am",
+      "2.4-ghz-empfänger"
+    ],
+    "advice": "Den Empfänger mit einem USB-2-Verlängerungskabel von USB-3-Speichern entfernen."
+  },
+  "wireless_mouse": {
+    "title": "Kabellose Maus springt",
+    "symptoms": [
+      "kabellose",
+      "maus",
+      "springt"
+    ],
+    "advice": "Den Empfänger mit einem USB-2-Verlängerungskabel von USB-3-Speichern entfernen."
+  },
+  "wireless_keyboard": {
+    "title": "Kabellose Tastatur verliert Tasten",
+    "symptoms": [
+      "kabellose",
+      "tastatur",
+      "verliert",
+      "tasten"
+    ],
+    "advice": "Den Empfänger mit einem USB-2-Verlängerungskabel von USB-3-Speichern entfernen."
+  },
+  "wireless_pad": {
+    "title": "Eingabeverzögerung beim kabellosen Gamepad",
+    "symptoms": [
+      "eingabeverzögerung",
+      "beim",
+      "kabellosen",
+      "gamepad"
+    ],
+    "advice": "Den Empfänger mit einem USB-2-Verlängerungskabel von USB-3-Speichern entfernen."
+  },
+  "wireless_earbud": {
+    "title": "Ein Ohrhörer ist stumm",
+    "symptoms": [
+      "ein",
+      "ohrhörer",
+      "ist",
+      "stumm"
+    ],
+    "advice": "Beide Geräte laden und aus kurzer Entfernung testen."
+  },
+  "wireless_speaker": {
+    "title": "Lautsprecher setzt aus",
+    "symptoms": [
+      "lautsprecher",
+      "setzt",
+      "aus"
+    ],
+    "advice": "Beide Geräte laden und aus kurzer Entfernung testen."
+  },
+  "wireless_range": {
+    "title": "Geringere Bluetooth-Reichweite",
+    "symptoms": [
+      "geringere",
+      "bluetooth-reichweite"
+    ],
+    "advice": "Beide Geräte laden und aus kurzer Entfernung testen."
+  },
+  "wireless_adapter": {
+    "title": "USB-WLAN-Adapter verschwindet",
+    "symptoms": [
+      "usb-wlan-adapter",
+      "verschwindet"
+    ],
+    "advice": "Anderen Anschluss testen und Verhalten nach dem Standby vergleichen."
+  },
+  "wireless_dongle": {
+    "title": "Empfänger funktioniert nach Standby nicht",
+    "symptoms": [
+      "empfänger",
+      "funktioniert",
+      "nach",
+      "standby",
+      "nicht"
+    ],
+    "advice": "Anderen Anschluss testen und Verhalten nach dem Standby vergleichen."
+  },
+  "wireless_hot": {
+    "title": "WLAN-Adapter wird heiß",
+    "symptoms": [
+      "wlan-adapter",
+      "wird",
+      "heiß"
+    ],
+    "advice": "Anderen Anschluss testen und Verhalten nach dem Standby vergleichen."
+  },
+  "wireless_antenna": {
+    "title": "Antennenanschluss beschädigt",
+    "symptoms": [
+      "antennenanschluss",
+      "beschädigt"
+    ],
+    "advice": "Auf sichtbare Schäden prüfen. Ein Techniker soll das Funkmodul untersuchen."
+  },
+  "wireless_radio": {
+    "title": "WLAN und Bluetooth fehlen zusammen",
+    "symptoms": [
+      "wlan",
+      "und",
+      "bluetooth",
+      "fehlen",
+      "zusammen"
+    ],
+    "advice": "Auf sichtbare Schäden prüfen. Ein Techniker soll das Funkmodul untersuchen."
+  },
+  "wireless_hinge": {
+    "title": "Signal hängt vom Deckelwinkel ab",
+    "symptoms": [
+      "signal",
+      "hängt",
+      "vom",
+      "deckelwinkel",
+      "ab"
+    ],
+    "advice": "Auf sichtbare Schäden prüfen. Ein Techniker soll das Funkmodul untersuchen."
+  },
+  "wireless_weak": {
+    "title": "Schwaches WLAN-Signal",
+    "symptoms": [
+      "schwaches",
+      "wlan-signal"
+    ],
+    "advice": "Signal nahe dem Zugangspunkt vergleichen und aktuelles Frequenzband prüfen."
+  },
+  "wireless_slow": {
+    "title": "Niedrige WLAN-Geschwindigkeit",
+    "symptoms": [
+      "niedrige",
+      "wlan-geschwindigkeit"
+    ],
+    "advice": "Signal nahe dem Zugangspunkt vergleichen und aktuelles Frequenzband prüfen."
+  },
+  "wireless_band": {
+    "title": "5-GHz-Netz nicht sichtbar",
+    "symptoms": [
+      "5-ghz-netz",
+      "nicht",
+      "sichtbar"
+    ],
+    "advice": "Signal nahe dem Zugangspunkt vergleichen und aktuelles Frequenzband prüfen."
+  },
+  "wireless_crowd": {
+    "title": "Überlasteter Funkkanal",
+    "symptoms": [
+      "überlasteter",
+      "funkkanal"
+    ],
+    "advice": "Signal nahe dem Zugangspunkt vergleichen und aktuelles Frequenzband prüfen."
+  },
+  "wireless_output": {
+    "title": "Ton läuft auf falschem Gerät",
+    "symptoms": [
+      "ton",
+      "läuft",
+      "auf",
+      "falschem",
+      "gerät"
+    ],
+    "advice": "Gewählte Ausgabe und ein verbundenes anderes Telefon prüfen."
+  },
+  "wireless_multi": {
+    "title": "Headset wechselt zwischen Handys",
+    "symptoms": [
+      "headset",
+      "wechselt",
+      "zwischen",
+      "handys"
+    ],
+    "advice": "Gewählte Ausgabe und ein verbundenes anderes Telefon prüfen."
+  },
+  "wireless_volume": {
+    "title": "Bluetooth-Lautstärke zu niedrig",
+    "symptoms": [
+      "bluetooth-lautstärke",
+      "zu",
+      "niedrig"
+    ],
+    "advice": "Gewählte Ausgabe und ein verbundenes anderes Telefon prüfen."
+  },
+  "wireless_codec": {
+    "title": "Verzögerung beim Bluetooth-Codec",
+    "symptoms": [
+      "verzögerung",
+      "beim",
+      "bluetooth-codec"
+    ],
+    "advice": "Medien- und Telefonprofile vergleichen. Codec-Unterstützung auf beiden Seiten prüfen."
+  },
+  "wireless_mic": {
+    "title": "Ton wird mit Headset-Mikrofon schlechter",
+    "symptoms": [
+      "ton",
+      "wird",
+      "mit",
+      "headset-mikrofon",
+      "schlechter"
+    ],
+    "advice": "Medien- und Telefonprofile vergleichen. Codec-Unterstützung auf beiden Seiten prüfen."
+  },
+  "wireless_stereo": {
+    "title": "Stereo-Profil fehlt",
+    "symptoms": [
+      "stereo-profil",
+      "fehlt"
+    ],
+    "advice": "Medien- und Telefonprofile vergleichen. Codec-Unterstützung auf beiden Seiten prüfen."
+  },
+  "wireless_pair": {
+    "title": "Bluetooth-Kopplung scheitert",
+    "symptoms": [
+      "bluetooth-kopplung",
+      "scheitert"
+    ],
+    "advice": "Medien- und Telefonprofile vergleichen. Codec-Unterstützung auf beiden Seiten prüfen."
+  },
+  "wireless_wake": {
+    "title": "WLAN nach Aufwachen weg",
+    "symptoms": [
+      "wlan",
+      "nach",
+      "aufwachen",
+      "weg"
+    ],
+    "advice": "Verbindungsstabilität mit Netzteil und mit Akku vergleichen."
+  },
+  "wireless_battery": {
+    "title": "WLAN mit Akku langsam",
+    "symptoms": [
+      "wlan",
+      "mit",
+      "akku",
+      "langsam"
+    ],
+    "advice": "Verbindungsstabilität mit Netzteil und mit Akku vergleichen."
+  },
+  "wireless_drop": {
+    "title": "Regelmäßige Netzabbrüche",
+    "symptoms": [
+      "regelmäßige",
+      "netzabbrüche"
+    ],
+    "advice": "Verbindungsstabilität mit Netzteil und mit Akku vergleichen."
+  },
+  "wireless_router": {
+    "title": "Router hat kein Internet",
+    "symptoms": [
+      "router",
+      "hat",
+      "kein",
+      "internet"
+    ],
+    "advice": "Nur der Routerbesitzer sollte WAN-Status und WLAN-Einstellungen prüfen."
+  },
+  "wireless_mesh": {
+    "title": "Mesh-Roaming trennt die Verbindung",
+    "symptoms": [
+      "mesh-roaming",
+      "trennt",
+      "die",
+      "verbindung"
+    ],
+    "advice": "Nur der Routerbesitzer sollte WAN-Status und WLAN-Einstellungen prüfen."
+  },
+  "wireless_dfs": {
+    "title": "DFS-Kanal wechselt plötzlich",
+    "symptoms": [
+      "dfs-kanal",
+      "wechselt",
+      "plötzlich"
+    ],
+    "advice": "Nur der Routerbesitzer sollte WAN-Status und WLAN-Einstellungen prüfen."
+  },
+  "wireless_wpa": {
+    "title": "WPA3-Kompatibilitätsfehler",
+    "symptoms": [
+      "wpa3-kompatibilitätsfehler"
+    ],
+    "advice": "Nur der Routerbesitzer sollte WAN-Status und WLAN-Einstellungen prüfen."
+  },
+  "wireless_guest": {
+    "title": "Gästenetz trennt Drucker ab",
+    "symptoms": [
+      "gästenetz",
+      "trennt",
+      "drucker",
+      "ab"
+    ],
+    "advice": "Nur der Routerbesitzer sollte WAN-Status und WLAN-Einstellungen prüfen."
+  },
+  "peripheral_hub": {
+    "title": "USB-Hub wird nicht erkannt",
+    "symptoms": [
+      "usb-hub",
+      "wird",
+      "nicht",
+      "erkannt"
+    ],
+    "advice": "Direkte Verbindung und ein anderes gutes Datenkabel testen."
+  },
+  "peripheral_usb": {
+    "title": "USB-Gerät nicht erkannt",
+    "symptoms": [
+      "usb-gerät",
+      "nicht",
+      "erkannt"
+    ],
+    "advice": "Direkte Verbindung und ein anderes gutes Datenkabel testen."
+  },
+  "peripheral_camera": {
+    "title": "Webcam wird nicht erkannt",
+    "symptoms": [
+      "webcam",
+      "wird",
+      "nicht",
+      "erkannt"
+    ],
+    "advice": "Direkte Verbindung und ein anderes gutes Datenkabel testen."
+  },
+  "peripheral_keyboard": {
+    "title": "Kabeltastatur reagiert nicht",
+    "symptoms": [
+      "kabeltastatur",
+      "reagiert",
+      "nicht"
+    ],
+    "advice": "Direkte Verbindung und ein anderes gutes Datenkabel testen."
+  },
+  "peripheral_mouse": {
+    "title": "Kabelmaus bewegt sich nicht",
+    "symptoms": [
+      "kabelmaus",
+      "bewegt",
+      "sich",
+      "nicht"
+    ],
+    "advice": "Direkte Verbindung und ein anderes gutes Datenkabel testen."
+  },
+  "peripheral_monitor": {
+    "title": "Monitor zeigt kein Signal",
+    "symptoms": [
+      "monitor",
+      "zeigt",
+      "kein",
+      "signal"
+    ],
+    "advice": "Monitoreingang prüfen und ein anderes Videokabel testen."
+  },
+  "peripheral_hdmi": {
+    "title": "HDMI flackert",
+    "symptoms": [
+      "hdmi",
+      "flackert"
+    ],
+    "advice": "Monitoreingang prüfen und ein anderes Videokabel testen."
+  },
+  "peripheral_second": {
+    "title": "Zweiter Bildschirm fehlt",
+    "symptoms": [
+      "zweiter",
+      "bildschirm",
+      "fehlt"
+    ],
+    "advice": "Monitoreingang prüfen und ein anderes Videokabel testen."
+  },
+  "peripheral_power": {
+    "title": "Zu wenig USB-Strom",
+    "symptoms": [
+      "zu",
+      "wenig",
+      "usb-strom"
+    ],
+    "advice": "Aktiven USB-Hub testen und Geräte auf Kontroller verteilen."
+  },
+  "peripheral_slow": {
+    "title": "USB-3-Laufwerk läuft mit USB-2-Tempo",
+    "symptoms": [
+      "usb-3-laufwerk",
+      "läuft",
+      "mit",
+      "usb-2-tempo"
+    ],
+    "advice": "Aktiven USB-Hub testen und Geräte auf Kontroller verteilen."
+  },
+  "peripheral_drops": {
+    "title": "Externe Festplatte trennt sich",
+    "symptoms": [
+      "externe",
+      "festplatte",
+      "trennt",
+      "sich"
+    ],
+    "advice": "Aktiven USB-Hub testen und Geräte auf Kontroller verteilen."
+  },
+  "peripheral_bandwidth": {
+    "title": "Webcams streiten um Bandbreite",
+    "symptoms": [
+      "webcams",
+      "streiten",
+      "um",
+      "bandbreite"
+    ],
+    "advice": "Aktiven USB-Hub testen und Geräte auf Kontroller verteilen."
+  },
+  "peripheral_hum": {
+    "title": "Lautsprecher brummen",
+    "symptoms": [
+      "lautsprecher",
+      "brummen"
+    ],
+    "advice": "Anderen Audioanschluss testen und Audiokabel von Stromkabeln trennen."
+  },
+  "peripheral_jack": {
+    "title": "Kopfhöreranschluss knackt",
+    "symptoms": [
+      "kopfhöreranschluss",
+      "knackt"
+    ],
+    "advice": "Anderen Audioanschluss testen und Audiokabel von Stromkabeln trennen."
+  },
+  "peripheral_mic": {
+    "title": "Mikrofon hat Hintergrundrauschen",
+    "symptoms": [
+      "mikrofon",
+      "hat",
+      "hintergrundrauschen"
+    ],
+    "advice": "Anderen Audioanschluss testen und Audiokabel von Stromkabeln trennen."
+  },
+  "peripheral_click": {
+    "title": "Externe Festplatte klickt",
+    "symptoms": [
+      "externe",
+      "festplatte",
+      "klickt"
+    ],
+    "advice": "Gerät nicht weiter benutzen. Datenrettung suchen, wenn die Dateien wichtig sind."
+  },
+  "peripheral_zero": {
+    "title": "USB-Stick zeigt null Speicher",
+    "symptoms": [
+      "usb-stick",
+      "zeigt",
+      "null",
+      "speicher"
+    ],
+    "advice": "Gerät nicht weiter benutzen. Datenrettung suchen, wenn die Dateien wichtig sind."
+  },
+  "peripheral_heat": {
+    "title": "USB-Gehäuse wird zu heiß",
+    "symptoms": [
+      "usb-gehäuse",
+      "wird",
+      "zu",
+      "heiß"
+    ],
+    "advice": "Gerät nicht weiter benutzen. Datenrettung suchen, wenn die Dateien wichtig sind."
+  },
+  "peripheral_sound": {
+    "title": "Kein Ton aus den Lautsprechern",
+    "symptoms": [
+      "kein",
+      "ton",
+      "aus",
+      "den",
+      "lautsprechern"
+    ],
+    "advice": "Standard-Eingang, Standard-Ausgang und Zustand des Audiodienstes prüfen."
+  },
+  "peripheral_record": {
+    "title": "Mikrofon nimmt Stille auf",
+    "symptoms": [
+      "mikrofon",
+      "nimmt",
+      "stille",
+      "auf"
+    ],
+    "advice": "Standard-Eingang, Standard-Ausgang und Zustand des Audiodienstes prüfen."
+  },
+  "peripheral_headphones": {
+    "title": "Kopfhörer fehlen bei den Ausgängen",
+    "symptoms": [
+      "kopfhörer",
+      "fehlen",
+      "bei",
+      "den",
+      "ausgängen"
+    ],
+    "advice": "Standard-Eingang, Standard-Ausgang und Zustand des Audiodienstes prüfen."
+  },
+  "peripheral_hdmiaudio": {
+    "title": "Kein Ton über HDMI",
+    "symptoms": [
+      "kein",
+      "ton",
+      "über",
+      "hdmi"
+    ],
+    "advice": "Standard-Eingang, Standard-Ausgang und Zustand des Audiodienstes prüfen."
+  },
+  "peripheral_accel": {
+    "title": "Ungleichmäßige Zeigerbeschleunigung",
+    "symptoms": [
+      "ungleichmäßige",
+      "zeigerbeschleunigung"
+    ],
+    "advice": "Zeigerbeschleunigung und Touchpad-Einstellungen prüfen."
+  },
+  "peripheral_touchpad": {
+    "title": "Touchpad ist deaktiviert",
+    "symptoms": [
+      "touchpad",
+      "ist",
+      "deaktiviert"
+    ],
+    "advice": "Zeigerbeschleunigung und Touchpad-Einstellungen prüfen."
+  },
+  "peripheral_pointer": {
+    "title": "Cursor springt über den Bildschirm",
+    "symptoms": [
+      "cursor",
+      "springt",
+      "über",
+      "den",
+      "bildschirm"
+    ],
+    "advice": "Zeigerbeschleunigung und Touchpad-Einstellungen prüfen."
+  },
+  "peripheral_offline": {
+    "title": "Drucker ist offline",
+    "symptoms": [
+      "drucker",
+      "ist",
+      "offline"
+    ],
+    "advice": "Druckerstatus, Kabel und Druckwarteschlange prüfen, bevor Sie fortsetzen."
+  },
+  "peripheral_queue": {
+    "title": "Druckwarteschlange hängt",
+    "symptoms": [
+      "druckwarteschlange",
+      "hängt"
+    ],
+    "advice": "Druckerstatus, Kabel und Druckwarteschlange prüfen, bevor Sie fortsetzen."
+  },
+  "peripheral_spooler": {
+    "title": "Druckdienst ist gestoppt",
+    "symptoms": [
+      "druckdienst",
+      "ist",
+      "gestoppt"
+    ],
+    "advice": "Druckerstatus, Kabel und Druckwarteschlange prüfen, bevor Sie fortsetzen."
+  },
+  "peripheral_network": {
+    "title": "Netzwerkdrucker fehlt",
+    "symptoms": [
+      "netzwerkdrucker",
+      "fehlt"
+    ],
+    "advice": "Druckerstatus, Kabel und Druckwarteschlange prüfen, bevor Sie fortsetzen."
+  },
+  "peripheral_sleep": {
+    "title": "Monitor hat nach Standby kein Signal",
+    "symptoms": [
+      "monitor",
+      "hat",
+      "nach",
+      "standby",
+      "kein",
+      "signal"
+    ],
+    "advice": "Bildwiederholrate, Auflösung und Energiezustand mit den Monitorangaben vergleichen."
+  },
+  "peripheral_refresh": {
+    "title": "Hohe Bildwiederholrate nicht verfügbar",
+    "symptoms": [
+      "hohe",
+      "bildwiederholrate",
+      "nicht",
+      "verfügbar"
+    ],
+    "advice": "Bildwiederholrate, Auflösung und Energiezustand mit den Monitorangaben vergleichen."
+  },
+  "peripheral_resolution": {
+    "title": "Falsche Bildschirmauflösung",
+    "symptoms": [
+      "falsche",
+      "bildschirmauflösung"
+    ],
+    "advice": "Bildwiederholrate, Auflösung und Energiezustand mit den Monitorangaben vergleichen."
+  },
+  "peripheral_hdr": {
+    "title": "Ausgewaschene HDR-Farben",
+    "symptoms": [
+      "ausgewaschene",
+      "hdr-farben"
+    ],
+    "advice": "Bildwiederholrate, Auflösung und Energiezustand mit den Monitorangaben vergleichen."
+  },
+  "peripheral_code43": {
+    "title": "USB-Fehler Code 43",
+    "symptoms": [
+      "usb-fehler",
+      "code",
+      "43"
+    ],
+    "advice": "Nur offizielle Pakete verwenden. Vor der Treiberinstallation einen Windows-Wiederherstellungspunkt anlegen."
+  },
+  "peripheral_scanner": {
+    "title": "Scanner-Treiber nicht kompatibel",
+    "symptoms": [
+      "scanner-treiber",
+      "nicht",
+      "kompatibel"
+    ],
+    "advice": "Nur offizielle Pakete verwenden. Vor der Treiberinstallation einen Windows-Wiederherstellungspunkt anlegen."
+  },
+  "peripheral_capture": {
+    "title": "Treiber der Capture-Karte scheitert",
+    "symptoms": [
+      "treiber",
+      "der",
+      "capture-karte",
+      "scheitert"
+    ],
+    "advice": "Nur offizielle Pakete verwenden. Vor der Treiberinstallation einen Windows-Wiederherstellungspunkt anlegen."
+  },
+  "peripheral_controller": {
+    "title": "USB-Controller scheitert nach Update",
+    "symptoms": [
+      "usb-controller",
+      "scheitert",
+      "nach",
+      "update"
+    ],
+    "advice": "Nur offizielle Pakete verwenden. Vor der Treiberinstallation einen Windows-Wiederherstellungspunkt anlegen."
+  },
+  "pc_boot_logo_hang": {
+    "title": "Bleibt nach dem Einschalten am Logo hängen",
+    "symptoms": [
+      "hängt",
+      "bleibt",
+      "logo",
+      "bootlogo",
+      "kaltstart",
+      "einschalten",
+      "schwarzer",
+      "bildschirm"
+    ],
+    "advice": "Meist hat die Firmware das Bild nicht an die Grafikkarte übergeben. BIOS aktualisieren, Initial Display Output auf den Grafikkarten-Steckplatz stellen, die integrierte Grafik abschalten, wenn kein Bildschirm daran hängt, DisplayPort versuchen. Nach einem BIOS-Update Secure Boot für SteamOS ausschalten."
+  }
+}

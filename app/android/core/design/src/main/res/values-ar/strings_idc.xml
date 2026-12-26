@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- عام -->
+    <string name="idc_app_title">Kassentra IDC</string>
+    <string name="idc_default_server_name">خادمي</string>
+
+    <!-- أخطاء -->
+    <string name="idc_error_disconnected">فُصل التطبيق على الخادم. أعد الاتصال به.</string>
+    <string name="idc_error_code_mismatch">الرمز غير مطابق، أو لم يعد الطلب متاحًا.</string>
+    <string name="idc_error_check_values">تحقق من القيم التي أدخلتها.</string>
+    <string name="idc_error_code_expired">الرمز غير صحيح أو انتهت صلاحيته. احصل على رمز جديد من صفحة المالك.</string>
+    <string name="idc_error_bad_origin">عنوان الخادم: https://… بدون مسار، مثل https://my-pc.tail1234.ts.net</string>
+    <string name="idc_error_shift_changed">تغيّرت الوردية أو الطلب. تحقق من وقت الانتهاء.</string>
+    <string name="idc_error_shift_busy">توجد وردية مفتوحة بالفعل على هذا الحاسوب.</string>
+    <string name="idc_error_save_failed">تعذّر حفظ الاتصال على الهاتف.</string>
+    <string name="idc_error_server_replied">رد الخادم: %1$s</string>
+    <string name="idc_error_certificate">لم تجتز شهادة الخادم التحقق. يحدث هذا غالبًا عندما يستبدل VPN أو مرشّح حركة المرور (مثل AdGuard مع تصفية HTTPS) الاتصال. أضف Kassentra IDC إلى استثناءات المرشّح.</string>
+    <string name="idc_error_host_not_found">لم يُعثر على عنوان الخادم. تحقق من اتصال الإنترنت و DNS.</string>
+    <string name="idc_error_timeout">لم يستجب الخادم في الوقت المحدد. تحقق من أن الحاسوب قيد التشغيل.</string>
+    <string name="idc_error_refused">لا يقبل الخادم الاتصالات. تحقق من أن الخدمة قيد التشغيل.</string>
+    <string name="idc_error_no_connection">لا يمكن الوصول إلى الخادم. تحقق من اتصال الإنترنت والعنوان. (%1$s)</string>
+
+    <!-- الإعداد لمرة واحدة -->
+    <string name="idc_setup_title">الاتصال بالخادم</string>
+    <string name="idc_setup_title_another">خادم آخر</string>
+    <string name="idc_setup_hint">يُعدّ هذا مرة واحدة. احصل على رمز لتطبيق الهاتف من صفحة المالك، ثم أدخل عنوان الخادم والرمز.</string>
+    <string name="idc_setup_server_address">عنوان الخادم</string>
+    <string name="idc_setup_code">الرمز</string>
+    <string name="idc_setup_name_optional">الاسم (اختياري)</string>
+    <string name="idc_name_hint">الاسم — مثل «الحاسوب المنزلي»</string>
+    <string name="idc_setup_connecting">جارٍ الاتصال…</string>
+    <string name="idc_setup_cloud_hint">السحابة: عنوان مثل https://….workers.dev. الرمز موجود في صفحة مالك ذلك الخادم.</string>
+
+    <!-- المدد -->
+    <string name="idc_duration_hours">%1$d ساعة</string>
+    <string name="idc_duration_minutes">%1$d دقيقة</string>
+    <string name="idc_duration_custom">مخصص</string>
+    <string name="idc_shift_range">من 5 دقائق إلى 12 ساعة.</string>
+    <string name="idc_hours">ساعات</string>
+    <string name="idc_minutes">دقائق</string>
+    <string name="idc_minutes_range">دقائق (5–720)</string>
+
+    <!-- الورديات -->
+    <string name="idc_close_shift">إغلاق الوردية</string>
+    <string name="idc_open_shift">فتح وردية لـ %1$s</string>
+    <string name="idc_open_shift_with_phone">فتح وردية لـ %1$s مع الهاتف</string>
+    <string name="idc_shift_until">وردية حتى %1$s</string>
+    <string name="idc_shift_until_with_phone">وردية حتى %1$s · مع الهاتف</string>
+    <string name="idc_no_ai_access">لا يوجد وصول لـ AI</string>
+    <string name="idc_phone_debugging">تصحيح أخطاء الهاتف (ADB)</string>
+    <string name="idc_phone_debugging_note">يُضاف إلى كل وردية، بما في ذلك طلبات AI المعتمدة</string>
+    <string name="idc_notify_watch">الإشعار بطلبات AI والحواسيب الجديدة</string>
+
+    <!-- تمديد الوردية -->
+    <string name="idc_extend_plus_minutes">+%1$d دقيقة</string>
+    <string name="idc_extend_plus_hours">+%1$d ساعة</string>
+    <string name="idc_extend_button_named">تمديد · %1$s</string>
+    <string name="idc_from_now_until">من الآن حتى %1$s</string>
+    <string name="idc_choose_time_after">اختر وقتًا بعد %1$s</string>
+
+    <!-- حاسوب جديد يريد الاتصال -->
+    <string name="idc_pairing_title">حاسوب جديد يريد الاتصال</string>
+    <string name="idc_pairing_hint">قارن هذا الرمز مع شاشة الحاسوب الذي تُعدّه الآن. إذا كنت لا تثبّت شيئًا، اضغط «رفض».</string>
+    <string name="idc_pairing_name">اسم الحاسوب</string>
+    <string name="idc_pairing_pair">الرمز مطابق — إقران</string>
+
+    <!-- الطلبات والتأكيدات -->
+    <string name="idc_section_requests">طلبات AI</string>
+    <string name="idc_requests_extension">%1$s يطلب تمديد الوردية</string>
+    <string name="idc_extension_details">%1$s · %2$s من الآن حتى %3$s</string>
+    <string name="idc_request_access">يطلب وصولًا إلى %1$s لمدة %2$d ساعة</string>
+    <string name="idc_request_access_with_phone">يطلب وصولًا إلى %1$s لمدة %2$d ساعة · مع الهاتف</string>
+    <string name="idc_deny_request">رفض</string>
+    <string name="idc_section_confirm">تأكيد إجراء</string>
+    <string name="idc_wants_to_run">%1$s يريد تنفيذ</string>
+    <string name="idc_wants_to_run_on">%1$s يريد التنفيذ على %2$s</string>
+    <string name="idc_confirmation_left">%1$s · بقي %2$d ثانية</string>
+
+    <!-- قواعد الأمان -->
+    <string name="idc_section_safety">ما الذي يجب تأكيده</string>
+    <string name="idc_safety_note">تنتظر إجراءات AI هذه موافقتك («السماح») على الهاتف. إذا لم يصل رد خلال دقيقتين، يُرفض الإجراء.</string>
+    <string name="idc_safety_configure">مفعّل: %1$d من %2$d</string>
+    <string name="idc_safety_own_words">كلماتك الخاصة</string>
+    <string name="idc_safety_own_words_hint">كلمة واحدة في كل سطر: اسألني إذا احتوى أمر ما على إحداها</string>
+    <string name="idc_safety_save_words">حفظ الكلمات</string>
+
+    <!-- الآلات -->
+    <string name="idc_section_machines">الآلات</string>
+    <string name="idc_no_machines">لا توجد حواسيب مقترنة.</string>
+    <string name="idc_remove_computer">إزالة الحاسوب</string>
+    <string name="idc_remove_computer_question">هل تريد إزالة «%1$s»؟</string>
+    <string name="idc_remove_computer_note">سيختفي من كل الخوادم، وتنتهي الوردية المفتوحة، ويتوقف مفتاحه عن العمل. ويُحذف ملف تعريف SSH لهذا الحاسوب من هذا الهاتف أيضًا. لا يمكن التراجع عن ذلك. يبقى البرنامج على الحاسوب. لإعادة الاتصال به، أزله من هناك مع إعداداته وإقرانه ثم ثبّته من جديد.</string>
+    <string name="idc_server_unavailable">الخادم غير متاح. آخر حالة معروفة.</string>
+    <string name="idc_add_ssh_hint">أضف SSH لهذا الحاسوب لتفعيل الطرفية والرسوم البيانية</string>
+    <string name="idc_add_ssh">إضافة SSH</string>
+
+    <!-- الخوادم -->
+    <string name="idc_section_servers">الخوادم</string>
+    <string name="idc_servers_label">الخوادم</string>
+    <string name="idc_server_local">محلي: حاسوبك</string>
+    <string name="idc_server_cloud">سحابي: Cloudflare</string>
+    <string name="idc_servers_note">الخادم المحلي هو حاسوبك نفسه. أما الخادم السحابي فيوجد في Cloudflare ويمكن الوصول إليه من أي مكان.</string>
+    <string name="idc_server_name">اسم الخادم</string>
+    <string name="idc_server_name_note">على هذا الهاتف فقط. فارغ — «%1$s».</string>
+    <string name="idc_add_server">إضافة خادم (مثل الخادم السحابي)</string>
+    <string name="idc_disconnect_server">قطع الاتصال بهذا الخادم</string>
+    <string name="idc_really_disconnect_server">تأكيد قطع الاتصال بـ %1$s</string>
+    <string name="idc_revoke_note">لإلغاء صلاحية الهاتف نهائيًا، استخدم صفحة المالك → «التطبيقات المتصلة».</string>
+
+    <!-- الإيقاف -->
+    <string name="idc_stopped_summary">خوادم متوقفة: %1$d، مهام AI: %2$d.</string>
+    <string name="idc_access_stopped_title">تم إيقاف وصول AI</string>
+    <string name="idc_access_stopped_note">كل الورديات مغلقة وكل إجراءات AI مرفوضة. افتح وردية أو اضغط «استئناف».</string>
+
+    <!-- الشاشة الرئيسية -->
+    <string name="idc_hero_connect_server">وصّل خادمك</string>
+    <string name="idc_hero_checking">جارٍ الفحص…</string>
+    <string name="idc_hero_unreachable">الخادم غير متاح</string>
+    <string name="idc_hero_ai_stopped">تم إيقاف AI</string>
+    <plurals name="idc_hero_actions_to_confirm">
+        <item quantity="zero">لا توجد إجراءات تنتظر التأكيد (%1$d)</item>
+        <item quantity="one">%1$d إجراء ينتظر التأكيد</item>
+        <item quantity="two">إجراءان ينتظران التأكيد (%1$d)</item>
+        <item quantity="few">%1$d إجراءات تنتظر التأكيد</item>
+        <item quantity="many">%1$d إجراءً ينتظر التأكيد</item>
+        <item quantity="other">%1$d إجراء ينتظر التأكيد</item>
+    </plurals>
+    <plurals name="idc_hero_requests_waiting">
+        <item quantity="zero">لا توجد طلبات تنتظر قرارًا (%1$d)</item>
+        <item quantity="one">%1$d طلب ينتظر قرارًا</item>
+        <item quantity="two">طلبان ينتظران قرارًا (%1$d)</item>
+        <item quantity="few">%1$d طلبات تنتظر قرارًا</item>
+        <item quantity="many">%1$d طلبًا ينتظر قرارًا</item>
+        <item quantity="other">%1$d طلب ينتظر قرارًا</item>
+    </plurals>
+    <string name="idc_hero_ai_at_work">AI يعمل</string>
+    <string name="idc_hero_all_quiet">كل شيء هادئ</string>
+    <string name="idc_hero_once">مطلوب مرة واحدة: عنوان الخادم ورمز من صفحة المالك.</string>
+    <string name="idc_hero_asking">جارٍ التحقق من Kassentra IDC</string>
+    <string name="idc_hero_all_shifts_closed">كل الورديات مغلقة. افتح وصول AI للاستئناف</string>
+    <string name="idc_hero_risky_action">يطلب AI السماح بإجراء خطير</string>
+    <string name="idc_hero_access_requested">يطلب AI الوصول إلى حواسيبك</string>
+    <string name="idc_hero_shift_until">وردية حتى %1$s</string>
+    <string name="idc_hero_no_access">لا يملك أي AI وصولًا الآن</string>
+    <string name="idc_hero_review">مراجعة</string>
+    <string name="idc_hero_open_access">فتح وصول AI</string>
+    <string name="idc_hero_stopping">جارٍ الإيقاف…</string>
+
+    <!-- قنوات الإشعارات -->
+    <string name="idc_channel_watching">Kassentra IDC: المراقبة</string>
+    <string name="idc_channel_requests">طلبات وصول AI</string>
+
+    <!-- الإشعارات -->
+    <string name="idc_notif_waiting_requests">بانتظار طلبات وصول AI</string>
+    <plurals name="idc_notif_new_computers">
+        <item quantity="zero">لا توجد حواسيب جديدة تريد الاتصال (%1$d)</item>
+        <item quantity="one">حاسوب جديد يريد الاتصال</item>
+        <item quantity="two">حاسوبان جديدان يريدان الاتصال (%1$d)</item>
+        <item quantity="few">%1$d حواسيب جديدة تريد الاتصال</item>
+        <item quantity="many">%1$d حاسوبًا جديدًا يريد الاتصال</item>
+        <item quantity="other">%1$d حاسوب جديد يريد الاتصال</item>
+    </plurals>
+    <string name="idc_notif_requests_access">%1$s يطلب وصولًا إلى %2$s لمدة %3$d ساعة</string>
+    <string name="idc_notif_requests_access_phone">%1$s يطلب وصولًا إلى %2$s لمدة %3$d ساعة مع الهاتف</string>
+    <string name="idc_notif_request_title">طلب وصول AI</string>
+    <string name="idc_notif_wants_to_run">%1$s يريد تنفيذ:\n%2$s</string>
+    <string name="idc_notif_wants_to_run_on">%1$s يريد التنفيذ على %2$s:\n%3$s</string>
+    <string name="idc_notif_confirm_title">تأكيد إجراء AI</string>
+    <string name="idc_notif_confirm_public_title">AI ينتظر التأكيد</string>
+    <string name="idc_notif_extension_title">AI يطلب تمديد الوردية</string>
+    <string name="idc_notif_shift_ending_title">تنتهي الوردية قريبًا</string>
+    <string name="idc_notif_extension_text">%1$s · %2$s · %3$d دقيقة\n%4$s</string>
+    <string name="idc_notif_shift_ending_text">%1$s · %2$s</string>
+    <string name="idc_notif_extend_hours">تمديد لمدة %1$d ساعة</string>
+    <string name="idc_journal_show">ما الذي فعله الذكاء الاصطناعي</string>
+    <string name="idc_journal_note">إجراءات الذكاء الاصطناعي على هذا الجهاز، الأحدث أولًا. تُحفظ لمدة محدودة.</string>
+    <string name="idc_journal_filter">تطبيق الذكاء الاصطناعي</string>
+    <string name="idc_journal_filter_all">الكل</string>
+    <string name="idc_journal_loading">جارٍ التحميل…</string>
+    <string name="idc_journal_empty">لا شيء بعد.</string>
+    <string name="idc_journal_error">تعذّر تحميل السجل: %1$s</string>
+    <string name="idc_journal_running">لا يزال قيد التنفيذ</string>
+    <string name="idc_journal_no_result">بلا نتيجة</string>
+    <string name="idc_journal_result">النتيجة: %1$s</string>
+    <string name="idc_journal_restore">إعادته كما كان</string>
+    <string name="idc_journal_restore_confirm">هل تريد الإعادة فعلًا؟</string>
+    <string name="idc_journal_restored">تمت إعادة الملف: %1$s</string>
+    <string name="idc_journal_restore_failed">تعذرت الإعادة: %1$s</string>
+    <string name="idc_journal_restore_ssh">لإعادة الملفات من هنا، أضف هذا الحاسوب في «آلات» ← «ملفات التعريف».</string>
+    <string name="idc_journal_restore_missing">لا توجد هذه النسخة على الحاسوب (تُحفظ 7 أيام)</string>
+    <string name="idc_cat_delete">حذف الملفات</string>
+    <string name="idc_cat_sudo">صلاحيات المسؤول (sudo)</string>
+    <string name="idc_cat_power">إعادة التشغيل والإيقاف</string>
+    <string name="idc_cat_git">Git: إعادة كتابة السجل</string>
+    <string name="idc_cat_install">تثبيت البرامج وإزالتها</string>
+    <string name="idc_cat_system">الكتابة في مجلدات النظام</string>
+    <string name="idc_cat_disk">الأقراص والأقسام</string>
+    <string name="idc_readonly_until">قراءة فقط حتى %1$s</string>
+    <string name="idc_readonly_open">وصول للقراءة فقط…</string>
+    <string name="idc_readonly_note">سيتمكن الذكاء الاصطناعي من قراءة ملفات مجلد العمل وحالة الحاسوب، دون أوامر أو تغييرات أو شاشة. مفيد للحاسوب الذي تعمل عليه يوميًا.</string>
+    <string name="idc_readonly_day">يوم</string>
+    <string name="idc_readonly_week">7 أيام</string>
+    <string name="idc_readonly_month">30 يومًا</string>
+    <string name="idc_rules_open">قيود هذا الحاسوب</string>
+    <string name="idc_rules_on">القيود مفعّلة</string>
+    <string name="idc_rules_title">القيود: %1$s</string>
+    <string name="idc_rules_note">ترفض هذه القيود فورًا ودون سؤالك في أي وصول إلى هذا الكمبيوتر. تُعرَف الأوامر الممنوعة من نصّها، لذا قد يمرّ أمر مخفي داخل ملف نصي برمجي. لحدّ صارم استخدم «قراءة فقط».</string>
+    <string name="idc_rules_readonly">قراءة فقط</string>
+    <string name="idc_rules_readonly_note">دون أوامر أو تعديل ملفات أو تحكم بالشاشة</string>
+    <string name="idc_rules_workspace_only">تغيير مجلد العمل فقط</string>
+    <string name="idc_rules_workspace_only_note">يمكن للأوامر قراءة الكمبيوتر كله، لكنها تغيّر الملفات في مجلد عمل الذكاء الاصطناعي فقط: النظام نفسه يرفض الباقي (Linux وSteamOS، Landlock). يسري من الوصول التالي. غير متاح على Windows بعد.</string>
+    <string name="idc_rules_deny">الأوامر المحظورة</string>
+    <string name="idc_rules_folders">المجلدات المسموح بها (واحد في كل سطر)</string>
+    <string name="idc_rules_folders_hint">projects/app</string>
+    <string name="idc_rules_folders_note">مسارات داخل مجلد عمل الذكاء الاصطناعي. فارغ يعني أي مجلد. تلتزم أدوات الملفات بذلك؛ أما الأوامر فترى حسابك كله، لذا فعّل «قراءة فقط» لحدّ صارم.</string>
+    <string name="idc_schedule_open">وصول حسب جدول…</string>
+    <string name="idc_schedule_on">الجدول: %1$s، %2$s–%3$s</string>
+    <string name="idc_schedule_title">الجدول: %1$s</string>
+    <string name="idc_schedule_note">في الأيام المختارة يفتح التطبيق الوصول تلقائيًا في البداية وينتهي في النهاية. إذا أغلقته مبكرًا فلن يُفتح حتى اليوم التالي.</string>
+    <string name="idc_schedule_from">من</string>
+    <string name="idc_schedule_to">إلى</string>
+    <string name="idc_schedule_needs_watch">فعّل إشعارات طلبات الذكاء الاصطناعي: الجدول يعمل من خلالها.</string>
+    <string name="idc_schedule_bad">اختر الأيام ووقتين مختلفين مثل 09:00.</string>
+    <string name="idc_summary_channel">ما فعله الذكاء الاصطناعي</string>
+    <string name="idc_summary_title">انتهى الوصول إلى %1$s</string>
+    <string name="idc_summary_text">الإجراءات: %1$d. الأوامر: %2$d. الملفات المعدلة: %3$d (يمكن إعادتها: %4$d). التفاصيل في «ما فعله الذكاء الاصطناعي».</string>
+    <string name="idc_tile_stop">إيقاف الذكاء الاصطناعي</string>
+    <string name="idc_tile_stop_done">تم إيقاف الذكاء الاصطناعي: الخوادم %1$d، المهام %2$d</string>
+    <string name="idc_tile_access">وصول الذكاء الاصطناعي لساعة</string>
+    <string name="idc_tile_access_done">تم فتح الوصول لساعة: %1$s</string>
+    <string name="idc_tile_access_already">الوصول مفتوح بالفعل: %1$s</string>
+    <string name="idc_tile_access_failed">تعذر فتح الوصول: %1$s</string>
+    <string name="idc_tile_access_none">لا توجد حواسيب على خوادمك بعد</string>
+    <string name="idc_bio_title">السماح بإجراء الذكاء الاصطناعي</string>
+    <string name="idc_bio_subtitle">أكّد أنك أنت</string>
+    <string name="idc_bio_setting">التأكيد ببصمة الإصبع</string>
+    <string name="idc_bio_setting_note">قبل «السماح» يطلب الهاتف البصمة أو قفل الشاشة؛ وفي الإشعارات يبقى «رفض» فقط.</string>
+    <string name="idc_alert_channel">حالة الحواسيب</string>
+    <string name="idc_alert_disk">القرص ممتلئ تقريبًا: %1$s</string>
+    <string name="idc_alert_temp">حرارة مرتفعة: %1$s</string>
+    <string name="idc_alert_failed">خدمات متعطلة: %1$s (راجع «التشخيص والإصلاح»)</string>
+    <string name="idc_alert_setting">تنبيهات عن الحواسيب</string>
+    <string name="idc_alert_setting_note">كل 30 دقيقة عبر SSH ودون ذكاء اصطناعي: قرص ممتلئ 90%، حرارة من 85 °م، خدمات متعطلة. مرة واحدة على الأكثر كل 12 ساعة لكل تنبيه.</string>
+    <string name="idc_scen_title">كل الحواسيب</string>
+    <string name="idc_scen_note">لمسة واحدة لكل الحواسيب في «الملفات الشخصية»، عبر SSH ودون ذكاء اصطناعي. الفحص والبحث: Linux وSteamOS؛ تحديث الخدمة: وWindows أيضًا.</string>
+    <string name="idc_scen_check">فحص كل الحواسيب</string>
+    <string name="idc_scen_health">%1$s: القرص %2$s، الحرارة %3$s، خدمات متعطلة %4$s</string>
+    <string name="idc_scen_unmounted">%1$s (%2$d غيغابايت) غير موصول</string>
+    <string name="idc_scen_unreachable">%1$s: لا اتصال</string>
+    <string name="idc_scen_no_machines">لا توجد حواسيب Linux أو SteamOS في «الملفات الشخصية»</string>
+    <string name="idc_scen_update">تحديث الخدمة في كل مكان</string>
+    <string name="idc_scen_update_note">تُنسخ أحدث خدمة من خادمك إلى كل حاسوب وتُثبَّت. يُتخطى الحاسوب الذي يعمل عليه الذكاء الاصطناعي الآن.</string>
+    <string name="idc_scen_update_go">تحديث</string>
+    <string name="idc_scen_downloading">جارٍ جلب الخدمة من خادمك…</string>
+    <string name="idc_scen_no_bundle">لا يوجد تحديث للخدمة على خوادمك. يحفظه فقط خادم على حاسوبك.</string>
+    <string name="idc_scen_bundle">إصدار الخدمة: %1$s</string>
+    <string name="idc_scen_find_hint">اسم الملف على كل الحواسيب</string>
+    <string name="idc_scen_find">البحث في كل الحواسيب</string>
+    <string name="idc_scen_found">%1$s: تم العثور على %2$d (أول 40)</string>
+    <string name="idc_frames_open">ما رآه الذكاء الاصطناعي</string>
+    <string name="idc_frames_title">ما رآه الذكاء الاصطناعي: %1$s</string>
+    <string name="idc_frames_note">كل لقطات الشاشة والصور التي رآها الذكاء الاصطناعي، محفوظة على الحاسوب 7 أيام.</string>
+    <string name="idc_frames_empty">لا توجد صور بعد. ستظهر عندما يلتقط الذكاء الاصطناعي الشاشة.</string>
+    <string name="idc_frames_caption">%1$d من %2$d · %3$s · %4$s</string>
+    <string name="idc_frames_prev">أقدم</string>
+    <string name="idc_frames_next">أحدث</string>
+</resources>

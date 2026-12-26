@@ -1,0 +1,21 @@
+{
+  "id": "android_timeout",
+  "kind": "android",
+  "area": "battery",
+  "title": "Гасить экран через 30 секунд",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Гасить экран через 30 секунд",
+    "en": "Screen off after 30 seconds",
+    "uk": "Гасити екран через 30 секунд"
+  }
+}

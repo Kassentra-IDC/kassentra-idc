@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Terminal-Bildschirm -->
+    <string name="term_state_connecting">wird verbunden…</string>
+    <string name="term_state_unavailable">Nicht verfügbar</string>
+    <string name="term_action_hide_metrics">Metriken ausblenden</string>
+    <string name="term_action_show_metrics">Metriken anzeigen</string>
+    <string name="term_action_reconnect">Neu verbinden</string>
+    <string name="term_action_scroll_bottom">⤓ nach unten</string>
+    <string name="term_action_clear">Leeren</string>
+    <string name="term_action_really_clear">Leeren bestätigen</string>
+    <string name="term_action_history">Verlauf</string>
+    <string name="term_section_metrics">Metriken</string>
+    <string name="term_metric_temp">TEMP</string>
+    <string name="term_notice_not_connected">Keine Verbindung. Tippen Sie auf „Neu verbinden“.</string>
+    <string name="term_notice_no_multiline_paste">Mehrzeiliges Einfügen ist hier nicht möglich: Das Programm hat keinen sicheren Einfügemodus.</string>
+    <string name="term_notice_template_saved">★ Vorlage gespeichert: %1$s</string>
+    <string name="term_notice_template_removed">Vorlage entfernt: %1$s</string>
+    <string name="term_notice_copied_chars">Kopierte Zeichen: %1$d</string>
+    <string name="term_notice_clipboard_empty">Die Zwischenablage ist leer</string>
+    <string name="term_session_line">Sitzung %1$s · %2$s</string>
+    <string name="term_session_control">Steuern: Ihre Eingaben gehen an den Agenten</string>
+    <string name="term_session_view">nur ansehen</string>
+
+    <!-- Vorlagen und Verlauf -->
+    <string name="term_title_templates">Vorlagen</string>
+    <string name="term_templates_hint">Tippen Sie, um den Befehl in die Eingabezeile zu setzen, ohne ihn auszuführen. Halten Sie einen Eintrag gedrückt, um ihn zu löschen. ★ — Neue Vorlage</string>
+    <string name="term_templates_empty">★ — Neue Vorlage</string>
+    <string name="term_title_history">Befehlsverlauf</string>
+    <string name="term_history_hint">Aus Vorlagen oder Verlauf gesendete Befehle</string>
+    <string name="term_history_empty">Der Verlauf ist leer</string>
+
+    <!-- tmux-Kürzel -->
+    <string name="term_tmux_detach">Trennen</string>
+    <string name="term_tmux_new_window">Neues Fenster</string>
+    <string name="term_tmux_next_window">Nächstes Fenster</string>
+    <string name="term_tmux_prev_window">Vorheriges Fenster</string>
+    <string name="term_tmux_split_horizontal">Teilen ↔</string>
+    <string name="term_tmux_split_vertical">Teilen ↕</string>
+    <string name="term_tmux_next_pane">Nächster Bereich</string>
+    <string name="term_tmux_copy_mode">Kopiermodus</string>
+
+    <!-- KI-Agenten -->
+    <string name="term_home_agents_title">KI-Agenten bei der Arbeit</string>
+    <string name="term_home_agents_no_view">Ohne Live-Sitzung gestartet: Er wird in der Liste angezeigt, lässt sich aber nicht öffnen.</string>
+    <string name="term_shell">Shell</string>
+    <string name="term_agents_loading">Agenten…</string>
+    <string name="term_agents_count">Agenten (%1$d)</string>
+    <string name="term_agents_empty">Keine tmux-Sitzungen und keine laufenden Agenten.</string>
+    <string name="term_agents_list_error">Die Liste konnte nicht geladen werden: %1$s</string>
+    <string name="term_agents_help">„Ansehen“ ist nur lesend. „Steuern“ sendet Ihre Eingaben an den Agenten. Um eine Sitzung zu verlassen, drücken Sie Strg+B und dann D (der Agent läuft weiter).</string>
+    <string name="term_sessions_title">Sitzungen auf diesem Computer</string>
+    <string name="term_searching">Suche läuft…</string>
+    <string name="term_action_view">Ansehen</string>
+    <string name="term_action_control">Steuern</string>
+    <string name="term_agent_line">%1$s · %2$s</string>
+    <string name="term_agent_status_line">%1$s · läuft seit %2$s</string>
+    <string name="term_agent_none">kein Agent läuft</string>
+    <string name="term_agent_outside_tmux">läuft außerhalb von tmux</string>
+    <string name="term_agent_working">arbeitet</string>
+    <string name="term_agent_waiting">wartet auf Eingabe</string>
+    <string name="term_agent_stopped">angehalten</string>
+    <string name="term_agent_not_in_tmux">Außerhalb von tmux gestartet. Es gibt keine laufende Sitzung zum Anhängen.</string>
+    <string name="term_uptime_days">%1$d d %2$d h</string>
+    <string name="term_uptime_hours">%1$d h %2$d min</string>
+    <string name="term_uptime_minutes">%1$d min</string>
+
+    <!-- Zustände der Sitzung -->
+    <string name="term_session_ended">Sitzung beendet</string>
+    <string name="term_connection_lost">Verbindung verloren</string>
+    <string name="term_error_connect_failed">Verbindung fehlgeschlagen</string>
+
+    <!-- SSH-Fehler -->
+    <string name="term_error_device_not_found">Computer nicht gefunden</string>
+    <string name="term_error_no_address_or_user">Adresse oder Benutzer fehlt</string>
+    <string name="term_error_key_not_confirmed">Der Schlüssel des Computers ist noch nicht bestätigt. Öffnen Sie „Start“ und vergleichen Sie den Fingerabdruck.</string>
+    <string name="term_error_key_rejected">Der Schlüssel des Computers wurde nicht angenommen. Die Verbindung wurde abgebrochen.</string>
+    <string name="term_error_host_key_changed">Der Schlüssel des Computers hat sich geändert. Die Verbindung ist blockiert.</string>
+    <string name="term_error_host_key_blocked">Der Schlüssel des Computers hat sich geändert. Die Verbindung ist blockiert.</string>
+    <string name="term_error_key_not_accepted">Der Computer hat den App-Schlüssel nicht angenommen.</string>
+    <string name="term_error_no_connection">Keine Verbindung zum Computer (LAN und Tailscale)</string>
+    <string name="term_error_connection_closed">Verbindung geschlossen</string>
+    <string name="term_error_ssh">SSH-Fehler: %1$s</string>
+
+    <!-- Hinweise zur Verbindung -->
+    <string name="term_note_network_changed">Das Netzwerk hat sich geändert</string>
+    <string name="term_note_network_back">Das Netzwerk ist wieder da</string>
+    <string name="term_note_back_on_lan">Zurück im LAN</string>
+    <string name="term_note_reconnected">%1$s · in %2$.1f s neu verbunden</string>
+
+    <!-- Wegerkennung -->
+    <string name="term_probe_ok">✓ %1$s %2$s · %3$d Millisekunden · %4$s</string>
+    <string name="term_probe_needs_trust">⚠ %1$s %2$s: Der Schlüssel des Computers ist noch nicht bestätigt (%3$s). Wählen Sie den Computer und bestätigen Sie ihn</string>
+    <string name="term_probe_host_changed">✗ %1$s %2$s: Der Schlüssel des Computers hat sich geändert. Die Verbindung ist blockiert</string>
+    <string name="term_probe_failed">✗ %1$s %2$s: %3$s</string>
+    <string name="term_probe_no_route">keine Verbindung über diese Adresse</string>
+    <string name="term_probe_no_address">✗ Keine Adresse gesetzt</string>
+
+    <!-- SMART -->
+    <string name="term_smart_unparsed">Die Antwort von smartctl konnte nicht gelesen werden.</string>
+    <string name="term_smart_no_access">Kein Zugriff. Starten Sie smart-setup.sh mit sudo.</string>
+    <string name="term_smart_unsupported">SMART wird von diesem Computer oder USB-Adapter nicht unterstützt.</string>
+    <string name="term_metrics_cpu_ram">CPU %1$d%%  RAM %2$d%%</string>
+    <string name="term_metrics_cpu_ram_temp">CPU %1$d%%  RAM %2$d%%  %3$d°C</string>
+    <string name="term_connection_restored">Die Verbindung ist wiederhergestellt, eine neue Sitzung ist offen.</string>
+    <string name="term_session_windows">Fenster der Sitzung (nur ansehen):</string>
+    <string name="term_agent_no_output">Der Agent schreibt seine Ausgabe in ein Protokoll. Öffne das Fortschrittsfenster, falls die Sitzung eines hat.</string>
+</resources>

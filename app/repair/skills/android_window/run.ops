@@ -1,0 +1,4 @@
+snapshot android_window
+apply android_window
+verify android_window
+rollback android_window

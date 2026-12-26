@@ -1,0 +1,4 @@
+snapshot linux_animation
+apply linux_animation
+verify linux_animation
+rollback linux_animation

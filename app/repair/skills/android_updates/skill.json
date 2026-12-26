@@ -1,0 +1,20 @@
+{
+  "id": "android_updates",
+  "kind": "android",
+  "area": "updates",
+  "title": "android updates",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Обновления",
+    "en": "Updates",
+    "uk": "Оновлення"
+  }
+}

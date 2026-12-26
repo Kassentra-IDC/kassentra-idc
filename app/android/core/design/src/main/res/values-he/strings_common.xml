@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ניווט וכותרות של מסכים -->
+    <string name="common_nav_home">בית</string>
+    <string name="common_nav_terminal">מסוף</string>
+    <string name="common_nav_editor">עורך</string>
+    <string name="common_nav_files">קבצים</string>
+    <string name="common_nav_more">עוד</string>
+    <string name="common_nav_devices">מחשבים</string>
+    <string name="common_nav_monitor">ניטור</string>
+    <string name="common_nav_tasks">משימות</string>
+    <string name="common_nav_settings">הגדרות</string>
+    <string name="common_nav_ai_access">גישה ל-AI</string>
+    <string name="common_nav_ssh_keys">מפתחות SSH</string>
+    <string name="common_nav_machines">מחשבים</string>
+    <string name="common_nav_help">עזרה</string>
+    <string name="common_nav_about">אודות האפליקציה</string>
+    <string name="common_nav_prompts">פרומפטים</string>
+    <string name="common_nav_passwords">סיסמאות</string>
+
+    <!-- פעולות משותפות -->
+    <string name="common_action_back">חזרה</string>
+    <string name="common_action_cancel">ביטול</string>
+    <string name="common_action_save">שמירה</string>
+    <string name="common_action_delete">מחיקה</string>
+    <string name="common_action_edit">עריכה</string>
+    <string name="common_action_copy">העתקה</string>
+    <string name="common_action_copied">הועתק</string>
+    <string name="common_action_select">בחירה</string>
+    <string name="common_action_connect">התחברות</string>
+    <string name="common_action_allow">אישור</string>
+    <string name="common_action_deny">חסימה</string>
+    <string name="common_action_reject">דחייה</string>
+    <string name="common_action_extend">הארכה</string>
+    <string name="common_action_resume">המשך</string>
+    <string name="common_action_stop">עצור</string>
+    <string name="common_action_really_delete">אישור מחיקה</string>
+    <string name="common_action_open">פתיחה</string>
+    <string name="common_action_retry">ניסיון חוזר</string>
+    <string name="common_action_no">לא</string>
+    <string name="common_action_refresh">רענון</string>
+    <string name="common_action_close">סגירה</string>
+    <string name="common_action_remove">הסרה</string>
+    <string name="common_action_rename">שינוי שם</string>
+
+    <!-- מצבים משותפים -->
+    <string name="common_state_online">מחובר</string>
+    <string name="common_state_offline">מנותק</string>
+    <string name="common_state_checking">בבדיקה</string>
+    <string name="common_state_loading">טוען…</string>
+    <string name="common_state_error">שגיאה</string>
+    <string name="common_state_no_machine_data">אין נתונים על המחשב</string>
+
+    <!-- לשוניות של מכונה -->
+    <string name="common_tab_status">מצב</string>
+    <string name="common_tab_tasks">משימות</string>
+    <string name="common_tab_files">קבצים</string>
+    <string name="common_tab_profiles">פרופילים</string>
+
+    <!-- המסך ״עוד״ -->
+    <string name="common_section_app">אפליקציה</string>
+    <string name="common_section_machine_work">עבודה עם מחשבים</string>
+    <string name="common_row_passwords_title">סיסמאות וטוקנים</string>
+    <string name="common_row_passwords_subtitle">נשמרים רק בטלפון, ללא שינוי בתוכן</string>
+    <string name="common_row_keys_title">מפתחות SSH</string>
+    <string name="common_row_keys_subtitle">מפתחות להתחברות למחשבים, ייבוא ומפתח ציבורי</string>
+    <string name="common_row_settings_title">הגדרות</string>
+    <string name="common_row_settings_subtitle">ערכת נושא, שפה, טקסט המסוף</string>
+    <string name="common_row_help_title">עזרה</string>
+    <string name="common_row_help_subtitle">איך זה עובד ומה לעשות אם יש תקלה</string>
+    <string name="common_row_about_title">אודות האפליקציה</string>
+    <string name="common_row_about_subtitle">גרסה, Build ומפתח</string>
+    <string name="common_row_prompts_title">פרומפטים לסוכנים</string>
+    <string name="common_row_prompts_subtitle">משימות מוכנות להעתקה או להעברה לסוכן</string>
+    <string name="common_row_files_title">קבצים</string>
+    <string name="common_row_files_subtitle">תיקיות וקבצים במחשב שנבחר</string>
+    <string name="common_row_editor_title">עורך</string>
+    <string name="common_row_editor_subtitle">הקובץ שנפתח אחרון</string>
+    <string name="common_row_exit_title">יציאה מהאפליקציה</string>
+    <string name="common_row_exit_subtitle">סגירת המסופים וניתוק החיבורים למחשבים</string>
+
+    <!-- יציאה מהאפליקציה -->
+    <string name="common_exit_title">לצאת מהאפליקציה?</string>
+    <string name="common_exit_body_terminal">המסופים והחיבורים למחשבים נסגרים.</string>
+    <string name="common_exit_body_notifications">התראות על בקשות AI ייפסקו עד להפעלה הבאה של האפליקציה.</string>
+    <string name="common_exit_body_ai">חלונות הגישה הפתוחים ומשימות ה-AI יישארו פעילים. כדי לעצור אותם, לחצו על ״עצור״.</string>
+    <string name="common_exit_body_unsaved">השינויים שלא נשמרו בעורך יאבדו.</string>
+    <string name="common_exit_confirm">יציאה</string>
+    <string name="common_press_again_minimize">לחצו שוב כדי למזער את האפליקציה</string>
+
+    <!-- אודות האפליקציה -->
+    <string name="common_about_version">גרסה</string>
+    <string name="common_about_build">Build</string>
+    <string name="common_about_build_date">תאריך ה-Build</string>
+    <string name="common_about_copy_version">העתקת הגרסה</string>
+    <string name="common_about_copied">הועתק</string>
+    <string name="common_about_version_line">Kassentra IDC %1$s (Build %2$s, %3$s)</string>
+    <string name="common_about_project_title">אודות הפרויקט</string>
+    <string name="common_about_project_lead">Kassentra IDC הוא לוח בקרה שדרכו עוזרי AI יכולים לעבוד עם המחשבים שלכם שמריצים Linux, SteamOS ו-Windows 11 ועם מכשירי Android. כל פעולה של ה-AI עוברת דרך השרת שלכם, ורק לאחר שפתחתם את הגישה בעצמכם.</string>
+    <string name="common_about_project_body">הפרויקט פותח בידי אדם אחד כדי שיהיה נוח, נגיש וחינמי. בתחילה לשימושו האישי, ובהמשך גם לכל מי שמחפש דרך פשוטה והוגנת להעביר משימות ל-AI במחשב, בלי למסור לו את המפתחות לכול.</string>
+    <string name="common_about_project_tail">בלי מנויים ובלי פרסומות. המפתחות, הסיסמאות והנתונים נשארים ברשותכם: בטלפון ובמחשבים שלכם.</string>
+    <string name="common_about_components_title">רכיבים בקוד פתוח</string>
+    <string name="common_about_exo_font">גופן Exo 2</string>
+    <string name="common_nav_master">אבחון ותיקון</string>
+    <string name="common_nav_master_experience">אבחון ותיקון: ניסיון ומיומנויות</string>
+    <string name="common_row_master_subtitle">מיומנויות, טיפולים, זיכרון, מודל ומכסה יומית</string>
+    <string name="common_backup_restore_title">אחרי השחזור</string>
+    <string name="common_backup_restore_keys">ההגדרות ורשימת המחשבים שוחזרו, אך מפתחות SSH אינם נכללים בגיבוי. יש לשייך אותם מחדש: פותחים את ״מפתחות SSH״, יוצרים או מייבאים מפתח ובוחרים בו בפרופיל המחשב.</string>
+    <string name="common_backup_restore_servers">יש לשייך מחדש את שרתי הגישה ל-AI שבגיבוי: %1$s</string>
+    <string name="common_backup_action_keys">שיוך מפתחות SSH</string>
+    <string name="common_backup_action_servers">פתיחת גישה ל-AI</string>
+</resources>

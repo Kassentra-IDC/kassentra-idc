@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Екран термінала -->
+    <string name="term_state_connecting">підключення…</string>
+    <string name="term_state_unavailable">Недоступно</string>
+    <string name="term_action_hide_metrics">Сховати метрики</string>
+    <string name="term_action_show_metrics">Показати метрики</string>
+    <string name="term_action_reconnect">Перепідключити</string>
+    <string name="term_action_scroll_bottom">⤓ вниз</string>
+    <string name="term_action_clear">Очистити</string>
+    <string name="term_action_really_clear">Підтвердити очищення</string>
+    <string name="term_action_history">Історія</string>
+    <string name="term_section_metrics">Метрики</string>
+    <string name="term_metric_temp">ТЕМП</string>
+    <string name="term_notice_not_connected">Немає з\'єднання. Натисніть «Перепідключити».</string>
+    <string name="term_notice_no_multiline_paste">Кілька рядків тут вставити не можна: застосунок не підтримує безпечне вставляння</string>
+    <string name="term_notice_template_saved">★ Шаблон збережено: %1$s</string>
+    <string name="term_notice_template_removed">Шаблон видалено: %1$s</string>
+    <string name="term_notice_copied_chars">Скопійовано символів: %1$d</string>
+    <string name="term_notice_clipboard_empty">Буфер обміну порожній</string>
+    <string name="term_session_line">Сеанс %1$s · %2$s</string>
+    <string name="term_session_control">керування: введення передається агенту</string>
+    <string name="term_session_view">лише перегляд</string>
+
+    <!-- Шаблони та історія -->
+    <string name="term_title_templates">Шаблони</string>
+    <string name="term_templates_hint">Натисніть, щоб вставити команду в рядок без запуску. Утримуйте, щоб видалити. ★ — Новий шаблон</string>
+    <string name="term_templates_empty">★ — Новий шаблон</string>
+    <string name="term_title_history">Історія команд</string>
+    <string name="term_history_hint">Команди, надіслані з шаблонів або історії</string>
+    <string name="term_history_empty">Історія порожня</string>
+
+    <!-- Скорочення tmux -->
+    <string name="term_tmux_detach">Від\'єднати</string>
+    <string name="term_tmux_new_window">Нове вікно</string>
+    <string name="term_tmux_next_window">Наступне вікно</string>
+    <string name="term_tmux_prev_window">Попереднє вікно</string>
+    <string name="term_tmux_split_horizontal">Розділити ↔</string>
+    <string name="term_tmux_split_vertical">Розділити ↕</string>
+    <string name="term_tmux_next_pane">Наступна панель</string>
+    <string name="term_tmux_copy_mode">Режим копіювання</string>
+
+    <!-- ШІ-агенти -->
+    <string name="term_home_agents_title">Агенти ШІ працюють зараз</string>
+    <string name="term_home_agents_no_view">Запущено без активної сесії: він є у списку, але відкрити його не можна.</string>
+    <string name="term_shell">Оболонка</string>
+    <string name="term_agents_loading">Агенти…</string>
+    <string name="term_agents_count">Агенти (%1$d)</string>
+    <string name="term_agents_empty">Немає ні сеансів tmux, ні запущених агентів.</string>
+    <string name="term_agents_list_error">Не вдалося отримати список: %1$s</string>
+    <string name="term_agents_help">«Переглянути» — лише перегляд. «Керувати» — ваше введення передається агенту. Щоб вийти із сеансу, натисніть Ctrl+B, а потім D (агент працюватиме далі).</string>
+    <string name="term_sessions_title">Сеанси на цьому комп\'ютері</string>
+    <string name="term_searching">Пошук…</string>
+    <string name="term_action_view">Переглянути</string>
+    <string name="term_action_control">Керувати</string>
+    <string name="term_agent_line">%1$s · %2$s</string>
+    <string name="term_agent_status_line">%1$s · працює %2$s</string>
+    <string name="term_agent_none">агент не запущений</string>
+    <string name="term_agent_outside_tmux">працює поза tmux</string>
+    <string name="term_agent_working">працює</string>
+    <string name="term_agent_waiting">чекає введення</string>
+    <string name="term_agent_stopped">зупинився</string>
+    <string name="term_agent_not_in_tmux">Запущено поза tmux, тому підключитися до живого сеансу не можна.</string>
+    <string name="term_uptime_days">%1$d д %2$d год</string>
+    <string name="term_uptime_hours">%1$d год %2$d хв</string>
+    <string name="term_uptime_minutes">%1$d хв</string>
+
+    <!-- Стани сеансу -->
+    <string name="term_session_ended">Сеанс завершено</string>
+    <string name="term_connection_lost">З\'єднання перервано</string>
+    <string name="term_error_connect_failed">Не вдалося підключитися</string>
+
+    <!-- Помилки SSH -->
+    <string name="term_error_device_not_found">Комп\'ютер не знайдено</string>
+    <string name="term_error_no_address_or_user">Не задано адресу або користувача</string>
+    <string name="term_error_key_not_confirmed">Ключ комп\'ютера ще не підтверджено. Відкрийте екран «Головна» й звірте відбиток.</string>
+    <string name="term_error_key_rejected">Ключ комп\'ютера не прийнято. З\'єднання скасовано.</string>
+    <string name="term_error_host_key_changed">Ключ комп\'ютера змінився. З\'єднання заблоковано.</string>
+    <string name="term_error_host_key_blocked">Ключ комп\'ютера змінився. З\'єднання заблоковано.</string>
+    <string name="term_error_key_not_accepted">Комп\'ютер не прийняв ключ застосунку</string>
+    <string name="term_error_no_connection">Немає зв\'язку з комп\'ютером (LAN і Tailscale)</string>
+    <string name="term_error_connection_closed">З\'єднання закрито</string>
+    <string name="term_error_ssh">Помилка SSH: %1$s</string>
+
+    <!-- Повідомлення про з\'єднання -->
+    <string name="term_note_network_changed">Мережа змінилася</string>
+    <string name="term_note_network_back">Мережа повернулася</string>
+    <string name="term_note_back_on_lan">Повернулися на LAN</string>
+    <string name="term_note_reconnected">%1$s · перепідключено за %2$.1f с</string>
+
+    <!-- Перевірка маршруту -->
+    <string name="term_probe_ok">✓ %1$s %2$s · %3$d мс · %4$s</string>
+    <string name="term_probe_needs_trust">⚠ %1$s %2$s: ключ комп\'ютера ще не підтверджено (%3$s). Виберіть комп\'ютер і підтвердіть його</string>
+    <string name="term_probe_host_changed">✗ %1$s %2$s: ключ комп\'ютера змінився. З\'єднання заблоковано</string>
+    <string name="term_probe_failed">✗ %1$s %2$s: %3$s</string>
+    <string name="term_probe_no_route">немає зв\'язку за цією адресою</string>
+    <string name="term_probe_no_address">✗ Не задано жодної адреси</string>
+
+    <!-- SMART -->
+    <string name="term_smart_unparsed">Не вдалося розібрати відповідь smartctl</string>
+    <string name="term_smart_no_access">Немає доступу. Запустіть smart-setup.sh із правами sudo.</string>
+    <string name="term_smart_unsupported">SMART не підтримується цим комп\'ютером або USB-мостом</string>
+    <string name="term_metrics_cpu_ram">CPU %1$d%%  RAM %2$d%%</string>
+    <string name="term_metrics_cpu_ram_temp">CPU %1$d%%  RAM %2$d%%  %3$d°C</string>
+    <string name="term_connection_restored">Зв\'язок відновлено, відкрито новий сеанс</string>
+    <string name="term_session_windows">Вікна сесії (лише перегляд):</string>
+    <string name="term_agent_no_output">Агент пише вивід у журнал. Відкрийте вікно ходу роботи, якщо воно є в сесії.</string>
+</resources>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Задачи ИИ: панель и форма новой задачи -->
+    <string name="task_section_title">Задачи ИИ</string>
+    <string name="task_action_new_task">Новая задача</string>
+    <string name="task_panel_caption">Агент получает задание и работает на компьютере сам. В отдельной копии его правки не попадают в ваш код, пока вы их не посмотрите.</string>
+    <string name="task_none">Задач пока нет.</string>
+    <string name="task_agent_dry_run">Пробный запуск</string>
+    <string name="task_agent_claude_caption">Claude Code правит файлы без вопросов. Какие команды ему можно выполнять, решают настройки Claude Code. Он расходует лимит вашей подписки.</string>
+    <string name="task_agent_codex_caption">Codex правит файлы и выполняет команды внутри папки, без доступа к сети. Он расходует лимит вашей подписки.</string>
+    <string name="task_agent_minimax_caption">MiniMax Code правит файлы и выполняет команды в папке и сам решает, что безопасно. Он расходует лимит вашего аккаунта MiniMax.</string>
+    <string name="task_guard_caption">Защита: агенту нельзя использовать права администратора, перезагружать компьютер, работать с дисками, устанавливать программы, выполнять git push и удалять файлы вне папки задачи. Такие команды он получит с отказом.</string>
+    <string name="task_field_folder">Папка на компьютере</string>
+    <string name="task_hint_folder">Папка проекта, например ~/project</string>
+    <string name="task_field_task">Задание</string>
+    <string name="task_hint_task">Что сделать, коротко и точно</string>
+    <string name="task_action_separate_copy">В отдельной копии</string>
+    <string name="task_action_in_folder">Прямо в папке</string>
+    <string name="task_copy_warning">Правки сразу попадут в рабочую папку.</string>
+    <string name="task_folder_missing">Такой папки на компьютере нет</string>
+    <string name="task_folder_missing_question">Создать её и запустить задачу прямо в ней? Отдельная копия возможна только в git-проекте, а новая папка к нему не относится.</string>
+    <string name="task_action_not_create">Не создавать</string>
+    <string name="task_action_create_and_run">Создать и запустить</string>
+    <string name="task_action_start">Запустить</string>
+    <string name="task_action_starting">Запуск…</string>
+
+    <!-- Задачи ИИ: карточка задачи -->
+    <string name="task_state_running">работает</string>
+    <string name="task_state_done">готово</string>
+    <string name="task_state_stopped">остановлена</string>
+    <string name="task_state_not_started">не запустилась</string>
+    <string name="task_state_error_code">ошибка (код %1$s)</string>
+    <string name="task_card_title">%1$s · %2$s</string>
+    <string name="task_card_copy">копия · %1$s</string>
+    <string name="task_meta_pair">%1$s · %2$s</string>
+    <plurals name="task_changes">
+        <item quantity="one">Изменено файлов: %1$d — %2$s</item>
+        <item quantity="few">Изменено файлов: %1$d — %2$s</item>
+        <item quantity="many">Изменено файлов: %1$d — %2$s</item>
+        <item quantity="other">Изменено файлов: %1$d — %2$s</item>
+    </plurals>
+    <string name="task_action_log">Журнал</string>
+    <string name="task_action_hide_log">Скрыть журнал</string>
+    <string name="task_action_changes">Правки</string>
+    <string name="task_action_hide_changes">Скрыть правки</string>
+    <string name="task_action_stop">Остановить</string>
+    <string name="task_action_really_stop">Подтвердить остановку</string>
+    <string name="task_action_delete_task">Удалить задачу</string>
+    <string name="task_action_really_delete_task">Подтвердить удаление</string>
+    <string name="task_action_really_delete_task_copy">Подтвердить удаление с копией</string>
+    <string name="task_empty">Пусто.</string>
+
+    <!-- Задачи ИИ: ошибки удалённой машины -->
+    <string name="task_error_start">Не удалось запустить задачу</string>
+    <string name="task_error_mkdir">Не удалось создать папку</string>
+    <string name="task_error_discard">Не удалось удалить</string>
+    <string name="task_error_agent">Неизвестный агент: %1$s</string>
+
+    <!-- Слова журнала самого агента: скрипты работают на машине -->
+    <string name="task_log_done">готово</string>
+    <string name="task_log_error">ошибка</string>
+    <string name="task_log_result">== %1$s · ходов %2$d</string>
+</resources>

@@ -1,0 +1,12 @@
+clear; ls --color=always -la --time-style=+ .; ls --color=always -F
+[?2004l[H[2J[3Jtotal 8
+drwxrwxr-x 4 user user 160  [0m[01;34m.[0m
+drwxrwxr-x 3 user user  80  [01;34m..[0m
+-rw-rw-r-- 1 user user   0  archive.tar.gz
+drwxrwxr-x 2 user user  40  [01;34mdir1[0m
+lrwxrwxrwx 1 user user  14  [01;36mlink.txt[0m -> текст.txt
+-rwxrwxr-x 1 user user  18  [01;32mrun.sh[0m
+drwxrwxr-x 2 user user  40  [01;34mпапка[0m
+-rw-rw-r-- 1 user user  59  текст.txt
+archive.tar.gz  [0m[01;34mdir1[0m/  [01;36mlink.txt[0m@  [01;32mrun.sh[0m*  [01;34mпапка[0m/  текст.txt
+[?2004h$ 

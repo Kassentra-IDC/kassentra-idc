@@ -1,0 +1,1428 @@
+{
+  "pc_power": {
+    "title": "电脑开不了机",
+    "symptoms": [
+      "电脑开不了机"
+    ],
+    "advice": "重试前检查电源、充电器和指示灯。"
+  },
+  "pc_led": {
+    "title": "电源指示灯闪烁",
+    "symptoms": [
+      "电源指示灯闪烁"
+    ],
+    "advice": "重试前检查电源、充电器和指示灯。"
+  },
+  "pc_charger": {
+    "title": "笔记本不充电",
+    "symptoms": [
+      "笔记本不充电"
+    ],
+    "advice": "重试前检查电源、充电器和指示灯。"
+  },
+  "pc_dock": {
+    "title": "底座不供电",
+    "symptoms": [
+      "底座不供电"
+    ],
+    "advice": "重试前检查电源、充电器和指示灯。"
+  },
+  "pc_fan": {
+    "title": "风扇在空闲时很吵",
+    "symptoms": [
+      "风扇在空闲时很吵"
+    ],
+    "advice": "清理外部通风口，并对比空闲时的温度。"
+  },
+  "pc_hot": {
+    "title": "笔记本外壳发热",
+    "symptoms": [
+      "笔记本外壳发热"
+    ],
+    "advice": "清理外部通风口，并对比空闲时的温度。"
+  },
+  "pc_throttle": {
+    "title": "负载下 CPU 变慢",
+    "symptoms": [
+      "负载下",
+      "cpu",
+      "变慢"
+    ],
+    "advice": "清理外部通风口，并对比空闲时的温度。"
+  },
+  "pc_dust": {
+    "title": "风道偏弱",
+    "symptoms": [
+      "风道偏弱"
+    ],
+    "advice": "清理外部通风口，并对比空闲时的温度。"
+  },
+  "pc_ram": {
+    "title": "部分内存识别不到",
+    "symptoms": [
+      "部分内存识别不到"
+    ],
+    "advice": "对比已安装和识别到的内存。安排离线内存测试。"
+  },
+  "pc_ecc": {
+    "title": "已修正的 ECC 错误",
+    "symptoms": [
+      "已修正的",
+      "ecc",
+      "错误"
+    ],
+    "advice": "对比已安装和识别到的内存。安排离线内存测试。"
+  },
+  "pc_freeze": {
+    "title": "加内存后死机",
+    "symptoms": [
+      "加内存后死机"
+    ],
+    "advice": "对比已安装和识别到的内存。安排离线内存测试。"
+  },
+  "pc_xmp": {
+    "title": "开启 XMP 就崩溃",
+    "symptoms": [
+      "开启",
+      "xmp",
+      "就崩溃"
+    ],
+    "advice": "对比已安装和识别到的内存。安排离线内存测试。"
+  },
+  "pc_gpu": {
+    "title": "识别不到显卡",
+    "symptoms": [
+      "识别不到显卡"
+    ],
+    "advice": "换一个显示器和线缆试试。有核显的话对比一下。"
+  },
+  "pc_artifacts": {
+    "title": "显卡花屏",
+    "symptoms": [
+      "显卡花屏"
+    ],
+    "advice": "换一个显示器和线缆试试。有核显的话对比一下。"
+  },
+  "pc_black": {
+    "title": "游戏时黑屏",
+    "symptoms": [
+      "游戏时黑屏"
+    ],
+    "advice": "换一个显示器和线缆试试。有核显的话对比一下。"
+  },
+  "pc_vram": {
+    "title": "显存错误",
+    "symptoms": [
+      "显存错误"
+    ],
+    "advice": "换一个显示器和线缆试试。有核显的话对比一下。"
+  },
+  "pc_vrm": {
+    "title": "VRM 过热",
+    "symptoms": [
+      "vrm",
+      "过热"
+    ],
+    "advice": "停止压力测试。请人检查散热和供电部分。"
+  },
+  "pc_psu": {
+    "title": "负载下掉电",
+    "symptoms": [
+      "负载下掉电"
+    ],
+    "advice": "停止压力测试。请人检查散热和供电部分。"
+  },
+  "pc_pump": {
+    "title": "散热泵停转",
+    "symptoms": [
+      "散热泵停转"
+    ],
+    "advice": "停止压力测试。请人检查散热和供电部分。"
+  },
+  "pc_coil": {
+    "title": "电源有滋滋声",
+    "symptoms": [
+      "电源有滋滋声"
+    ],
+    "advice": "停止压力测试。请人检查散热和供电部分。"
+  },
+  "pc_logo": {
+    "title": "卡在开机标志",
+    "symptoms": [
+      "卡在开机标志"
+    ],
+    "advice": "拍下最后的画面和主板灯。不要改固件。"
+  },
+  "pc_cmos": {
+    "title": "CMOS 时间总重置",
+    "symptoms": [
+      "cmos",
+      "时间总重置"
+    ],
+    "advice": "拍下最后的画面和主板灯。不要改固件。"
+  },
+  "pc_irq": {
+    "title": "IRQ 与 USB 控制器冲突",
+    "symptoms": [
+      "irq",
+      "与",
+      "usb",
+      "控制器冲突"
+    ],
+    "advice": "拍下最后的画面和主板灯。不要改固件。"
+  },
+  "pc_post": {
+    "title": "POST 报警且无画面",
+    "symptoms": [
+      "post",
+      "报警且无画面"
+    ],
+    "advice": "拍下最后的画面和主板灯。不要改固件。"
+  },
+  "pc_loop": {
+    "title": "加载系统前就重启",
+    "symptoms": [
+      "加载系统前就重启"
+    ],
+    "advice": "拍下最后的画面和主板灯。不要改固件。"
+  },
+  "pc_smart": {
+    "title": "SMART 提示故障",
+    "symptoms": [
+      "smart",
+      "提示故障"
+    ],
+    "advice": "换盘前停止写入并保护好重要数据。"
+  },
+  "pc_ssd": {
+    "title": "SSD 磨损偏高",
+    "symptoms": [
+      "ssd",
+      "磨损偏高"
+    ],
+    "advice": "换盘前停止写入并保护好重要数据。"
+  },
+  "pc_hdd": {
+    "title": "硬盘发出咔咔声",
+    "symptoms": [
+      "硬盘发出咔咔声"
+    ],
+    "advice": "换盘前停止写入并保护好重要数据。"
+  },
+  "pc_nvme": {
+    "title": "NVMe 在负载下消失",
+    "symptoms": [
+      "nvme",
+      "在负载下消失"
+    ],
+    "advice": "换盘前停止写入并保护好重要数据。"
+  },
+  "pc_bad": {
+    "title": "有无法读取的扇区",
+    "symptoms": [
+      "有无法读取的扇区"
+    ],
+    "advice": "换盘前停止写入并保护好重要数据。"
+  },
+  "pc_full": {
+    "title": "系统盘满了",
+    "symptoms": [
+      "系统盘满了"
+    ],
+    "advice": "检查缓存大小。只选可删除的项目。"
+  },
+  "pc_temp": {
+    "title": "临时文件越来越多",
+    "symptoms": [
+      "临时文件越来越多"
+    ],
+    "advice": "检查缓存大小。只选可删除的项目。"
+  },
+  "pc_cache": {
+    "title": "软件包缓存越来越大",
+    "symptoms": [
+      "软件包缓存越来越大"
+    ],
+    "advice": "检查缓存大小。只选可删除的项目。"
+  },
+  "pc_thumb": {
+    "title": "缩略图缓存太大",
+    "symptoms": [
+      "缩略图缓存太大"
+    ],
+    "advice": "检查缓存大小。只选可删除的项目。"
+  },
+  "pc_slow": {
+    "title": "桌面响应很慢",
+    "symptoms": [
+      "桌面响应很慢"
+    ],
+    "advice": "对比关闭不用的应用前后的负载。"
+  },
+  "pc_cpu": {
+    "title": "CPU 占用很高",
+    "symptoms": [
+      "cpu",
+      "占用很高"
+    ],
+    "advice": "对比关闭不用的应用前后的负载。"
+  },
+  "pc_leak": {
+    "title": "内存占用越来越高",
+    "symptoms": [
+      "内存占用越来越高"
+    ],
+    "advice": "对比关闭不用的应用前后的负载。"
+  },
+  "pc_swap": {
+    "title": "频繁使用交换空间",
+    "symptoms": [
+      "频繁使用交换空间"
+    ],
+    "advice": "对比关闭不用的应用前后的负载。"
+  },
+  "pc_browser": {
+    "title": "浏览器标签页卡死",
+    "symptoms": [
+      "浏览器标签页卡死"
+    ],
+    "advice": "对比关闭不用的应用前后的负载。"
+  },
+  "pc_login": {
+    "title": "登录太慢",
+    "symptoms": [
+      "登录太慢"
+    ],
+    "advice": "检查开机启动项，保留需要的同步。"
+  },
+  "pc_startup": {
+    "title": "有不需要的开机启动项",
+    "symptoms": [
+      "有不需要的开机启动项"
+    ],
+    "advice": "检查开机启动项，保留需要的同步。"
+  },
+  "pc_onedrive": {
+    "title": "OneDrive 自己启动了",
+    "symptoms": [
+      "onedrive",
+      "自己启动了"
+    ],
+    "advice": "检查开机启动项，保留需要的同步。"
+  },
+  "pc_animation": {
+    "title": "窗口动画卡顿",
+    "symptoms": [
+      "窗口动画卡顿"
+    ],
+    "advice": "关闭动画，对比桌面响应速度。"
+  },
+  "pc_desktop": {
+    "title": "桌面特效卡顿",
+    "symptoms": [
+      "桌面特效卡顿"
+    ],
+    "advice": "关闭动画，对比桌面响应速度。"
+  },
+  "pc_updates": {
+    "title": "更新装不上",
+    "symptoms": [
+      "更新装不上"
+    ],
+    "advice": "重试前检查剩余空间和官方更新记录。"
+  },
+  "pc_pending": {
+    "title": "一直要求重启",
+    "symptoms": [
+      "一直要求重启"
+    ],
+    "advice": "重试前检查剩余空间和官方更新记录。"
+  },
+  "pc_package": {
+    "title": "软件包管理器被锁",
+    "symptoms": [
+      "软件包管理器被锁"
+    ],
+    "advice": "重试前检查剩余空间和官方更新记录。"
+  },
+  "pc_repo": {
+    "title": "软件源签名被拒绝",
+    "symptoms": [
+      "软件源签名被拒绝"
+    ],
+    "advice": "重试前检查剩余空间和官方更新记录。"
+  },
+  "pc_steam": {
+    "title": "SteamOS 更新卡住",
+    "symptoms": [
+      "steamos",
+      "更新卡住"
+    ],
+    "advice": "重试前检查剩余空间和官方更新记录。"
+  },
+  "pc_boot": {
+    "title": "系统启动慢",
+    "symptoms": [
+      "系统启动慢"
+    ],
+    "advice": "对比上次启动时失败的服务。准备好恢复介质。"
+  },
+  "pc_service": {
+    "title": "开机时服务启动失败",
+    "symptoms": [
+      "开机时服务启动失败"
+    ],
+    "advice": "对比上次启动时失败的服务。准备好恢复介质。"
+  },
+  "pc_shutdown": {
+    "title": "关机要好几分钟",
+    "symptoms": [
+      "关机要好几分钟"
+    ],
+    "advice": "对比上次启动时失败的服务。准备好恢复介质。"
+  },
+  "pc_loginloop": {
+    "title": "登录界面反复出现",
+    "symptoms": [
+      "登录界面反复出现"
+    ],
+    "advice": "对比上次启动时失败的服务。准备好恢复介质。"
+  },
+  "pc_hang": {
+    "title": "桌面加载不出来",
+    "symptoms": [
+      "桌面加载不出来"
+    ],
+    "advice": "对比上次启动时失败的服务。准备好恢复介质。"
+  },
+  "pc_sleep": {
+    "title": "播放时进入睡眠",
+    "symptoms": [
+      "播放时进入睡眠"
+    ],
+    "advice": "检查睡眠定时和唤醒事件。"
+  },
+  "pc_wake": {
+    "title": "没人操作也会唤醒",
+    "symptoms": [
+      "没人操作也会唤醒"
+    ],
+    "advice": "检查睡眠定时和唤醒事件。"
+  },
+  "pc_drain": {
+    "title": "睡眠时电池耗电",
+    "symptoms": [
+      "睡眠时电池耗电"
+    ],
+    "advice": "检查睡眠定时和唤醒事件。"
+  },
+  "pc_lid": {
+    "title": "合盖动作不对",
+    "symptoms": [
+      "合盖动作不对"
+    ],
+    "advice": "检查睡眠定时和唤醒事件。"
+  },
+  "pc_dns": {
+    "title": "DNS 解析失败",
+    "symptoms": [
+      "dns",
+      "解析失败"
+    ],
+    "advice": "和网络所有者一起检查连接状态、本地时间和设置。"
+  },
+  "pc_dhcp": {
+    "title": "拿不到 DHCP 地址",
+    "symptoms": [
+      "拿不到",
+      "dhcp",
+      "地址"
+    ],
+    "advice": "和网络所有者一起检查连接状态、本地时间和设置。"
+  },
+  "pc_vpn": {
+    "title": "连 VPN 就断网",
+    "symptoms": [
+      "连",
+      "vpn",
+      "就断网"
+    ],
+    "advice": "和网络所有者一起检查连接状态、本地时间和设置。"
+  },
+  "pc_lan": {
+    "title": "网线连接掉线",
+    "symptoms": [
+      "网线连接掉线"
+    ],
+    "advice": "和网络所有者一起检查连接状态、本地时间和设置。"
+  },
+  "pc_clock": {
+    "title": "时间同步失败",
+    "symptoms": [
+      "时间同步失败"
+    ],
+    "advice": "和网络所有者一起检查连接状态、本地时间和设置。"
+  },
+  "pc_ntfs": {
+    "title": "断电后 NTFS 损坏",
+    "symptoms": [
+      "断电后",
+      "ntfs",
+      "损坏"
+    ],
+    "advice": "先备份磁盘镜像。修复文件系统前寻求数据恢复帮助。"
+  },
+  "pc_readonly": {
+    "title": "文件系统变成只读",
+    "symptoms": [
+      "文件系统变成只读"
+    ],
+    "advice": "先备份磁盘镜像。修复文件系统前寻求数据恢复帮助。"
+  },
+  "pc_raid": {
+    "title": "RAID 降级",
+    "symptoms": [
+      "raid",
+      "降级"
+    ],
+    "advice": "先备份磁盘镜像。修复文件系统前寻求数据恢复帮助。"
+  },
+  "pc_mount": {
+    "title": "数据卷挂载不上",
+    "symptoms": [
+      "数据卷挂载不上"
+    ],
+    "advice": "先备份磁盘镜像。修复文件系统前寻求数据恢复帮助。"
+  },
+  "pc_bitlocker": {
+    "title": "出现 BitLocker 恢复界面",
+    "symptoms": [
+      "出现",
+      "bitlocker",
+      "恢复界面"
+    ],
+    "advice": "先备份磁盘镜像。修复文件系统前寻求数据恢复帮助。"
+  },
+  "pc_bsod": {
+    "title": "蓝屏",
+    "symptoms": [
+      "蓝屏",
+      "BSOD"
+    ],
+    "advice": "记下错误代码，不要带个人信息。使用官方恢复工具。"
+  },
+  "pc_panic": {
+    "title": "内核崩溃",
+    "symptoms": [
+      "内核崩溃"
+    ],
+    "advice": "记下错误代码，不要带个人信息。使用官方恢复工具。"
+  },
+  "pc_grub": {
+    "title": "出现 GRUB 救援提示",
+    "symptoms": [
+      "出现",
+      "grub",
+      "救援提示"
+    ],
+    "advice": "记下错误代码，不要带个人信息。使用官方恢复工具。"
+  },
+  "pc_recovery": {
+    "title": "自动修复循环",
+    "symptoms": [
+      "自动修复循环"
+    ],
+    "advice": "记下错误代码，不要带个人信息。使用官方恢复工具。"
+  },
+  "pc_driver": {
+    "title": "更新后驱动崩溃",
+    "symptoms": [
+      "更新后驱动崩溃"
+    ],
+    "advice": "记下错误代码，不要带个人信息。使用官方恢复工具。"
+  },
+  "android_charge": {
+    "title": "手机充电慢",
+    "symptoms": [
+      "手机充电慢"
+    ],
+    "advice": "试一根好线和兼容充电器。肉眼检查接口。"
+  },
+  "android_cable": {
+    "title": "充电老是断开",
+    "symptoms": [
+      "充电老是断开"
+    ],
+    "advice": "试一根好线和兼容充电器。肉眼检查接口。"
+  },
+  "android_fast": {
+    "title": "没有快充",
+    "symptoms": [
+      "没有快充"
+    ],
+    "advice": "试一根好线和兼容充电器。肉眼检查接口。"
+  },
+  "android_qi": {
+    "title": "无线充电不工作",
+    "symptoms": [
+      "无线充电不工作"
+    ],
+    "advice": "试一根好线和兼容充电器。肉眼检查接口。"
+  },
+  "android_otg": {
+    "title": "USB OTG 用不了",
+    "symptoms": [
+      "usb",
+      "otg",
+      "用不了"
+    ],
+    "advice": "检查是否支持 OTG，并直接测试低功耗配件。"
+  },
+  "android_flash": {
+    "title": "手机读不到 U 盘",
+    "symptoms": [
+      "手机读不到",
+      "u",
+      "盘"
+    ],
+    "advice": "检查是否支持 OTG，并直接测试低功耗配件。"
+  },
+  "android_pad": {
+    "title": "TV 盒子识别不到手柄",
+    "symptoms": [
+      "tv",
+      "盒子识别不到手柄"
+    ],
+    "advice": "检查是否支持 OTG，并直接测试低功耗配件。"
+  },
+  "android_touch": {
+    "title": "触摸屏有失灵区域",
+    "symptoms": [
+      "触摸屏有失灵区域"
+    ],
+    "advice": "去掉保护壳，并在另一块屏幕上对比截图。"
+  },
+  "android_ghost": {
+    "title": "屏幕乱跳乱点",
+    "symptoms": [
+      "屏幕乱跳乱点"
+    ],
+    "advice": "去掉保护壳，并在另一块屏幕上对比截图。"
+  },
+  "android_oled": {
+    "title": "OLED 屏幕烧屏",
+    "symptoms": [
+      "oled",
+      "屏幕烧屏"
+    ],
+    "advice": "去掉保护壳，并在另一块屏幕上对比截图。"
+  },
+  "android_flicker": {
+    "title": "低亮度下屏幕闪烁",
+    "symptoms": [
+      "低亮度下屏幕闪烁"
+    ],
+    "advice": "去掉保护壳，并在另一块屏幕上对比截图。"
+  },
+  "android_proximity": {
+    "title": "通话后屏幕一直黑",
+    "symptoms": [
+      "通话后屏幕一直黑"
+    ],
+    "advice": "去掉保护壳，并在另一块屏幕上对比截图。"
+  },
+  "android_wear": {
+    "title": "手机电池老化",
+    "symptoms": [
+      "手机电池老化"
+    ],
+    "advice": "如果发热或鼓包就停止充电。请服务中心检查电池。"
+  },
+  "android_swollen": {
+    "title": "电池鼓包",
+    "symptoms": [
+      "电池鼓包"
+    ],
+    "advice": "如果发热或鼓包就停止充电。请服务中心检查电池。"
+  },
+  "android_heat": {
+    "title": "充电时发烫",
+    "symptoms": [
+      "充电时发烫"
+    ],
+    "advice": "如果发热或鼓包就停止充电。请服务中心检查电池。"
+  },
+  "android_drop": {
+    "title": "电量到 30% 就关机",
+    "symptoms": [
+      "电量到",
+      "30%",
+      "就关机"
+    ],
+    "advice": "如果发热或鼓包就停止充电。请服务中心检查电池。"
+  },
+  "android_water": {
+    "title": "USB 口提示进水",
+    "symptoms": [
+      "usb",
+      "口提示进水"
+    ],
+    "advice": "断开配件。通电前请人检查损坏的硬件。"
+  },
+  "android_broken": {
+    "title": "摔后屏幕黑屏",
+    "symptoms": [
+      "摔后屏幕黑屏"
+    ],
+    "advice": "断开配件。通电前请人检查损坏的硬件。"
+  },
+  "android_tvheat": {
+    "title": "TV 盒子发热就关机",
+    "symptoms": [
+      "tv",
+      "盒子发热就关机"
+    ],
+    "advice": "断开配件。通电前请人检查损坏的硬件。"
+  },
+  "android_idle": {
+    "title": "手机一晚上掉电",
+    "symptoms": [
+      "手机一晚上掉电"
+    ],
+    "advice": "在电池设置里对比待机耗电和亮屏时间。"
+  },
+  "android_screen": {
+    "title": "屏幕太耗电",
+    "symptoms": [
+      "屏幕太耗电"
+    ],
+    "advice": "在电池设置里对比待机耗电和亮屏时间。"
+  },
+  "android_standby": {
+    "title": "平板待机也掉电",
+    "symptoms": [
+      "平板待机也掉电"
+    ],
+    "advice": "在电池设置里对比待机耗电和亮屏时间。"
+  },
+  "android_timeout": {
+    "title": "屏幕亮着时间太长",
+    "symptoms": [
+      "屏幕亮着时间太长"
+    ],
+    "advice": "在电池设置里对比待机耗电和亮屏时间。"
+  },
+  "android_rotation": {
+    "title": "自动旋转关了",
+    "symptoms": [
+      "自动旋转关了"
+    ],
+    "advice": "检查屏幕方向锁定，并对比两个应用。"
+  },
+  "android_landscape": {
+    "title": "平板一直竖屏",
+    "symptoms": [
+      "平板一直竖屏"
+    ],
+    "advice": "检查屏幕方向锁定，并对比两个应用。"
+  },
+  "android_sound": {
+    "title": "有不想要的触摸音",
+    "symptoms": [
+      "有不想要的触摸音"
+    ],
+    "advice": "分别检查触摸音和振动。"
+  },
+  "android_vibration": {
+    "title": "键盘老振动",
+    "symptoms": [
+      "键盘老振动"
+    ],
+    "advice": "分别检查触摸音和振动。"
+  },
+  "android_space": {
+    "title": "内部存储满了",
+    "symptoms": [
+      "内部存储满了"
+    ],
+    "advice": "检查应用存储。只在系统设置里清除缓存。"
+  },
+  "android_cache": {
+    "title": "应用缓存越来越大",
+    "symptoms": [
+      "应用缓存越来越大"
+    ],
+    "advice": "检查应用存储。只在系统设置里清除缓存。"
+  },
+  "android_install": {
+    "title": "装不了应用",
+    "symptoms": [
+      "装不了应用"
+    ],
+    "advice": "检查应用存储。只在系统设置里清除缓存。"
+  },
+  "android_lag": {
+    "title": "安卓界面卡顿",
+    "symptoms": [
+      "安卓界面卡顿"
+    ],
+    "advice": "关闭动画对比响应速度，并检查可用内存。"
+  },
+  "android_tvlag": {
+    "title": "TV 盒子菜单卡",
+    "symptoms": [
+      "tv",
+      "盒子菜单卡"
+    ],
+    "advice": "关闭动画对比响应速度，并检查可用内存。"
+  },
+  "android_switch": {
+    "title": "切换应用很慢",
+    "symptoms": [
+      "切换应用很慢"
+    ],
+    "advice": "关闭动画对比响应速度，并检查可用内存。"
+  },
+  "android_windows": {
+    "title": "切换窗口时卡死",
+    "symptoms": [
+      "切换窗口时卡死"
+    ],
+    "advice": "关闭动画对比响应速度，并检查可用内存。"
+  },
+  "android_wake": {
+    "title": "有应用阻止深度睡眠",
+    "symptoms": [
+      "有应用阻止深度睡眠"
+    ],
+    "advice": "逐个应用检查后台限制和通知权限。"
+  },
+  "android_notify": {
+    "title": "通知来得很晚",
+    "symptoms": [
+      "通知来得很晚"
+    ],
+    "advice": "逐个应用检查后台限制和通知权限。"
+  },
+  "android_alarm": {
+    "title": "待机时闹钟不响",
+    "symptoms": [
+      "待机时闹钟不响"
+    ],
+    "advice": "逐个应用检查后台限制和通知权限。"
+  },
+  "android_sync": {
+    "title": "后台同步会停",
+    "symptoms": [
+      "后台同步会停"
+    ],
+    "advice": "逐个应用检查后台限制和通知权限。"
+  },
+  "android_wifi": {
+    "title": "手机 Wi-Fi 掉线",
+    "symptoms": [
+      "手机",
+      "wi-fi",
+      "掉线"
+    ],
+    "advice": "换一个可信网络对比，并检查联网权限。"
+  },
+  "android_hotspot": {
+    "title": "热点连不上网",
+    "symptoms": [
+      "热点连不上网"
+    ],
+    "advice": "换一个可信网络对比，并检查联网权限。"
+  },
+  "android_cast": {
+    "title": "投屏失败",
+    "symptoms": [
+      "投屏失败"
+    ],
+    "advice": "换一个可信网络对比，并检查联网权限。"
+  },
+  "android_data": {
+    "title": "移动数据用不了",
+    "symptoms": [
+      "移动数据用不了"
+    ],
+    "advice": "换一个可信网络对比，并检查联网权限。"
+  },
+  "android_ota": {
+    "title": "系统更新失败",
+    "symptoms": [
+      "系统更新失败"
+    ],
+    "advice": "备份能访问的数据。重置前先咨询官方支持。"
+  },
+  "android_bootloop": {
+    "title": "安卓反复重启",
+    "symptoms": [
+      "安卓反复重启"
+    ],
+    "advice": "备份能访问的数据。重置前先咨询官方支持。"
+  },
+  "android_recovery": {
+    "title": "手机进恢复模式",
+    "symptoms": [
+      "手机进恢复模式"
+    ],
+    "advice": "备份能访问的数据。重置前先咨询官方支持。"
+  },
+  "android_system": {
+    "title": "系统界面总是崩溃",
+    "symptoms": [
+      "系统界面总是崩溃"
+    ],
+    "advice": "备份能访问的数据。重置前先咨询官方支持。"
+  },
+  "android_encrypt": {
+    "title": "加密存储打不开",
+    "symptoms": [
+      "加密存储打不开"
+    ],
+    "advice": "备份能访问的数据。重置前先咨询官方支持。"
+  },
+  "android_tvboot": {
+    "title": "TV 盒子卡在标志",
+    "symptoms": [
+      "tv",
+      "盒子卡在标志"
+    ],
+    "advice": "备份能访问的数据。重置前先咨询官方支持。"
+  },
+  "wireless_noise": {
+    "title": "USB 3 干扰 2.4 GHz 接收器",
+    "symptoms": [
+      "usb",
+      "3",
+      "干扰",
+      "2.4",
+      "ghz",
+      "接收器"
+    ],
+    "advice": "用 USB 2 延长线把接收器移开 USB 3 存储设备。"
+  },
+  "wireless_mouse": {
+    "title": "无线鼠标跳帧",
+    "symptoms": [
+      "无线鼠标跳帧"
+    ],
+    "advice": "用 USB 2 延长线把接收器移开 USB 3 存储设备。"
+  },
+  "wireless_keyboard": {
+    "title": "无线键盘漏键",
+    "symptoms": [
+      "无线键盘漏键"
+    ],
+    "advice": "用 USB 2 延长线把接收器移开 USB 3 存储设备。"
+  },
+  "wireless_pad": {
+    "title": "无线手柄有延迟",
+    "symptoms": [
+      "无线手柄有延迟"
+    ],
+    "advice": "用 USB 2 延长线把接收器移开 USB 3 存储设备。"
+  },
+  "wireless_earbud": {
+    "title": "一只耳机没声音",
+    "symptoms": [
+      "一只耳机没声音"
+    ],
+    "advice": "给两个设备充电，并近距离测试。"
+  },
+  "wireless_speaker": {
+    "title": "音箱声音中断",
+    "symptoms": [
+      "音箱声音中断"
+    ],
+    "advice": "给两个设备充电，并近距离测试。"
+  },
+  "wireless_range": {
+    "title": "蓝牙距离变短",
+    "symptoms": [
+      "蓝牙距离变短"
+    ],
+    "advice": "给两个设备充电，并近距离测试。"
+  },
+  "wireless_adapter": {
+    "title": "USB Wi-Fi 网卡消失",
+    "symptoms": [
+      "usb",
+      "wi-fi",
+      "网卡消失"
+    ],
+    "advice": "换一个接口测试，并对比睡眠后的表现。"
+  },
+  "wireless_dongle": {
+    "title": "睡眠后接收器失效",
+    "symptoms": [
+      "睡眠后接收器失效"
+    ],
+    "advice": "换一个接口测试，并对比睡眠后的表现。"
+  },
+  "wireless_hot": {
+    "title": "Wi-Fi 网卡发热",
+    "symptoms": [
+      "wi-fi",
+      "网卡发热"
+    ],
+    "advice": "换一个接口测试，并对比睡眠后的表现。"
+  },
+  "wireless_antenna": {
+    "title": "天线接口损坏",
+    "symptoms": [
+      "天线接口损坏"
+    ],
+    "advice": "检查有没有明显损坏。请技术人员检查无线模块。"
+  },
+  "wireless_radio": {
+    "title": "Wi-Fi 和蓝牙都没了",
+    "symptoms": [
+      "wi-fi",
+      "和蓝牙都没了"
+    ],
+    "advice": "检查有没有明显损坏。请技术人员检查无线模块。"
+  },
+  "wireless_hinge": {
+    "title": "信号随屏幕角度变化",
+    "symptoms": [
+      "信号随屏幕角度变化"
+    ],
+    "advice": "检查有没有明显损坏。请技术人员检查无线模块。"
+  },
+  "wireless_weak": {
+    "title": "Wi-Fi 信号弱",
+    "symptoms": [
+      "wi-fi",
+      "信号弱"
+    ],
+    "advice": "在接入点附近对比信号，并检查当前频段。"
+  },
+  "wireless_slow": {
+    "title": "Wi-Fi 速度慢",
+    "symptoms": [
+      "wi-fi",
+      "速度慢"
+    ],
+    "advice": "在接入点附近对比信号，并检查当前频段。"
+  },
+  "wireless_band": {
+    "title": "看不到 5 GHz 网络",
+    "symptoms": [
+      "看不到",
+      "5",
+      "ghz",
+      "网络"
+    ],
+    "advice": "在接入点附近对比信号，并检查当前频段。"
+  },
+  "wireless_crowd": {
+    "title": "无线信道太拥挤",
+    "symptoms": [
+      "无线信道太拥挤"
+    ],
+    "advice": "在接入点附近对比信号，并检查当前频段。"
+  },
+  "wireless_output": {
+    "title": "声音从别的设备出来",
+    "symptoms": [
+      "声音从别的设备出来"
+    ],
+    "advice": "检查当前选择的输出，看看是否连着另一部手机。"
+  },
+  "wireless_multi": {
+    "title": "耳机在两部手机间切换",
+    "symptoms": [
+      "耳机在两部手机间切换"
+    ],
+    "advice": "检查当前选择的输出，看看是否连着另一部手机。"
+  },
+  "wireless_volume": {
+    "title": "蓝牙音量太低",
+    "symptoms": [
+      "蓝牙音量太低"
+    ],
+    "advice": "检查当前选择的输出，看看是否连着另一部手机。"
+  },
+  "wireless_codec": {
+    "title": "蓝牙编码延迟",
+    "symptoms": [
+      "蓝牙编码延迟"
+    ],
+    "advice": "对比媒体和通话配置。检查两端是否支持该编码。"
+  },
+  "wireless_mic": {
+    "title": "开耳机麦克风音质变差",
+    "symptoms": [
+      "开耳机麦克风音质变差"
+    ],
+    "advice": "对比媒体和通话配置。检查两端是否支持该编码。"
+  },
+  "wireless_stereo": {
+    "title": "没有立体声模式",
+    "symptoms": [
+      "没有立体声模式"
+    ],
+    "advice": "对比媒体和通话配置。检查两端是否支持该编码。"
+  },
+  "wireless_pair": {
+    "title": "蓝牙配对失败",
+    "symptoms": [
+      "蓝牙配对失败"
+    ],
+    "advice": "对比媒体和通话配置。检查两端是否支持该编码。"
+  },
+  "wireless_wake": {
+    "title": "唤醒后 Wi-Fi 没了",
+    "symptoms": [
+      "唤醒后",
+      "wi-fi",
+      "没了"
+    ],
+    "advice": "对比插电和用电池时的连接稳定性。"
+  },
+  "wireless_battery": {
+    "title": "用电池时 Wi-Fi 变慢",
+    "symptoms": [
+      "用电池时",
+      "wi-fi",
+      "变慢"
+    ],
+    "advice": "对比插电和用电池时的连接稳定性。"
+  },
+  "wireless_drop": {
+    "title": "网络时不时掉线",
+    "symptoms": [
+      "网络时不时掉线"
+    ],
+    "advice": "对比插电和用电池时的连接稳定性。"
+  },
+  "wireless_router": {
+    "title": "路由器上不了网",
+    "symptoms": [
+      "路由器上不了网"
+    ],
+    "advice": "只能由路由器主人检查 WAN 状态和无线设置。"
+  },
+  "wireless_mesh": {
+    "title": "Mesh 漫游断线",
+    "symptoms": [
+      "mesh",
+      "漫游断线"
+    ],
+    "advice": "只能由路由器主人检查 WAN 状态和无线设置。"
+  },
+  "wireless_dfs": {
+    "title": "DFS 信道突然变化",
+    "symptoms": [
+      "dfs",
+      "信道突然变化"
+    ],
+    "advice": "只能由路由器主人检查 WAN 状态和无线设置。"
+  },
+  "wireless_wpa": {
+    "title": "WPA3 兼容性失败",
+    "symptoms": [
+      "wpa3",
+      "兼容性失败"
+    ],
+    "advice": "只能由路由器主人检查 WAN 状态和无线设置。"
+  },
+  "wireless_guest": {
+    "title": "访客网络隔离打印机",
+    "symptoms": [
+      "访客网络隔离打印机"
+    ],
+    "advice": "只能由路由器主人检查 WAN 状态和无线设置。"
+  },
+  "peripheral_hub": {
+    "title": "识别不到 USB 集线器",
+    "symptoms": [
+      "识别不到",
+      "usb",
+      "集线器"
+    ],
+    "advice": "测试直连和另一根确认好用的数据线。"
+  },
+  "peripheral_usb": {
+    "title": "USB 设备无法识别",
+    "symptoms": [
+      "usb",
+      "设备无法识别"
+    ],
+    "advice": "测试直连和另一根确认好用的数据线。"
+  },
+  "peripheral_camera": {
+    "title": "识别不到摄像头",
+    "symptoms": [
+      "识别不到摄像头"
+    ],
+    "advice": "测试直连和另一根确认好用的数据线。"
+  },
+  "peripheral_keyboard": {
+    "title": "有线键盘没反应",
+    "symptoms": [
+      "有线键盘没反应"
+    ],
+    "advice": "测试直连和另一根确认好用的数据线。"
+  },
+  "peripheral_mouse": {
+    "title": "有线鼠标不动了",
+    "symptoms": [
+      "有线鼠标不动了"
+    ],
+    "advice": "测试直连和另一根确认好用的数据线。"
+  },
+  "peripheral_monitor": {
+    "title": "显示器没有信号",
+    "symptoms": [
+      "显示器没有信号"
+    ],
+    "advice": "检查显示器输入，换一根视频线试试。"
+  },
+  "peripheral_hdmi": {
+    "title": "HDMI 闪烁",
+    "symptoms": [
+      "hdmi",
+      "闪烁"
+    ],
+    "advice": "检查显示器输入，换一根视频线试试。"
+  },
+  "peripheral_second": {
+    "title": "没有第二个屏幕",
+    "symptoms": [
+      "没有第二个屏幕"
+    ],
+    "advice": "检查显示器输入，换一根视频线试试。"
+  },
+  "peripheral_power": {
+    "title": "USB 供电不足",
+    "symptoms": [
+      "usb",
+      "供电不足"
+    ],
+    "advice": "试用带电源的 USB 集线器，把设备分到不同控制器。"
+  },
+  "peripheral_slow": {
+    "title": "USB 3 盘只跑 USB 2 速度",
+    "symptoms": [
+      "usb",
+      "3",
+      "盘只跑",
+      "usb",
+      "2",
+      "速度"
+    ],
+    "advice": "试用带电源的 USB 集线器，把设备分到不同控制器。"
+  },
+  "peripheral_drops": {
+    "title": "外置硬盘掉线",
+    "symptoms": [
+      "外置硬盘掉线"
+    ],
+    "advice": "试用带电源的 USB 集线器，把设备分到不同控制器。"
+  },
+  "peripheral_bandwidth": {
+    "title": "多个摄像头抢带宽",
+    "symptoms": [
+      "多个摄像头抢带宽"
+    ],
+    "advice": "试用带电源的 USB 集线器，把设备分到不同控制器。"
+  },
+  "peripheral_hum": {
+    "title": "音箱有嗡嗡声",
+    "symptoms": [
+      "音箱有嗡嗡声"
+    ],
+    "advice": "测试另一个音频插孔，并把音频线和电源线分开。"
+  },
+  "peripheral_jack": {
+    "title": "耳机口有杂音",
+    "symptoms": [
+      "耳机口有杂音"
+    ],
+    "advice": "测试另一个音频插孔，并把音频线和电源线分开。"
+  },
+  "peripheral_mic": {
+    "title": "麦克风有底噪",
+    "symptoms": [
+      "麦克风有底噪"
+    ],
+    "advice": "测试另一个音频插孔，并把音频线和电源线分开。"
+  },
+  "peripheral_click": {
+    "title": "外置硬盘咔咔响",
+    "symptoms": [
+      "外置硬盘咔咔响"
+    ],
+    "advice": "停止使用设备。文件重要的话寻求数据恢复。"
+  },
+  "peripheral_zero": {
+    "title": "U 盘显示容量为零",
+    "symptoms": [
+      "u",
+      "盘显示容量为零"
+    ],
+    "advice": "停止使用设备。文件重要的话寻求数据恢复。"
+  },
+  "peripheral_heat": {
+    "title": "USB 硬盘盒过热",
+    "symptoms": [
+      "usb",
+      "硬盘盒过热"
+    ],
+    "advice": "停止使用设备。文件重要的话寻求数据恢复。"
+  },
+  "peripheral_sound": {
+    "title": "音箱没声音",
+    "symptoms": [
+      "音箱没声音"
+    ],
+    "advice": "检查默认输入、输出和音频服务状态。"
+  },
+  "peripheral_record": {
+    "title": "麦克风录到的全是静音",
+    "symptoms": [
+      "麦克风录到的全是静音"
+    ],
+    "advice": "检查默认输入、输出和音频服务状态。"
+  },
+  "peripheral_headphones": {
+    "title": "输出里找不到耳机",
+    "symptoms": [
+      "输出里找不到耳机"
+    ],
+    "advice": "检查默认输入、输出和音频服务状态。"
+  },
+  "peripheral_hdmiaudio": {
+    "title": "HDMI 没有声音",
+    "symptoms": [
+      "hdmi",
+      "没有声音"
+    ],
+    "advice": "检查默认输入、输出和音频服务状态。"
+  },
+  "peripheral_accel": {
+    "title": "指针加速不均匀",
+    "symptoms": [
+      "指针加速不均匀"
+    ],
+    "advice": "检查指针加速和触摸板设置。"
+  },
+  "peripheral_touchpad": {
+    "title": "触摸板被禁用了",
+    "symptoms": [
+      "触摸板被禁用了"
+    ],
+    "advice": "检查指针加速和触摸板设置。"
+  },
+  "peripheral_pointer": {
+    "title": "光标在屏幕上乱跳",
+    "symptoms": [
+      "光标在屏幕上乱跳"
+    ],
+    "advice": "检查指针加速和触摸板设置。"
+  },
+  "peripheral_offline": {
+    "title": "打印机脱机",
+    "symptoms": [
+      "打印机脱机"
+    ],
+    "advice": "继续前检查打印机状态、线缆和打印队列。"
+  },
+  "peripheral_queue": {
+    "title": "打印队列卡住",
+    "symptoms": [
+      "打印队列卡住"
+    ],
+    "advice": "继续前检查打印机状态、线缆和打印队列。"
+  },
+  "peripheral_spooler": {
+    "title": "打印服务已停止",
+    "symptoms": [
+      "打印服务已停止"
+    ],
+    "advice": "继续前检查打印机状态、线缆和打印队列。"
+  },
+  "peripheral_network": {
+    "title": "找不到网络打印机",
+    "symptoms": [
+      "找不到网络打印机"
+    ],
+    "advice": "继续前检查打印机状态、线缆和打印队列。"
+  },
+  "peripheral_sleep": {
+    "title": "睡眠后显示器没信号",
+    "symptoms": [
+      "睡眠后显示器没信号"
+    ],
+    "advice": "对照显示器规格检查刷新率、分辨率和电源状态。"
+  },
+  "peripheral_refresh": {
+    "title": "开不了高刷新率",
+    "symptoms": [
+      "开不了高刷新率"
+    ],
+    "advice": "对照显示器规格检查刷新率、分辨率和电源状态。"
+  },
+  "peripheral_resolution": {
+    "title": "屏幕分辨率不对",
+    "symptoms": [
+      "屏幕分辨率不对"
+    ],
+    "advice": "对照显示器规格检查刷新率、分辨率和电源状态。"
+  },
+  "peripheral_hdr": {
+    "title": "HDR 颜色发灰",
+    "symptoms": [
+      "hdr",
+      "颜色发灰"
+    ],
+    "advice": "对照显示器规格检查刷新率、分辨率和电源状态。"
+  },
+  "peripheral_code43": {
+    "title": "USB 错误代码 43",
+    "symptoms": [
+      "usb",
+      "错误代码",
+      "43"
+    ],
+    "advice": "只用官方软件包。安装驱动前创建 Windows 还原点。"
+  },
+  "peripheral_scanner": {
+    "title": "扫描仪驱动不兼容",
+    "symptoms": [
+      "扫描仪驱动不兼容"
+    ],
+    "advice": "只用官方软件包。安装驱动前创建 Windows 还原点。"
+  },
+  "peripheral_capture": {
+    "title": "采集卡驱动失败",
+    "symptoms": [
+      "采集卡驱动失败"
+    ],
+    "advice": "只用官方软件包。安装驱动前创建 Windows 还原点。"
+  },
+  "peripheral_controller": {
+    "title": "更新后 USB 控制器失效",
+    "symptoms": [
+      "更新后",
+      "usb",
+      "控制器失效"
+    ],
+    "advice": "只用官方软件包。安装驱动前创建 Windows 还原点。"
+  },
+  "pc_boot_logo_hang": {
+    "title": "开机后卡在标志画面",
+    "symptoms": [
+      "卡住",
+      "死机",
+      "标志",
+      "开机画面",
+      "冷启动",
+      "黑屏"
+    ],
+    "advice": "通常是固件没有把画面交给显卡。请更新 BIOS，把 Initial Display Output 设为显卡插槽，如果集成显卡没有接显示器就关闭它，并尝试 DisplayPort。更新 BIOS 后，为 SteamOS 关闭 Secure Boot。"
+  }
+}

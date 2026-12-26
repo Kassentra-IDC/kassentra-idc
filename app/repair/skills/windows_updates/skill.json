@@ -1,0 +1,20 @@
+{
+  "id": "windows_updates",
+  "kind": "windows",
+  "area": "updates",
+  "title": "windows updates",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Обновления",
+    "en": "Updates",
+    "uk": "Оновлення"
+  }
+}

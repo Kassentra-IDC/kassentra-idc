@@ -1,0 +1,15 @@
+[Unit]
+Description=Kassentra IDC device agent (Rust) (user, no root)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/lib/kassentra-idc/idc-agent service
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

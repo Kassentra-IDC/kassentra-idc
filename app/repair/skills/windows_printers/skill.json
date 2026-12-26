@@ -1,0 +1,20 @@
+{
+  "id": "windows_printers",
+  "kind": "windows",
+  "area": "services",
+  "title": "windows printers",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Принтеры",
+    "en": "Printers",
+    "uk": "Принтери"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_battery",
+  "kind": "linux",
+  "area": "battery",
+  "title": "linux battery",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Батарея",
+    "en": "Battery",
+    "uk": "Батарея"
+  }
+}

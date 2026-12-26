@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 标签页和分区 -->
+    <string name="file_tab_machine">电脑</string>
+    <string name="file_tab_phone">这台手机</string>
+    <string name="file_section_folders">单独的文件夹</string>
+
+    <!-- 操作 -->
+    <string name="file_action_up">上一级</string>
+    <string name="file_action_home">主目录</string>
+    <string name="file_action_new_folder">新建文件夹</string>
+    <string name="file_action_create">创建</string>
+    <string name="file_action_download">下载</string>
+    <string name="file_action_folder">文件夹</string>
+    <string name="file_action_upload_here">上传到这里</string>
+    <string name="file_action_hide_system">隐藏系统文件</string>
+    <string name="file_action_show_hidden">显示隐藏项</string>
+    <string name="file_action_more">更多</string>
+    <string name="file_action_to_top">回到顶部</string>
+    <string name="file_action_show_hidden_folders">显示隐藏项</string>
+    <string name="file_action_to_phone_folder">存到手机上的“%1$s”文件夹</string>
+    <string name="file_action_to_machine">传到电脑…</string>
+    <string name="file_action_send_here">发送到这里</string>
+    <string name="file_action_choose_folder">在手机上选择文件夹</string>
+    <string name="file_action_another_folder">另一个文件夹</string>
+    <string name="file_action_open_phone_access">打开手机存储的访问权限</string>
+    <string name="file_action_remove_access">取消对“%1$s”的访问权限</string>
+    <string name="file_action_really_remove_access">确认取消对“%1$s”的访问权限</string>
+    <string name="file_action_share_text">分享文本</string>
+    <string name="file_action_discard">放弃更改</string>
+    <string name="file_action_saving">保存中…</string>
+
+    <!-- 输入框 -->
+    <string name="file_field_new_folder_name">新文件夹名称</string>
+    <string name="file_field_new_name">新名称</string>
+
+    <!-- 页面正在做什么 -->
+    <string name="file_note_creating_folder">正在创建文件夹…</string>
+    <string name="file_note_folder_created">文件夹已创建：%1$s</string>
+    <string name="file_note_renaming">正在重命名…</string>
+    <string name="file_note_renamed_to">已重命名为 %1$s</string>
+    <string name="file_note_deleting">正在删除…</string>
+    <string name="file_note_deleted">已删除：%1$s</string>
+
+    <!-- 手机 -->
+    <string name="file_phone_storage">手机存储</string>
+    <string name="file_phone_root">手机</string>
+    <string name="file_phone_storage_caption">允许一次访问，手机上的所有文件夹就会出现在这里：Download、DCIM、Documents 等。文件可以打开、重命名、删除，也可以在手机和电脑之间移动。</string>
+    <string name="file_phone_access_hint">会打开 Android 设置。为 Kassentra IDC 开启“所有文件访问权限”，然后返回。之后随时可以在那里关闭。</string>
+    <string name="file_phone_folders_title">这台手机上的文件</string>
+    <string name="file_phone_folders_caption">选择应用可以使用的文件夹，例如 Documents、DCIM、Pictures 或你自己的文件夹。Android 会记住这个选择，应用看不到手机上的其他文件。Android 不允许授权整个存储根目录或整个 Download 文件夹，请在它们里面选择一个文件夹。</string>
+    <string name="file_remove_access_note">文件不会被删除，只是应用不再能看到这个文件夹。</string>
+    <string name="file_to_machine_note">“传到电脑…”会在电脑上打开文件夹选择器。同名的文件不会被覆盖。</string>
+
+    <!-- 电脑上的文件夹选择器 -->
+    <string name="file_dialog_where_to_machine">在电脑上要发送到哪里</string>
+    <string name="file_dialog_file">文件：%1$s</string>
+    <string name="file_dialog_no_folders">里面没有文件夹，可以直接发送到这里。</string>
+    <string name="file_dialog_will_be_saved">将保存为 %1$s。如果已有同名文件，副本的名称里会加上“(2)”。</string>
+
+    <!-- 状态 -->
+    <string name="file_folder_empty">文件夹是空的。</string>
+    <string name="file_list_truncated">只显示前 500 个，其余请在终端中查看。</string>
+    <string name="file_list_truncated_short">只显示前 500 个。</string>
+    <string name="file_too_big_for_editor">超过 5 MB，编辑器无法打开，但可以下载。</string>
+    <string name="file_card_open_hint">文本和代码会在编辑器中打开（UTF-8）。</string>
+
+    <!-- 文件下面的一行信息 -->
+    <string name="file_kind_folder">文件夹</string>
+    <string name="file_kind_text">文本</string>
+    <string name="file_kind_config">配置</string>
+    <string name="file_kind_log">日志</string>
+    <string name="file_meta_pair">%1$s · %2$s</string>
+    <string name="file_size_only">%1$s</string>
+    <string name="file_items_hidden">已隐藏 %1$d 项</string>
+
+    <!-- 错误 -->
+    <string name="file_error_no_such_file">没有这个文件或文件夹</string>
+    <string name="file_error_permission_denied">没有权限</string>
+    <string name="file_error_machine_refused">电脑拒绝了这次操作</string>
+    <string name="file_error_is_folder">这是一个文件夹</string>
+    <string name="file_error_too_big">文件大小为 %1$s，对编辑器来说太大了，请改为下载。</string>
+    <string name="file_error_not_text">这是二进制文件，而编辑器只能打开 UTF-8 文本。请下载后查看内容。</string>
+    <string name="file_error_not_utf8">文件不是 UTF-8 编码</string>
+    <string name="file_error_name_exists">这个名称已被占用</string>
+    <string name="file_error_folder_not_empty">文件夹不是空的。只能删除空的文件夹。</string>
+    <string name="file_error_save_failed">无法保存</string>
+    <string name="file_error_create_folder">无法创建“%1$s”。可能这个名称已被占用。</string>
+    <string name="file_error_create_on_phone">手机不允许创建“%1$s”</string>
+    <string name="file_error_rename_failed">无法重命名</string>
+    <string name="file_error_rename_taken">无法重命名。可能这个名称已被占用。</string>
+    <string name="file_error_delete_failed">无法删除</string>
+    <string name="file_error_no_app">没有应用可以打开这种文件。</string>
+    <string name="file_error_no_folder_access">手机没有授予这个文件夹的访问权限。</string>
+    <string name="file_error_folder_access">没有这个文件夹的访问权限：%1$s</string>
+
+    <!-- 编辑器 -->
+    <string name="file_editor_not_open">没有打开文件</string>
+    <string name="file_editor_hint">在“设备 → 文件”中打开文本文件，它就会出现在这里供编辑。</string>
+    <string name="file_editor_saved">已保存到电脑上</string>
+    <string name="file_editor_changed_title">文件在电脑上已更改</string>
+    <string name="file_editor_changed_body">打开之后文件被修改了（另一个程序或 AI）。你的修改没有写入。</string>
+    <string name="file_editor_load_from_machine">从电脑加载</string>
+    <string name="file_editor_overwrite_mine">用我的版本覆盖</string>
+    <string name="file_editor_meta">UTF-8 · %1$s</string>
+    <string name="file_editor_meta_dirty">UTF-8 · %1$s · 有未保存的修改</string>
+    <string name="file_editor_open_any">任何文本文件和代码都以 UTF-8 打开：txt、md、json、xml、yaml、kt、py、js、sh、配置文件、日志以及无扩展名的文件。是否为二进制文件由内容决定，而不是由名称决定。</string>
+    <string name="file_editor_search">在文件中搜索</string>
+    <string name="file_editor_search_prev">上一个</string>
+    <string name="file_editor_search_next">下一个</string>
+    <string name="file_editor_search_counter">%1$d / %2$d</string>
+    <string name="file_editor_unsaved_title">有未保存的修改</string>
+    <string name="file_editor_unsaved_body">文件已更改，但修改还没有保存到电脑上。</string>
+    <string name="file_editor_unsaved_discard">不保存</string>
+    <string name="file_editor_unsaved_stay">留下</string>
+
+    <!-- 容量：单位由语言决定 -->
+    <string name="file_size_b">%1$d B</string>
+    <string name="file_size_kb">%1$s KB</string>
+    <string name="file_size_mb">%1$s MB</string>
+    <string name="file_size_gb">%1$s GB</string>
+    <string name="file_size_tb">%1$s TB</string>
+
+    <!-- 计数 -->
+    <plurals name="file_items_count">
+        <item quantity="other">%1$d 项</item>
+    </plurals>
+    <plurals name="file_editor_lines">
+        <item quantity="other">%1$d 行</item>
+    </plurals>
+
+    <!-- Notifications, whole folders and properties -->
+    <string name="file_notify_channel">文件传输</string>
+    <string name="file_notify_downloading">正在下载：%1$s</string>
+    <string name="file_notify_sending">正在发送：%1$s</string>
+    <string name="file_notify_progress">%1$s / %2$s · 文件：%3$d / %4$d</string>
+    <string name="file_notify_progress_unknown">%1$s · 文件：%2$d / %3$d</string>
+    <string name="file_notify_downloaded_file">文件已下载：%1$s</string>
+    <string name="file_notify_downloaded_folder">文件夹已下载：%1$s，%2$s</string>
+    <string name="file_notify_sent_file">文件已发送到电脑：%1$s</string>
+    <string name="file_notify_sent_files">已发送到电脑的文件：%1$d</string>
+    <string name="file_notify_sent_folder">文件夹已发送到电脑：%1$s，%2$s</string>
+    <string name="file_notify_failed_download_file">无法下载文件：%1$s</string>
+    <string name="file_notify_failed_download_folder">无法下载文件夹：%1$s</string>
+    <string name="file_notify_failed_send_file">无法发送文件：%1$s</string>
+    <string name="file_notify_failed_send_folder">无法发送文件夹：%1$s</string>
+    <string name="file_notify_canceled">传输已取消：%1$s</string>
+    <string name="file_notify_failed_list">未传输：%1$s</string>
+    <string name="file_notify_skipped_list">已跳过的链接：%1$s</string>
+    <string name="file_notify_saved_to">已保存到：%1$s</string>
+    <string name="file_notify_on_computer">电脑位置：%1$s</string>
+    <string name="file_action_download_folder">下载这个文件夹</string>
+    <string name="file_action_send_folder">把这个文件夹发送到电脑…</string>
+    <string name="file_action_properties">属性</string>
+    <string name="file_action_close">关闭</string>
+    <string name="file_action_send">发送</string>
+    <string name="file_folder_scanning">正在统计文件夹…</string>
+    <string name="file_folder_scan_summary">文件：%1$d · 文件夹：%2$d · 大小：%3$s</string>
+    <string name="file_folder_scan_summary_limited">文件：至少 %1$d · 文件夹：%2$d · 大小：至少 %3$s</string>
+    <string name="file_folder_links">将跳过链接：%1$d</string>
+    <string name="file_folder_large">这个文件夹很大：超过 1 GB 或超过 5000 个文件。传输可能需要一些时间。继续吗？</string>
+    <string name="file_folder_deep_note">超过 %1$d 层的文件夹会被跳过。</string>
+    <string name="file_folder_scan_limit">文件夹太大：统计在 %1$d 项时停止。传输也会遵守同样的限制。</string>
+    <string name="file_folder_conflict">如果已有同名文件夹或文件，副本名称会加上“(2)”。</string>
+    <string name="file_folder_download_title">下载文件夹？</string>
+    <string name="file_folder_send_title">把文件夹发送到电脑？</string>
+    <string name="file_transfer_busy">已有传输在进行。请等它结束，或在通知里取消。</string>
+    <string name="file_transfer_canceled">传输已取消。</string>
+    <string name="file_result_title">传输结果</string>
+    <string name="file_result_counts">已传输：%1$d / %2$d 个文件。</string>
+    <string name="file_result_failed">未传输（%1$d）：</string>
+    <string name="file_result_skipped">已跳过的链接（%1$d）：</string>
+    <string name="file_reason_too_deep">%1$s（太深）</string>
+    <string name="file_reason_failed">%1$s：%2$s</string>
+    <string name="file_props_title">属性</string>
+    <string name="file_props_name">名称</string>
+    <string name="file_props_path">完整路径</string>
+    <string name="file_props_type">类型</string>
+    <string name="file_props_kind_file">文件</string>
+    <string name="file_props_kind_link">符号链接</string>
+    <string name="file_props_kind_other">其他</string>
+    <string name="file_props_size">大小</string>
+    <string name="file_props_modified">修改时间</string>
+    <string name="file_props_accessed">访问时间</string>
+    <string name="file_props_permissions">权限</string>
+    <string name="file_props_owner">所有者</string>
+    <string name="file_props_group">组</string>
+    <string name="file_props_link_target">指向</string>
+    <string name="file_props_hidden">隐藏</string>
+    <string name="file_props_hidden_yes">以点开头（隐藏）</string>
+    <string name="file_props_hidden_no">普通名称（可见）</string>
+    <string name="file_props_counting">正在统计…</string>
+    <string name="file_props_stop_count">停止统计</string>
+    <string name="file_props_count_stopped">统计已停止。</string>
+    <string name="file_props_count_limited">达到限制，统计已停止。</string>
+    <string name="file_props_folder_value">%1$s · 文件：%2$d · 文件夹：%3$d</string>
+    <string name="file_props_not_available">不可用</string>
+    <string name="file_props_error">无法读取属性：%1$s</string>
+    <plurals name="file_files_count">
+        <item quantity="other">%1$d 个文件</item>
+    </plurals>
+    <string name="file_search_hint">按名称搜索</string>
+    <string name="file_search_deep">在子文件夹中搜索</string>
+    <string name="file_search_clear">清除搜索</string>
+    <string name="file_search_running">正在搜索… 已检查文件夹：%1$d</string>
+    <string name="file_search_found">找到：%1$d</string>
+    <string name="file_search_found_limited">仅显示前 %1$d 项。请输入更准确的名称。</string>
+    <string name="file_search_none">此文件夹及其子文件夹中未找到任何内容。</string>
+    <string name="file_search_failed">无法打开的文件夹：%1$d</string>
+    <string name="file_search_here_none">此文件夹中没有匹配项。试试在子文件夹中搜索。</string>
+</resources>

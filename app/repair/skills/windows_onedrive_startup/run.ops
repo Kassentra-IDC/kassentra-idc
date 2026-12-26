@@ -1,0 +1,4 @@
+snapshot windows_onedrive_startup
+apply windows_onedrive_startup
+verify windows_onedrive_startup
+rollback windows_onedrive_startup

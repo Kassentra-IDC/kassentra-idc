@@ -1,0 +1,20 @@
+{
+  "id": "windows_release",
+  "kind": "windows",
+  "area": "version",
+  "title": "windows release",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Версия Windows",
+    "en": "Windows version",
+    "uk": "Версія Windows"
+  }
+}

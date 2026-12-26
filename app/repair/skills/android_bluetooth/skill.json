@@ -1,0 +1,20 @@
+{
+  "id": "android_bluetooth",
+  "kind": "android",
+  "area": "bluetooth",
+  "title": "android bluetooth",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Bluetooth",
+    "en": "Bluetooth",
+    "uk": "Bluetooth"
+  }
+}

@@ -1,0 +1,47 @@
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+.idea/
+.env
+docs/p0.4/shots/*.png
+tools/claude/oppo-serial
+android/.gradle/
+android/**/build/
+android/local.properties
+
+# --- Публикация: секреты, логи и локальные артефакты ---
+# Переменные окружения и секреты
+.env.*
+*.pem
+*.key
+id_*
+*_ed25519*
+identity.json
+service-token*
+owner-key*
+
+# Логи и локальные базы данных
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Дампы и профили памяти
+*.dump
+*.hprof
+
+# Служебные папки агентов и Kotlin
+.codex/
+.mcode/
+**/.kotlin/errors/
+
+# Снимки экрана вне ресурсов приложения
+/screenshots/
+/docs/screenshots/
+docs/p0.4/shots/*.jpg
+docs/checkpoints/*.png
+docs/checkpoints/*.jpg
+*.screenshot.png
+

@@ -1,0 +1,4 @@
+snapshot windows_audiosrv
+apply windows_audiosrv
+verify windows_audiosrv
+rollback windows_audiosrv

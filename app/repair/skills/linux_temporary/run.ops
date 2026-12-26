@@ -1,0 +1,4 @@
+snapshot linux_temporary
+apply linux_temporary
+verify linux_temporary
+rollback linux_temporary

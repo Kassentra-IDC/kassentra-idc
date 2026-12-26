@@ -1,0 +1,20 @@
+{
+  "id": "android_ram",
+  "kind": "android",
+  "area": "memory",
+  "title": "android ram",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Память (ОЗУ)",
+    "en": "Memory (RAM)",
+    "uk": "Пам’ять (ОЗП)"
+  }
+}

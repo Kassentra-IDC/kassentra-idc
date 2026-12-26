@@ -1,0 +1,20 @@
+{
+  "id": "windows_channels",
+  "kind": "windows",
+  "area": "wifi",
+  "title": "windows channels",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Каналы Wi-Fi",
+    "en": "Wi-Fi channels",
+    "uk": "Канали Wi-Fi"
+  }
+}

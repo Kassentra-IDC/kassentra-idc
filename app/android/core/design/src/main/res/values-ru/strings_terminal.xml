@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Terminal screen -->
+    <string name="term_state_connecting">подключение…</string>
+    <string name="term_state_unavailable">Недоступны</string>
+    <string name="term_action_hide_metrics">Скрыть метрики</string>
+    <string name="term_action_show_metrics">Показать метрики</string>
+    <string name="term_action_reconnect">Переподключить</string>
+    <string name="term_action_scroll_bottom">⤓ вниз</string>
+    <string name="term_action_clear">Очистить</string>
+    <string name="term_action_really_clear">Подтвердить очистку</string>
+    <string name="term_action_history">История</string>
+    <string name="term_section_metrics">Метрики</string>
+    <string name="term_metric_temp">ТЕМП</string>
+    <string name="term_notice_not_connected">Нет соединения. Нажмите «Переподключить».</string>
+    <string name="term_notice_no_multiline_paste">Вставить несколько строк здесь нельзя: программа не поддерживает безопасную вставку</string>
+    <string name="term_notice_template_saved">★ Шаблон сохранён: %1$s</string>
+    <string name="term_notice_template_removed">Шаблон удалён: %1$s</string>
+    <string name="term_notice_copied_chars">Скопировано символов: %1$d</string>
+    <string name="term_notice_clipboard_empty">Буфер обмена пуст</string>
+    <string name="term_session_line">Сессия %1$s · %2$s</string>
+    <string name="term_session_control">управление: ввод идёт агенту</string>
+    <string name="term_session_view">просмотр</string>
+
+    <!-- Templates and history -->
+    <string name="term_title_templates">Шаблоны</string>
+    <string name="term_templates_hint">Нажмите, чтобы вставить команду в строку без запуска. Удерживайте, чтобы удалить. ★ — Новый шаблон</string>
+    <string name="term_templates_empty">★ — Новый шаблон</string>
+    <string name="term_title_history">История команд</string>
+    <string name="term_history_hint">Команды, отправленные из шаблонов или истории</string>
+    <string name="term_history_empty">История пуста</string>
+
+    <!-- tmux shortcuts -->
+    <string name="term_tmux_detach">Отсоединить</string>
+    <string name="term_tmux_new_window">Новое окно</string>
+    <string name="term_tmux_next_window">Следующее окно</string>
+    <string name="term_tmux_prev_window">Предыдущее окно</string>
+    <string name="term_tmux_split_horizontal">Разделить ↔</string>
+    <string name="term_tmux_split_vertical">Разделить ↕</string>
+    <string name="term_tmux_next_pane">Следующая панель</string>
+    <string name="term_tmux_copy_mode">Режим копирования</string>
+
+    <!-- AI agents -->
+    <string name="term_home_agents_title">Сейчас работают агенты ИИ</string>
+    <string name="term_home_agents_no_view">Запущен без подключения к сессии: он виден в списке, но открыть его нельзя.</string>
+    <string name="term_shell">Оболочка</string>
+    <string name="term_agents_loading">Агенты…</string>
+    <string name="term_agents_count">Агенты (%1$d)</string>
+    <string name="term_agents_empty">Нет ни сессий tmux, ни запущенных агентов.</string>
+    <string name="term_agents_list_error">Не удалось получить список: %1$s</string>
+    <string name="term_agents_help">«Смотреть» — только чтение. «Управлять» — ввод идёт агенту. Чтобы выйти из сессии, нажмите Ctrl+B, затем D (агент продолжит работу).</string>
+    <string name="term_sessions_title">Сессии на компьютере</string>
+    <string name="term_searching">Поиск…</string>
+    <string name="term_action_view">Смотреть</string>
+    <string name="term_action_control">Управлять</string>
+    <string name="term_agent_line">%1$s · %2$s</string>
+    <string name="term_agent_status_line">%1$s · работает %2$s</string>
+    <string name="term_agent_none">агент не запущен</string>
+    <string name="term_agent_outside_tmux">работает вне tmux</string>
+    <string name="term_agent_working">работает</string>
+    <string name="term_agent_waiting">ждёт ввода</string>
+    <string name="term_agent_stopped">остановился</string>
+    <string name="term_agent_not_in_tmux">Запущен вне tmux, поэтому подключиться к живой сессии нельзя.</string>
+    <string name="term_uptime_days">%1$d д %2$d ч</string>
+    <string name="term_uptime_hours">%1$d ч %2$d мин</string>
+    <string name="term_uptime_minutes">%1$d мин</string>
+
+    <!-- Session states -->
+    <string name="term_session_ended">Сессия завершена</string>
+    <string name="term_connection_lost">Соединение прервано</string>
+    <string name="term_error_connect_failed">Ошибка подключения</string>
+
+    <!-- SSH errors -->
+    <string name="term_error_device_not_found">Компьютер не найден</string>
+    <string name="term_error_no_address_or_user">Не заданы адрес или пользователь</string>
+    <string name="term_error_key_not_confirmed">Ключ компьютера ещё не подтверждён. Откройте экран «Главная» и сверьте отпечаток.</string>
+    <string name="term_error_key_rejected">Ключ компьютера не принят. Подключение отменено.</string>
+    <string name="term_error_host_key_changed">Ключ компьютера изменился. Подключение заблокировано.</string>
+    <string name="term_error_host_key_blocked">Ключ компьютера изменился. Подключение заблокировано.</string>
+    <string name="term_error_key_not_accepted">Компьютер не принял ключ приложения</string>
+    <string name="term_error_no_connection">Нет связи с компьютером (LAN и Tailscale)</string>
+    <string name="term_error_connection_closed">Соединение закрыто</string>
+    <string name="term_error_ssh">Ошибка SSH: %1$s</string>
+
+    <!-- Connection notes -->
+    <string name="term_note_network_changed">Сеть сменилась</string>
+    <string name="term_note_network_back">Сеть вернулась</string>
+    <string name="term_note_back_on_lan">Вернулись на LAN</string>
+    <string name="term_note_reconnected">%1$s · переподключено за %2$.1f с</string>
+
+    <!-- Route probe -->
+    <string name="term_probe_ok">✓ %1$s %2$s · %3$d мс · %4$s</string>
+    <string name="term_probe_needs_trust">⚠ %1$s %2$s: ключ компьютера ещё не подтверждён (%3$s). Выберите компьютер и подтвердите его</string>
+    <string name="term_probe_host_changed">✗ %1$s %2$s: ключ компьютера изменился. Подключение заблокировано</string>
+    <string name="term_probe_failed">✗ %1$s %2$s: %3$s</string>
+    <string name="term_probe_no_route">нет связи по этому адресу</string>
+    <string name="term_probe_no_address">✗ Не задан ни один адрес</string>
+
+    <!-- SMART -->
+    <string name="term_smart_unparsed">Не удалось разобрать ответ smartctl</string>
+    <string name="term_smart_no_access">Нет доступа. Запустите smart-setup.sh с правами sudo.</string>
+    <string name="term_smart_unsupported">SMART не поддерживается этим компьютером или USB-мостом</string>
+    <string name="term_metrics_cpu_ram">CPU %1$d%%  RAM %2$d%%</string>
+    <string name="term_metrics_cpu_ram_temp">CPU %1$d%%  RAM %2$d%%  %3$d°C</string>
+    <string name="term_connection_restored">Связь восстановлена, открыт новый сеанс</string>
+    <string name="term_session_windows">Окна сессии (только просмотр):</string>
+    <string name="term_agent_no_output">Агент пишет вывод в журнал. Откройте окно хода работы, если оно есть в сессии.</string>
+</resources>

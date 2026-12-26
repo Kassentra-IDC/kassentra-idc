@@ -1,0 +1,19 @@
+{
+  "id": "linux_history",
+  "kind": "linux",
+  "area": "boot",
+  "title": "linux history",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "История загрузок",
+    "en": "Boot history",
+    "uk": "Історія завантажень"
+  }
+}

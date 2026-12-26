@@ -1,0 +1,20 @@
+{
+  "id": "windows_energy",
+  "kind": "windows",
+  "area": "power",
+  "title": "windows energy",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Энергосхема",
+    "en": "Power plan",
+    "uk": "Схема живлення"
+  }
+}

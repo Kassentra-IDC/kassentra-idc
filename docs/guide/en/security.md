@@ -1,0 +1,48 @@
+# Kassentra IDC security
+
+The main rule: **the AI never gets anything forever**. It has no permanent keys to your computers. It can only ask for access — you decide, on your phone.
+
+## AI access
+
+- **Only by your decision.** The AI sends a request: which AI, which computer, for how long. You allow or deny.
+- **Always with an end.** Access is opened for 5 minutes to 12 hours and ends by itself. Extending also needs your consent.
+- **Stop with one tap.** «Stop» on «Home» or «Stop all» in «AI access» close access everywhere and stop AI tasks.
+- **Dangerous actions wait for you.** You choose in «What to confirm» what needs consent. Confirmation can require a fingerprint; then a notification can only deny.
+- **Limits per computer.** «Read only», forbidden kinds of commands, allowed folders. Forbidden actions are refused at once. Folders limit only file tools; the hard boundary is «Read only».
+- **Files for the AI.** By default the AI file tools work only in the workspace. You can allow the home folder per computer; system folders outside it stay out of reach of the file tools. «Change only the workspace» takes priority.
+- **Schedule.** Access by days and hours, optionally read only.
+- **«What the AI did» journal.** 7 days, up to 2000 actions. Command texts and input are not stored — only the program name and the number of characters. No passwords, keys, file contents, prompts or clipboard.
+- **Access summary.** When access ends, a summary arrives: how many actions and commands, how many files changed and how many can be restored.
+
+## Server
+
+- Runs as an ordinary user, without root.
+- The owner key is created on your computer (mode 0600) and never printed; only its SHA-256 hash leaves the machine.
+- A phone connects with a one-time code (10 minutes). Connected phones are listed on the owner page and revoked there.
+- A new computer is bound only after you compared the eight-character code on the phone.
+
+## Phone
+
+- Private SSH keys, server tokens and passwords are encrypted with the Android Keystore and never leave the phone.
+- App entry by fingerprint or PIN, with a choice of how often to ask. While it is on, the app is hidden in the recent apps view.
+- Each computer's key fingerprint is remembered on the first connection; if it changes, the connection is blocked (protection against substitution).
+- Moving to a new phone uses a file encrypted with your password (PBKDF2 + AES-GCM). SSH keys are not included.
+- A copied password is marked as sensitive in the clipboard and cleared after 45 seconds.
+- «Report a problem» shows the exact text before sending; the error journal holds only kinds of errors and exception classes — no texts, paths or files.
+
+## Network analysis
+
+Device search and checks (ping, ports, route, Wake-on-LAN) run from your computer over SSH, only when you tap them. They change nothing in the network. A device address is checked strictly: a command cannot be put in place of an address. The device list, your names and types stay only on the phone.
+
+## Reviews
+
+Before the release a security audit (15 points) and a penetration test (10 attack scenarios) were done; findings were fixed and checked again.
+
+## What stays with you
+
+- Keep the owner key in a password manager and never send pairing codes to anyone.
+- Open access only to AIs and computers you trust, and only for as long as needed.
+- The Windows setup wizard is not code-signed yet — take it only from the server owner.
+- The software comes as is, without warranty (see `LICENSE`).
+
+Report a vulnerability: kassentra.idc@gmail.com.

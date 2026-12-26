@@ -1,0 +1,1837 @@
+{
+  "pc_power": {
+    "title": "PC will not turn on",
+    "symptoms": [
+      "pc",
+      "will",
+      "not",
+      "turn",
+      "on"
+    ],
+    "advice": "Check mains power, charger and indicators before retrying."
+  },
+  "pc_led": {
+    "title": "Power LED flashes",
+    "symptoms": [
+      "power",
+      "led",
+      "flashes"
+    ],
+    "advice": "Check mains power, charger and indicators before retrying."
+  },
+  "pc_charger": {
+    "title": "Laptop not charging",
+    "symptoms": [
+      "laptop",
+      "not",
+      "charging"
+    ],
+    "advice": "Check mains power, charger and indicators before retrying."
+  },
+  "pc_dock": {
+    "title": "Dock provides no power",
+    "symptoms": [
+      "dock",
+      "provides",
+      "no",
+      "power"
+    ],
+    "advice": "Check mains power, charger and indicators before retrying."
+  },
+  "pc_fan": {
+    "title": "Fan noisy at idle",
+    "symptoms": [
+      "fan",
+      "noisy",
+      "at",
+      "idle"
+    ],
+    "advice": "Clear external vents and compare temperatures at idle."
+  },
+  "pc_hot": {
+    "title": "Laptop case gets hot",
+    "symptoms": [
+      "laptop",
+      "case",
+      "gets",
+      "hot"
+    ],
+    "advice": "Clear external vents and compare temperatures at idle."
+  },
+  "pc_throttle": {
+    "title": "CPU slows under load",
+    "symptoms": [
+      "cpu",
+      "slows",
+      "under",
+      "load"
+    ],
+    "advice": "Clear external vents and compare temperatures at idle."
+  },
+  "pc_dust": {
+    "title": "Airflow is weak",
+    "symptoms": [
+      "airflow",
+      "is",
+      "weak"
+    ],
+    "advice": "Clear external vents and compare temperatures at idle."
+  },
+  "pc_ram": {
+    "title": "Part of RAM missing",
+    "symptoms": [
+      "part",
+      "of",
+      "ram",
+      "missing"
+    ],
+    "advice": "Compare installed and visible RAM. Schedule an offline memory test."
+  },
+  "pc_ecc": {
+    "title": "Corrected ECC errors",
+    "symptoms": [
+      "corrected",
+      "ecc",
+      "errors"
+    ],
+    "advice": "Compare installed and visible RAM. Schedule an offline memory test."
+  },
+  "pc_freeze": {
+    "title": "Freeze after memory upgrade",
+    "symptoms": [
+      "freeze",
+      "after",
+      "memory",
+      "upgrade"
+    ],
+    "advice": "Compare installed and visible RAM. Schedule an offline memory test."
+  },
+  "pc_xmp": {
+    "title": "Crashes with XMP",
+    "symptoms": [
+      "crashes",
+      "with",
+      "xmp"
+    ],
+    "advice": "Compare installed and visible RAM. Schedule an offline memory test."
+  },
+  "pc_gpu": {
+    "title": "Graphics card missing",
+    "symptoms": [
+      "graphics",
+      "card",
+      "missing"
+    ],
+    "advice": "Check another monitor and cable. Compare integrated graphics if available."
+  },
+  "pc_artifacts": {
+    "title": "Colored GPU artifacts",
+    "symptoms": [
+      "colored",
+      "gpu",
+      "artifacts"
+    ],
+    "advice": "Check another monitor and cable. Compare integrated graphics if available."
+  },
+  "pc_black": {
+    "title": "Black screen in games",
+    "symptoms": [
+      "black",
+      "screen",
+      "in",
+      "games"
+    ],
+    "advice": "Check another monitor and cable. Compare integrated graphics if available."
+  },
+  "pc_vram": {
+    "title": "Video memory errors",
+    "symptoms": [
+      "video",
+      "memory",
+      "errors"
+    ],
+    "advice": "Check another monitor and cable. Compare integrated graphics if available."
+  },
+  "pc_vrm": {
+    "title": "VRM overheating",
+    "symptoms": [
+      "vrm",
+      "overheating"
+    ],
+    "advice": "Stop stress tests. Have cooling and power circuitry inspected."
+  },
+  "pc_psu": {
+    "title": "Power cuts under load",
+    "symptoms": [
+      "power",
+      "cuts",
+      "under",
+      "load"
+    ],
+    "advice": "Stop stress tests. Have cooling and power circuitry inspected."
+  },
+  "pc_pump": {
+    "title": "Cooling pump stops",
+    "symptoms": [
+      "cooling",
+      "pump",
+      "stops"
+    ],
+    "advice": "Stop stress tests. Have cooling and power circuitry inspected."
+  },
+  "pc_coil": {
+    "title": "Power supply crackles",
+    "symptoms": [
+      "power",
+      "supply",
+      "crackles"
+    ],
+    "advice": "Stop stress tests. Have cooling and power circuitry inspected."
+  },
+  "pc_logo": {
+    "title": "Stuck at boot logo",
+    "symptoms": [
+      "stuck",
+      "at",
+      "boot",
+      "logo"
+    ],
+    "advice": "Photograph the last screen and board lights. Leave firmware unchanged."
+  },
+  "pc_cmos": {
+    "title": "CMOS clock resets",
+    "symptoms": [
+      "cmos",
+      "clock",
+      "resets"
+    ],
+    "advice": "Photograph the last screen and board lights. Leave firmware unchanged."
+  },
+  "pc_irq": {
+    "title": "IRQ and USB controller conflict",
+    "symptoms": [
+      "irq",
+      "and",
+      "usb",
+      "controller",
+      "conflict"
+    ],
+    "advice": "Photograph the last screen and board lights. Leave firmware unchanged."
+  },
+  "pc_post": {
+    "title": "POST beeps and no display",
+    "symptoms": [
+      "post",
+      "beeps",
+      "and",
+      "no",
+      "display"
+    ],
+    "advice": "Photograph the last screen and board lights. Leave firmware unchanged."
+  },
+  "pc_loop": {
+    "title": "Reboots before OS loads",
+    "symptoms": [
+      "reboots",
+      "before",
+      "os",
+      "loads"
+    ],
+    "advice": "Photograph the last screen and board lights. Leave firmware unchanged."
+  },
+  "pc_smart": {
+    "title": "SMART warns of failure",
+    "symptoms": [
+      "smart",
+      "warns",
+      "of",
+      "failure"
+    ],
+    "advice": "Stop writes and protect important data before replacing the drive."
+  },
+  "pc_ssd": {
+    "title": "SSD wear is high",
+    "symptoms": [
+      "ssd",
+      "wear",
+      "is",
+      "high"
+    ],
+    "advice": "Stop writes and protect important data before replacing the drive."
+  },
+  "pc_hdd": {
+    "title": "Hard disk clicking",
+    "symptoms": [
+      "hard",
+      "disk",
+      "clicking"
+    ],
+    "advice": "Stop writes and protect important data before replacing the drive."
+  },
+  "pc_nvme": {
+    "title": "NVMe disappears under load",
+    "symptoms": [
+      "nvme",
+      "disappears",
+      "under",
+      "load"
+    ],
+    "advice": "Stop writes and protect important data before replacing the drive."
+  },
+  "pc_bad": {
+    "title": "Unreadable sectors",
+    "symptoms": [
+      "unreadable",
+      "sectors"
+    ],
+    "advice": "Stop writes and protect important data before replacing the drive."
+  },
+  "pc_full": {
+    "title": "System disk full",
+    "symptoms": [
+      "system",
+      "disk",
+      "full"
+    ],
+    "advice": "Review cache sizes. Select only disposable items."
+  },
+  "pc_temp": {
+    "title": "Temporary files accumulate",
+    "symptoms": [
+      "temporary",
+      "files",
+      "accumulate"
+    ],
+    "advice": "Review cache sizes. Select only disposable items."
+  },
+  "pc_cache": {
+    "title": "Package cache growing",
+    "symptoms": [
+      "package",
+      "cache",
+      "growing"
+    ],
+    "advice": "Review cache sizes. Select only disposable items."
+  },
+  "pc_thumb": {
+    "title": "Thumbnail cache too large",
+    "symptoms": [
+      "thumbnail",
+      "cache",
+      "too",
+      "large"
+    ],
+    "advice": "Review cache sizes. Select only disposable items."
+  },
+  "pc_slow": {
+    "title": "Desktop responds slowly",
+    "symptoms": [
+      "desktop",
+      "responds",
+      "slowly"
+    ],
+    "advice": "Compare load before and after closing unused applications."
+  },
+  "pc_cpu": {
+    "title": "High CPU usage",
+    "symptoms": [
+      "high",
+      "cpu",
+      "usage"
+    ],
+    "advice": "Compare load before and after closing unused applications."
+  },
+  "pc_leak": {
+    "title": "Memory use grows over time",
+    "symptoms": [
+      "memory",
+      "use",
+      "grows",
+      "over",
+      "time"
+    ],
+    "advice": "Compare load before and after closing unused applications."
+  },
+  "pc_swap": {
+    "title": "Excessive swapping",
+    "symptoms": [
+      "excessive",
+      "swapping"
+    ],
+    "advice": "Compare load before and after closing unused applications."
+  },
+  "pc_browser": {
+    "title": "Browser tabs freeze",
+    "symptoms": [
+      "browser",
+      "tabs",
+      "freeze"
+    ],
+    "advice": "Compare load before and after closing unused applications."
+  },
+  "pc_login": {
+    "title": "Login takes too long",
+    "symptoms": [
+      "login",
+      "takes",
+      "too",
+      "long"
+    ],
+    "advice": "Review login items and keep required synchronization enabled."
+  },
+  "pc_startup": {
+    "title": "Unwanted startup programs",
+    "symptoms": [
+      "unwanted",
+      "startup",
+      "programs"
+    ],
+    "advice": "Review login items and keep required synchronization enabled."
+  },
+  "pc_onedrive": {
+    "title": "OneDrive starts unexpectedly",
+    "symptoms": [
+      "onedrive",
+      "starts",
+      "unexpectedly"
+    ],
+    "advice": "Review login items and keep required synchronization enabled."
+  },
+  "pc_animation": {
+    "title": "Window animations stutter",
+    "symptoms": [
+      "window",
+      "animations",
+      "stutter"
+    ],
+    "advice": "Compare desktop responsiveness with animations disabled."
+  },
+  "pc_desktop": {
+    "title": "Desktop effects lag",
+    "symptoms": [
+      "desktop",
+      "effects",
+      "lag"
+    ],
+    "advice": "Compare desktop responsiveness with animations disabled."
+  },
+  "pc_updates": {
+    "title": "Updates fail to install",
+    "symptoms": [
+      "updates",
+      "fail",
+      "to",
+      "install"
+    ],
+    "advice": "Check free space and official update history before retrying."
+  },
+  "pc_pending": {
+    "title": "Restart requested repeatedly",
+    "symptoms": [
+      "restart",
+      "requested",
+      "repeatedly"
+    ],
+    "advice": "Check free space and official update history before retrying."
+  },
+  "pc_package": {
+    "title": "Package manager locked",
+    "symptoms": [
+      "package",
+      "manager",
+      "locked"
+    ],
+    "advice": "Check free space and official update history before retrying."
+  },
+  "pc_repo": {
+    "title": "Repository signature rejected",
+    "symptoms": [
+      "repository",
+      "signature",
+      "rejected"
+    ],
+    "advice": "Check free space and official update history before retrying."
+  },
+  "pc_steam": {
+    "title": "SteamOS update stuck",
+    "symptoms": [
+      "steamos",
+      "update",
+      "stuck"
+    ],
+    "advice": "Check free space and official update history before retrying."
+  },
+  "pc_boot": {
+    "title": "Slow system boot",
+    "symptoms": [
+      "slow",
+      "system",
+      "boot"
+    ],
+    "advice": "Compare failed services with the previous boot. Keep recovery media ready."
+  },
+  "pc_service": {
+    "title": "Service fails at startup",
+    "symptoms": [
+      "service",
+      "fails",
+      "at",
+      "startup"
+    ],
+    "advice": "Compare failed services with the previous boot. Keep recovery media ready."
+  },
+  "pc_shutdown": {
+    "title": "Shutdown takes minutes",
+    "symptoms": [
+      "shutdown",
+      "takes",
+      "minutes"
+    ],
+    "advice": "Compare failed services with the previous boot. Keep recovery media ready."
+  },
+  "pc_loginloop": {
+    "title": "Login screen keeps returning",
+    "symptoms": [
+      "login",
+      "screen",
+      "keeps",
+      "returning"
+    ],
+    "advice": "Compare failed services with the previous boot. Keep recovery media ready."
+  },
+  "pc_hang": {
+    "title": "Desktop fails to load",
+    "symptoms": [
+      "desktop",
+      "fails",
+      "to",
+      "load"
+    ],
+    "advice": "Compare failed services with the previous boot. Keep recovery media ready."
+  },
+  "pc_sleep": {
+    "title": "Sleeps during playback",
+    "symptoms": [
+      "sleeps",
+      "during",
+      "playback"
+    ],
+    "advice": "Review sleep timers and wake events."
+  },
+  "pc_wake": {
+    "title": "Wakes without input",
+    "symptoms": [
+      "wakes",
+      "without",
+      "input"
+    ],
+    "advice": "Review sleep timers and wake events."
+  },
+  "pc_drain": {
+    "title": "Battery drains during sleep",
+    "symptoms": [
+      "battery",
+      "drains",
+      "during",
+      "sleep"
+    ],
+    "advice": "Review sleep timers and wake events."
+  },
+  "pc_lid": {
+    "title": "Lid action incorrect",
+    "symptoms": [
+      "lid",
+      "action",
+      "incorrect"
+    ],
+    "advice": "Review sleep timers and wake events."
+  },
+  "pc_dns": {
+    "title": "DNS names fail",
+    "symptoms": [
+      "dns",
+      "names",
+      "fail"
+    ],
+    "advice": "Check link state, local time and settings with the network owner."
+  },
+  "pc_dhcp": {
+    "title": "No DHCP address",
+    "symptoms": [
+      "no",
+      "dhcp",
+      "address"
+    ],
+    "advice": "Check link state, local time and settings with the network owner."
+  },
+  "pc_vpn": {
+    "title": "VPN cuts connectivity",
+    "symptoms": [
+      "vpn",
+      "cuts",
+      "connectivity"
+    ],
+    "advice": "Check link state, local time and settings with the network owner."
+  },
+  "pc_lan": {
+    "title": "Ethernet link drops",
+    "symptoms": [
+      "ethernet",
+      "link",
+      "drops"
+    ],
+    "advice": "Check link state, local time and settings with the network owner."
+  },
+  "pc_clock": {
+    "title": "Clock synchronization fails",
+    "symptoms": [
+      "clock",
+      "synchronization",
+      "fails"
+    ],
+    "advice": "Check link state, local time and settings with the network owner."
+  },
+  "pc_ntfs": {
+    "title": "NTFS corrupted after power loss",
+    "symptoms": [
+      "ntfs",
+      "corrupted",
+      "after",
+      "power",
+      "loss"
+    ],
+    "advice": "Preserve a disk image first. Seek recovery help before filesystem repairs."
+  },
+  "pc_readonly": {
+    "title": "Filesystem became read-only",
+    "symptoms": [
+      "filesystem",
+      "became",
+      "read-only"
+    ],
+    "advice": "Preserve a disk image first. Seek recovery help before filesystem repairs."
+  },
+  "pc_raid": {
+    "title": "RAID degraded",
+    "symptoms": [
+      "raid",
+      "degraded"
+    ],
+    "advice": "Preserve a disk image first. Seek recovery help before filesystem repairs."
+  },
+  "pc_mount": {
+    "title": "Data volume will not mount",
+    "symptoms": [
+      "data",
+      "volume",
+      "will",
+      "not",
+      "mount"
+    ],
+    "advice": "Preserve a disk image first. Seek recovery help before filesystem repairs."
+  },
+  "pc_bitlocker": {
+    "title": "BitLocker recovery screen",
+    "symptoms": [
+      "bitlocker",
+      "recovery",
+      "screen"
+    ],
+    "advice": "Preserve a disk image first. Seek recovery help before filesystem repairs."
+  },
+  "pc_bsod": {
+    "title": "Blue screen crash",
+    "symptoms": [
+      "blue screen crash",
+      "BSOD"
+    ],
+    "advice": "Record the error code without personal details. Use official recovery tools."
+  },
+  "pc_panic": {
+    "title": "Kernel panic",
+    "symptoms": [
+      "kernel",
+      "panic"
+    ],
+    "advice": "Record the error code without personal details. Use official recovery tools."
+  },
+  "pc_grub": {
+    "title": "GRUB rescue prompt",
+    "symptoms": [
+      "grub",
+      "rescue",
+      "prompt"
+    ],
+    "advice": "Record the error code without personal details. Use official recovery tools."
+  },
+  "pc_recovery": {
+    "title": "Automatic repair loop",
+    "symptoms": [
+      "automatic",
+      "repair",
+      "loop"
+    ],
+    "advice": "Record the error code without personal details. Use official recovery tools."
+  },
+  "pc_driver": {
+    "title": "Driver crashes after update",
+    "symptoms": [
+      "driver",
+      "crashes",
+      "after",
+      "update"
+    ],
+    "advice": "Record the error code without personal details. Use official recovery tools."
+  },
+  "android_charge": {
+    "title": "Phone charges slowly",
+    "symptoms": [
+      "phone",
+      "charges",
+      "slowly"
+    ],
+    "advice": "Try a known good cable and compatible charger. Check the connector visually."
+  },
+  "android_cable": {
+    "title": "Charging disconnects",
+    "symptoms": [
+      "charging",
+      "disconnects"
+    ],
+    "advice": "Try a known good cable and compatible charger. Check the connector visually."
+  },
+  "android_fast": {
+    "title": "Fast charging unavailable",
+    "symptoms": [
+      "fast",
+      "charging",
+      "unavailable"
+    ],
+    "advice": "Try a known good cable and compatible charger. Check the connector visually."
+  },
+  "android_qi": {
+    "title": "Wireless charging fails",
+    "symptoms": [
+      "wireless",
+      "charging",
+      "fails"
+    ],
+    "advice": "Try a known good cable and compatible charger. Check the connector visually."
+  },
+  "android_otg": {
+    "title": "USB OTG not working",
+    "symptoms": [
+      "usb",
+      "otg",
+      "not",
+      "working"
+    ],
+    "advice": "Check OTG support and test a low-power accessory directly."
+  },
+  "android_flash": {
+    "title": "Phone cannot see USB drive",
+    "symptoms": [
+      "phone",
+      "cannot",
+      "see",
+      "usb",
+      "drive"
+    ],
+    "advice": "Check OTG support and test a low-power accessory directly."
+  },
+  "android_pad": {
+    "title": "Gamepad not detected on TV box",
+    "symptoms": [
+      "gamepad",
+      "not",
+      "detected",
+      "on",
+      "tv",
+      "box"
+    ],
+    "advice": "Check OTG support and test a low-power accessory directly."
+  },
+  "android_touch": {
+    "title": "Dead touch zones",
+    "symptoms": [
+      "dead",
+      "touch",
+      "zones"
+    ],
+    "advice": "Remove the case and compare with a screenshot on another display."
+  },
+  "android_ghost": {
+    "title": "Phantom touches",
+    "symptoms": [
+      "phantom",
+      "touches"
+    ],
+    "advice": "Remove the case and compare with a screenshot on another display."
+  },
+  "android_oled": {
+    "title": "OLED burn-in",
+    "symptoms": [
+      "oled",
+      "burn-in"
+    ],
+    "advice": "Remove the case and compare with a screenshot on another display."
+  },
+  "android_flicker": {
+    "title": "Screen flickers at low brightness",
+    "symptoms": [
+      "screen",
+      "flickers",
+      "at",
+      "low",
+      "brightness"
+    ],
+    "advice": "Remove the case and compare with a screenshot on another display."
+  },
+  "android_proximity": {
+    "title": "Screen stays dark after a call",
+    "symptoms": [
+      "screen",
+      "stays",
+      "dark",
+      "after",
+      "a",
+      "call"
+    ],
+    "advice": "Remove the case and compare with a screenshot on another display."
+  },
+  "android_wear": {
+    "title": "Phone battery degradation",
+    "symptoms": [
+      "phone",
+      "battery",
+      "degradation"
+    ],
+    "advice": "Stop charging if hot or swollen. Ask a service center to inspect the battery."
+  },
+  "android_swollen": {
+    "title": "Battery has swollen",
+    "symptoms": [
+      "battery",
+      "has",
+      "swollen"
+    ],
+    "advice": "Stop charging if hot or swollen. Ask a service center to inspect the battery."
+  },
+  "android_heat": {
+    "title": "Overheats while charging",
+    "symptoms": [
+      "overheats",
+      "while",
+      "charging"
+    ],
+    "advice": "Stop charging if hot or swollen. Ask a service center to inspect the battery."
+  },
+  "android_drop": {
+    "title": "Shuts down at 30 percent",
+    "symptoms": [
+      "shuts",
+      "down",
+      "at",
+      "30",
+      "percent"
+    ],
+    "advice": "Stop charging if hot or swollen. Ask a service center to inspect the battery."
+  },
+  "android_water": {
+    "title": "Moisture warning in USB port",
+    "symptoms": [
+      "moisture",
+      "warning",
+      "in",
+      "usb",
+      "port"
+    ],
+    "advice": "Disconnect accessories. Have damaged hardware inspected before powering on."
+  },
+  "android_broken": {
+    "title": "Display black after impact",
+    "symptoms": [
+      "display",
+      "black",
+      "after",
+      "impact"
+    ],
+    "advice": "Disconnect accessories. Have damaged hardware inspected before powering on."
+  },
+  "android_tvheat": {
+    "title": "TV box shuts down when hot",
+    "symptoms": [
+      "tv",
+      "box",
+      "shuts",
+      "down",
+      "when",
+      "hot"
+    ],
+    "advice": "Disconnect accessories. Have damaged hardware inspected before powering on."
+  },
+  "android_idle": {
+    "title": "Phone drains overnight",
+    "symptoms": [
+      "phone",
+      "drains",
+      "overnight"
+    ],
+    "advice": "Compare idle drain and display time in battery settings."
+  },
+  "android_screen": {
+    "title": "Screen uses too much power",
+    "symptoms": [
+      "screen",
+      "uses",
+      "too",
+      "much",
+      "power"
+    ],
+    "advice": "Compare idle drain and display time in battery settings."
+  },
+  "android_standby": {
+    "title": "Tablet battery drains in standby",
+    "symptoms": [
+      "tablet",
+      "battery",
+      "drains",
+      "in",
+      "standby"
+    ],
+    "advice": "Compare idle drain and display time in battery settings."
+  },
+  "android_timeout": {
+    "title": "Screen stays on too long",
+    "symptoms": [
+      "screen",
+      "stays",
+      "on",
+      "too",
+      "long"
+    ],
+    "advice": "Compare idle drain and display time in battery settings."
+  },
+  "android_rotation": {
+    "title": "Auto rotation disabled",
+    "symptoms": [
+      "auto",
+      "rotation",
+      "disabled"
+    ],
+    "advice": "Check orientation lock and compare two apps."
+  },
+  "android_landscape": {
+    "title": "Tablet stuck in portrait",
+    "symptoms": [
+      "tablet",
+      "stuck",
+      "in",
+      "portrait"
+    ],
+    "advice": "Check orientation lock and compare two apps."
+  },
+  "android_sound": {
+    "title": "Unwanted touch sounds",
+    "symptoms": [
+      "unwanted",
+      "touch",
+      "sounds"
+    ],
+    "advice": "Review touch sounds and vibration separately."
+  },
+  "android_vibration": {
+    "title": "Keyboard vibrates too often",
+    "symptoms": [
+      "keyboard",
+      "vibrates",
+      "too",
+      "often"
+    ],
+    "advice": "Review touch sounds and vibration separately."
+  },
+  "android_space": {
+    "title": "Internal storage full",
+    "symptoms": [
+      "internal",
+      "storage",
+      "full"
+    ],
+    "advice": "Review app storage. Clear only cache using system settings."
+  },
+  "android_cache": {
+    "title": "App cache growing",
+    "symptoms": [
+      "app",
+      "cache",
+      "growing"
+    ],
+    "advice": "Review app storage. Clear only cache using system settings."
+  },
+  "android_install": {
+    "title": "Cannot install an app",
+    "symptoms": [
+      "cannot",
+      "install",
+      "an",
+      "app"
+    ],
+    "advice": "Review app storage. Clear only cache using system settings."
+  },
+  "android_lag": {
+    "title": "Android interface lags",
+    "symptoms": [
+      "android",
+      "interface",
+      "lags"
+    ],
+    "advice": "Compare responsiveness without animation and check free RAM."
+  },
+  "android_tvlag": {
+    "title": "TV box menu stutters",
+    "symptoms": [
+      "tv",
+      "box",
+      "menu",
+      "stutters"
+    ],
+    "advice": "Compare responsiveness without animation and check free RAM."
+  },
+  "android_switch": {
+    "title": "Slow app switching",
+    "symptoms": [
+      "slow",
+      "app",
+      "switching"
+    ],
+    "advice": "Compare responsiveness without animation and check free RAM."
+  },
+  "android_windows": {
+    "title": "Window transitions freeze",
+    "symptoms": [
+      "window",
+      "transitions",
+      "freeze"
+    ],
+    "advice": "Compare responsiveness without animation and check free RAM."
+  },
+  "android_wake": {
+    "title": "App prevents deep sleep",
+    "symptoms": [
+      "app",
+      "prevents",
+      "deep",
+      "sleep"
+    ],
+    "advice": "Review background restrictions and notification permissions per app."
+  },
+  "android_notify": {
+    "title": "Notifications arrive late",
+    "symptoms": [
+      "notifications",
+      "arrive",
+      "late"
+    ],
+    "advice": "Review background restrictions and notification permissions per app."
+  },
+  "android_alarm": {
+    "title": "Alarm fails in standby",
+    "symptoms": [
+      "alarm",
+      "fails",
+      "in",
+      "standby"
+    ],
+    "advice": "Review background restrictions and notification permissions per app."
+  },
+  "android_sync": {
+    "title": "Background sync stops",
+    "symptoms": [
+      "background",
+      "sync",
+      "stops"
+    ],
+    "advice": "Review background restrictions and notification permissions per app."
+  },
+  "android_wifi": {
+    "title": "Phone loses Wi-Fi",
+    "symptoms": [
+      "phone",
+      "loses",
+      "wi-fi"
+    ],
+    "advice": "Compare another trusted network and review connection permissions."
+  },
+  "android_hotspot": {
+    "title": "Hotspot has no internet",
+    "symptoms": [
+      "hotspot",
+      "has",
+      "no",
+      "internet"
+    ],
+    "advice": "Compare another trusted network and review connection permissions."
+  },
+  "android_cast": {
+    "title": "TV casting fails",
+    "symptoms": [
+      "tv",
+      "casting",
+      "fails"
+    ],
+    "advice": "Compare another trusted network and review connection permissions."
+  },
+  "android_data": {
+    "title": "Mobile data unavailable",
+    "symptoms": [
+      "mobile",
+      "data",
+      "unavailable"
+    ],
+    "advice": "Compare another trusted network and review connection permissions."
+  },
+  "android_ota": {
+    "title": "System update fails",
+    "symptoms": [
+      "system",
+      "update",
+      "fails"
+    ],
+    "advice": "Back up accessible data. Consult official support before any reset."
+  },
+  "android_bootloop": {
+    "title": "Android boot loop",
+    "symptoms": [
+      "android",
+      "boot",
+      "loop"
+    ],
+    "advice": "Back up accessible data. Consult official support before any reset."
+  },
+  "android_recovery": {
+    "title": "Phone opens recovery mode",
+    "symptoms": [
+      "phone",
+      "opens",
+      "recovery",
+      "mode"
+    ],
+    "advice": "Back up accessible data. Consult official support before any reset."
+  },
+  "android_system": {
+    "title": "System UI keeps crashing",
+    "symptoms": [
+      "system",
+      "ui",
+      "keeps",
+      "crashing"
+    ],
+    "advice": "Back up accessible data. Consult official support before any reset."
+  },
+  "android_encrypt": {
+    "title": "Encrypted storage inaccessible",
+    "symptoms": [
+      "encrypted",
+      "storage",
+      "inaccessible"
+    ],
+    "advice": "Back up accessible data. Consult official support before any reset."
+  },
+  "android_tvboot": {
+    "title": "TV box hangs at logo",
+    "symptoms": [
+      "tv",
+      "box",
+      "hangs",
+      "at",
+      "logo"
+    ],
+    "advice": "Back up accessible data. Consult official support before any reset."
+  },
+  "wireless_noise": {
+    "title": "USB 3 interference with 2.4 GHz receiver",
+    "symptoms": [
+      "usb",
+      "3",
+      "interference",
+      "with",
+      "2.4",
+      "ghz",
+      "receiver"
+    ],
+    "advice": "Move the receiver away from USB 3 storage using a USB 2 extension."
+  },
+  "wireless_mouse": {
+    "title": "Wireless mouse skips",
+    "symptoms": [
+      "wireless",
+      "mouse",
+      "skips"
+    ],
+    "advice": "Move the receiver away from USB 3 storage using a USB 2 extension."
+  },
+  "wireless_keyboard": {
+    "title": "Wireless keyboard misses keys",
+    "symptoms": [
+      "wireless",
+      "keyboard",
+      "misses",
+      "keys"
+    ],
+    "advice": "Move the receiver away from USB 3 storage using a USB 2 extension."
+  },
+  "wireless_pad": {
+    "title": "Wireless gamepad input lag",
+    "symptoms": [
+      "wireless",
+      "gamepad",
+      "input",
+      "lag"
+    ],
+    "advice": "Move the receiver away from USB 3 storage using a USB 2 extension."
+  },
+  "wireless_earbud": {
+    "title": "One earbud silent",
+    "symptoms": [
+      "one",
+      "earbud",
+      "silent"
+    ],
+    "advice": "Charge both devices and test at close range."
+  },
+  "wireless_speaker": {
+    "title": "Speaker cuts out",
+    "symptoms": [
+      "speaker",
+      "cuts",
+      "out"
+    ],
+    "advice": "Charge both devices and test at close range."
+  },
+  "wireless_range": {
+    "title": "Bluetooth range reduced",
+    "symptoms": [
+      "bluetooth",
+      "range",
+      "reduced"
+    ],
+    "advice": "Charge both devices and test at close range."
+  },
+  "wireless_adapter": {
+    "title": "USB Wi-Fi adapter disappears",
+    "symptoms": [
+      "usb",
+      "wi-fi",
+      "adapter",
+      "disappears"
+    ],
+    "advice": "Test another port and compare behavior after sleep."
+  },
+  "wireless_dongle": {
+    "title": "Receiver stops after sleep",
+    "symptoms": [
+      "receiver",
+      "stops",
+      "after",
+      "sleep"
+    ],
+    "advice": "Test another port and compare behavior after sleep."
+  },
+  "wireless_hot": {
+    "title": "Wi-Fi adapter gets hot",
+    "symptoms": [
+      "wi-fi",
+      "adapter",
+      "gets",
+      "hot"
+    ],
+    "advice": "Test another port and compare behavior after sleep."
+  },
+  "wireless_antenna": {
+    "title": "Antenna connector damaged",
+    "symptoms": [
+      "antenna",
+      "connector",
+      "damaged"
+    ],
+    "advice": "Check for visible damage. Ask a technician to inspect the radio module."
+  },
+  "wireless_radio": {
+    "title": "Wi-Fi and Bluetooth both missing",
+    "symptoms": [
+      "wi-fi",
+      "and",
+      "bluetooth",
+      "both",
+      "missing"
+    ],
+    "advice": "Check for visible damage. Ask a technician to inspect the radio module."
+  },
+  "wireless_hinge": {
+    "title": "Signal depends on lid angle",
+    "symptoms": [
+      "signal",
+      "depends",
+      "on",
+      "lid",
+      "angle"
+    ],
+    "advice": "Check for visible damage. Ask a technician to inspect the radio module."
+  },
+  "wireless_weak": {
+    "title": "Weak Wi-Fi signal",
+    "symptoms": [
+      "weak",
+      "wi-fi",
+      "signal"
+    ],
+    "advice": "Compare signal near the access point and check the current band."
+  },
+  "wireless_slow": {
+    "title": "Low Wi-Fi speed",
+    "symptoms": [
+      "low",
+      "wi-fi",
+      "speed"
+    ],
+    "advice": "Compare signal near the access point and check the current band."
+  },
+  "wireless_band": {
+    "title": "5 GHz network not visible",
+    "symptoms": [
+      "5",
+      "ghz",
+      "network",
+      "not",
+      "visible"
+    ],
+    "advice": "Compare signal near the access point and check the current band."
+  },
+  "wireless_crowd": {
+    "title": "Crowded wireless channel",
+    "symptoms": [
+      "crowded",
+      "wireless",
+      "channel"
+    ],
+    "advice": "Compare signal near the access point and check the current band."
+  },
+  "wireless_output": {
+    "title": "Sound plays on wrong device",
+    "symptoms": [
+      "sound",
+      "plays",
+      "on",
+      "wrong",
+      "device"
+    ],
+    "advice": "Check the selected output and whether another phone is connected."
+  },
+  "wireless_multi": {
+    "title": "Headset switches between phones",
+    "symptoms": [
+      "headset",
+      "switches",
+      "between",
+      "phones"
+    ],
+    "advice": "Check the selected output and whether another phone is connected."
+  },
+  "wireless_volume": {
+    "title": "Bluetooth volume too low",
+    "symptoms": [
+      "bluetooth",
+      "volume",
+      "too",
+      "low"
+    ],
+    "advice": "Check the selected output and whether another phone is connected."
+  },
+  "wireless_codec": {
+    "title": "Bluetooth codec latency",
+    "symptoms": [
+      "bluetooth",
+      "codec",
+      "latency"
+    ],
+    "advice": "Compare media and call profiles. Check codec support at both ends."
+  },
+  "wireless_mic": {
+    "title": "Sound degrades with headset microphone",
+    "symptoms": [
+      "sound",
+      "degrades",
+      "with",
+      "headset",
+      "microphone"
+    ],
+    "advice": "Compare media and call profiles. Check codec support at both ends."
+  },
+  "wireless_stereo": {
+    "title": "Stereo profile missing",
+    "symptoms": [
+      "stereo",
+      "profile",
+      "missing"
+    ],
+    "advice": "Compare media and call profiles. Check codec support at both ends."
+  },
+  "wireless_pair": {
+    "title": "Bluetooth pairing fails",
+    "symptoms": [
+      "bluetooth",
+      "pairing",
+      "fails"
+    ],
+    "advice": "Compare media and call profiles. Check codec support at both ends."
+  },
+  "wireless_wake": {
+    "title": "Wi-Fi lost after wake",
+    "symptoms": [
+      "wi-fi",
+      "lost",
+      "after",
+      "wake"
+    ],
+    "advice": "Compare link stability on AC power and battery."
+  },
+  "wireless_battery": {
+    "title": "Wi-Fi slow on battery",
+    "symptoms": [
+      "wi-fi",
+      "slow",
+      "on",
+      "battery"
+    ],
+    "advice": "Compare link stability on AC power and battery."
+  },
+  "wireless_drop": {
+    "title": "Periodic network drops",
+    "symptoms": [
+      "periodic",
+      "network",
+      "drops"
+    ],
+    "advice": "Compare link stability on AC power and battery."
+  },
+  "wireless_router": {
+    "title": "Router has no internet",
+    "symptoms": [
+      "router",
+      "has",
+      "no",
+      "internet"
+    ],
+    "advice": "Only the router owner should review WAN status and wireless settings."
+  },
+  "wireless_mesh": {
+    "title": "Mesh roaming disconnects",
+    "symptoms": [
+      "mesh",
+      "roaming",
+      "disconnects"
+    ],
+    "advice": "Only the router owner should review WAN status and wireless settings."
+  },
+  "wireless_dfs": {
+    "title": "DFS channel suddenly changes",
+    "symptoms": [
+      "dfs",
+      "channel",
+      "suddenly",
+      "changes"
+    ],
+    "advice": "Only the router owner should review WAN status and wireless settings."
+  },
+  "wireless_wpa": {
+    "title": "WPA3 compatibility failure",
+    "symptoms": [
+      "wpa3",
+      "compatibility",
+      "failure"
+    ],
+    "advice": "Only the router owner should review WAN status and wireless settings."
+  },
+  "wireless_guest": {
+    "title": "Guest network isolates printer",
+    "symptoms": [
+      "guest",
+      "network",
+      "isolates",
+      "printer"
+    ],
+    "advice": "Only the router owner should review WAN status and wireless settings."
+  },
+  "peripheral_hub": {
+    "title": "USB hub not detected",
+    "symptoms": [
+      "usb",
+      "hub",
+      "not",
+      "detected"
+    ],
+    "advice": "Test a direct connection and another known good data cable."
+  },
+  "peripheral_usb": {
+    "title": "USB device not recognized",
+    "symptoms": [
+      "usb",
+      "device",
+      "not",
+      "recognized"
+    ],
+    "advice": "Test a direct connection and another known good data cable."
+  },
+  "peripheral_camera": {
+    "title": "Webcam not detected",
+    "symptoms": [
+      "webcam",
+      "not",
+      "detected"
+    ],
+    "advice": "Test a direct connection and another known good data cable."
+  },
+  "peripheral_keyboard": {
+    "title": "Wired keyboard not responding",
+    "symptoms": [
+      "wired",
+      "keyboard",
+      "not",
+      "responding"
+    ],
+    "advice": "Test a direct connection and another known good data cable."
+  },
+  "peripheral_mouse": {
+    "title": "Wired mouse stops moving",
+    "symptoms": [
+      "wired",
+      "mouse",
+      "stops",
+      "moving"
+    ],
+    "advice": "Test a direct connection and another known good data cable."
+  },
+  "peripheral_monitor": {
+    "title": "Monitor shows no signal",
+    "symptoms": [
+      "monitor",
+      "shows",
+      "no",
+      "signal"
+    ],
+    "advice": "Check monitor input and try another video cable."
+  },
+  "peripheral_hdmi": {
+    "title": "HDMI flickers",
+    "symptoms": [
+      "hdmi",
+      "flickers"
+    ],
+    "advice": "Check monitor input and try another video cable."
+  },
+  "peripheral_second": {
+    "title": "Second display missing",
+    "symptoms": [
+      "second",
+      "display",
+      "missing"
+    ],
+    "advice": "Check monitor input and try another video cable."
+  },
+  "peripheral_power": {
+    "title": "USB power shortage",
+    "symptoms": [
+      "usb",
+      "power",
+      "shortage"
+    ],
+    "advice": "Try a powered hub and distribute devices across controllers."
+  },
+  "peripheral_slow": {
+    "title": "USB 3 drive runs at USB 2 speed",
+    "symptoms": [
+      "usb",
+      "3",
+      "drive",
+      "runs",
+      "at",
+      "usb",
+      "2",
+      "speed"
+    ],
+    "advice": "Try a powered hub and distribute devices across controllers."
+  },
+  "peripheral_drops": {
+    "title": "External drive disconnects",
+    "symptoms": [
+      "external",
+      "drive",
+      "disconnects"
+    ],
+    "advice": "Try a powered hub and distribute devices across controllers."
+  },
+  "peripheral_bandwidth": {
+    "title": "Webcams compete for bandwidth",
+    "symptoms": [
+      "webcams",
+      "compete",
+      "for",
+      "bandwidth"
+    ],
+    "advice": "Try a powered hub and distribute devices across controllers."
+  },
+  "peripheral_hum": {
+    "title": "Speakers hum",
+    "symptoms": [
+      "speakers",
+      "hum"
+    ],
+    "advice": "Test another audio jack and separate audio from power cables."
+  },
+  "peripheral_jack": {
+    "title": "Headphone jack crackles",
+    "symptoms": [
+      "headphone",
+      "jack",
+      "crackles"
+    ],
+    "advice": "Test another audio jack and separate audio from power cables."
+  },
+  "peripheral_mic": {
+    "title": "Microphone has background noise",
+    "symptoms": [
+      "microphone",
+      "has",
+      "background",
+      "noise"
+    ],
+    "advice": "Test another audio jack and separate audio from power cables."
+  },
+  "peripheral_click": {
+    "title": "External disk clicks",
+    "symptoms": [
+      "external",
+      "disk",
+      "clicks"
+    ],
+    "advice": "Stop using the device. Seek data recovery if files are important."
+  },
+  "peripheral_zero": {
+    "title": "Flash drive shows zero capacity",
+    "symptoms": [
+      "flash",
+      "drive",
+      "shows",
+      "zero",
+      "capacity"
+    ],
+    "advice": "Stop using the device. Seek data recovery if files are important."
+  },
+  "peripheral_heat": {
+    "title": "USB enclosure overheats",
+    "symptoms": [
+      "usb",
+      "enclosure",
+      "overheats"
+    ],
+    "advice": "Stop using the device. Seek data recovery if files are important."
+  },
+  "peripheral_sound": {
+    "title": "No sound from speakers",
+    "symptoms": [
+      "no",
+      "sound",
+      "from",
+      "speakers"
+    ],
+    "advice": "Check the default input, output and audio service state."
+  },
+  "peripheral_record": {
+    "title": "Microphone records silence",
+    "symptoms": [
+      "microphone",
+      "records",
+      "silence"
+    ],
+    "advice": "Check the default input, output and audio service state."
+  },
+  "peripheral_headphones": {
+    "title": "Headphones missing in outputs",
+    "symptoms": [
+      "headphones",
+      "missing",
+      "in",
+      "outputs"
+    ],
+    "advice": "Check the default input, output and audio service state."
+  },
+  "peripheral_hdmiaudio": {
+    "title": "No audio over HDMI",
+    "symptoms": [
+      "no",
+      "audio",
+      "over",
+      "hdmi"
+    ],
+    "advice": "Check the default input, output and audio service state."
+  },
+  "peripheral_accel": {
+    "title": "Uneven pointer acceleration",
+    "symptoms": [
+      "uneven",
+      "pointer",
+      "acceleration"
+    ],
+    "advice": "Check pointer acceleration and touchpad settings."
+  },
+  "peripheral_touchpad": {
+    "title": "Touchpad disabled",
+    "symptoms": [
+      "touchpad",
+      "disabled"
+    ],
+    "advice": "Check pointer acceleration and touchpad settings."
+  },
+  "peripheral_pointer": {
+    "title": "Cursor jumps across screen",
+    "symptoms": [
+      "cursor",
+      "jumps",
+      "across",
+      "screen"
+    ],
+    "advice": "Check pointer acceleration and touchpad settings."
+  },
+  "peripheral_offline": {
+    "title": "Printer offline",
+    "symptoms": [
+      "printer",
+      "offline"
+    ],
+    "advice": "Check printer status, cable and print queue before resuming."
+  },
+  "peripheral_queue": {
+    "title": "Print queue stuck",
+    "symptoms": [
+      "print",
+      "queue",
+      "stuck"
+    ],
+    "advice": "Check printer status, cable and print queue before resuming."
+  },
+  "peripheral_spooler": {
+    "title": "Print spooler stopped",
+    "symptoms": [
+      "print",
+      "spooler",
+      "stopped"
+    ],
+    "advice": "Check printer status, cable and print queue before resuming."
+  },
+  "peripheral_network": {
+    "title": "Network printer missing",
+    "symptoms": [
+      "network",
+      "printer",
+      "missing"
+    ],
+    "advice": "Check printer status, cable and print queue before resuming."
+  },
+  "peripheral_sleep": {
+    "title": "Monitor has no signal after sleep",
+    "symptoms": [
+      "monitor",
+      "has",
+      "no",
+      "signal",
+      "after",
+      "sleep"
+    ],
+    "advice": "Compare refresh rate, resolution and power state with monitor specifications."
+  },
+  "peripheral_refresh": {
+    "title": "High refresh rate unavailable",
+    "symptoms": [
+      "high",
+      "refresh",
+      "rate",
+      "unavailable"
+    ],
+    "advice": "Compare refresh rate, resolution and power state with monitor specifications."
+  },
+  "peripheral_resolution": {
+    "title": "Wrong screen resolution",
+    "symptoms": [
+      "wrong",
+      "screen",
+      "resolution"
+    ],
+    "advice": "Compare refresh rate, resolution and power state with monitor specifications."
+  },
+  "peripheral_hdr": {
+    "title": "Washed out HDR colors",
+    "symptoms": [
+      "washed",
+      "out",
+      "hdr",
+      "colors"
+    ],
+    "advice": "Compare refresh rate, resolution and power state with monitor specifications."
+  },
+  "peripheral_code43": {
+    "title": "USB error code 43",
+    "symptoms": [
+      "usb",
+      "error",
+      "code",
+      "43"
+    ],
+    "advice": "Check official packages only. Create a Windows restore point before installing drivers."
+  },
+  "peripheral_scanner": {
+    "title": "Scanner driver incompatible",
+    "symptoms": [
+      "scanner",
+      "driver",
+      "incompatible"
+    ],
+    "advice": "Check official packages only. Create a Windows restore point before installing drivers."
+  },
+  "peripheral_capture": {
+    "title": "Capture card driver failure",
+    "symptoms": [
+      "capture",
+      "card",
+      "driver",
+      "failure"
+    ],
+    "advice": "Check official packages only. Create a Windows restore point before installing drivers."
+  },
+  "peripheral_controller": {
+    "title": "USB controller fails after update",
+    "symptoms": [
+      "usb",
+      "controller",
+      "fails",
+      "after",
+      "update"
+    ],
+    "advice": "Check official packages only. Create a Windows restore point before installing drivers."
+  },
+  "pc_boot_logo_hang": {
+    "title": "Freezes on the boot logo after switching on",
+    "symptoms": [
+      "freezes",
+      "hangs",
+      "stuck",
+      "boot",
+      "logo",
+      "splash",
+      "cold",
+      "start",
+      "black",
+      "screen"
+    ],
+    "advice": "Usually the firmware did not hand the screen over to the graphics card. Update the BIOS, set Initial Display Output to the graphics card slot, turn off the integrated graphics if no screen uses it, try DisplayPort. After a BIOS update turn Secure Boot off for SteamOS."
+  }
+}

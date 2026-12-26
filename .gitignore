@@ -1,0 +1,46 @@
+/target
+__pycache__/
+*.pyc
+
+/.review/
+
+/deliverables/
+
+# Independent Android client repository (never stage its contents in core)
+/apps/kassentra-idc-android/
+# --- Публикация: секреты, логи и локальные артефакты ---
+# Переменные окружения и секреты
+.env
+.env.*
+*.pem
+*.key
+id_*
+*_ed25519*
+identity.json
+service-token*
+owner-key*
+*.jks
+*.keystore
+local.properties
+
+# Логи и локальные базы данных
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Дампы и профили памяти
+*.dump
+*.hprof
+
+# Служебные папки агентов и Kotlin
+.codex/
+.mcode/
+**/.kotlin/errors/
+
+# Снимки экрана вне ресурсов проекта
+/screenshots/
+/docs/screenshots/
+/docs/shots/
+*.screenshot.png
+

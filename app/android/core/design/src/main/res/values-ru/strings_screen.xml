@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_watch">Смотреть экран</string>
+    <string name="screen_short">Экран</string>
+    <string name="screen_title">Экран: %1$s</string>
+    <string name="screen_pause">Пауза</string>
+    <string name="screen_resume">Продолжить</string>
+    <string name="screen_close">Закрыть</string>
+    <string name="screen_retry">Повторить</string>
+    <string name="screen_fps">%1$s кадр./с</string>
+    <string name="screen_waiting">Жду первый кадр…</string>
+    <string name="screen_paused">На паузе</string>
+    <string name="screen_hint">Только просмотр. Щипок — увеличить, двойное касание — сбросить.</string>
+    <string name="screen_err_no_desktop">На машине нет рабочего стола: никто не вошёл в графический сеанс.</string>
+    <string name="screen_err_no_tool">На машине нет программы для снимков экрана (spectacle, grim, gnome-screenshot или import).</string>
+    <string name="screen_err_no_ffmpeg">Для сжатия кадров на машине нужна программа ffmpeg.</string>
+    <string name="screen_err_capture">Не удалось снять экран. Возможно, система запрещает снимки.</string>
+    <string name="screen_err_windows">В Windows на этом компьютере никто не вошёл, поэтому экрана нет. Войдите в Windows и повторите.</string>
+    <string name="screen_err_os">Эта система пока не поддерживается.</string>
+    <string name="screen_err_connect">Нет связи с машиной: %1$s</string>
+</resources>

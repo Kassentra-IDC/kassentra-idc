@@ -1,0 +1,4 @@
+snapshot linux_packages
+apply linux_packages
+verify linux_packages
+rollback linux_packages

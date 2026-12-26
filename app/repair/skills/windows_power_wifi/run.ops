@@ -1,0 +1,4 @@
+snapshot windows_power_wifi
+apply windows_power_wifi
+verify windows_power_wifi
+rollback windows_power_wifi

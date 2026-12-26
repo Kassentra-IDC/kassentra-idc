@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Загальне -->
+    <string name="idc_app_title">Kassentra IDC</string>
+    <string name="idc_default_server_name">Мій сервер</string>
+
+    <!-- Помилки -->
+    <string name="idc_error_disconnected">Застосунок від\'єднано на сервері. Підключіть його знову.</string>
+    <string name="idc_error_code_mismatch">Код не збігається або запит уже недоступний.</string>
+    <string name="idc_error_check_values">Перевірте введені дані.</string>
+    <string name="idc_error_code_expired">Код неправильний або застарілий. Отримайте новий на сторінці власника.</string>
+    <string name="idc_error_bad_origin">Адреса сервера: https://… без шляху, наприклад https://my-pc.tail1234.ts.net</string>
+    <string name="idc_error_shift_changed">Зміна або запит змінилися. Перевірте час завершення.</string>
+    <string name="idc_error_shift_busy">На цьому комп\'ютері вже відкрито зміну.</string>
+    <string name="idc_error_save_failed">Не вдалося зберегти з\'єднання на телефоні.</string>
+    <string name="idc_error_server_replied">Сервер відповів: %1$s</string>
+    <string name="idc_error_certificate">Сертифікат сервера не пройшов перевірку. Так буває, коли VPN або фільтр трафіку (наприклад AdGuard з фільтрацією HTTPS) підміняє з\'єднання. Додайте Kassentra IDC до винятків фільтра.</string>
+    <string name="idc_error_host_not_found">Адресу сервера не знайдено. Перевірте інтернет і DNS.</string>
+    <string name="idc_error_timeout">Сервер не відповів вчасно. Перевірте, чи комп\'ютер увімкнено.</string>
+    <string name="idc_error_refused">Сервер не приймає з\'єднань. Перевірте, чи служба запущена.</string>
+    <string name="idc_error_no_connection">Немає зв\'язку з сервером. Перевірте інтернет і адресу. (%1$s)</string>
+
+    <!-- Одноразове підключення -->
+    <string name="idc_setup_title">Підключення до сервера</string>
+    <string name="idc_setup_title_another">Ще один сервер</string>
+    <string name="idc_setup_hint">Налаштовується один раз. На сторінці власника отримайте код для застосунку на телефоні, потім введіть адресу сервера й цей код.</string>
+    <string name="idc_setup_server_address">Адреса сервера</string>
+    <string name="idc_setup_code">Код</string>
+    <string name="idc_setup_name_optional">Назва (необов\'язково)</string>
+    <string name="idc_name_hint">Назва — наприклад «Домашній комп\'ютер»</string>
+    <string name="idc_setup_connecting">Підключення…</string>
+    <string name="idc_setup_cloud_hint">Хмара: адреса виду https://….workers.dev. Код є на сторінці власника цього сервера.</string>
+
+    <!-- Тривалість -->
+    <string name="idc_duration_hours">%1$d год</string>
+    <string name="idc_duration_minutes">%1$d хв</string>
+    <string name="idc_duration_custom">Власна</string>
+    <string name="idc_shift_range">Від 5 хвилин до 12 годин.</string>
+    <string name="idc_hours">Години</string>
+    <string name="idc_minutes">Хвилини</string>
+    <string name="idc_minutes_range">Хвилини (5–720)</string>
+
+    <!-- Зміни -->
+    <string name="idc_close_shift">Закрити зміну</string>
+    <string name="idc_open_shift">Відкрити зміну для %1$s</string>
+    <string name="idc_open_shift_with_phone">Відкрити зміну для %1$s з телефоном</string>
+    <string name="idc_shift_until">зміна до %1$s</string>
+    <string name="idc_shift_until_with_phone">зміна до %1$s · з телефоном</string>
+    <string name="idc_no_ai_access">ШІ без доступу</string>
+    <string name="idc_phone_debugging">Налагодження телефона (ADB)</string>
+    <string name="idc_phone_debugging_note">Додається до будь-якої зміни, зокрема коли ви підтверджуєте запит ШІ</string>
+    <string name="idc_notify_watch">Сповіщати про запити ШІ та нові комп\'ютери</string>
+
+    <!-- Подовження зміни -->
+    <string name="idc_extend_plus_minutes">+%1$d хв</string>
+    <string name="idc_extend_plus_hours">+%1$d год</string>
+    <string name="idc_extend_button_named">Подовжити · %1$s</string>
+    <string name="idc_from_now_until">Зараз і до %1$s</string>
+    <string name="idc_choose_time_after">Виберіть час після %1$s</string>
+
+    <!-- Новий комп\'ютер хоче підключитися -->
+    <string name="idc_pairing_title">Новий комп\'ютер хоче підключитися</string>
+    <string name="idc_pairing_hint">Порівняйте код з екраном комп\'ютера, який ви зараз налаштовуєте. Якщо ви нічого не встановлюєте, натисніть «Відхилити».</string>
+    <string name="idc_pairing_name">Назва комп\'ютера</string>
+    <string name="idc_pairing_pair">Код збігається — сполучити</string>
+
+    <!-- Запити та підтвердження -->
+    <string name="idc_section_requests">Запити ШІ</string>
+    <string name="idc_requests_extension">%1$s просить подовжити зміну</string>
+    <string name="idc_extension_details">%1$s · %2$s відтепер і до %3$s</string>
+    <string name="idc_request_access">просить доступ до %1$s на %2$d год</string>
+    <string name="idc_request_access_with_phone">просить доступ до %1$s на %2$d год · з телефоном</string>
+    <string name="idc_deny_request">Відхилити</string>
+    <string name="idc_section_confirm">Підтвердіть дію</string>
+    <string name="idc_wants_to_run">%1$s хоче виконати</string>
+    <string name="idc_wants_to_run_on">%1$s хоче виконати на %2$s</string>
+    <string name="idc_confirmation_left">%1$s · залишилося %2$d с</string>
+
+    <!-- Що підтверджувати -->
+    <string name="idc_section_safety">Що підтверджувати</string>
+    <string name="idc_safety_note">Ці дії ШІ чекають вашого «Дозволити» на телефоні. Якщо відповіді немає 2 хвилини, дію відхиляють.</string>
+    <string name="idc_safety_configure">Увімкнено: %1$d із %2$d</string>
+    <string name="idc_safety_own_words">Свої слова</string>
+    <string name="idc_safety_own_words_hint">По одному слову в рядку: запитувати мене, якщо команда містить це слово</string>
+    <string name="idc_safety_save_words">Зберегти слова</string>
+
+    <!-- Машини -->
+    <string name="idc_section_machines">Машини</string>
+    <string name="idc_no_machines">Немає сполучених комп\'ютерів.</string>
+    <string name="idc_remove_computer">Видалити комп\'ютер</string>
+    <string name="idc_remove_computer_question">Видалити «%1$s»?</string>
+    <string name="idc_remove_computer_note">Він зникне зі списку на всіх серверах, відкрита зміна закриється, а його ключ перестане працювати. Профіль SSH цього комп\'ютера теж видалиться з цього телефона. Скасувати неможливо. Програма на самому комп\'ютері залишиться. Щоб підключити його знову, видаліть її там разом із налаштуваннями та сполученням і встановіть заново.</string>
+    <string name="idc_server_unavailable">Сервер недоступний. Останні відомі дані.</string>
+    <string name="idc_add_ssh_hint">Додайте SSH для цього комп\'ютера, щоб з\'явились термінал і графіки</string>
+    <string name="idc_add_ssh">Додати SSH</string>
+
+    <!-- Сервери -->
+    <string name="idc_section_servers">Сервери</string>
+    <string name="idc_servers_label">Сервери</string>
+    <string name="idc_server_local">Локальний: ваш комп\'ютер</string>
+    <string name="idc_server_cloud">Хмара: Cloudflare</string>
+    <string name="idc_servers_note">Локальний сервер працює на вашому комп\'ютері. Хмарний сервер працює в Cloudflare й доступний з будь-якої мережі.</string>
+    <string name="idc_server_name">Назва сервера</string>
+    <string name="idc_server_name_note">Видно лише на цьому телефоні. Якщо залишити порожнім, буде «%1$s».</string>
+    <string name="idc_add_server">Додати сервер (наприклад, хмару)</string>
+    <string name="idc_disconnect_server">Від\'єднати цей сервер</string>
+    <string name="idc_really_disconnect_server">Підтвердити від\'єднання %1$s</string>
+    <string name="idc_revoke_note">Повністю відкликати доступ телефона можна на сторінці власника → «Підключені застосунки».</string>
+
+    <!-- Стоп -->
+    <string name="idc_stopped_summary">Зупинено серверів: %1$d, задач ШІ: %2$d.</string>
+    <string name="idc_access_stopped_title">Доступ ШІ зупинено</string>
+    <string name="idc_access_stopped_note">Усі зміни закрито, ШІ отримує відмову на будь-яку дію. Відкрийте зміну або натисніть «Відновити».</string>
+
+    <!-- Головний екран -->
+    <string name="idc_hero_connect_server">Підключіть свій сервер</string>
+    <string name="idc_hero_checking">Перевіряємо…</string>
+    <string name="idc_hero_unreachable">Немає зв\'язку з сервером</string>
+    <string name="idc_hero_ai_stopped">ШІ зупинено</string>
+    <plurals name="idc_hero_actions_to_confirm">
+        <item quantity="one">%1$d дія чекає на підтвердження</item>
+        <item quantity="few">%1$d дії чекають на підтвердження</item>
+        <item quantity="many">%1$d дій чекають на підтвердження</item>
+        <item quantity="other">%1$d дій чекають на підтвердження</item>
+    </plurals>
+    <plurals name="idc_hero_requests_waiting">
+        <item quantity="one">%1$d запит чекає на рішення</item>
+        <item quantity="few">%1$d запити чекають на рішення</item>
+        <item quantity="many">%1$d запитів чекають на рішення</item>
+        <item quantity="other">%1$d запитів чекають на рішення</item>
+    </plurals>
+    <string name="idc_hero_ai_at_work">ШІ працює</string>
+    <string name="idc_hero_all_quiet">Усе спокійно</string>
+    <string name="idc_hero_once">Потрібні один раз: адреса сервера й код зі сторінки власника.</string>
+    <string name="idc_hero_asking">Перевіряємо зв\'язок із Kassentra IDC</string>
+    <string name="idc_hero_all_shifts_closed">Усі зміни закрито. Відкрийте доступ ШІ, щоб відновити</string>
+    <string name="idc_hero_risky_action">ШІ просить дозволити небезпечну дію</string>
+    <string name="idc_hero_access_requested">ШІ просить доступ до ваших комп\'ютерів</string>
+    <string name="idc_hero_shift_until">Зміна до %1$s</string>
+    <string name="idc_hero_no_access">У ШІ зараз немає доступу</string>
+    <string name="idc_hero_review">Переглянути</string>
+    <string name="idc_hero_open_access">Відкрити доступ ШІ</string>
+    <string name="idc_hero_stopping">Зупиняємо…</string>
+
+    <!-- Канали сповіщень -->
+    <string name="idc_channel_watching">Kassentra IDC: очікування запитів</string>
+    <string name="idc_channel_requests">Запити доступу ШІ</string>
+
+    <!-- Сповіщення -->
+    <string name="idc_notif_waiting_requests">Очікування запитів доступу ШІ</string>
+    <plurals name="idc_notif_new_computers">
+        <item quantity="one">Новий комп\'ютер хоче підключитися</item>
+        <item quantity="few">Нові комп\'ютери хочуть підключитися: %1$d</item>
+        <item quantity="many">Нові комп\'ютери хочуть підключитися: %1$d</item>
+        <item quantity="other">Нові комп\'ютери хочуть підключитися: %1$d</item>
+    </plurals>
+    <string name="idc_notif_requests_access">%1$s просить доступ до %2$s на %3$d год</string>
+    <string name="idc_notif_requests_access_phone">%1$s просить доступ до %2$s на %3$d год з телефоном</string>
+    <string name="idc_notif_request_title">Запит доступу ШІ</string>
+    <string name="idc_notif_wants_to_run">%1$s хоче виконати:\n%2$s</string>
+    <string name="idc_notif_wants_to_run_on">%1$s хоче виконати на %2$s:\n%3$s</string>
+    <string name="idc_notif_confirm_title">Підтвердіть дію ШІ</string>
+    <string name="idc_notif_confirm_public_title">ШІ чекає на підтвердження</string>
+    <string name="idc_notif_extension_title">ШІ просить подовжити зміну</string>
+    <string name="idc_notif_shift_ending_title">Зміна скоро завершиться</string>
+    <string name="idc_notif_extension_text">%1$s · %2$s · %3$d хв\n%4$s</string>
+    <string name="idc_notif_shift_ending_text">%1$s · %2$s</string>
+    <string name="idc_notif_extend_hours">Подовжити на %1$d год</string>
+    <string name="idc_journal_show">Що робив ШІ</string>
+    <string name="idc_journal_note">Дії ШІ на цій машині, спочатку нові. Зберігаються обмежений час.</string>
+    <string name="idc_journal_filter">ШІ-застосунок</string>
+    <string name="idc_journal_filter_all">Усі</string>
+    <string name="idc_journal_loading">Завантажую…</string>
+    <string name="idc_journal_empty">Поки нічого немає.</string>
+    <string name="idc_journal_error">Не вдалося завантажити журнал: %1$s</string>
+    <string name="idc_journal_running">Ще виконується</string>
+    <string name="idc_journal_no_result">Без результату</string>
+    <string name="idc_journal_result">Підсумок: %1$s</string>
+    <string name="idc_journal_restore">Повернути як було</string>
+    <string name="idc_journal_restore_confirm">Точно повернути?</string>
+    <string name="idc_journal_restored">Файл повернуто: %1$s</string>
+    <string name="idc_journal_restore_failed">Не вдалося повернути: %1$s</string>
+    <string name="idc_journal_restore_ssh">Щоб повертати файли звідси, додайте цей комп’ютер у «Машини» → «Профілі».</string>
+    <string name="idc_journal_restore_missing">на комп’ютері немає такої копії (зберігаються 7 днів)</string>
+    <string name="idc_cat_delete">Видалення файлів</string>
+    <string name="idc_cat_sudo">Права адміністратора (sudo)</string>
+    <string name="idc_cat_power">Перезавантаження і вимкнення</string>
+    <string name="idc_cat_git">Git: перезапис історії</string>
+    <string name="idc_cat_install">Встановлення і видалення програм</string>
+    <string name="idc_cat_system">Запис у системні теки</string>
+    <string name="idc_cat_disk">Диски і розділи</string>
+    <string name="idc_readonly_until">лише читання до %1$s</string>
+    <string name="idc_readonly_open">Доступ лише на читання…</string>
+    <string name="idc_readonly_note">ШІ зможе читати файли робочої теки і стан комп’ютера — без команд, змін і екрана. Зручно для комп’ютера, з яким ви працюєте щодня.</string>
+    <string name="idc_readonly_day">1 день</string>
+    <string name="idc_readonly_week">7 днів</string>
+    <string name="idc_readonly_month">30 днів</string>
+    <string name="idc_rules_open">Обмеження для комп’ютера</string>
+    <string name="idc_rules_on">Діють обмеження</string>
+    <string name="idc_rules_title">Обмеження: %1$s</string>
+    <string name="idc_rules_note">Ці обмеження відмовляють одразу, без запитання до вас, за будь-якого доступу до цього комп’ютера. Заборонені команди розпізнаються за текстом, тому команда, схована у файлі-скрипті, може пройти. Для жорсткої межі увімкніть «Лише читання».</string>
+    <string name="idc_rules_readonly">Лише читання</string>
+    <string name="idc_rules_readonly_note">Без команд, змін файлів і керування екраном</string>
+    <string name="idc_rules_workspace_only">Змінювати лише робочу папку</string>
+    <string name="idc_rules_workspace_only_note">Команди можуть читати весь комп’ютер, але змінювати файли лише в робочій папці ШІ: решту забороняє сама система (Linux і SteamOS, Landlock). Діє з наступного доступу. У Windows поки немає.</string>
+    <string name="idc_rules_deny">Заборонені команди</string>
+    <string name="idc_rules_folders">Дозволені теки (по одній у рядку)</string>
+    <string name="idc_rules_folders_hint">projects/app</string>
+    <string name="idc_rules_folders_note">Шляхи всередині робочої теки ШІ. Порожньо — будь-які теки. Цьому підкоряються файлові інструменти; команди все одно бачать увесь ваш обліковий запис, тож для жорсткої межі увімкніть «Лише читання».</string>
+    <string name="idc_schedule_open">Доступ за розкладом…</string>
+    <string name="idc_schedule_on">Розклад: %1$s, %2$s–%3$s</string>
+    <string name="idc_schedule_title">Розклад: %1$s</string>
+    <string name="idc_schedule_note">У вибрані дні застосунок сам відкриє доступ на початку періоду, а закінчиться він у кінці. Якщо закрити доступ раніше, до наступного дня він не відкриється.</string>
+    <string name="idc_schedule_from">З</string>
+    <string name="idc_schedule_to">До</string>
+    <string name="idc_schedule_needs_watch">Увімкніть сповіщення про запити ШІ: розклад працює через них.</string>
+    <string name="idc_schedule_bad">Виберіть дні і два різні часи на кшталт 09:00.</string>
+    <string name="idc_summary_channel">Що зробив ШІ</string>
+    <string name="idc_summary_title">Доступ до %1$s закрито</string>
+    <string name="idc_summary_text">Дій: %1$d. Команд: %2$d. Змінено файлів: %3$d (можна повернути: %4$d). Докладно — у «Що робив ШІ».</string>
+    <string name="idc_tile_stop">Стоп ШІ</string>
+    <string name="idc_tile_stop_done">ШІ зупинено: серверів %1$d, завдань %2$d</string>
+    <string name="idc_tile_access">Доступ ШІ на 1 год</string>
+    <string name="idc_tile_access_done">Доступ відкрито на 1 годину: %1$s</string>
+    <string name="idc_tile_access_already">Доступ уже відкрито: %1$s</string>
+    <string name="idc_tile_access_failed">Не вдалося відкрити доступ: %1$s</string>
+    <string name="idc_tile_access_none">На ваших серверах ще немає комп’ютерів</string>
+    <string name="idc_bio_title">Дозволити дію ШІ</string>
+    <string name="idc_bio_subtitle">Підтвердьте, що це ви</string>
+    <string name="idc_bio_setting">Підтверджувати відбитком</string>
+    <string name="idc_bio_setting_note">Перед «Дозволити» телефон запитає відбиток або блокування екрана; у сповіщеннях залишиться тільки «Відхилити».</string>
+    <string name="idc_alert_channel">Стан комп’ютерів</string>
+    <string name="idc_alert_disk">Диск майже заповнений: %1$s</string>
+    <string name="idc_alert_temp">Висока температура: %1$s</string>
+    <string name="idc_alert_failed">Збій служб: %1$s (дивіться «Діагностика і ремонт»)</string>
+    <string name="idc_alert_setting">Сповіщення про комп’ютери</string>
+    <string name="idc_alert_setting_note">Кожні 30 хвилин через SSH, без ШІ: диск заповнено на 90%, нагрів від 85 °C, служби зі збоєм. Не частіше разу на 12 годин для кожного.</string>
+    <string name="idc_scen_title">Усі комп’ютери</string>
+    <string name="idc_scen_note">Один дотик для всіх комп’ютерів із «Профілів», через SSH, без ШІ. Перевірка й пошук: Linux і SteamOS; оновлення служби: і Windows.</string>
+    <string name="idc_scen_check">Перевірити всі комп’ютери</string>
+    <string name="idc_scen_health">%1$s: диски %2$s, температура %3$s, збій служб %4$s</string>
+    <string name="idc_scen_unmounted">%1$s (%2$d ГБ) не підключений</string>
+    <string name="idc_scen_unreachable">%1$s: немає зв’язку</string>
+    <string name="idc_scen_no_machines">У «Профілях» немає комп’ютерів Linux або SteamOS</string>
+    <string name="idc_scen_update">Оновити службу всюди</string>
+    <string name="idc_scen_update_note">Найновіша служба з вашого сервера копіюється на кожен комп’ютер і встановлюється. Комп’ютер, на якому зараз працює ШІ, пропускається.</string>
+    <string name="idc_scen_update_go">Оновити</string>
+    <string name="idc_scen_downloading">Отримую службу з вашого сервера…</string>
+    <string name="idc_scen_no_bundle">На ваших серверах немає оновлення служби. Його зберігає лише сервер на вашому комп’ютері.</string>
+    <string name="idc_scen_bundle">Версія служби: %1$s</string>
+    <string name="idc_scen_find_hint">Назва файлу на всіх комп’ютерах</string>
+    <string name="idc_scen_find">Знайти на всіх комп’ютерах</string>
+    <string name="idc_scen_found">%1$s: знайдено %2$d (перші 40)</string>
+    <string name="idc_frames_open">Що бачив ШІ</string>
+    <string name="idc_frames_title">Що бачив ШІ: %1$s</string>
+    <string name="idc_frames_note">Усі знімки екрана і зображення, які переглядав ШІ. Зберігаються на комп’ютері 7 днів.</string>
+    <string name="idc_frames_empty">Знімків поки немає. Вони з’являться, коли ШІ дивитиметься на екран.</string>
+    <string name="idc_frames_caption">%1$d з %2$d · %3$s · %4$s</string>
+    <string name="idc_frames_prev">Раніше</string>
+    <string name="idc_frames_next">Пізніше</string>
+</resources>

@@ -1,0 +1,21 @@
+{
+  "id": "windows_power_pcie",
+  "kind": "windows",
+  "area": "gpu",
+  "title": "Отключить экономию PCIe от сети",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Отключить экономию PCIe от сети",
+    "en": "Turn off PCIe power saving on AC",
+    "uk": "Вимкнути економію PCIe від мережі"
+  }
+}

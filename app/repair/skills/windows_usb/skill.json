@@ -1,0 +1,20 @@
+{
+  "id": "windows_usb",
+  "kind": "windows",
+  "area": "usb",
+  "title": "windows usb",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "USB-устройства",
+    "en": "USB devices",
+    "uk": "USB-пристрої"
+  }
+}

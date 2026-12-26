@@ -1,0 +1,19 @@
+{
+  "id": "linux_previous",
+  "kind": "linux",
+  "area": "boot",
+  "title": "linux previous",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Прошлая загрузка",
+    "en": "Previous boot",
+    "uk": "Попереднє завантаження"
+  }
+}

@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- General -->
+    <string name="idc_app_title">Kassentra IDC</string>
+    <string name="idc_default_server_name">My server</string>
+
+    <!-- Errors -->
+    <string name="idc_error_disconnected">The app was disconnected on the server. Please connect it again.</string>
+    <string name="idc_error_code_mismatch">The code does not match, or the request is no longer available.</string>
+    <string name="idc_error_check_values">Please check the values you entered.</string>
+    <string name="idc_error_code_expired">The code is wrong or expired. Get a new one on the owner page.</string>
+    <string name="idc_error_bad_origin">Server address: https://… with no path, for example https://my-pc.tail1234.ts.net</string>
+    <string name="idc_error_shift_changed">The shift or the request has changed. Check the end time.</string>
+    <string name="idc_error_shift_busy">A shift is already open on this computer.</string>
+    <string name="idc_error_save_failed">The connection could not be saved on the phone.</string>
+    <string name="idc_error_server_replied">The server replied: %1$s</string>
+    <string name="idc_error_certificate">The server certificate failed verification. This often happens when a VPN or a traffic filter (for example AdGuard with HTTPS filtering) replaces the connection. Add Kassentra IDC to the filter exceptions.</string>
+    <string name="idc_error_host_not_found">The server address was not found. Please check the internet connection and DNS.</string>
+    <string name="idc_error_timeout">The server did not answer in time. Please check that the computer is on.</string>
+    <string name="idc_error_refused">The server is not accepting connections. Check that the service is running.</string>
+    <string name="idc_error_no_connection">Cannot reach the server. Please check the internet connection and the address. (%1$s)</string>
+
+    <!-- One-time setup -->
+    <string name="idc_setup_title">Connect to the server</string>
+    <string name="idc_setup_title_another">Another server</string>
+    <string name="idc_setup_hint">This is set up once. On the owner page get a code for the phone app, then enter the server address and the code.</string>
+    <string name="idc_setup_server_address">Server address</string>
+    <string name="idc_setup_code">Code</string>
+    <string name="idc_setup_name_optional">Name (optional)</string>
+    <string name="idc_name_hint">Name — for example “Home computer”</string>
+    <string name="idc_setup_connecting">Connecting…</string>
+    <string name="idc_setup_cloud_hint">Cloud: an address like https://….workers.dev. The code is on the owner page of that server.</string>
+
+    <!-- Durations -->
+    <string name="idc_duration_hours">%1$d h</string>
+    <string name="idc_duration_minutes">%1$d min</string>
+    <string name="idc_duration_custom">Custom</string>
+    <string name="idc_shift_range">From 5 minutes to 12 hours.</string>
+    <string name="idc_hours">Hours</string>
+    <string name="idc_minutes">Minutes</string>
+    <string name="idc_minutes_range">Minutes (5–720)</string>
+
+    <!-- Shifts -->
+    <string name="idc_close_shift">Close shift</string>
+    <string name="idc_open_shift">Open a shift for %1$s</string>
+    <string name="idc_open_shift_with_phone">Open a shift for %1$s with the phone</string>
+    <string name="idc_shift_until">shift until %1$s</string>
+    <string name="idc_shift_until_with_phone">shift until %1$s · with the phone</string>
+    <string name="idc_no_ai_access">No AI access</string>
+    <string name="idc_phone_debugging">Phone debugging (ADB)</string>
+    <string name="idc_phone_debugging_note">Added to every shift, including approved AI requests</string>
+    <string name="idc_notify_watch">Notify about AI requests and new computers</string>
+
+    <!-- Extending a shift -->
+    <string name="idc_extend_plus_minutes">+%1$d min</string>
+    <string name="idc_extend_plus_hours">+%1$d h</string>
+    <string name="idc_extend_button_named">Extend · %1$s</string>
+    <string name="idc_from_now_until">From now until %1$s</string>
+    <string name="idc_choose_time_after">Choose a time after %1$s</string>
+
+    <!-- A new computer wants to connect -->
+    <string name="idc_pairing_title">A new computer wants to connect</string>
+    <string name="idc_pairing_hint">Compare this code with the screen of the computer you are setting up now. If you are not installing anything, tap “Reject”.</string>
+    <string name="idc_pairing_name">Computer name</string>
+    <string name="idc_pairing_pair">The code matches — pair</string>
+
+    <!-- Requests and confirmations -->
+    <string name="idc_section_requests">AI requests</string>
+    <string name="idc_requests_extension">%1$s requests an extension</string>
+    <string name="idc_extension_details">%1$s · %2$s from now, until %3$s</string>
+    <string name="idc_request_access">asks for access to %1$s for %2$d h</string>
+    <string name="idc_request_access_with_phone">asks for access to %1$s for %2$d h · with the phone</string>
+    <string name="idc_deny_request">Reject</string>
+    <string name="idc_section_confirm">Confirm an action</string>
+    <string name="idc_wants_to_run">%1$s wants to run</string>
+    <string name="idc_wants_to_run_on">%1$s wants to run on %2$s</string>
+    <string name="idc_confirmation_left">%1$s · %2$d s left</string>
+
+    <!-- Safety rules -->
+    <string name="idc_section_safety">What to confirm</string>
+    <string name="idc_safety_note">These AI actions wait for your “Allow” on the phone. If there is no answer in 2 minutes, the action is refused.</string>
+    <string name="idc_safety_configure">On: %1$d of %2$d</string>
+    <string name="idc_safety_own_words">Your own words</string>
+    <string name="idc_safety_own_words_hint">One word per line: ask me if a command contains it</string>
+    <string name="idc_safety_save_words">Save words</string>
+
+    <!-- Machines -->
+    <string name="idc_section_machines">Machines</string>
+    <string name="idc_no_machines">No paired computers.</string>
+    <string name="idc_remove_computer">Remove computer</string>
+    <string name="idc_remove_computer_question">Remove “%1$s”?</string>
+    <string name="idc_remove_computer_note">It disappears from every server, an open shift ends and its key stops working. The SSH profile of this computer is deleted from this phone as well. This cannot be undone. The program stays on the computer. To connect it again, uninstall it there together with its settings and pairing, then install it.</string>
+    <string name="idc_server_unavailable">Server unavailable. Last known state.</string>
+    <string name="idc_add_ssh_hint">Add SSH for this computer to get the terminal and charts</string>
+    <string name="idc_add_ssh">Add SSH</string>
+
+    <!-- Servers -->
+    <string name="idc_section_servers">Servers</string>
+    <string name="idc_servers_label">Servers</string>
+    <string name="idc_server_local">Local: your computer</string>
+    <string name="idc_server_cloud">Cloud: Cloudflare</string>
+    <string name="idc_servers_note">The local server runs on your own computer. The cloud server runs in Cloudflare and is reachable from anywhere.</string>
+    <string name="idc_server_name">Server name</string>
+    <string name="idc_server_name_note">Visible only on this phone. If empty, “%1$s”.</string>
+    <string name="idc_add_server">Add a server (for example the cloud)</string>
+    <string name="idc_disconnect_server">Disconnect this server</string>
+    <string name="idc_really_disconnect_server">Really disconnect %1$s</string>
+    <string name="idc_revoke_note">To revoke the phone completely, use the owner page → “Connected apps”.</string>
+
+    <!-- Stop -->
+    <string name="idc_stopped_summary">Stopped servers: %1$d, AI tasks: %2$d.</string>
+    <string name="idc_access_stopped_title">AI access stopped</string>
+    <string name="idc_access_stopped_note">All shifts are closed and every AI action is refused. Open a shift or tap “Resume”.</string>
+
+    <!-- Home hero -->
+    <string name="idc_hero_connect_server">Connect your server</string>
+    <string name="idc_hero_checking">Checking…</string>
+    <string name="idc_hero_unreachable">Server unreachable</string>
+    <string name="idc_hero_ai_stopped">AI stopped</string>
+    <plurals name="idc_hero_actions_to_confirm">
+        <item quantity="one">%1$d action waits for confirmation</item>
+        <item quantity="few">%1$d actions wait for confirmation</item>
+        <item quantity="many">%1$d actions wait for confirmation</item>
+        <item quantity="other">%1$d actions wait for confirmation</item>
+    </plurals>
+    <plurals name="idc_hero_requests_waiting">
+        <item quantity="one">%1$d request waits for a decision</item>
+        <item quantity="few">%1$d requests wait for a decision</item>
+        <item quantity="many">%1$d requests wait for a decision</item>
+        <item quantity="other">%1$d requests wait for a decision</item>
+    </plurals>
+    <string name="idc_hero_ai_at_work">AI at work</string>
+    <string name="idc_hero_all_quiet">All quiet</string>
+    <string name="idc_hero_once">Needed once: the server address and a code from the owner page.</string>
+    <string name="idc_hero_asking">Checking Kassentra IDC</string>
+    <string name="idc_hero_all_shifts_closed">All shifts are closed. Open AI access to resume</string>
+    <string name="idc_hero_risky_action">An AI asks to allow a risky action</string>
+    <string name="idc_hero_access_requested">An AI asks for access to your computers</string>
+    <string name="idc_hero_shift_until">Shift until %1$s</string>
+    <string name="idc_hero_no_access">No AI has access right now</string>
+    <string name="idc_hero_review">Review</string>
+    <string name="idc_hero_open_access">Open AI access</string>
+    <string name="idc_hero_stopping">Stop…</string>
+
+    <!-- Notification channels -->
+    <string name="idc_channel_watching">Kassentra IDC: watching</string>
+    <string name="idc_channel_requests">AI access requests</string>
+
+    <!-- Notifications -->
+    <string name="idc_notif_waiting_requests">Waiting for AI access requests</string>
+    <plurals name="idc_notif_new_computers">
+        <item quantity="one">A new computer wants to connect</item>
+        <item quantity="few">New computers want to connect: %1$d</item>
+        <item quantity="many">New computers want to connect: %1$d</item>
+        <item quantity="other">New computers want to connect: %1$d</item>
+    </plurals>
+    <string name="idc_notif_requests_access">%1$s asks for access to %2$s for %3$d h</string>
+    <string name="idc_notif_requests_access_phone">%1$s asks for access to %2$s for %3$d h with the phone</string>
+    <string name="idc_notif_request_title">AI access request</string>
+    <string name="idc_notif_wants_to_run">%1$s wants to run:\n%2$s</string>
+    <string name="idc_notif_wants_to_run_on">%1$s wants to run on %2$s:\n%3$s</string>
+    <string name="idc_notif_confirm_title">Confirm an AI action</string>
+    <string name="idc_notif_confirm_public_title">AI waits for confirmation</string>
+    <string name="idc_notif_extension_title">AI requests an extension</string>
+    <string name="idc_notif_shift_ending_title">Shift ending soon</string>
+    <string name="idc_notif_extension_text">%1$s · %2$s · %3$d min\n%4$s</string>
+    <string name="idc_notif_shift_ending_text">%1$s · %2$s</string>
+    <string name="idc_notif_extend_hours">Extend for %1$d h</string>
+    <string name="idc_journal_show">What the AI did</string>
+    <string name="idc_journal_note">Actions of AI apps on this machine, newest first. Kept for a limited time.</string>
+    <string name="idc_journal_filter">AI app</string>
+    <string name="idc_journal_filter_all">All</string>
+    <string name="idc_journal_loading">Loading…</string>
+    <string name="idc_journal_empty">Nothing yet.</string>
+    <string name="idc_journal_error">Could not load the journal: %1$s</string>
+    <string name="idc_journal_running">Still running</string>
+    <string name="idc_journal_no_result">No result</string>
+    <string name="idc_journal_result">Result: %1$s</string>
+    <string name="idc_journal_restore">Put the file back</string>
+    <string name="idc_journal_restore_confirm">Really put it back?</string>
+    <string name="idc_journal_restored">File put back: %1$s</string>
+    <string name="idc_journal_restore_failed">Could not put it back: %1$s</string>
+    <string name="idc_journal_restore_ssh">To put files back from here, add this computer in Machines → Profiles.</string>
+    <string name="idc_journal_restore_missing">no backup on the computer (kept 7 days)</string>
+    <string name="idc_cat_delete">Deleting files</string>
+    <string name="idc_cat_sudo">Administrator rights (sudo)</string>
+    <string name="idc_cat_power">Restart and shutdown</string>
+    <string name="idc_cat_git">Git: rewriting history</string>
+    <string name="idc_cat_install">Installing and removing programs</string>
+    <string name="idc_cat_system">Writing to system folders</string>
+    <string name="idc_cat_disk">Disks and partitions</string>
+    <string name="idc_readonly_until">read only until %1$s</string>
+    <string name="idc_readonly_open">Read-only access…</string>
+    <string name="idc_readonly_note">The AI can read files of the workspace and the computer\'s state, without commands, changes or the screen. Handy for a computer you work on every day.</string>
+    <string name="idc_readonly_day">1 day</string>
+    <string name="idc_readonly_week">7 days</string>
+    <string name="idc_readonly_month">30 days</string>
+    <string name="idc_rules_open">Limits of this computer</string>
+    <string name="idc_rules_on">Limits are on</string>
+    <string name="idc_rules_title">Limits: %1$s</string>
+    <string name="idc_rules_note">These limits refuse at once, without asking you, in every access to this computer. Forbidden commands are recognised by their text, so a command hidden in a script file can slip through. For a hard limit use Read only.</string>
+    <string name="idc_rules_readonly">Read only</string>
+    <string name="idc_rules_readonly_note">No commands, no changes to files, no screen control</string>
+    <string name="idc_rules_workspace_only">Change only the workspace</string>
+    <string name="idc_rules_workspace_only_note">Commands may read the whole computer but change files only in the AI\'s workspace: the system itself refuses the rest (Linux and SteamOS, Landlock). Starts with the next access. Not on Windows yet.</string>
+    <string name="idc_rules_deny">Forbidden commands</string>
+    <string name="idc_rules_folders">Allowed folders (one per line)</string>
+    <string name="idc_rules_folders_hint">projects/app</string>
+    <string name="idc_rules_folders_note">Paths inside the AI\'s workspace. Empty means any folder. File tools obey this; commands can still see your whole account, so for a hard fence use Read only.</string>
+    <string name="idc_schedule_open">Access by schedule…</string>
+    <string name="idc_schedule_on">Schedule: %1$s, %2$s–%3$s</string>
+    <string name="idc_schedule_title">Schedule: %1$s</string>
+    <string name="idc_schedule_note">On these days the app opens the access by itself at the start time and it ends at the end time. If you close it earlier, it is not opened again until the next day.</string>
+    <string name="idc_schedule_from">From</string>
+    <string name="idc_schedule_to">To</string>
+    <string name="idc_schedule_needs_watch">Turn on notifications about AI requests: the schedule works through them.</string>
+    <string name="idc_schedule_bad">Choose days and two different times like 09:00.</string>
+    <string name="idc_summary_channel">What the AI did</string>
+    <string name="idc_summary_title">Access to %1$s ended</string>
+    <string name="idc_summary_text">Actions: %1$d. Commands: %2$d. Files changed: %3$d (can be put back: %4$d). Details in “What the AI did”.</string>
+    <string name="idc_tile_stop">Stop AI</string>
+    <string name="idc_tile_stop_done">AI stopped: servers %1$d, tasks %2$d</string>
+    <string name="idc_tile_access">AI access 1 h</string>
+    <string name="idc_tile_access_done">Access opened for 1 hour: %1$s</string>
+    <string name="idc_tile_access_already">Access is already open: %1$s</string>
+    <string name="idc_tile_access_failed">Could not open access: %1$s</string>
+    <string name="idc_tile_access_none">No computers on your servers yet</string>
+    <string name="idc_bio_title">Allow the AI action</string>
+    <string name="idc_bio_subtitle">Confirm it is you</string>
+    <string name="idc_bio_setting">Confirm with fingerprint</string>
+    <string name="idc_bio_setting_note">Before “Allow” the phone asks for your fingerprint or screen lock; in notifications only “Deny” stays.</string>
+    <string name="idc_alert_channel">Computer health</string>
+    <string name="idc_alert_disk">Disk almost full: %1$s</string>
+    <string name="idc_alert_temp">High temperature: %1$s</string>
+    <string name="idc_alert_failed">Failed services: %1$s (see Diagnostics and repair)</string>
+    <string name="idc_alert_setting">Alerts about computers</string>
+    <string name="idc_alert_setting_note">Every 30 minutes over SSH, without AI: a disk 90% full, heat from 85 °C, failed services. At most once in 12 hours for each.</string>
+    <string name="idc_scen_title">All computers</string>
+    <string name="idc_scen_note">One tap for every computer in Profiles, over SSH, without AI. Check and search: Linux and SteamOS; the service update: Windows too.</string>
+    <string name="idc_scen_check">Check all computers</string>
+    <string name="idc_scen_health">%1$s: disks %2$s, temperature %3$s, failed services %4$s</string>
+    <string name="idc_scen_unmounted">%1$s (%2$d GB) not mounted</string>
+    <string name="idc_scen_unreachable">%1$s: not reachable</string>
+    <string name="idc_scen_no_machines">No Linux or SteamOS computers in Profiles</string>
+    <string name="idc_scen_update">Update the service everywhere</string>
+    <string name="idc_scen_update_note">The newest service from your own server is copied to each computer and installed. A computer where the AI is working now is skipped.</string>
+    <string name="idc_scen_update_go">Update</string>
+    <string name="idc_scen_downloading">Getting the service from your server…</string>
+    <string name="idc_scen_no_bundle">Your servers have no service update. It is kept only by a server on your own computer.</string>
+    <string name="idc_scen_bundle">Service version: %1$s</string>
+    <string name="idc_scen_find_hint">File name on all computers</string>
+    <string name="idc_scen_find">Find on all computers</string>
+    <string name="idc_scen_found">%1$s: found %2$d (first 40)</string>
+    <string name="idc_frames_open">What the AI saw</string>
+    <string name="idc_frames_title">What the AI saw: %1$s</string>
+    <string name="idc_frames_note">Every screenshot and image the AI looked at, kept on the computer for 7 days.</string>
+    <string name="idc_frames_empty">No images yet. They appear after the AI takes screenshots.</string>
+    <string name="idc_frames_caption">%1$d of %2$d · %3$s · %4$s</string>
+    <string name="idc_frames_prev">Earlier</string>
+    <string name="idc_frames_next">Later</string>
+</resources>

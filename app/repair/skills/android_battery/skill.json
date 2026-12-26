@@ -1,0 +1,20 @@
+{
+  "id": "android_battery",
+  "kind": "android",
+  "area": "battery",
+  "title": "android battery",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Батарея",
+    "en": "Battery",
+    "uk": "Батарея"
+  }
+}

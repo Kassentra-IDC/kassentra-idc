@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 提示词库：页面 -->
+    <string name="prompt_lib_caption">面向 AI 智能体（Claude、Codex、MiniMax 等）的现成任务。填好字段，可按需添加模式，然后复制结果或交给智能体。</string>
+    <string name="prompt_language_ru">俄语</string>
+    <string name="prompt_language_en">英语</string>
+    <string name="prompt_field_search">搜索</string>
+    <string name="prompt_hint_search">搜索：聊天、故障、备份…</string>
+    <string name="prompt_cat_all">全部</string>
+    <string name="prompt_cat_mine">我的</string>
+    <string name="prompt_cat_project">项目和对话</string>
+    <string name="prompt_cat_dev">开发</string>
+    <string name="prompt_cat_quality">质量</string>
+    <string name="prompt_cat_docs">文档</string>
+    <string name="prompt_cat_machine">电脑</string>
+    <string name="prompt_cat_git">Git</string>
+    <string name="prompt_cat_everyday">日常</string>
+    <string name="prompt_cat_modes">模式</string>
+    <string name="prompt_action_new_prompt">新建提示词</string>
+    <string name="prompt_empty_mine">你还没有自己的提示词。新建一个，或者在现成提示词上点“加入我的”，把它改成自己的。</string>
+    <string name="prompt_empty_none">没有找到结果。</string>
+
+    <!-- 提示词库：提示词卡片 -->
+    <string name="prompt_badge_mode">模式</string>
+    <string name="prompt_prepend">加在开头：</string>
+    <string name="prompt_fields_empty">未填写的字段：%1$d 个。它们在文本中会保留为 {{…}}。</string>
+    <string name="prompt_action_to_agent">交给智能体</string>
+    <string name="prompt_action_to_mine">加入我的</string>
+
+    <!-- 提示词库：自己提示词的编辑器 -->
+    <string name="prompt_editor_title">你的提示词</string>
+    <string name="prompt_field_title">标题</string>
+    <string name="prompt_field_desc">简短说明</string>
+    <string name="prompt_field_body">提示词正文</string>
+    <string name="prompt_fields_hint">需要填写的字段请写成 {{字段名}}。复制前应用会询问这些字段。</string>
+</resources>

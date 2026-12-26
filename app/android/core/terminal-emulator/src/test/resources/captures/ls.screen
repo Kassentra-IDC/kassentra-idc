@@ -1,0 +1,24 @@
+total 8
+drwxrwxr-x 4 user user 160  .
+drwxrwxr-x 3 user user  80  ..
+-rw-rw-r-- 1 user user   0  archive.tar.gz
+drwxrwxr-x 2 user user  40  dir1
+lrwxrwxrwx 1 user user  14  link.txt -> текст.txt
+-rwxrwxr-x 1 user user  18  run.sh
+drwxrwxr-x 2 user user  40  папка
+-rw-rw-r-- 1 user user  59  текст.txt
+archive.tar.gz  dir1/  link.txt@  run.sh*  папка/  текст.txt
+$
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,20 @@
+{
+  "id": "windows_disks",
+  "kind": "windows",
+  "area": "disk",
+  "title": "windows disks",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Диски",
+    "en": "Disks",
+    "uk": "Диски"
+  }
+}

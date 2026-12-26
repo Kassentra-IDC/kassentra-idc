@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_section_theme">Tema</string>
+    <string name="set_theme_name_kassentra">Oscuro</string>
+    <string name="set_theme_name_pearl">Claro</string>
+    <string name="set_theme_name_graphite">Como el teléfono</string>
+    <string name="set_theme_note_kassentra">Grafito y cian</string>
+    <string name="set_theme_note_light">Blanco cálido y turquesa</string>
+    <string name="set_theme_note_graphite">Cambia con el modo oscuro del teléfono</string>
+
+    <string name="set_home_caption">Qué mostrar primero después del bloque «Acceso de IA»</string>
+    <string name="set_segment_machine">Equipo</string>
+    <string name="set_segment_tasks">Tareas</string>
+
+    <string name="set_section_text_size">Tamaño del texto</string>
+    <string name="set_size_small">Pequeño</string>
+    <string name="set_size_normal">Normal</string>
+    <string name="set_size_large">Grande</string>
+    <string name="set_size_huge">Enorme</string>
+
+    <string name="set_section_terminal_text">Texto del terminal</string>
+
+    <string name="set_section_language">Idioma</string>
+    <string name="set_language_system">Como en el teléfono</string>
+    <string name="set_language_en">English</string>
+    <string name="set_language_ru">Русский</string>
+    <string name="set_language_uk">Українська</string>
+    <string name="set_language_he">עברית</string>
+    <string name="set_language_es">Español</string>
+    <string name="set_language_pt_br">Português (Brasil)</string>
+    <string name="set_language_de">Deutsch</string>
+    <string name="set_language_fr">Français</string>
+    <string name="set_language_ar">العربية</string>
+    <string name="set_language_zh_hans">中文（简体）</string>
+</resources>

@@ -1,0 +1,20 @@
+{
+  "id": "android_space",
+  "kind": "android",
+  "area": "space",
+  "title": "android space",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Свободное место",
+    "en": "Free space",
+    "uk": "Вільний простір"
+  }
+}

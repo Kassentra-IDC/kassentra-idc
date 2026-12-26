@@ -1,0 +1,20 @@
+{
+  "id": "android_display",
+  "kind": "android",
+  "area": "display",
+  "title": "android display",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Экран",
+    "en": "Display",
+    "uk": "Екран"
+  }
+}

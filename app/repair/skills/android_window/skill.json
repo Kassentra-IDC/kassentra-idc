@@ -1,0 +1,21 @@
+{
+  "id": "android_window",
+  "kind": "android",
+  "area": "gpu",
+  "title": "Отключить анимацию окон",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Отключить анимацию окон",
+    "en": "Turn off window animations",
+    "uk": "Вимкнути анімацію вікон"
+  }
+}

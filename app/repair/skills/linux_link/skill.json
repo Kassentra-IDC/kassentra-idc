@@ -1,0 +1,19 @@
+{
+  "id": "linux_link",
+  "kind": "linux",
+  "area": "network",
+  "title": "linux link",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Сетевое подключение",
+    "en": "Network connection",
+    "uk": "Мережеве з’єднання"
+  }
+}

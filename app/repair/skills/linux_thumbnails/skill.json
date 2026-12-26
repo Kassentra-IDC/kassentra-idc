@@ -1,0 +1,23 @@
+{
+  "id": "linux_thumbnails",
+  "kind": "linux",
+  "area": "space",
+  "title": "В карантин на 7 дней: кэш миниатюры",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {
+    "item": "hex24",
+    "bytes": "integer"
+  },
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "В карантин на 7 дней: кэш миниатюры",
+    "en": "Quarantine the thumbnail cache",
+    "uk": "У карантин на 7 днів: кеш мініатюр"
+  }
+}

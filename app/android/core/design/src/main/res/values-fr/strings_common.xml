@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation et titres d\'écran -->
+    <string name="common_nav_home">Accueil</string>
+    <string name="common_nav_terminal">Terminal</string>
+    <string name="common_nav_editor">Éditeur</string>
+    <string name="common_nav_files">Fichiers</string>
+    <string name="common_nav_more">Plus</string>
+    <string name="common_nav_devices">Ordinateurs</string>
+    <string name="common_nav_monitor">Surveillance</string>
+    <string name="common_nav_tasks">Tâches</string>
+    <string name="common_nav_settings">Réglages</string>
+    <string name="common_nav_ai_access">Accès IA</string>
+    <string name="common_nav_ssh_keys">Clés SSH</string>
+    <string name="common_nav_machines">Machines</string>
+    <string name="common_nav_help">Aide</string>
+    <string name="common_nav_about">À propos</string>
+    <string name="common_nav_prompts">Prompts</string>
+    <string name="common_nav_passwords">Mots de passe</string>
+
+    <!-- Actions communes -->
+    <string name="common_action_back">Retour</string>
+    <string name="common_action_cancel">Annuler</string>
+    <string name="common_action_save">Enregistrer</string>
+    <string name="common_action_delete">Supprimer</string>
+    <string name="common_action_edit">Modifier</string>
+    <string name="common_action_copy">Copier</string>
+    <string name="common_action_copied">Copié</string>
+    <string name="common_action_select">Sélectionner</string>
+    <string name="common_action_connect">Connecter</string>
+    <string name="common_action_allow">Autoriser</string>
+    <string name="common_action_deny">Refuser</string>
+    <string name="common_action_reject">Rejeter</string>
+    <string name="common_action_extend">Prolonger</string>
+    <string name="common_action_resume">Reprendre</string>
+    <string name="common_action_stop">ARRÊTER</string>
+    <string name="common_action_really_delete">Confirmer la suppression</string>
+    <string name="common_action_open">Ouvrir</string>
+    <string name="common_action_retry">Réessayer</string>
+    <string name="common_action_no">Non</string>
+    <string name="common_action_refresh">Actualiser</string>
+    <string name="common_action_close">Fermer</string>
+    <string name="common_action_remove">Retirer</string>
+    <string name="common_action_rename">Renommer</string>
+
+    <!-- États communs -->
+    <string name="common_state_online">en ligne</string>
+    <string name="common_state_offline">hors ligne</string>
+    <string name="common_state_checking">vérification</string>
+    <string name="common_state_loading">Chargement…</string>
+    <string name="common_state_error">Erreur</string>
+    <string name="common_state_no_machine_data">Aucune donnée sur l\'ordinateur</string>
+
+    <!-- Onglets de l'ordinateur -->
+    <string name="common_tab_status">État</string>
+    <string name="common_tab_tasks">Tâches</string>
+    <string name="common_tab_files">Fichiers</string>
+    <string name="common_tab_profiles">Profils</string>
+
+    <!-- L\'écran « Plus » -->
+    <string name="common_section_app">Application</string>
+    <string name="common_section_machine_work">Travailler avec les ordinateurs</string>
+    <string name="common_row_passwords_title">Mots de passe et jetons</string>
+    <string name="common_row_passwords_subtitle">Uniquement sur ce téléphone, enregistrés exactement comme saisis</string>
+    <string name="common_row_keys_title">Clés SSH</string>
+    <string name="common_row_keys_subtitle">Clés de connexion, import, clé publique</string>
+    <string name="common_row_settings_title">Réglages</string>
+    <string name="common_row_settings_subtitle">Thème, langue, texte du terminal</string>
+    <string name="common_row_help_title">Aide</string>
+    <string name="common_row_help_subtitle">Comment ça marche et que faire en cas de problème</string>
+    <string name="common_row_about_title">À propos</string>
+    <string name="common_row_about_subtitle">Version, compilation et auteur</string>
+    <string name="common_row_prompts_title">Prompts pour les agents</string>
+    <string name="common_row_prompts_subtitle">Tâches prêtes : copier ou confier à un agent</string>
+    <string name="common_row_files_title">Fichiers</string>
+    <string name="common_row_files_subtitle">Dossiers et fichiers de l\'ordinateur sélectionné</string>
+    <string name="common_row_editor_title">Éditeur</string>
+    <string name="common_row_editor_subtitle">Le dernier fichier ouvert</string>
+    <string name="common_row_exit_title">Quitter l\'application</string>
+    <string name="common_row_exit_subtitle">Fermer les terminaux et les connexions aux ordinateurs</string>
+
+    <!-- Sortie de l\'application -->
+    <string name="common_exit_title">Quitter l\'application ?</string>
+    <string name="common_exit_body_terminal">Les terminaux et les connexions aux ordinateurs sont fermés.</string>
+    <string name="common_exit_body_notifications">Les notifications de demandes IA s\'arrêtent jusqu\'au prochain lancement de l\'application.</string>
+    <string name="common_exit_body_ai">Les créneaux ouverts et les tâches IA continuent de fonctionner. Pour les arrêter, appuyez sur « ARRÊTER ».</string>
+    <string name="common_exit_body_unsaved">Les modifications non enregistrées dans l\'éditeur sont perdues.</string>
+    <string name="common_exit_confirm">Quitter</string>
+    <string name="common_press_again_minimize">Appuyez encore une fois pour réduire</string>
+
+    <!-- À propos de l\'application -->
+    <string name="common_about_version">Version</string>
+    <string name="common_about_build">Compilation</string>
+    <string name="common_about_build_date">Date de compilation</string>
+    <string name="common_about_copy_version">Copier la version</string>
+    <string name="common_about_copied">Copié</string>
+    <string name="common_about_version_line">Kassentra IDC %1$s (compilation %2$s, %3$s)</string>
+    <string name="common_about_project_title">À propos du projet</string>
+    <string name="common_about_project_lead">Kassentra IDC est un panneau de contrôle qui permet aux assistants IA de travailler avec vos ordinateurs sous Linux, SteamOS et Windows 11, ainsi qu\'avec des appareils Android. Chaque action de l\'IA passe par votre propre serveur et uniquement lorsque vous ouvrez l\'accès.</string>
+    <string name="common_about_project_body">Le projet a été créé par une seule personne, pour le confort, l\'accessibilité et la gratuité. D\'abord pour lui-même, puis pour tous ceux qui cherchent un moyen simple et honnête de faire travailler une IA sur un ordinateur sans lui remettre toutes les clés.</string>
+    <string name="common_about_project_tail">Aucun abonnement, aucune publicité. Les clés, les mots de passe et les données restent chez vous : sur ce téléphone et sur vos ordinateurs.</string>
+    <string name="common_about_components_title">Composants open source</string>
+    <string name="common_about_exo_font">Police Exo 2</string>
+    <string name="common_nav_master">Diagnostic et réparation</string>
+    <string name="common_nav_master_experience">Diagnostic et réparation : expérience et compétences</string>
+    <string name="common_row_master_subtitle">Compétences, dossiers, mémoire, modèle et limite quotidienne</string>
+    <string name="common_backup_restore_title">Après la restauration</string>
+    <string name="common_backup_restore_keys">Les réglages et la liste des machines sont revenus, mais les clés SSH ne sont pas copiées. Associez les clés de nouveau : ouvrez « Clés SSH », créez ou importez une clé, puis choisissez-la dans le profil de la machine.</string>
+    <string name="common_backup_restore_servers">Les serveurs d’accès IA de la sauvegarde doivent être associés de nouveau : %1$s</string>
+    <string name="common_backup_action_keys">Associer les clés SSH</string>
+    <string name="common_backup_action_servers">Ouvrir l’accès IA</string>
+</resources>

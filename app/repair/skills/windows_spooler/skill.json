@@ -1,0 +1,22 @@
+{
+  "id": "windows_spooler",
+  "kind": "windows",
+  "area": "services",
+  "title": "Запустить Spooler",
+  "rights": [
+    "read",
+    "change",
+    "admin"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Запустить службу печати",
+    "en": "Start the Print Spooler",
+    "uk": "Запустити службу друку"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "android_sound",
+  "kind": "android",
+  "area": "audio",
+  "title": "Отключить звуки касаний",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Отключить звуки касаний",
+    "en": "Turn off touch sounds",
+    "uk": "Вимкнути звуки дотиків"
+  }
+}

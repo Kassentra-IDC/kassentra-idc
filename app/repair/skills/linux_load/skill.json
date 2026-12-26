@@ -1,0 +1,19 @@
+{
+  "id": "linux_load",
+  "kind": "linux",
+  "area": "load",
+  "title": "linux load",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Нагрузка системы",
+    "en": "System load",
+    "uk": "Навантаження системи"
+  }
+}

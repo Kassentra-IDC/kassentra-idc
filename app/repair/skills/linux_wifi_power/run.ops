@@ -1,0 +1,4 @@
+snapshot linux_wifi_power
+apply linux_wifi_power
+verify linux_wifi_power
+rollback linux_wifi_power

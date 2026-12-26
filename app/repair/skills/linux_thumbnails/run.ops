@@ -1,0 +1,4 @@
+snapshot linux_thumbnails
+apply linux_thumbnails
+verify linux_thumbnails
+rollback linux_thumbnails

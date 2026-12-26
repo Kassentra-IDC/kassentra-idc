@@ -1,0 +1,20 @@
+{
+  "id": "android_apps",
+  "kind": "android",
+  "area": "space",
+  "title": "android apps",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Установленные приложения",
+    "en": "Installed apps",
+    "uk": "Установлені застосунки"
+  }
+}

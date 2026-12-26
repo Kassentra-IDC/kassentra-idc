@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Allgemein -->
+    <string name="idc_app_title">Kassentra IDC</string>
+    <string name="idc_default_server_name">Mein Server</string>
+
+    <!-- Fehler -->
+    <string name="idc_error_disconnected">Die App wurde auf dem Server getrennt. Verbinden Sie sie erneut.</string>
+    <string name="idc_error_code_mismatch">Der Code passt nicht oder die Anfrage ist nicht mehr verfügbar.</string>
+    <string name="idc_error_check_values">Bitte prüfen Sie die eingegebenen Werte.</string>
+    <string name="idc_error_code_expired">Der Code ist falsch oder abgelaufen. Holen Sie auf der Seite des Besitzers einen neuen.</string>
+    <string name="idc_error_bad_origin">Serveradresse: https://… ohne Pfad, zum Beispiel https://my-pc.tail1234.ts.net</string>
+    <string name="idc_error_shift_changed">Die Schicht oder die Anfrage hat sich geändert. Bitte prüfen Sie die Endzeit.</string>
+    <string name="idc_error_shift_busy">Auf diesem Computer läuft bereits eine Schicht.</string>
+    <string name="idc_error_save_failed">Die Verbindung konnte auf dem Telefon nicht gespeichert werden.</string>
+    <string name="idc_error_server_replied">Der Server hat geantwortet: %1$s</string>
+    <string name="idc_error_certificate">Die Prüfung des Serverzertifikats ist fehlgeschlagen. Das passiert oft, wenn ein VPN oder ein Filter (zum Beispiel AdGuard mit HTTPS-Filterung) die Verbindung ersetzt. Nehmen Sie Kassentra IDC in die Ausnahmen des Filters auf.</string>
+    <string name="idc_error_host_not_found">Die Serveradresse wurde nicht gefunden. Bitte prüfen Sie die Internetverbindung und DNS.</string>
+    <string name="idc_error_timeout">Der Server hat nicht rechtzeitig geantwortet. Bitte prüfen Sie, ob der Computer eingeschaltet ist.</string>
+    <string name="idc_error_refused">Der Server nimmt keine Verbindungen an. Bitte prüfen Sie, ob der Dienst läuft.</string>
+    <string name="idc_error_no_connection">Keine Verbindung zum Server. Bitte prüfen Sie die Internetverbindung und die Adresse. (%1$s)</string>
+
+    <!-- Einmalige Einrichtung -->
+    <string name="idc_setup_title">Mit dem Server verbinden</string>
+    <string name="idc_setup_title_another">Weiterer Server</string>
+    <string name="idc_setup_hint">Das wird einmal eingerichtet. Holen Sie sich auf der Seite des Besitzers einen Code für die Telefon-App und geben Sie dann die Serveradresse und den Code ein.</string>
+    <string name="idc_setup_server_address">Serveradresse</string>
+    <string name="idc_setup_code">Code</string>
+    <string name="idc_setup_name_optional">Name (freiwillig)</string>
+    <string name="idc_name_hint">Name — zum Beispiel „Heimcomputer“</string>
+    <string name="idc_setup_connecting">Verbindung wird hergestellt…</string>
+    <string name="idc_setup_cloud_hint">Cloud: eine Adresse wie https://….workers.dev. Den Code finden Sie auf der Seite des Besitzers dieses Servers.</string>
+
+    <!-- Dauer -->
+    <string name="idc_duration_hours">%1$d h</string>
+    <string name="idc_duration_minutes">%1$d min</string>
+    <string name="idc_duration_custom">Eigene</string>
+    <string name="idc_shift_range">Von 5 Minuten bis 12 Stunden.</string>
+    <string name="idc_hours">Stunden</string>
+    <string name="idc_minutes">Minuten</string>
+    <string name="idc_minutes_range">Minuten (5–720)</string>
+
+    <!-- Schichten -->
+    <string name="idc_close_shift">Schicht schließen</string>
+    <string name="idc_open_shift">Schicht für %1$s öffnen</string>
+    <string name="idc_open_shift_with_phone">Schicht für %1$s mit dem Telefon öffnen</string>
+    <string name="idc_shift_until">Schicht bis %1$s</string>
+    <string name="idc_shift_until_with_phone">Schicht bis %1$s · mit dem Telefon</string>
+    <string name="idc_no_ai_access">Kein KI-Zugriff</string>
+    <string name="idc_phone_debugging">Telefon-Debugging (ADB)</string>
+    <string name="idc_phone_debugging_note">Wird jeder Schicht hinzugefügt, auch bei genehmigten KI-Anfragen</string>
+    <string name="idc_notify_watch">Über KI-Anfragen und neue Computer benachrichtigen</string>
+
+    <!-- Schicht verlängern -->
+    <string name="idc_extend_plus_minutes">+%1$d min</string>
+    <string name="idc_extend_plus_hours">+%1$d h</string>
+    <string name="idc_extend_button_named">Verlängern · %1$s</string>
+    <string name="idc_from_now_until">Ab jetzt bis %1$s</string>
+    <string name="idc_choose_time_after">Wählen Sie eine Zeit nach %1$s</string>
+
+    <!-- Ein neuer Computer möchte sich verbinden -->
+    <string name="idc_pairing_title">Ein neuer Computer möchte sich verbinden</string>
+    <string name="idc_pairing_hint">Vergleichen Sie diesen Code mit dem Bildschirm des Computers, den Sie gerade einrichten. Wenn Sie nichts installieren, tippen Sie auf „Zurückweisen“.</string>
+    <string name="idc_pairing_name">Computername</string>
+    <string name="idc_pairing_pair">Der Code stimmt überein — koppeln</string>
+
+    <!-- Anfragen und Bestätigungen -->
+    <string name="idc_section_requests">KI-Anfragen</string>
+    <string name="idc_requests_extension">%1$s bittet um Verlängerung</string>
+    <string name="idc_extension_details">%1$s · %2$s ab jetzt, bis %3$s</string>
+    <string name="idc_request_access">bittet um Zugriff auf %1$s für %2$d h</string>
+    <string name="idc_request_access_with_phone">bittet um Zugriff auf %1$s für %2$d h · mit Telefon</string>
+    <string name="idc_deny_request">Ablehnen</string>
+    <string name="idc_section_confirm">Aktion bestätigen</string>
+    <string name="idc_wants_to_run">%1$s möchte ausführen</string>
+    <string name="idc_wants_to_run_on">%1$s möchte auf %2$s ausführen</string>
+    <string name="idc_confirmation_left">%1$s · noch %2$d s</string>
+
+    <!-- Sicherheitsregeln -->
+    <string name="idc_section_safety">Was bestätigt werden muss</string>
+    <string name="idc_safety_note">Diese KI-Aktionen warten am Telefon auf Ihr „Erlauben“. Gibt es 2 Minuten lang keine Antwort, wird die Aktion abgelehnt.</string>
+    <string name="idc_safety_configure">An: %1$d von %2$d</string>
+    <string name="idc_safety_own_words">Eigene Wörter</string>
+    <string name="idc_safety_own_words_hint">Ein Wort pro Zeile: nachfragen, wenn ein Befehl es enthält</string>
+    <string name="idc_safety_save_words">Wörter speichern</string>
+
+    <!-- Rechner -->
+    <string name="idc_section_machines">Rechner</string>
+    <string name="idc_no_machines">Keine gekoppelten Computer.</string>
+    <string name="idc_remove_computer">Computer entfernen</string>
+    <string name="idc_remove_computer_question">„%1$s“ entfernen?</string>
+    <string name="idc_remove_computer_note">Er verschwindet von allen Servern, eine offene Schicht endet und sein Schlüssel funktioniert nicht mehr. Das SSH-Profil dieses Computers wird ebenfalls von diesem Telefon gelöscht. Das lässt sich nicht rückgängig machen. Das Programm bleibt auf dem Computer. Um ihn wieder zu verbinden, deinstallieren Sie es dort zusammen mit seinen Einstellungen und der Kopplung und installieren Sie es neu.</string>
+    <string name="idc_server_unavailable">Keine Verbindung zum Server. Letzter bekannter Stand.</string>
+    <string name="idc_add_ssh_hint">Fügen Sie SSH für diesen Computer hinzu, um Terminal und Diagramme zu nutzen</string>
+    <string name="idc_add_ssh">SSH hinzufügen</string>
+
+    <!-- Server -->
+    <string name="idc_section_servers">Server</string>
+    <string name="idc_servers_label">Server</string>
+    <string name="idc_server_local">Lokal: Ihr Computer</string>
+    <string name="idc_server_cloud">Cloud-Server: Cloudflare</string>
+    <string name="idc_servers_note">Der lokale Server läuft auf Ihrem eigenen Computer. Der Cloud-Server läuft bei Cloudflare und ist von überall erreichbar.</string>
+    <string name="idc_server_name">Servername</string>
+    <string name="idc_server_name_note">Nur auf diesem Telefon sichtbar. Bleibt es leer, wird „%1$s“ verwendet.</string>
+    <string name="idc_add_server">Server hinzufügen (zum Beispiel den Cloud-Server)</string>
+    <string name="idc_disconnect_server">Diesen Server trennen</string>
+    <string name="idc_really_disconnect_server">%1$s wirklich trennen</string>
+    <string name="idc_revoke_note">Um den Zugriff des Telefons vollständig zu widerrufen, öffnen Sie auf der Seite des Besitzers → „Verbundene Apps“.</string>
+
+    <!-- Anhalten -->
+    <string name="idc_stopped_summary">Gestoppte Server: %1$d, KI-Aufgaben: %2$d.</string>
+    <string name="idc_access_stopped_title">KI-Zugriff gestoppt</string>
+    <string name="idc_access_stopped_note">Alle Schichten sind geschlossen und jede KI-Aktion wird abgelehnt. Öffnen Sie eine Schicht oder tippen Sie auf „Fortsetzen“.</string>
+
+    <!-- Startbildschirm -->
+    <string name="idc_hero_connect_server">Server verbinden</string>
+    <string name="idc_hero_checking">Wird geprüft…</string>
+    <string name="idc_hero_unreachable">Keine Verbindung zum Server</string>
+    <string name="idc_hero_ai_stopped">KI gestoppt</string>
+    <plurals name="idc_hero_actions_to_confirm">
+        <item quantity="one">%1$d Aktion wartet auf Bestätigung</item>
+        <item quantity="other">%1$d Aktionen warten auf Bestätigung</item>
+    </plurals>
+    <plurals name="idc_hero_requests_waiting">
+        <item quantity="one">%1$d Anfrage wartet auf eine Entscheidung</item>
+        <item quantity="other">%1$d Anfragen warten auf eine Entscheidung</item>
+    </plurals>
+    <string name="idc_hero_ai_at_work">KI arbeitet</string>
+    <string name="idc_hero_all_quiet">Alles ruhig</string>
+    <string name="idc_hero_once">Einmalig: die Serveradresse und ein Code von der Seite des Besitzers.</string>
+    <string name="idc_hero_asking">Verbindung zu Kassentra IDC wird geprüft</string>
+    <string name="idc_hero_all_shifts_closed">Alle Schichten sind geschlossen. Öffnen Sie den KI-Zugriff, um fortzufahren</string>
+    <string name="idc_hero_risky_action">Eine KI bittet um Erlaubnis für eine riskante Aktion</string>
+    <string name="idc_hero_access_requested">Eine KI bittet um Zugriff auf Ihre Computer</string>
+    <string name="idc_hero_shift_until">Schicht bis %1$s</string>
+    <string name="idc_hero_no_access">Gerade hat keine KI Zugriff</string>
+    <string name="idc_hero_review">Prüfen</string>
+    <string name="idc_hero_open_access">KI-Zugriff öffnen</string>
+    <string name="idc_hero_stopping">Stoppen…</string>
+
+    <!-- Benachrichtigungskanäle -->
+    <string name="idc_channel_watching">Kassentra IDC: wartet auf Anfragen</string>
+    <string name="idc_channel_requests">Anfragen für KI-Zugriff</string>
+
+    <!-- Benachrichtigungen -->
+    <string name="idc_notif_waiting_requests">Warten auf Anfragen für den KI-Zugriff</string>
+    <plurals name="idc_notif_new_computers">
+        <item quantity="one">Ein neuer Computer möchte sich verbinden</item>
+        <item quantity="other">Neue Computer möchten sich verbinden: %1$d</item>
+    </plurals>
+    <string name="idc_notif_requests_access">%1$s bittet um Zugriff auf %2$s für %3$d h</string>
+    <string name="idc_notif_requests_access_phone">%1$s bittet um Zugriff auf %2$s für %3$d h mit Telefon</string>
+    <string name="idc_notif_request_title">Anfrage für KI-Zugriff</string>
+    <string name="idc_notif_wants_to_run">%1$s möchte ausführen:\n%2$s</string>
+    <string name="idc_notif_wants_to_run_on">%1$s möchte auf %2$s ausführen:\n%3$s</string>
+    <string name="idc_notif_confirm_title">KI-Aktion bestätigen</string>
+    <string name="idc_notif_confirm_public_title">KI wartet auf Bestätigung</string>
+    <string name="idc_notif_extension_title">KI bittet um Verlängerung</string>
+    <string name="idc_notif_shift_ending_title">Schicht endet bald</string>
+    <string name="idc_notif_extension_text">%1$s · %2$s · %3$d min\n%4$s</string>
+    <string name="idc_notif_shift_ending_text">%1$s · %2$s</string>
+    <string name="idc_notif_extend_hours">Um %1$d h verlängern</string>
+    <string name="idc_journal_show">Was die KI getan hat</string>
+    <string name="idc_journal_note">Aktionen der KI auf diesem Rechner, die neuesten zuerst. Sie werden begrenzte Zeit aufbewahrt.</string>
+    <string name="idc_journal_filter">KI-Anwendung</string>
+    <string name="idc_journal_filter_all">Alle</string>
+    <string name="idc_journal_loading">Wird geladen…</string>
+    <string name="idc_journal_empty">Noch nichts.</string>
+    <string name="idc_journal_error">Protokoll konnte nicht geladen werden: %1$s</string>
+    <string name="idc_journal_running">Läuft noch</string>
+    <string name="idc_journal_no_result">Kein Ergebnis</string>
+    <string name="idc_journal_result">Ergebnis: %1$s</string>
+    <string name="idc_journal_restore">Wiederherstellen</string>
+    <string name="idc_journal_restore_confirm">Wirklich wiederherstellen?</string>
+    <string name="idc_journal_restored">Datei wiederhergestellt: %1$s</string>
+    <string name="idc_journal_restore_failed">Wiederherstellen fehlgeschlagen: %1$s</string>
+    <string name="idc_journal_restore_ssh">Um Dateien von hier wiederherzustellen, fügen Sie diesen Computer unter Rechner → Profile hinzu.</string>
+    <string name="idc_journal_restore_missing">keine solche Sicherung auf dem Computer (7 Tage aufbewahrt)</string>
+    <string name="idc_cat_delete">Dateien löschen</string>
+    <string name="idc_cat_sudo">Administratorrechte (sudo)</string>
+    <string name="idc_cat_power">Neustart und Herunterfahren</string>
+    <string name="idc_cat_git">Git: Verlauf umschreiben</string>
+    <string name="idc_cat_install">Programme installieren und entfernen</string>
+    <string name="idc_cat_system">In Systemordner schreiben</string>
+    <string name="idc_cat_disk">Datenträger und Partitionen</string>
+    <string name="idc_readonly_until">nur Lesen bis %1$s</string>
+    <string name="idc_readonly_open">Nur-Lese-Zugriff…</string>
+    <string name="idc_readonly_note">Die KI kann Dateien des Arbeitsordners und den Zustand des Computers lesen – ohne Befehle, Änderungen und Bildschirm. Praktisch für den Computer, mit dem Sie täglich arbeiten.</string>
+    <string name="idc_readonly_day">1 Tag</string>
+    <string name="idc_readonly_week">7 Tage</string>
+    <string name="idc_readonly_month">30 Tage</string>
+    <string name="idc_rules_open">Grenzen für diesen Computer</string>
+    <string name="idc_rules_on">Grenzen sind aktiv</string>
+    <string name="idc_rules_title">Grenzen: %1$s</string>
+    <string name="idc_rules_note">Diese Grenzen lehnen sofort ab, ohne dich zu fragen, bei jedem Zugriff auf diesen Computer. Verbotene Befehle werden am Text erkannt, ein in einer Skriptdatei versteckter Befehl kann also durchkommen. Für eine harte Grenze nutze „Nur lesen“.</string>
+    <string name="idc_rules_readonly">Nur lesen</string>
+    <string name="idc_rules_readonly_note">Keine Befehle, keine Dateiänderungen, keine Bildschirmsteuerung</string>
+    <string name="idc_rules_workspace_only">Nur den Arbeitsordner ändern</string>
+    <string name="idc_rules_workspace_only_note">Befehle dürfen den ganzen Computer lesen, aber Dateien nur im Arbeitsordner der KI ändern: den Rest verweigert das System selbst (Linux und SteamOS, Landlock). Gilt ab dem nächsten Zugriff. Unter Windows noch nicht.</string>
+    <string name="idc_rules_deny">Verbotene Befehle</string>
+    <string name="idc_rules_folders">Erlaubte Ordner (einer pro Zeile)</string>
+    <string name="idc_rules_folders_hint">projects/app</string>
+    <string name="idc_rules_folders_note">Pfade im Arbeitsordner der KI. Leer bedeutet beliebige Ordner. Dateiwerkzeuge halten sich daran; Befehle sehen trotzdem Ihr ganzes Konto – für eine feste Grenze „Nur lesen“ einschalten.</string>
+    <string name="idc_schedule_open">Zugriff nach Zeitplan…</string>
+    <string name="idc_schedule_on">Zeitplan: %1$s, %2$s–%3$s</string>
+    <string name="idc_schedule_title">Zeitplan: %1$s</string>
+    <string name="idc_schedule_note">An diesen Tagen öffnet die App den Zugriff zur Startzeit selbst, er endet zur Endzeit. Wenn Sie ihn früher schließen, öffnet er sich erst am nächsten Tag wieder.</string>
+    <string name="idc_schedule_from">Von</string>
+    <string name="idc_schedule_to">Bis</string>
+    <string name="idc_schedule_needs_watch">Schalten Sie die Benachrichtigungen zu KI-Anfragen ein: Der Zeitplan läuft darüber.</string>
+    <string name="idc_schedule_bad">Wählen Sie Tage und zwei verschiedene Zeiten wie 09:00.</string>
+    <string name="idc_summary_channel">Was die KI getan hat</string>
+    <string name="idc_summary_title">Zugriff auf %1$s beendet</string>
+    <string name="idc_summary_text">Aktionen: %1$d. Befehle: %2$d. Geänderte Dateien: %3$d (wiederherstellbar: %4$d). Details unter „Was die KI getan hat“.</string>
+    <string name="idc_tile_stop">KI stoppen</string>
+    <string name="idc_tile_stop_done">KI gestoppt: Server %1$d, Aufgaben %2$d</string>
+    <string name="idc_tile_access">KI-Zugriff 1 Std.</string>
+    <string name="idc_tile_access_done">Zugriff für 1 Stunde geöffnet: %1$s</string>
+    <string name="idc_tile_access_already">Zugriff ist bereits offen: %1$s</string>
+    <string name="idc_tile_access_failed">Zugriff konnte nicht geöffnet werden: %1$s</string>
+    <string name="idc_tile_access_none">Noch keine Computer auf Ihren Servern</string>
+    <string name="idc_bio_title">KI-Aktion erlauben</string>
+    <string name="idc_bio_subtitle">Bestätigen Sie, dass Sie es sind</string>
+    <string name="idc_bio_setting">Mit Fingerabdruck bestätigen</string>
+    <string name="idc_bio_setting_note">Vor „Erlauben“ fragt das Telefon nach Fingerabdruck oder Displaysperre; in Benachrichtigungen bleibt nur „Ablehnen“.</string>
+    <string name="idc_alert_channel">Zustand der Computer</string>
+    <string name="idc_alert_disk">Datenträger fast voll: %1$s</string>
+    <string name="idc_alert_temp">Hohe Temperatur: %1$s</string>
+    <string name="idc_alert_failed">Fehlgeschlagene Dienste: %1$s (siehe Diagnose und Reparatur)</string>
+    <string name="idc_alert_setting">Hinweise zu den Computern</string>
+    <string name="idc_alert_setting_note">Alle 30 Minuten per SSH, ohne KI: Datenträger zu 90 % voll, Hitze ab 85 °C, fehlgeschlagene Dienste. Höchstens einmal in 12 Stunden je Hinweis.</string>
+    <string name="idc_scen_title">Alle Computer</string>
+    <string name="idc_scen_note">Ein Tippen für alle Computer aus Profile, per SSH, ohne KI. Prüfen und Suchen: Linux und SteamOS; Dienst aktualisieren: auch Windows.</string>
+    <string name="idc_scen_check">Alle Computer prüfen</string>
+    <string name="idc_scen_health">%1$s: Datenträger %2$s, Temperatur %3$s, fehlgeschlagene Dienste %4$s</string>
+    <string name="idc_scen_unmounted">%1$s (%2$d GB) nicht eingehängt</string>
+    <string name="idc_scen_unreachable">%1$s: nicht erreichbar</string>
+    <string name="idc_scen_no_machines">Keine Linux- oder SteamOS-Computer in Profile</string>
+    <string name="idc_scen_update">Dienst überall aktualisieren</string>
+    <string name="idc_scen_update_note">Der neueste Dienst von Ihrem Server wird auf jeden Computer kopiert und installiert. Ein Computer, auf dem die KI gerade arbeitet, wird übersprungen.</string>
+    <string name="idc_scen_update_go">Aktualisieren</string>
+    <string name="idc_scen_downloading">Dienst wird von Ihrem Server geholt…</string>
+    <string name="idc_scen_no_bundle">Ihre Server haben kein Dienst-Update. Nur ein Server auf Ihrem eigenen Computer hält es bereit.</string>
+    <string name="idc_scen_bundle">Dienstversion: %1$s</string>
+    <string name="idc_scen_find_hint">Dateiname auf allen Computern</string>
+    <string name="idc_scen_find">Auf allen Computern suchen</string>
+    <string name="idc_scen_found">%1$s: gefunden %2$d (erste 40)</string>
+    <string name="idc_frames_open">Was die KI gesehen hat</string>
+    <string name="idc_frames_title">Was die KI gesehen hat: %1$s</string>
+    <string name="idc_frames_note">Alle Bildschirmfotos und Bilder, die die KI angesehen hat, 7 Tage auf dem Computer gespeichert.</string>
+    <string name="idc_frames_empty">Noch keine Bilder. Sie erscheinen, wenn die KI Bildschirmfotos macht.</string>
+    <string name="idc_frames_caption">%1$d von %2$d · %3$s · %4$s</string>
+    <string name="idc_frames_prev">Früher</string>
+    <string name="idc_frames_next">Später</string>
+</resources>

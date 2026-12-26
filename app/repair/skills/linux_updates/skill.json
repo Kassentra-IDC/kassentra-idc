@@ -1,0 +1,19 @@
+{
+  "id": "linux_updates",
+  "kind": "linux",
+  "area": "updates",
+  "title": "linux updates",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Обновления",
+    "en": "Updates",
+    "uk": "Оновлення"
+  }
+}

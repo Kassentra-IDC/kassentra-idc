@@ -1,0 +1,4 @@
+snapshot linux_touchpad
+apply linux_touchpad
+verify linux_touchpad
+rollback linux_touchpad

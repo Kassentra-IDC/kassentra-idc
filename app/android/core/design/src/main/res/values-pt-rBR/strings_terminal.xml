@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tela do terminal -->
+    <string name="term_state_connecting">conectando…</string>
+    <string name="term_state_unavailable">Indisponível</string>
+    <string name="term_action_hide_metrics">Ocultar métricas</string>
+    <string name="term_action_show_metrics">Mostrar métricas</string>
+    <string name="term_action_reconnect">Reconectar</string>
+    <string name="term_action_scroll_bottom">⤓ para baixo</string>
+    <string name="term_action_clear">Limpar</string>
+    <string name="term_action_really_clear">Confirmar limpeza</string>
+    <string name="term_action_history">Histórico</string>
+    <string name="term_section_metrics">Métricas</string>
+    <string name="term_metric_temp">TEMP</string>
+    <string name="term_notice_not_connected">Sem conexão. Toque em “Reconectar”.</string>
+    <string name="term_notice_no_multiline_paste">Não é possível colar várias linhas aqui: o programa não tem um modo de colagem segura</string>
+    <string name="term_notice_template_saved">★ Modelo salvo: %1$s</string>
+    <string name="term_notice_template_removed">Modelo removido: %1$s</string>
+    <string name="term_notice_copied_chars">Caracteres copiados: %1$d</string>
+    <string name="term_notice_clipboard_empty">A área de transferência está vazia</string>
+    <string name="term_session_line">Sessão %1$s · %2$s</string>
+    <string name="term_session_control">controle: o que você digita vai para o agente</string>
+    <string name="term_session_view">somente visualização</string>
+
+    <!-- Modelos e histórico -->
+    <string name="term_title_templates">Modelos</string>
+    <string name="term_templates_hint">Toque para colocar o comando na linha de comando sem executá-lo. Segure para apagar. ★ — Novo modelo</string>
+    <string name="term_templates_empty">★ — Novo modelo</string>
+    <string name="term_title_history">Histórico de comandos</string>
+    <string name="term_history_hint">Comandos enviados pelos modelos ou pelo histórico</string>
+    <string name="term_history_empty">O histórico está vazio</string>
+
+    <!-- Atalhos do tmux -->
+    <string name="term_tmux_detach">Desanexar</string>
+    <string name="term_tmux_new_window">Nova janela</string>
+    <string name="term_tmux_next_window">Próxima janela</string>
+    <string name="term_tmux_prev_window">Janela anterior</string>
+    <string name="term_tmux_split_horizontal">Dividir ↔</string>
+    <string name="term_tmux_split_vertical">Dividir ↕</string>
+    <string name="term_tmux_next_pane">Próximo painel</string>
+    <string name="term_tmux_copy_mode">Modo de cópia</string>
+
+    <!-- Agentes de IA -->
+    <string name="term_home_agents_title">Agentes de IA trabalhando agora</string>
+    <string name="term_home_agents_no_view">Iniciado sem uma sessão ativa: aparece na lista, mas não pode ser aberto.</string>
+    <string name="term_shell">Console</string>
+    <string name="term_agents_loading">Agentes…</string>
+    <string name="term_agents_count">Agentes (%1$d)</string>
+    <string name="term_agents_empty">Nenhuma sessão tmux e nenhum agente em execução.</string>
+    <string name="term_agents_list_error">Não foi possível listar: %1$s</string>
+    <string name="term_agents_help">“Ver” é somente leitura. “Controlar” envia o que você digita para o agente. Para sair de uma sessão, pressione Ctrl+B e depois D (o agente continua em execução).</string>
+    <string name="term_sessions_title">Sessões neste computador</string>
+    <string name="term_searching">Procurando…</string>
+    <string name="term_action_view">Ver</string>
+    <string name="term_action_control">Controlar</string>
+    <string name="term_agent_line">%1$s · %2$s</string>
+    <string name="term_agent_status_line">%1$s · ativo há %2$s</string>
+    <string name="term_agent_none">nenhum agente em execução</string>
+    <string name="term_agent_outside_tmux">em execução fora do tmux</string>
+    <string name="term_agent_working">trabalhando</string>
+    <string name="term_agent_waiting">aguardando entrada</string>
+    <string name="term_agent_stopped">parado</string>
+    <string name="term_agent_not_in_tmux">Iniciado fora do tmux. Não há uma sessão ativa para conectar.</string>
+    <string name="term_uptime_days">%1$d d %2$d h</string>
+    <string name="term_uptime_hours">%1$d h %2$d min</string>
+    <string name="term_uptime_minutes">%1$d min</string>
+
+    <!-- Estados da sessão -->
+    <string name="term_session_ended">Sessão encerrada</string>
+    <string name="term_connection_lost">Conexão perdida</string>
+    <string name="term_error_connect_failed">Falha na conexão</string>
+
+    <!-- Erros de SSH -->
+    <string name="term_error_device_not_found">Computador não encontrado</string>
+    <string name="term_error_no_address_or_user">Endereço ou usuário não definidos</string>
+    <string name="term_error_key_not_confirmed">A chave do computador ainda não foi confirmada. Abra “Início” e confira a impressão digital.</string>
+    <string name="term_error_key_rejected">A chave do computador não foi aceita. A conexão foi cancelada.</string>
+    <string name="term_error_host_key_changed">A chave do computador mudou. A conexão está bloqueada.</string>
+    <string name="term_error_host_key_blocked">A chave do computador mudou. A conexão está bloqueada.</string>
+    <string name="term_error_key_not_accepted">O computador não aceitou a chave do aplicativo</string>
+    <string name="term_error_no_connection">Sem conexão com o computador (LAN e Tailscale)</string>
+    <string name="term_error_connection_closed">Conexão fechada</string>
+    <string name="term_error_ssh">Erro de SSH: %1$s</string>
+
+    <!-- Avisos de conexão -->
+    <string name="term_note_network_changed">A rede mudou</string>
+    <string name="term_note_network_back">A rede voltou</string>
+    <string name="term_note_back_on_lan">De volta à LAN</string>
+    <string name="term_note_reconnected">%1$s · reconectado em %2$.1f s</string>
+
+    <!-- Teste de rota -->
+    <string name="term_probe_ok">✓ %1$s %2$s · %4$s · %3$d ms</string>
+    <string name="term_probe_needs_trust">⚠ %1$s %2$s: a chave do computador ainda não foi confirmada (%3$s). Escolha o computador e confirme</string>
+    <string name="term_probe_host_changed">✗ %1$s %2$s: a chave do computador mudou. A conexão está bloqueada</string>
+    <string name="term_probe_failed">✗ %1$s %2$s: %3$s</string>
+    <string name="term_probe_no_route">sem conexão por este endereço</string>
+    <string name="term_probe_no_address">✗ Nenhum endereço definido</string>
+
+    <!-- SMART -->
+    <string name="term_smart_unparsed">Não foi possível interpretar a saída do smartctl</string>
+    <string name="term_smart_no_access">Sem acesso. Execute smart-setup.sh com sudo.</string>
+    <string name="term_smart_unsupported">O SMART não é suportado por este computador ou por esta ponte USB</string>
+    <string name="term_metrics_cpu_ram">CPU %1$d%%  RAM %2$d%%</string>
+    <string name="term_metrics_cpu_ram_temp">CPU %1$d%%  RAM %2$d%%  %3$d°C</string>
+    <string name="term_connection_restored">Conexão restabelecida, uma nova sessão foi aberta</string>
+    <string name="term_session_windows">Janelas da sessão (só ver):</string>
+    <string name="term_agent_no_output">O agente grava a saída em um registro. Abra a janela de progresso, se a sessão tiver uma.</string>
+</resources>

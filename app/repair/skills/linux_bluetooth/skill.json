@@ -1,0 +1,19 @@
+{
+  "id": "linux_bluetooth",
+  "kind": "linux",
+  "area": "bluetooth",
+  "title": "linux bluetooth",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Bluetooth",
+    "en": "Bluetooth",
+    "uk": "Bluetooth"
+  }
+}

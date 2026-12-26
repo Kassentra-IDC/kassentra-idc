@@ -1,0 +1,19 @@
+{
+  "id": "linux_wifi",
+  "kind": "linux",
+  "area": "wifi",
+  "title": "linux wifi",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Wi-Fi",
+    "en": "Wi-Fi",
+    "uk": "Wi-Fi"
+  }
+}

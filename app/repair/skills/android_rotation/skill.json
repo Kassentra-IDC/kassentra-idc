@@ -1,0 +1,21 @@
+{
+  "id": "android_rotation",
+  "kind": "android",
+  "area": "display",
+  "title": "Включить поворот экрана",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Включить поворот экрана",
+    "en": "Turn on screen rotation",
+    "uk": "Увімкнути поворот екрана"
+  }
+}

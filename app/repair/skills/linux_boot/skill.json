@@ -1,0 +1,19 @@
+{
+  "id": "linux_boot",
+  "kind": "linux",
+  "area": "boot",
+  "title": "linux boot",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Время загрузки",
+    "en": "Boot time",
+    "uk": "Час завантаження"
+  }
+}

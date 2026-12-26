@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation and screen titles -->
+    <string name="common_nav_home">Home</string>
+    <string name="common_nav_terminal">Terminal</string>
+    <string name="common_nav_editor">Editor</string>
+    <string name="common_nav_files">Files</string>
+    <string name="common_nav_more">More</string>
+    <string name="common_nav_devices">Computers</string>
+    <string name="common_nav_monitor">Monitor</string>
+    <string name="common_nav_tasks">Tasks</string>
+    <string name="common_nav_settings">Settings</string>
+    <string name="common_nav_ai_access">AI access</string>
+    <string name="common_nav_ssh_keys">SSH keys</string>
+    <string name="common_nav_machines">Machines</string>
+    <string name="common_nav_help">Help</string>
+    <string name="common_nav_about">About</string>
+    <string name="common_nav_prompts">Prompts</string>
+    <string name="common_nav_passwords">Passwords</string>
+
+    <!-- Shared actions -->
+    <string name="common_action_back">Back</string>
+    <string name="common_action_cancel">Cancel</string>
+    <string name="common_action_save">Save</string>
+    <string name="common_action_delete">Delete</string>
+    <string name="common_action_edit">Edit</string>
+    <string name="common_action_copy">Copy</string>
+    <string name="common_action_copied">Copied</string>
+    <string name="common_action_select">Select</string>
+    <string name="common_action_connect">Connect</string>
+    <string name="common_action_allow">Allow</string>
+    <string name="common_action_deny">Deny</string>
+    <string name="common_action_reject">Reject</string>
+    <string name="common_action_extend">Extend</string>
+    <string name="common_action_resume">Resume</string>
+    <string name="common_action_stop">STOP</string>
+    <string name="common_action_really_delete">Confirm delete</string>
+    <string name="common_action_open">Open</string>
+    <string name="common_action_retry">Try again</string>
+    <string name="common_action_no">No</string>
+    <string name="common_action_refresh">Refresh</string>
+    <string name="common_action_close">Close</string>
+    <string name="common_action_remove">Remove</string>
+    <string name="common_action_rename">Rename</string>
+
+    <!-- Shared states -->
+    <string name="common_state_online">online</string>
+    <string name="common_state_offline">offline</string>
+    <string name="common_state_checking">checking</string>
+    <string name="common_state_loading">Loading…</string>
+    <string name="common_state_error">Error</string>
+    <string name="common_state_no_machine_data">No computer data</string>
+
+    <!-- Machine tabs -->
+    <string name="common_tab_status">Status</string>
+    <string name="common_tab_tasks">Tasks</string>
+    <string name="common_tab_files">Files</string>
+    <string name="common_tab_profiles">Profiles</string>
+
+    <!-- The “More” screen -->
+    <string name="common_section_app">App</string>
+    <string name="common_section_machine_work">Working with computers</string>
+    <string name="common_row_passwords_title">Passwords and tokens</string>
+    <string name="common_row_passwords_subtitle">Kept on this phone only and saved exactly as entered</string>
+    <string name="common_row_keys_title">SSH keys</string>
+    <string name="common_row_keys_subtitle">Login keys, import, public key</string>
+    <string name="common_row_settings_title">Settings</string>
+    <string name="common_row_settings_subtitle">Theme, language, terminal text</string>
+    <string name="common_row_help_title">Help</string>
+    <string name="common_row_help_subtitle">How it works and what to do when something fails</string>
+    <string name="common_row_about_title">About</string>
+    <string name="common_row_about_subtitle">Version, build and author</string>
+    <string name="common_row_prompts_title">Prompts for agents</string>
+    <string name="common_row_prompts_subtitle">Ready-made tasks: copy or give to an agent</string>
+    <string name="common_row_files_title">Files</string>
+    <string name="common_row_files_subtitle">Folders and files of the selected computer</string>
+    <string name="common_row_editor_title">Editor</string>
+    <string name="common_row_editor_subtitle">The last opened file</string>
+    <string name="common_row_exit_title">Exit the app</string>
+    <string name="common_row_exit_subtitle">Close the terminals and the connections to the computers</string>
+
+    <!-- Leaving the app -->
+    <string name="common_exit_title">Exit the app?</string>
+    <string name="common_exit_body_terminal">The terminals and the connections to the computers are closed.</string>
+    <string name="common_exit_body_notifications">The notifications about AI requests stop until the next start of the app.</string>
+    <string name="common_exit_body_ai">Open shifts and AI tasks keep running. To stop them, tap “STOP”.</string>
+    <string name="common_exit_body_unsaved">The unsaved changes in the editor are lost.</string>
+    <string name="common_exit_confirm">Exit</string>
+    <string name="common_press_again_minimize">Press again to minimise</string>
+
+    <!-- About the app -->
+    <string name="common_about_version">Version</string>
+    <string name="common_about_build">Build</string>
+    <string name="common_about_build_date">Build date</string>
+    <string name="common_about_copy_version">Copy version</string>
+    <string name="common_about_copied">Copied</string>
+    <string name="common_about_version_line">Kassentra IDC %1$s (build %2$s, %3$s)</string>
+    <string name="common_about_project_title">About the project</string>
+    <string name="common_about_project_lead">Kassentra IDC is a control panel for AI assistants to work with your computers running Linux, SteamOS and Windows 11, and with Android devices. Every AI action goes through your own server and happens only when you open access.</string>
+    <string name="common_about_project_body">The project was made by one person for convenience, accessibility and free use. First for himself, then for anyone who needs a simple, honest way to let an AI work on a computer without handing over the keys to everything.</string>
+    <string name="common_about_project_tail">No subscriptions, no ads. Keys, passwords and data stay with you: on this phone and on your computers.</string>
+    <string name="common_about_components_title">Open-source components</string>
+    <string name="common_about_exo_font">Exo 2 font</string>
+    <string name="common_nav_master">Diagnostics &amp; Repair</string>
+    <string name="common_nav_master_experience">Diagnostics &amp; Repair: experience and skills</string>
+    <string name="common_row_master_subtitle">Skills, cases, memory, model and daily limit</string>
+    <string name="common_backup_restore_title">After restore</string>
+    <string name="common_backup_restore_keys">Settings and the machine list came back, but SSH keys are not copied. Link the keys again: open “SSH keys”, create or import a key, then choose it in the machine profile.</string>
+    <string name="common_backup_restore_servers">AI access servers from the backup need to be linked again: %1$s</string>
+    <string name="common_backup_action_keys">Link SSH keys</string>
+    <string name="common_backup_action_servers">Open AI access</string>
+</resources>

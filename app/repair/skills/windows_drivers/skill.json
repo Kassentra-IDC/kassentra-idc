@@ -1,0 +1,20 @@
+{
+  "id": "windows_drivers",
+  "kind": "windows",
+  "area": "drivers",
+  "title": "windows drivers",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Драйверы с ошибками",
+    "en": "Problem drivers",
+    "uk": "Драйвери з помилками"
+  }
+}

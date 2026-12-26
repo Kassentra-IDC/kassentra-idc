@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- التنقل وعناوين الشاشات -->
+    <string name="common_nav_home">الرئيسية</string>
+    <string name="common_nav_terminal">طرفية</string>
+    <string name="common_nav_editor">محرر</string>
+    <string name="common_nav_files">ملفات</string>
+    <string name="common_nav_more">المزيد</string>
+    <string name="common_nav_devices">حواسيب</string>
+    <string name="common_nav_monitor">مراقبة</string>
+    <string name="common_nav_tasks">مهام</string>
+    <string name="common_nav_settings">إعدادات</string>
+    <string name="common_nav_ai_access">وصول AI</string>
+    <string name="common_nav_ssh_keys">مفاتيح SSH</string>
+    <string name="common_nav_machines">آلات</string>
+    <string name="common_nav_help">مساعدة</string>
+    <string name="common_nav_about">عن التطبيق</string>
+    <string name="common_nav_prompts">برومبتات</string>
+    <string name="common_nav_passwords">كلمات المرور</string>
+
+    <!-- إجراءات مشتركة -->
+    <string name="common_action_back">رجوع</string>
+    <string name="common_action_cancel">إلغاء</string>
+    <string name="common_action_save">حفظ</string>
+    <string name="common_action_delete">حذف</string>
+    <string name="common_action_edit">تعديل</string>
+    <string name="common_action_copy">نسخ</string>
+    <string name="common_action_copied">تم النسخ</string>
+    <string name="common_action_select">تحديد</string>
+    <string name="common_action_connect">اتصال</string>
+    <string name="common_action_allow">السماح</string>
+    <string name="common_action_deny">الرفض</string>
+    <string name="common_action_reject">رفض</string>
+    <string name="common_action_extend">تمديد</string>
+    <string name="common_action_resume">استئناف</string>
+    <string name="common_action_stop">إيقاف</string>
+    <string name="common_action_really_delete">تأكيد الحذف</string>
+    <string name="common_action_open">فتح</string>
+    <string name="common_action_retry">إعادة المحاولة</string>
+    <string name="common_action_no">لا</string>
+    <string name="common_action_refresh">تحديث</string>
+    <string name="common_action_close">إغلاق</string>
+    <string name="common_action_remove">إزالة</string>
+    <string name="common_action_rename">إعادة تسمية</string>
+
+    <!-- حالات مشتركة -->
+    <string name="common_state_online">متصل</string>
+    <string name="common_state_offline">غير متصل</string>
+    <string name="common_state_checking">جارٍ الفحص</string>
+    <string name="common_state_loading">جارٍ التحميل…</string>
+    <string name="common_state_error">خطأ</string>
+    <string name="common_state_no_machine_data">لا توجد بيانات عن الحاسوب</string>
+
+    <!-- تبويبات الآلة -->
+    <string name="common_tab_status">الحالة</string>
+    <string name="common_tab_tasks">المهام</string>
+    <string name="common_tab_files">الملفات</string>
+    <string name="common_tab_profiles">ملفات التعريف</string>
+
+    <!-- شاشة «المزيد» -->
+    <string name="common_section_app">التطبيق</string>
+    <string name="common_section_machine_work">العمل مع الحواسيب</string>
+    <string name="common_row_passwords_title">كلمات المرور والتوكنات</string>
+    <string name="common_row_passwords_subtitle">تُحفظ على هذا الهاتف فقط، كما أُدخلت تمامًا</string>
+    <string name="common_row_keys_title">مفاتيح SSH</string>
+    <string name="common_row_keys_subtitle">مفاتيح الدخول والاستيراد والمفتاح العام</string>
+    <string name="common_row_settings_title">الإعدادات</string>
+    <string name="common_row_settings_subtitle">المظهر واللغة ونص الطرفية</string>
+    <string name="common_row_help_title">المساعدة</string>
+    <string name="common_row_help_subtitle">كيف يعمل التطبيق وما تفعله إذا تعطّل شيء</string>
+    <string name="common_row_about_title">عن التطبيق</string>
+    <string name="common_row_about_subtitle">الإصدار والبناء والمؤلف</string>
+    <string name="common_row_prompts_title">برومبتات للوكلاء</string>
+    <string name="common_row_prompts_subtitle">مهام جاهزة: انسخها أو سلّمها إلى وكيل</string>
+    <string name="common_row_files_title">الملفات</string>
+    <string name="common_row_files_subtitle">مجلدات وملفات الحاسوب المحدد</string>
+    <string name="common_row_editor_title">المحرر</string>
+    <string name="common_row_editor_subtitle">آخر ملف فُتح</string>
+    <string name="common_row_exit_title">الخروج من التطبيق</string>
+    <string name="common_row_exit_subtitle">إغلاق الطرفيات والاتصالات بالحواسيب</string>
+
+    <!-- الخروج من التطبيق -->
+    <string name="common_exit_title">الخروج من التطبيق؟</string>
+    <string name="common_exit_body_terminal">تُغلق الطرفيات والاتصالات بالحواسيب.</string>
+    <string name="common_exit_body_notifications">تتوقف إشعارات طلبات AI حتى التشغيل التالي للتطبيق.</string>
+    <string name="common_exit_body_ai">تستمر الورديات المفتوحة ومهام AI بالعمل. لإيقافها اضغط «إيقاف».</string>
+    <string name="common_exit_body_unsaved">تُفقد التغييرات غير المحفوظة في المحرر.</string>
+    <string name="common_exit_confirm">خروج</string>
+    <string name="common_press_again_minimize">اضغط مرة أخرى لتصغير التطبيق</string>
+
+    <!-- عن التطبيق -->
+    <string name="common_about_version">الإصدار</string>
+    <string name="common_about_build">البناء</string>
+    <string name="common_about_build_date">تاريخ البناء</string>
+    <string name="common_about_copy_version">نسخ الإصدار</string>
+    <string name="common_about_copied">تم النسخ</string>
+    <string name="common_about_version_line">Kassentra IDC %1$s (بناء %2$s, %3$s)</string>
+    <string name="common_about_project_title">عن المشروع</string>
+    <string name="common_about_project_lead">‏Kassentra IDC لوحة تحكم تمكّن مساعدات AI من العمل على حواسيبك العاملة بـ Linux وSteamOS وWindows 11 وعلى أجهزة Android. يمر كل إجراء من إجراءات AI عبر خادمك الخاص، ولا يُنفَّذ إلا عندما تفتح الوصول بنفسك.</string>
+    <string name="common_about_project_body">أنشأ المشروع شخص واحد من أجل الراحة وإتاحة الوصول والاستخدام المجاني. أولًا لنفسه، ثم لكل من يريد طريقة بسيطة وصادقة لتمكين AI من العمل على حاسوب دون تسليمه مفاتيح كل شيء.</string>
+    <string name="common_about_project_tail">بلا اشتراكات وبلا إعلانات. تبقى المفاتيح وكلمات المرور والبيانات معك: على هذا الهاتف وعلى حواسيبك.</string>
+    <string name="common_about_components_title">مكونات مفتوحة المصدر</string>
+    <string name="common_about_exo_font">خط Exo 2</string>
+    <string name="common_nav_master">التشخيص والإصلاح</string>
+    <string name="common_nav_master_experience">التشخيص والإصلاح: الخبرة والمهارات</string>
+    <string name="common_row_master_subtitle">المهارات والحالات والذاكرة والطراز والحد اليومي</string>
+    <string name="common_backup_restore_title">بعد الاستعادة</string>
+    <string name="common_backup_restore_keys">عادت الإعدادات وقائمة الآلات، لكن مفاتيح SSH لا تُنسخ. أعد ربط المفاتيح: افتح «مفاتيح SSH»، أنشئ مفتاحًا أو استورده، ثم اختره في ملف تعريف الآلة.</string>
+    <string name="common_backup_restore_servers">خوادم وصول AI من النسخة الاحتياطية تحتاج إلى إعادة ربط: %1$s</string>
+    <string name="common_backup_action_keys">ربط مفاتيح SSH</string>
+    <string name="common_backup_action_servers">فتح وصول AI</string>
+</resources>

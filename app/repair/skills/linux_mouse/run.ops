@@ -1,0 +1,4 @@
+snapshot linux_mouse
+apply linux_mouse
+verify linux_mouse
+rollback linux_mouse

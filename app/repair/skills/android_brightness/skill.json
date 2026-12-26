@@ -1,0 +1,21 @@
+{
+  "id": "android_brightness",
+  "kind": "android",
+  "area": "battery",
+  "title": "Включить автояркость",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Включить автояркость",
+    "en": "Turn on auto brightness",
+    "uk": "Увімкнути автояскравість"
+  }
+}

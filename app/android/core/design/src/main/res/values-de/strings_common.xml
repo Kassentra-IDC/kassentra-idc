@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation und Seitentitel -->
+    <string name="common_nav_home">Start</string>
+    <string name="common_nav_terminal">Terminal</string>
+    <string name="common_nav_editor">Editor</string>
+    <string name="common_nav_files">Dateien</string>
+    <string name="common_nav_more">Mehr</string>
+    <string name="common_nav_devices">Computer</string>
+    <string name="common_nav_monitor">Überwachung</string>
+    <string name="common_nav_tasks">Aufgaben</string>
+    <string name="common_nav_settings">Einstellungen</string>
+    <string name="common_nav_ai_access">KI-Zugriff</string>
+    <string name="common_nav_ssh_keys">SSH-Schlüssel</string>
+    <string name="common_nav_machines">Rechner</string>
+    <string name="common_nav_help">Hilfe</string>
+    <string name="common_nav_about">Über</string>
+    <string name="common_nav_prompts">Prompts</string>
+    <string name="common_nav_passwords">Passwörter</string>
+
+    <!-- Allgemeine Aktionen -->
+    <string name="common_action_back">Zurück</string>
+    <string name="common_action_cancel">Abbrechen</string>
+    <string name="common_action_save">Speichern</string>
+    <string name="common_action_delete">Löschen</string>
+    <string name="common_action_edit">Bearbeiten</string>
+    <string name="common_action_copy">Kopieren</string>
+    <string name="common_action_copied">Kopiert</string>
+    <string name="common_action_select">Auswählen</string>
+    <string name="common_action_connect">Verbinden</string>
+    <string name="common_action_allow">Erlauben</string>
+    <string name="common_action_deny">Ablehnen</string>
+    <string name="common_action_reject">Zurückweisen</string>
+    <string name="common_action_extend">Verlängern</string>
+    <string name="common_action_resume">Fortsetzen</string>
+    <string name="common_action_stop">STOPP</string>
+    <string name="common_action_really_delete">Löschen bestätigen</string>
+    <string name="common_action_open">Öffnen</string>
+    <string name="common_action_retry">Erneut versuchen</string>
+    <string name="common_action_no">Nein</string>
+    <string name="common_action_refresh">Aktualisieren</string>
+    <string name="common_action_close">Schließen</string>
+    <string name="common_action_remove">Entfernen</string>
+    <string name="common_action_rename">Umbenennen</string>
+
+    <!-- Allgemeine Zustände -->
+    <string name="common_state_online">online</string>
+    <string name="common_state_offline">offline</string>
+    <string name="common_state_checking">Wird geprüft…</string>
+    <string name="common_state_loading">Wird geladen…</string>
+    <string name="common_state_error">Fehler</string>
+    <string name="common_state_no_machine_data">Keine Computerdaten</string>
+
+    <!-- Rechner-Tabs -->
+    <string name="common_tab_status">Status</string>
+    <string name="common_tab_tasks">Aufgaben</string>
+    <string name="common_tab_files">Dateien</string>
+    <string name="common_tab_profiles">Profile</string>
+
+    <!-- Der Bildschirm „Mehr“ -->
+    <string name="common_section_app">App</string>
+    <string name="common_section_machine_work">Arbeit mit Computern</string>
+    <string name="common_row_passwords_title">Passwörter und Token</string>
+    <string name="common_row_passwords_subtitle">Bleiben nur auf diesem Telefon und werden genau so gespeichert, wie Sie sie eingegeben haben.</string>
+    <string name="common_row_keys_title">SSH-Schlüssel</string>
+    <string name="common_row_keys_subtitle">Anmeldeschlüssel, Import, öffentlicher Schlüssel</string>
+    <string name="common_row_settings_title">Einstellungen</string>
+    <string name="common_row_settings_subtitle">Design, Sprache, Terminaltext</string>
+    <string name="common_row_help_title">Hilfe</string>
+    <string name="common_row_help_subtitle">So funktioniert alles und was zu tun ist, wenn etwas nicht klappt</string>
+    <string name="common_row_about_title">Über die App</string>
+    <string name="common_row_about_subtitle">Version, Build und Autor</string>
+    <string name="common_row_prompts_title">Prompts für Agenten</string>
+    <string name="common_row_prompts_subtitle">Fertige Aufgaben: kopieren oder an einen Agenten übergeben</string>
+    <string name="common_row_files_title">Dateien</string>
+    <string name="common_row_files_subtitle">Ordner und Dateien des gewählten Computers</string>
+    <string name="common_row_editor_title">Editor</string>
+    <string name="common_row_editor_subtitle">Die zuletzt geöffnete Datei</string>
+    <string name="common_row_exit_title">App beenden</string>
+    <string name="common_row_exit_subtitle">Terminals und Verbindungen zu den Computern schließen</string>
+
+    <!-- Verlassen der App -->
+    <string name="common_exit_title">App beenden?</string>
+    <string name="common_exit_body_terminal">Die Terminals und die Verbindungen zu den Computern werden geschlossen.</string>
+    <string name="common_exit_body_notifications">Die Benachrichtigungen über KI-Anfragen kommen bis zum nächsten Start der App nicht mehr.</string>
+    <string name="common_exit_body_ai">Offene Schichten und KI-Aufgaben laufen weiter. Um sie zu stoppen, tippen Sie auf „STOPP“.</string>
+    <string name="common_exit_body_unsaved">Nicht gespeicherte Änderungen im Editor gehen verloren.</string>
+    <string name="common_exit_confirm">Beenden</string>
+    <string name="common_press_again_minimize">Noch einmal drücken, um die App zu minimieren</string>
+
+    <!-- Über die App -->
+    <string name="common_about_version">Version</string>
+    <string name="common_about_build">Build</string>
+    <string name="common_about_build_date">Build-Datum</string>
+    <string name="common_about_copy_version">Version kopieren</string>
+    <string name="common_about_copied">Kopiert</string>
+    <string name="common_about_version_line">Kassentra IDC %1$s (Build %2$s, %3$s)</string>
+    <string name="common_about_project_title">Über das Projekt</string>
+    <string name="common_about_project_lead">Kassentra IDC ist eine Steuerzentrale, über die KI-Assistenten mit Ihren Computern unter Linux, SteamOS und Windows 11 und mit Android-Geräten arbeiten. Jede KI-Aktion läuft über Ihren eigenen Server und nur, wenn Sie den Zugriff geöffnet haben.</string>
+    <string name="common_about_project_body">Das Projekt wurde von einer Person für Komfort, Barrierefreiheit und kostenlose Nutzung geschaffen. Zuerst für sich selbst, dann für alle, die einer KI einen einfachen und ehrlichen Weg zur Arbeit am Computer geben wollen, ohne die Schlüssel zu allem aus der Hand zu geben.</string>
+    <string name="common_about_project_tail">Keine Abos, keine Werbung. Schlüssel, Passwörter und Daten bleiben bei Ihnen: auf diesem Telefon und auf Ihren Computern.</string>
+    <string name="common_about_components_title">Open-Source-Komponenten</string>
+    <string name="common_about_exo_font">Schriftart Exo 2</string>
+    <string name="common_nav_master">Diagnose &amp; Reparatur</string>
+    <string name="common_nav_master_experience">Diagnose &amp; Reparatur: Erfahrung und Fähigkeiten</string>
+    <string name="common_row_master_subtitle">Fähigkeiten, Fälle, Gedächtnis, Modell und Tageslimit</string>
+    <string name="common_backup_restore_title">Nach der Wiederherstellung</string>
+    <string name="common_backup_restore_keys">Einstellungen und Rechnerliste sind zurück, aber SSH-Schlüssel werden nicht kopiert. Verknüpfen Sie die Schlüssel neu: öffnen Sie „SSH-Schlüssel“, erstellen oder importieren Sie einen Schlüssel und wählen Sie ihn im Rechnerprofil.</string>
+    <string name="common_backup_restore_servers">KI-Zugriffsserver aus der Sicherung müssen neu verknüpft werden: %1$s</string>
+    <string name="common_backup_action_keys">SSH-Schlüssel verknüpfen</string>
+    <string name="common_backup_action_servers">KI-Zugriff öffnen</string>
+</resources>

@@ -1,0 +1,20 @@
+{
+  "id": "android_load",
+  "kind": "android",
+  "area": "load",
+  "title": "android load",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Нагрузка системы",
+    "en": "System load",
+    "uk": "Навантаження системи"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "windows_temp",
+  "kind": "windows",
+  "area": "space",
+  "title": "windows temp",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Временные файлы",
+    "en": "Temporary files",
+    "uk": "Тимчасові файли"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_clock",
+  "kind": "linux",
+  "area": "boot",
+  "title": "linux clock",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Системные часы",
+    "en": "System clock",
+    "uk": "Системний годинник"
+  }
+}

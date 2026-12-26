@@ -1,0 +1,19 @@
+{
+  "id": "linux_disks",
+  "kind": "linux",
+  "area": "disk",
+  "title": "linux disks",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Диски",
+    "en": "Disks",
+    "uk": "Диски"
+  }
+}

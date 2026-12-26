@@ -1,0 +1,20 @@
+{
+  "id": "windows_display",
+  "kind": "windows",
+  "area": "display",
+  "title": "windows display",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Экран",
+    "en": "Display",
+    "uk": "Екран"
+  }
+}

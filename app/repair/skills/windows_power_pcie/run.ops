@@ -1,0 +1,4 @@
+snapshot windows_power_pcie
+apply windows_power_pcie
+verify windows_power_pcie
+rollback windows_power_pcie

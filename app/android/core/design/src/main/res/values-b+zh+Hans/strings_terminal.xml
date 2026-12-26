@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 终端页面 -->
+    <string name="term_state_connecting">连接中…</string>
+    <string name="term_state_unavailable">不可用</string>
+    <string name="term_action_hide_metrics">隐藏指标</string>
+    <string name="term_action_show_metrics">显示指标</string>
+    <string name="term_action_reconnect">重新连接</string>
+    <string name="term_action_scroll_bottom">⤓ 底部</string>
+    <string name="term_action_clear">清空</string>
+    <string name="term_action_really_clear">确认清空</string>
+    <string name="term_action_history">历史记录</string>
+    <string name="term_section_metrics">指标</string>
+    <string name="term_metric_temp">温度</string>
+    <string name="term_notice_not_connected">没有连接。请点“重新连接”。</string>
+    <string name="term_notice_no_multiline_paste">这里无法粘贴多行：该程序没有安全的粘贴模式</string>
+    <string name="term_notice_template_saved">★ 模板已保存：%1$s</string>
+    <string name="term_notice_template_removed">模板已删除：%1$s</string>
+    <string name="term_notice_copied_chars">已复制字符：%1$d</string>
+    <string name="term_notice_clipboard_empty">剪贴板为空</string>
+    <string name="term_session_line">会话 %1$s · %2$s</string>
+    <string name="term_session_control">控制：输入会发送给智能体</string>
+    <string name="term_session_view">仅查看</string>
+
+    <!-- 模板和历史记录 -->
+    <string name="term_title_templates">模板</string>
+    <string name="term_templates_hint">点按可将命令填入命令行但不运行。长按可删除。★ — 新建模板</string>
+    <string name="term_templates_empty">★ — 新建模板</string>
+    <string name="term_title_history">命令历史记录</string>
+    <string name="term_history_hint">从模板或历史记录发送的命令</string>
+    <string name="term_history_empty">历史记录为空</string>
+
+    <!-- tmux 快捷键 -->
+    <string name="term_tmux_detach">分离</string>
+    <string name="term_tmux_new_window">新窗口</string>
+    <string name="term_tmux_next_window">下一个窗口</string>
+    <string name="term_tmux_prev_window">上一个窗口</string>
+    <string name="term_tmux_split_horizontal">拆分 ↔</string>
+    <string name="term_tmux_split_vertical">拆分 ↕</string>
+    <string name="term_tmux_next_pane">下一个面板</string>
+    <string name="term_tmux_copy_mode">复制模式</string>
+
+    <!-- AI 智能体 -->
+    <string name="term_home_agents_title">当前正在工作的 AI 智能体</string>
+    <string name="term_home_agents_no_view">启动时没有实时会话：它会显示在列表中，但无法打开。</string>
+    <string name="term_shell">Shell</string>
+    <string name="term_agents_loading">智能体…</string>
+    <string name="term_agents_count">智能体（%1$d）</string>
+    <string name="term_agents_empty">没有 tmux 会话，也没有正在运行的智能体。</string>
+    <string name="term_agents_list_error">无法获取列表：%1$s</string>
+    <string name="term_agents_help">“查看”是只读模式。“控制”会把你的输入发送给智能体。要退出会话，请按 Ctrl+B，再按 D（智能体会继续运行）。</string>
+    <string name="term_sessions_title">这台电脑上的会话</string>
+    <string name="term_searching">搜索中…</string>
+    <string name="term_action_view">查看</string>
+    <string name="term_action_control">控制</string>
+    <string name="term_agent_line">%1$s · %2$s</string>
+    <string name="term_agent_status_line">%1$s · 已运行 %2$s</string>
+    <string name="term_agent_none">没有正在运行的智能体</string>
+    <string name="term_agent_outside_tmux">在 tmux 之外运行</string>
+    <string name="term_agent_working">正在工作</string>
+    <string name="term_agent_waiting">等待输入</string>
+    <string name="term_agent_stopped">已停止</string>
+    <string name="term_agent_not_in_tmux">在 tmux 之外启动，没有可连接的实时会话。</string>
+    <string name="term_uptime_days">%1$d 天 %2$d 小时</string>
+    <string name="term_uptime_hours">%1$d 小时 %2$d 分钟</string>
+    <string name="term_uptime_minutes">%1$d 分钟</string>
+
+    <!-- 会话状态 -->
+    <string name="term_session_ended">会话已结束</string>
+    <string name="term_connection_lost">连接断开</string>
+    <string name="term_error_connect_failed">连接失败</string>
+
+    <!-- SSH 错误 -->
+    <string name="term_error_device_not_found">找不到电脑</string>
+    <string name="term_error_no_address_or_user">未设置地址或用户</string>
+    <string name="term_error_key_not_confirmed">电脑密钥尚未确认。请打开“首页”并核对指纹。</string>
+    <string name="term_error_key_rejected">电脑密钥未被接受。连接已取消。</string>
+    <string name="term_error_host_key_changed">电脑密钥已更改。连接已被阻止。</string>
+    <string name="term_error_host_key_blocked">电脑密钥已更改。连接已被阻止。</string>
+    <string name="term_error_key_not_accepted">电脑没有接受应用密钥</string>
+    <string name="term_error_no_connection">无法连接到电脑（LAN 和 Tailscale）</string>
+    <string name="term_error_connection_closed">连接已关闭</string>
+    <string name="term_error_ssh">SSH 错误：%1$s</string>
+
+    <!-- 连接提示 -->
+    <string name="term_note_network_changed">网络已更改</string>
+    <string name="term_note_network_back">网络已恢复</string>
+    <string name="term_note_back_on_lan">已回到 LAN</string>
+    <string name="term_note_reconnected">%1$s · 已重新连接，用时 %2$.1f 秒</string>
+
+    <!-- 路由探测 -->
+    <string name="term_probe_ok">✓ %1$s %2$s · %3$d 毫秒 · %4$s</string>
+    <string name="term_probe_needs_trust">⚠ %1$s %2$s：电脑密钥尚未确认（%3$s）。请选择电脑并确认</string>
+    <string name="term_probe_host_changed">✗ %1$s %2$s：电脑密钥已更改。连接已被阻止</string>
+    <string name="term_probe_failed">✗ %1$s %2$s：%3$s</string>
+    <string name="term_probe_no_route">无法通过此地址连接</string>
+    <string name="term_probe_no_address">✗ 未设置任何地址</string>
+
+    <!-- SMART -->
+    <string name="term_smart_unparsed">无法解析 smartctl 的输出</string>
+    <string name="term_smart_no_access">没有访问权限。请用 sudo 运行 smart-setup.sh。</string>
+    <string name="term_smart_unsupported">这台电脑或 USB 转接器不支持 SMART</string>
+    <string name="term_metrics_cpu_ram">CPU %1$d%%  RAM %2$d%%</string>
+    <string name="term_metrics_cpu_ram_temp">CPU %1$d%%  RAM %2$d%%  %3$d°C</string>
+    <string name="term_connection_restored">连接已恢复，已打开新会话</string>
+    <string name="term_session_windows">会话窗口（仅查看）：</string>
+    <string name="term_agent_no_output">代理将输出写入日志。如果会话中有进度窗口，请打开它。</string>
+</resources>

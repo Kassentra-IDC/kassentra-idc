@@ -1,0 +1,4 @@
+snapshot linux_idle
+apply linux_idle
+verify linux_idle
+rollback linux_idle

@@ -1,0 +1,2 @@
+Snapshot of deployed private ChatGPT Sites adapter, site appgprj_6b1e47f6592c8191b098e214613d02b2, source 498d978e68e47732cabe51ff836e282f915b7ca9.
+Deploy via Sites source repository and native owner-private deployment, not another plugin upload. KASSENTRA_PILOT_TOKEN is a native Sites runtime secret, never committed. Scope: isolated read-only pilot, no arbitrary commands or paths. Backend on the home server supervised by scripts/run-sites-pilot.py; max 3600 seconds; no autostart.

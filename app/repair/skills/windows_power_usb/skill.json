@@ -1,0 +1,21 @@
+{
+  "id": "windows_power_usb",
+  "kind": "windows",
+  "area": "usb",
+  "title": "Отключить выборочную приостановку USB от сети",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Отключить выборочную приостановку USB от сети",
+    "en": "Turn off USB selective suspend on AC",
+    "uk": "Вимкнути вибіркове призупинення USB від мережі"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "windows_startup",
+  "kind": "windows",
+  "area": "startup",
+  "title": "windows startup",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Автозагрузка",
+    "en": "Startup programs",
+    "uk": "Автозапуск"
+  }
+}

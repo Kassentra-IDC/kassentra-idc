@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 导航和页面标题 -->
+    <string name="common_nav_home">首页</string>
+    <string name="common_nav_terminal">终端</string>
+    <string name="common_nav_editor">编辑器</string>
+    <string name="common_nav_files">文件</string>
+    <string name="common_nav_more">更多</string>
+    <string name="common_nav_devices">电脑</string>
+    <string name="common_nav_monitor">监控</string>
+    <string name="common_nav_tasks">任务</string>
+    <string name="common_nav_settings">设置</string>
+    <string name="common_nav_ai_access">AI 访问</string>
+    <string name="common_nav_ssh_keys">SSH 密钥</string>
+    <string name="common_nav_machines">设备</string>
+    <string name="common_nav_help">帮助</string>
+    <string name="common_nav_about">关于</string>
+    <string name="common_nav_prompts">提示词</string>
+    <string name="common_nav_passwords">密码</string>
+
+    <!-- 通用操作 -->
+    <string name="common_action_back">返回</string>
+    <string name="common_action_cancel">取消</string>
+    <string name="common_action_save">保存</string>
+    <string name="common_action_delete">删除</string>
+    <string name="common_action_edit">编辑</string>
+    <string name="common_action_copy">复制</string>
+    <string name="common_action_copied">已复制</string>
+    <string name="common_action_select">选择</string>
+    <string name="common_action_connect">连接</string>
+    <string name="common_action_allow">允许</string>
+    <string name="common_action_deny">拒绝</string>
+    <string name="common_action_reject">驳回</string>
+    <string name="common_action_extend">延长</string>
+    <string name="common_action_resume">继续</string>
+    <string name="common_action_stop">停止</string>
+    <string name="common_action_really_delete">确认删除</string>
+    <string name="common_action_open">打开</string>
+    <string name="common_action_retry">重试</string>
+    <string name="common_action_no">否</string>
+    <string name="common_action_refresh">刷新</string>
+    <string name="common_action_close">关闭</string>
+    <string name="common_action_remove">移除</string>
+    <string name="common_action_rename">重命名</string>
+
+    <!-- 通用状态 -->
+    <string name="common_state_online">在线</string>
+    <string name="common_state_offline">离线</string>
+    <string name="common_state_checking">检查中</string>
+    <string name="common_state_loading">加载中…</string>
+    <string name="common_state_error">错误</string>
+    <string name="common_state_no_machine_data">没有电脑数据</string>
+
+    <!-- 设备标签页 -->
+    <string name="common_tab_status">状态</string>
+    <string name="common_tab_tasks">任务</string>
+    <string name="common_tab_files">文件</string>
+    <string name="common_tab_profiles">配置</string>
+
+    <!-- “更多”页面 -->
+    <string name="common_section_app">应用</string>
+    <string name="common_section_machine_work">电脑操作</string>
+    <string name="common_row_passwords_title">密码和令牌</string>
+    <string name="common_row_passwords_subtitle">只保存在这台手机上，完全按输入原样保存</string>
+    <string name="common_row_keys_title">SSH 密钥</string>
+    <string name="common_row_keys_subtitle">登录密钥、导入、公钥</string>
+    <string name="common_row_settings_title">设置</string>
+    <string name="common_row_settings_subtitle">主题、语言、终端文字</string>
+    <string name="common_row_help_title">帮助</string>
+    <string name="common_row_help_subtitle">工作原理，以及出问题时怎么办</string>
+    <string name="common_row_about_title">关于</string>
+    <string name="common_row_about_subtitle">版本、构建和作者</string>
+    <string name="common_row_prompts_title">给智能体的提示词</string>
+    <string name="common_row_prompts_subtitle">现成的任务：复制或交给智能体</string>
+    <string name="common_row_files_title">文件</string>
+    <string name="common_row_files_subtitle">所选电脑的文件夹和文件</string>
+    <string name="common_row_editor_title">编辑器</string>
+    <string name="common_row_editor_subtitle">上次打开的文件</string>
+    <string name="common_row_exit_title">退出应用</string>
+    <string name="common_row_exit_subtitle">关闭终端及与电脑的连接</string>
+
+    <!-- 退出应用 -->
+    <string name="common_exit_title">退出应用？</string>
+    <string name="common_exit_body_terminal">终端以及与电脑的连接都会被关闭。</string>
+    <string name="common_exit_body_notifications">AI 请求通知会停止，直到下次启动应用。</string>
+    <string name="common_exit_body_ai">已开启的班次和 AI 任务会继续运行。要停止它们，请点“停止”。</string>
+    <string name="common_exit_body_unsaved">编辑器中未保存的更改将会丢失。</string>
+    <string name="common_exit_confirm">退出</string>
+    <string name="common_press_again_minimize">再按一次即可最小化</string>
+
+    <!-- 关于应用 -->
+    <string name="common_about_version">版本</string>
+    <string name="common_about_build">构建</string>
+    <string name="common_about_build_date">构建日期</string>
+    <string name="common_about_copy_version">复制版本</string>
+    <string name="common_about_copied">已复制</string>
+    <string name="common_about_version_line">Kassentra IDC %1$s（构建 %2$s，%3$s）</string>
+    <string name="common_about_project_title">关于本项目</string>
+    <string name="common_about_project_lead">Kassentra IDC 是一个控制面板，让 AI 助手在你的 Linux、SteamOS 和 Windows 11 电脑以及 Android 设备上工作。每一次 AI 操作都经过你自己的服务器，并且只在你亲自开放访问后才会执行。</string>
+    <string name="common_about_project_body">这个项目由一个人制作，为了便利、易用和免费使用。先是为自己，后来是为所有需要一种简单而坦诚的方式、让 AI 在电脑上工作又不必交出全部钥匙的人。</string>
+    <string name="common_about_project_tail">没有订阅，也没有广告。密钥、密码和数据都留在你这里：在这台手机上，在你的电脑上。</string>
+    <string name="common_about_components_title">开源组件</string>
+    <string name="common_about_exo_font">Exo 2 字体</string>
+    <string name="common_nav_master">诊断与维修</string>
+    <string name="common_nav_master_experience">诊断与维修：经验与技能</string>
+    <string name="common_row_master_subtitle">技能、案例、记忆、模型与每日限额</string>
+    <string name="common_backup_restore_title">恢复之后</string>
+    <string name="common_backup_restore_keys">设置和设备列表已恢复，但 SSH 密钥不会被复制。请重新关联密钥：打开“SSH 密钥”，创建或导入密钥，然后在设备配置中选择它。</string>
+    <string name="common_backup_restore_servers">备份中的 AI 访问服务器需要重新关联：%1$s</string>
+    <string name="common_backup_action_keys">关联 SSH 密钥</string>
+    <string name="common_backup_action_servers">打开 AI 访问</string>
+</resources>

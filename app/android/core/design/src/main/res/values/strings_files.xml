@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tabs and sections -->
+    <string name="file_tab_machine">Computer</string>
+    <string name="file_tab_phone">This phone</string>
+    <string name="file_section_folders">Separate folders</string>
+
+    <!-- Actions -->
+    <string name="file_action_up">Up</string>
+    <string name="file_action_home">Home</string>
+    <string name="file_action_new_folder">New folder</string>
+    <string name="file_action_create">Create</string>
+    <string name="file_action_download">Download</string>
+    <string name="file_action_folder">Folder</string>
+    <string name="file_action_upload_here">Upload here</string>
+    <string name="file_action_hide_system">Hide system files</string>
+    <string name="file_action_show_hidden">Show hidden</string>
+    <string name="file_action_more">More</string>
+    <string name="file_action_to_top">To the top</string>
+    <string name="file_action_show_hidden_folders">Show hidden</string>
+    <string name="file_action_to_phone_folder">To the folder “%1$s” on the phone</string>
+    <string name="file_action_to_machine">To the computer…</string>
+    <string name="file_action_send_here">Send here</string>
+    <string name="file_action_choose_folder">Choose a folder on the phone</string>
+    <string name="file_action_another_folder">Another folder</string>
+    <string name="file_action_open_phone_access">Open access to the phone storage</string>
+    <string name="file_action_remove_access">Remove access to “%1$s”</string>
+    <string name="file_action_really_remove_access">Confirm removing access to “%1$s”</string>
+    <string name="file_action_share_text">Share the text</string>
+    <string name="file_action_discard">Discard changes</string>
+    <string name="file_action_saving">Saving…</string>
+
+    <!-- Input fields -->
+    <string name="file_field_new_folder_name">New folder name</string>
+    <string name="file_field_new_name">New name</string>
+
+    <!-- What the screen is doing -->
+    <string name="file_note_creating_folder">Creating the folder…</string>
+    <string name="file_note_folder_created">Folder created: %1$s</string>
+    <string name="file_note_renaming">Renaming…</string>
+    <string name="file_note_renamed_to">Renamed to %1$s</string>
+    <string name="file_note_deleting">Deleting…</string>
+    <string name="file_note_deleted">Deleted: %1$s</string>
+
+    <!-- The phone -->
+    <string name="file_phone_storage">Phone storage</string>
+    <string name="file_phone_root">Phone</string>
+    <string name="file_phone_storage_caption">Allow access once and every folder of the phone appears here: Download, DCIM, Documents and others. Files can be opened, renamed, deleted and moved between the phone and the computer.</string>
+    <string name="file_phone_access_hint">Android settings will open. Turn on “All files access” for Kassentra IDC and come back. You can switch it off there at any time.</string>
+    <string name="file_phone_folders_title">Files on this phone</string>
+    <string name="file_phone_folders_caption">Choose a folder the app is allowed to use, for example Documents, DCIM, Pictures or a folder of your own. Android remembers the choice, and the app does not see the other files of the phone. Android does not allow granting the whole storage root or the whole Download folder. Choose a folder inside them.</string>
+    <string name="file_remove_access_note">The files are not deleted. The app simply stops seeing this folder.</string>
+    <string name="file_to_machine_note">“To the computer…” opens a folder picker on the computer. A file with the same name is never replaced.</string>
+
+    <!-- The folder picker on the machine -->
+    <string name="file_dialog_where_to_machine">Where to send it on the computer</string>
+    <string name="file_dialog_file">File: %1$s</string>
+    <string name="file_dialog_no_folders">There are no folders inside. You can send it here.</string>
+    <string name="file_dialog_will_be_saved">It will be saved as %1$s. If a file with that name already exists, the copy gets “(2)” in its name.</string>
+
+    <!-- States -->
+    <string name="file_folder_empty">The folder is empty.</string>
+    <string name="file_list_truncated">Showing the first 500 — open the rest in the terminal.</string>
+    <string name="file_list_truncated_short">Showing the first 500.</string>
+    <string name="file_too_big_for_editor">Over 5 MB. It will not open in the editor, but you can download it.</string>
+    <string name="file_card_open_hint">Text and code open in the editor (UTF-8).</string>
+
+    <!-- One line of details under a file -->
+    <string name="file_kind_folder">Folder</string>
+    <string name="file_kind_text">Text</string>
+    <string name="file_kind_config">Config</string>
+    <string name="file_kind_log">Log</string>
+    <string name="file_meta_pair">%1$s · %2$s</string>
+    <string name="file_size_only">%1$s</string>
+    <string name="file_items_hidden">%1$d hidden</string>
+
+    <!-- Errors -->
+    <string name="file_error_no_such_file">No such file or folder</string>
+    <string name="file_error_permission_denied">No permission</string>
+    <string name="file_error_machine_refused">The computer refused the operation</string>
+    <string name="file_error_is_folder">This is a folder</string>
+    <string name="file_error_too_big">The file is %1$s, too big for the editor. Download it instead.</string>
+    <string name="file_error_not_text">This is a binary file, and the editor opens text in UTF-8. Download it to see what is inside.</string>
+    <string name="file_error_not_utf8">The file is not in UTF-8</string>
+    <string name="file_error_name_exists">That name already exists</string>
+    <string name="file_error_folder_not_empty">The folder is not empty. Only empty folders can be deleted.</string>
+    <string name="file_error_save_failed">Could not save</string>
+    <string name="file_error_create_folder">Could not create “%1$s”. Maybe the name is already taken.</string>
+    <string name="file_error_create_on_phone">The phone did not allow creating “%1$s”</string>
+    <string name="file_error_rename_failed">Could not rename</string>
+    <string name="file_error_rename_taken">Could not rename. The name may already be taken.</string>
+    <string name="file_error_delete_failed">Could not delete</string>
+    <string name="file_error_no_app">No app can open this kind of file.</string>
+    <string name="file_error_no_folder_access">The phone did not give access to this folder.</string>
+    <string name="file_error_folder_access">No access to the folder: %1$s</string>
+
+    <!-- The editor -->
+    <string name="file_editor_not_open">No file is open</string>
+    <string name="file_editor_hint">Open a text file in “Machines → Files”. It will appear here for editing.</string>
+    <string name="file_editor_saved">Saved on the computer</string>
+    <string name="file_editor_changed_title">The file changed on the computer</string>
+    <string name="file_editor_changed_body">It was changed after you opened it (another program or an AI). Your edit was not written.</string>
+    <string name="file_editor_load_from_machine">Load from the computer</string>
+    <string name="file_editor_overwrite_mine">Overwrite with my version</string>
+    <string name="file_editor_meta">UTF-8 · %1$s</string>
+    <string name="file_editor_meta_dirty">UTF-8 · %1$s · Unsaved changes</string>
+    <string name="file_editor_open_any">Any text file and any code opens in UTF-8: txt, md, json, xml, yaml, kt, py, js, sh, configurations, logs and files without an extension. The type of a binary file is determined by its content, not by its name.</string>
+    <string name="file_editor_search">Search in the file</string>
+    <string name="file_editor_search_prev">Earlier</string>
+    <string name="file_editor_search_next">Later</string>
+    <string name="file_editor_search_counter">%1$d / %2$d</string>
+    <string name="file_editor_unsaved_title">You have unsaved changes</string>
+    <string name="file_editor_unsaved_body">The file was changed, but the changes are not on the computer yet.</string>
+    <string name="file_editor_unsaved_discard">Do not save</string>
+    <string name="file_editor_unsaved_stay">Stay</string>
+
+    <!-- Sizes: the unit is chosen by the language -->
+    <string name="file_size_b">%1$d B</string>
+    <string name="file_size_kb">%1$s KB</string>
+    <string name="file_size_mb">%1$s MB</string>
+    <string name="file_size_gb">%1$s GB</string>
+    <string name="file_size_tb">%1$s TB</string>
+
+    <!-- Counts -->
+    <plurals name="file_items_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="few">%1$d items</item>
+        <item quantity="many">%1$d items</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="file_editor_lines">
+        <item quantity="one">%1$d line</item>
+        <item quantity="few">%1$d lines</item>
+        <item quantity="many">%1$d lines</item>
+        <item quantity="other">%1$d lines</item>
+    </plurals>
+
+    <!-- Notifications, whole folders and properties -->
+    <string name="file_notify_channel">File transfers</string>
+    <string name="file_notify_downloading">Downloading: %1$s</string>
+    <string name="file_notify_sending">Sending: %1$s</string>
+    <string name="file_notify_progress">%1$s of %2$s · files: %3$d of %4$d</string>
+    <string name="file_notify_progress_unknown">%1$s · files: %2$d of %3$d</string>
+    <string name="file_notify_downloaded_file">File downloaded: %1$s</string>
+    <string name="file_notify_downloaded_folder">Folder downloaded: %1$s, %2$s</string>
+    <string name="file_notify_sent_file">File sent to computer: %1$s</string>
+    <string name="file_notify_sent_files">Files sent to computer: %1$d</string>
+    <string name="file_notify_sent_folder">Folder sent to computer: %1$s, %2$s</string>
+    <string name="file_notify_failed_download_file">Could not download file: %1$s</string>
+    <string name="file_notify_failed_download_folder">Could not download folder: %1$s</string>
+    <string name="file_notify_failed_send_file">Could not send file: %1$s</string>
+    <string name="file_notify_failed_send_folder">Could not send folder: %1$s</string>
+    <string name="file_notify_canceled">Transfer cancelled: %1$s</string>
+    <string name="file_notify_failed_list">Not transferred: %1$s</string>
+    <string name="file_notify_skipped_list">Skipped links: %1$s</string>
+    <string name="file_notify_saved_to">Saved to: %1$s</string>
+    <string name="file_notify_on_computer">On the computer: %1$s</string>
+    <string name="file_action_download_folder">Download this folder</string>
+    <string name="file_action_send_folder">Send this folder to the computer…</string>
+    <string name="file_action_properties">Properties</string>
+    <string name="file_action_close">Close</string>
+    <string name="file_action_send">Send</string>
+    <string name="file_folder_scanning">Counting the folder…</string>
+    <string name="file_folder_scan_summary">Files: %1$d · folders: %2$d · size: %3$s</string>
+    <string name="file_folder_scan_summary_limited">Files: at least %1$d · folders: %2$d · size: at least %3$s</string>
+    <string name="file_folder_links">Links will be skipped: %1$d</string>
+    <string name="file_folder_large">This folder is large: more than 1 GB or more than 5000 files. The transfer may take a while. Continue?</string>
+    <string name="file_folder_deep_note">Folders nested deeper than %1$d levels will be skipped.</string>
+    <string name="file_folder_scan_limit">The folder is very big: counting stopped at %1$d items. The transfer will follow the same limits.</string>
+    <string name="file_folder_conflict">If a folder or file with that name already exists, the copy gets “(2)” in its name.</string>
+    <string name="file_folder_download_title">Download the folder?</string>
+    <string name="file_folder_send_title">Send the folder to the computer?</string>
+    <string name="file_transfer_busy">A transfer is already running. Wait for it to finish or cancel it in the notification.</string>
+    <string name="file_transfer_canceled">Transfer cancelled.</string>
+    <string name="file_result_title">Transfer result</string>
+    <string name="file_result_counts">Transferred: %1$d of %2$d files.</string>
+    <string name="file_result_failed">Not transferred (%1$d):</string>
+    <string name="file_result_skipped">Skipped links (%1$d):</string>
+    <string name="file_reason_too_deep">%1$s (too deep)</string>
+    <string name="file_reason_failed">%1$s: %2$s</string>
+    <string name="file_props_title">Properties</string>
+    <string name="file_props_name">Name</string>
+    <string name="file_props_path">Full path</string>
+    <string name="file_props_type">Type</string>
+    <string name="file_props_kind_file">File</string>
+    <string name="file_props_kind_link">Symbolic link</string>
+    <string name="file_props_kind_other">Other</string>
+    <string name="file_props_size">Size</string>
+    <string name="file_props_modified">Modified</string>
+    <string name="file_props_accessed">Accessed</string>
+    <string name="file_props_permissions">Permissions</string>
+    <string name="file_props_owner">Owner</string>
+    <string name="file_props_group">Group</string>
+    <string name="file_props_link_target">Points to</string>
+    <string name="file_props_hidden">Hidden</string>
+    <string name="file_props_hidden_yes">Starts with a dot (hidden)</string>
+    <string name="file_props_hidden_no">Normal (visible)</string>
+    <string name="file_props_counting">Counting…</string>
+    <string name="file_props_stop_count">Stop counting</string>
+    <string name="file_props_count_stopped">Counting stopped.</string>
+    <string name="file_props_count_limited">Counting stopped at the limit.</string>
+    <string name="file_props_folder_value">%1$s · files: %2$d · folders: %3$d</string>
+    <string name="file_props_not_available">Not available</string>
+    <string name="file_props_error">Could not read the properties: %1$s</string>
+    <plurals name="file_files_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="few">%1$d files</item>
+        <item quantity="many">%1$d files</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <string name="file_search_hint">Search by name</string>
+    <string name="file_search_deep">Search in subfolders</string>
+    <string name="file_search_clear">Clear search</string>
+    <string name="file_search_running">Searching… folders checked: %1$d</string>
+    <string name="file_search_found">Found: %1$d</string>
+    <string name="file_search_found_limited">Showing the first %1$d. Make the name more exact.</string>
+    <string name="file_search_none">Nothing found in this folder and its subfolders.</string>
+    <string name="file_search_failed">Folders that could not be opened: %1$d</string>
+    <string name="file_search_here_none">No matches in this folder. Try the search in subfolders.</string>
+</resources>

@@ -1,0 +1,20 @@
+{
+  "id": "android_backlight",
+  "kind": "android",
+  "area": "battery",
+  "title": "android backlight",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Подсветка экрана",
+    "en": "Screen backlight",
+    "uk": "Підсвітка екрана"
+  }
+}

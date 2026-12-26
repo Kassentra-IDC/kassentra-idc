@@ -1,0 +1,19 @@
+{
+  "id": "linux_input",
+  "kind": "linux",
+  "area": "usb",
+  "title": "linux input",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Устройства ввода",
+    "en": "Input devices",
+    "uk": "Пристрої введення"
+  }
+}

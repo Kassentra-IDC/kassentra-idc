@@ -1,0 +1,20 @@
+{
+  "id": "android_usb",
+  "kind": "android",
+  "area": "usb",
+  "title": "android usb",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "USB",
+    "en": "USB",
+    "uk": "USB"
+  }
+}

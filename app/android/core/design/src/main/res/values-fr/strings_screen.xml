@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_watch">Voir l’écran</string>
+    <string name="screen_short">Écran</string>
+    <string name="screen_title">Écran : %1$s</string>
+    <string name="screen_pause">Mettre en pause</string>
+    <string name="screen_resume">Reprendre</string>
+    <string name="screen_close">Fermer</string>
+    <string name="screen_retry">Réessayer</string>
+    <string name="screen_fps">%1$s images/s</string>
+    <string name="screen_waiting">En attente de la première image…</string>
+    <string name="screen_paused">En pause</string>
+    <string name="screen_hint">Lecture seule. Pincez pour zoomer, touchez deux fois pour revenir.</string>
+    <string name="screen_err_no_desktop">Pas de bureau sur cette machine : personne n’est connecté à une session graphique.</string>
+    <string name="screen_err_no_tool">Aucun programme de capture d’écran sur la machine (spectacle, grim, gnome-screenshot ou import).</string>
+    <string name="screen_err_no_ffmpeg">La machine a besoin de ffmpeg pour réduire les images.</string>
+    <string name="screen_err_capture">Impossible de capturer l’écran. Le système bloque peut-être les captures.</string>
+    <string name="screen_err_windows">Personne n’est connecté à Windows sur cet ordinateur, il n’y a donc pas d’écran. Connectez-vous puis réessayez.</string>
+    <string name="screen_err_os">Ce système n’est pas encore pris en charge.</string>
+    <string name="screen_err_connect">Pas de connexion avec la machine : %1$s</string>
+</resources>

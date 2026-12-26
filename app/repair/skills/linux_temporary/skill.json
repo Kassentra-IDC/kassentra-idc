@@ -1,0 +1,23 @@
+{
+  "id": "linux_temporary",
+  "kind": "linux",
+  "area": "space",
+  "title": "В карантин на 7 дней: временный файл Kassentra",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {
+    "item": "hex24",
+    "bytes": "integer"
+  },
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "В карантин на 7 дней: временный файл Kassentra",
+    "en": "Quarantine the Kassentra temporary file",
+    "uk": "У карантин на 7 днів: тимчасовий файл Kassentra"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "android_animation",
+  "kind": "android",
+  "area": "gpu",
+  "title": "Отключить анимации",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Отключить анимации",
+    "en": "Turn off animations",
+    "uk": "Вимкнути анімації"
+  }
+}

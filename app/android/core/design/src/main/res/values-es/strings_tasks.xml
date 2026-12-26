@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tareas de IA: el panel y el formulario de nueva tarea -->
+    <string name="task_section_title">Tareas de IA</string>
+    <string name="task_action_new_task">Nueva tarea</string>
+    <string name="task_panel_caption">El agente recibe la tarea y trabaja por su cuenta en el equipo. En una copia aparte, sus cambios no llegan a su código hasta que usted los revisa.</string>
+    <string name="task_none">Todavía no hay tareas.</string>
+    <string name="task_agent_dry_run">Simulación</string>
+    <string name="task_agent_claude_caption">Claude Code edita archivos sin preguntar. Qué comandos puede ejecutar lo deciden sus ajustes de Claude Code. Usa la cuota de su suscripción.</string>
+    <string name="task_agent_codex_caption">Codex edita archivos y ejecuta comandos dentro de la carpeta, sin acceso a la red. Usa la cuota de su suscripción.</string>
+    <string name="task_agent_minimax_caption">MiniMax Code edita archivos y ejecuta comandos en la carpeta y decide por sí mismo qué es seguro. Usa la cuota de su cuenta de MiniMax.</string>
+    <string name="task_guard_caption">Protección: el agente no puede usar permisos de administrador, reiniciar el equipo, modificar los discos, instalar programas, ejecutar git push ni borrar archivos fuera de la carpeta de la tarea. Esos comandos recibirán un rechazo.</string>
+    <string name="task_field_folder">Carpeta en el equipo</string>
+    <string name="task_hint_folder">Carpeta del proyecto, por ejemplo ~/project</string>
+    <string name="task_field_task">Tarea</string>
+    <string name="task_hint_task">Qué hacer, breve y exacto</string>
+    <string name="task_action_separate_copy">En una copia aparte</string>
+    <string name="task_action_in_folder">Directamente en la carpeta</string>
+    <string name="task_copy_warning">Los cambios van directamente a la carpeta de trabajo.</string>
+    <string name="task_folder_missing">Esa carpeta no existe en el equipo</string>
+    <string name="task_folder_missing_question">¿Crearla y ejecutar la tarea allí mismo? Una copia aparte solo es posible en un proyecto Git, y una carpeta nueva no lo es.</string>
+    <string name="task_action_not_create">No crear</string>
+    <string name="task_action_create_and_run">Crear y ejecutar</string>
+    <string name="task_action_start">Iniciar</string>
+    <string name="task_action_starting">Iniciando…</string>
+
+    <!-- Tareas de IA: la tarjeta de una tarea -->
+    <string name="task_state_running">en marcha</string>
+    <string name="task_state_done">terminada</string>
+    <string name="task_state_stopped">detenida</string>
+    <string name="task_state_not_started">sin iniciar</string>
+    <string name="task_state_error_code">fallo (código %1$s)</string>
+    <string name="task_card_title">%1$s · %2$s</string>
+    <string name="task_card_copy">copia · %1$s</string>
+    <string name="task_meta_pair">%1$s · %2$s</string>
+    <plurals name="task_changes">
+        <item quantity="one">%1$d archivo cambiado — %2$s</item>
+        <item quantity="many">%1$d archivos cambiados — %2$s</item>
+        <item quantity="other">%1$d archivos cambiados — %2$s</item>
+    </plurals>
+    <string name="task_action_log">Registro</string>
+    <string name="task_action_hide_log">Ocultar el registro</string>
+    <string name="task_action_changes">Cambios</string>
+    <string name="task_action_hide_changes">Ocultar los cambios</string>
+    <string name="task_action_stop">Detener</string>
+    <string name="task_action_really_stop">Confirmar detención</string>
+    <string name="task_action_delete_task">Eliminar tarea</string>
+    <string name="task_action_really_delete_task">Confirmar eliminación de la tarea</string>
+    <string name="task_action_really_delete_task_copy">Confirmar eliminación con copia</string>
+    <string name="task_empty">Vacío.</string>
+
+    <!-- Tareas de IA: errores de la máquina remota -->
+    <string name="task_error_start">No se pudo iniciar la tarea</string>
+    <string name="task_error_mkdir">No se pudo crear la carpeta</string>
+    <string name="task_error_discard">No se pudo eliminar la tarea</string>
+    <string name="task_error_agent">Agente desconocido: %1$s</string>
+
+    <!-- Las palabras del propio registro del agente: los scripts se ejecutan en la máquina -->
+    <string name="task_log_done">hecho</string>
+    <string name="task_log_error">fallo</string>
+    <string name="task_log_result">== %1$s · %2$d turnos</string>
+</resources>

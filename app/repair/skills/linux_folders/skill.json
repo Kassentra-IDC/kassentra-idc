@@ -1,0 +1,19 @@
+{
+  "id": "linux_folders",
+  "kind": "linux",
+  "area": "space",
+  "title": "linux folders",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Крупные папки",
+    "en": "Large folders",
+    "uk": "Великі теки"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "linux_uptime",
+  "kind": "linux",
+  "area": "boot",
+  "title": "linux uptime",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Время работы",
+    "en": "Uptime",
+    "uk": "Час роботи"
+  }
+}

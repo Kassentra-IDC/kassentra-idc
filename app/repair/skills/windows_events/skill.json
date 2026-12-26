@@ -1,0 +1,20 @@
+{
+  "id": "windows_events",
+  "kind": "windows",
+  "area": "boot",
+  "title": "windows events",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Журнал ошибок",
+    "en": "Error log",
+    "uk": "Журнал помилок"
+  }
+}

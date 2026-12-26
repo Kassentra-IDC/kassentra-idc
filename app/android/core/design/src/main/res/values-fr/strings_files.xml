@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Onglets et sections -->
+    <string name="file_tab_machine">Ordinateur</string>
+    <string name="file_tab_phone">Ce téléphone</string>
+    <string name="file_section_folders">Dossiers séparés</string>
+
+    <!-- Actions -->
+    <string name="file_action_up">Dossier parent</string>
+    <string name="file_action_home">Accueil</string>
+    <string name="file_action_new_folder">Nouveau dossier</string>
+    <string name="file_action_create">Créer</string>
+    <string name="file_action_download">Télécharger</string>
+    <string name="file_action_folder">Dossier</string>
+    <string name="file_action_upload_here">Envoyer ici</string>
+    <string name="file_action_hide_system">Masquer les fichiers système</string>
+    <string name="file_action_show_hidden">Afficher les masqués</string>
+    <string name="file_action_more">Plus</string>
+    <string name="file_action_to_top">Tout en haut</string>
+    <string name="file_action_show_hidden_folders">Afficher les masqués</string>
+    <string name="file_action_to_phone_folder">Dans « %1$s » sur le téléphone</string>
+    <string name="file_action_to_machine">Vers l\'ordinateur…</string>
+    <string name="file_action_send_here">Envoyer ici</string>
+    <string name="file_action_choose_folder">Choisir un dossier sur le téléphone</string>
+    <string name="file_action_another_folder">Un autre dossier</string>
+    <string name="file_action_open_phone_access">Ouvrir l\'accès au stockage du téléphone</string>
+    <string name="file_action_remove_access">Retirer l\'accès à « %1$s »</string>
+    <string name="file_action_really_remove_access">Confirmer le retrait de l\'accès à « %1$s »</string>
+    <string name="file_action_share_text">Partager le texte</string>
+    <string name="file_action_discard">Abandonner les modifications</string>
+    <string name="file_action_saving">Enregistrement…</string>
+
+    <!-- Champs de saisie -->
+    <string name="file_field_new_folder_name">Nom du nouveau dossier</string>
+    <string name="file_field_new_name">Nouveau nom</string>
+
+    <!-- Ce que fait l\'écran -->
+    <string name="file_note_creating_folder">Création du dossier…</string>
+    <string name="file_note_folder_created">Dossier créé : %1$s</string>
+    <string name="file_note_renaming">Renommage…</string>
+    <string name="file_note_renamed_to">Renommé en %1$s</string>
+    <string name="file_note_deleting">Suppression…</string>
+    <string name="file_note_deleted">Supprimé : %1$s</string>
+
+    <!-- Le téléphone -->
+    <string name="file_phone_storage">Stockage du téléphone</string>
+    <string name="file_phone_root">Téléphone</string>
+    <string name="file_phone_storage_caption">Autorisez l\'accès une fois et tous les dossiers du téléphone apparaîtront ici : Download, DCIM, Documents et d\'autres. Les fichiers peuvent être ouverts, renommés, supprimés et déplacés entre le téléphone et l\'ordinateur.</string>
+    <string name="file_phone_access_hint">Les réglages Android vont s\'ouvrir : activez « Accès à tous les fichiers » pour Kassentra IDC, puis revenez dans l\'application. Vous pourrez le désactiver à tout moment dans ces réglages.</string>
+    <string name="file_phone_folders_title">Fichiers de ce téléphone</string>
+    <string name="file_phone_folders_caption">Choisissez un dossier que l\'application pourra utiliser, par exemple Documents, DCIM, Pictures ou un dossier à vous. Android retient ce choix et l\'application ne voit pas les autres fichiers du téléphone. Android ne permet pas d\'accorder toute la racine du stockage ni le dossier Download entier : choisissez un dossier à l\'intérieur.</string>
+    <string name="file_remove_access_note">Les fichiers ne sont pas supprimés. L\'application cesse simplement de voir ce dossier.</string>
+    <string name="file_to_machine_note">« Vers l\'ordinateur… » ouvre un sélecteur de dossiers sur l\'ordinateur. Un fichier du même nom n\'est jamais remplacé.</string>
+
+    <!-- Le sélecteur de dossier sur l\'ordinateur -->
+    <string name="file_dialog_where_to_machine">Où l\'envoyer sur l\'ordinateur</string>
+    <string name="file_dialog_file">Fichier : %1$s</string>
+    <string name="file_dialog_no_folders">Il n\'y a aucun dossier à l\'intérieur. Vous pouvez l\'envoyer ici.</string>
+    <string name="file_dialog_will_be_saved">Il sera enregistré sous le nom %1$s. Si un fichier de ce nom existe déjà, la copie recevra « (2) » dans son nom.</string>
+
+    <!-- États -->
+    <string name="file_folder_empty">Le dossier est vide.</string>
+    <string name="file_list_truncated">Seuls les 500 premiers sont affichés. Ouvrez le reste dans le terminal.</string>
+    <string name="file_list_truncated_short">Seuls les 500 premiers sont affichés.</string>
+    <string name="file_too_big_for_editor">Plus de 5 MB. Il ne s\'ouvrira pas dans l\'éditeur, mais vous pouvez le télécharger.</string>
+    <string name="file_card_open_hint">Le texte et le code s\'ouvrent dans l\'éditeur (UTF-8).</string>
+
+    <!-- Une ligne de détails sous un fichier -->
+    <string name="file_kind_folder">Dossier</string>
+    <string name="file_kind_text">Texte</string>
+    <string name="file_kind_config">Configuration</string>
+    <string name="file_kind_log">Journal</string>
+    <string name="file_meta_pair">%1$s · %2$s</string>
+    <string name="file_size_only">%1$s</string>
+    <string name="file_items_hidden">%1$d cachés</string>
+
+    <!-- Erreurs -->
+    <string name="file_error_no_such_file">Fichier ou dossier introuvable</string>
+    <string name="file_error_permission_denied">Autorisation refusée</string>
+    <string name="file_error_machine_refused">L\'ordinateur a refusé l\'opération</string>
+    <string name="file_error_is_folder">C\'est un dossier</string>
+    <string name="file_error_too_big">Le fichier pèse %1$s, c\'est trop volumineux pour l\'éditeur. Téléchargez-le.</string>
+    <string name="file_error_not_text">C\'est un fichier binaire, alors que l\'éditeur ouvre du texte en UTF-8. Téléchargez-le pour voir son contenu.</string>
+    <string name="file_error_not_utf8">Le fichier n\'est pas en UTF-8</string>
+    <string name="file_error_name_exists">Ce nom existe déjà</string>
+    <string name="file_error_folder_not_empty">Le dossier n\'est pas vide. Seuls les dossiers vides peuvent être supprimés.</string>
+    <string name="file_error_save_failed">Enregistrement impossible</string>
+    <string name="file_error_create_folder">Impossible de créer « %1$s ». Le nom est peut-être déjà pris.</string>
+    <string name="file_error_create_on_phone">Le téléphone n\'a pas autorisé la création de « %1$s »</string>
+    <string name="file_error_rename_failed">Renommage impossible</string>
+    <string name="file_error_rename_taken">Renommage impossible. Le nom est peut-être déjà pris.</string>
+    <string name="file_error_delete_failed">Suppression impossible</string>
+    <string name="file_error_no_app">Aucune application ne peut ouvrir ce type de fichier.</string>
+    <string name="file_error_no_folder_access">Le téléphone n\'a pas donné accès à ce dossier.</string>
+    <string name="file_error_folder_access">Pas d\'accès au dossier : %1$s</string>
+
+    <!-- L\'éditeur -->
+    <string name="file_editor_not_open">Aucun fichier ouvert</string>
+    <string name="file_editor_hint">Ouvrez un fichier texte dans « Machines → Fichiers ». Il apparaîtra ici pour modification.</string>
+    <string name="file_editor_saved">Enregistré sur l\'ordinateur</string>
+    <string name="file_editor_changed_title">Le fichier a changé sur l\'ordinateur</string>
+    <string name="file_editor_changed_body">Il a été modifié après son ouverture (par un autre programme ou une IA). Votre modification n\'a pas été écrite.</string>
+    <string name="file_editor_load_from_machine">Charger depuis l\'ordinateur</string>
+    <string name="file_editor_overwrite_mine">Écraser avec ma version</string>
+    <string name="file_editor_meta">UTF-8 · %1$s</string>
+    <string name="file_editor_meta_dirty">UTF-8 · %1$s · Modifications non enregistrées</string>
+    <string name="file_editor_open_any">Tout fichier texte et tout code s\'ouvre en UTF-8 : txt, md, json, xml, yaml, kt, py, js, sh, configurations, journaux et fichiers sans extension. Un fichier binaire est reconnu par son contenu, pas par son nom.</string>
+    <string name="file_editor_search">Rechercher dans le fichier</string>
+    <string name="file_editor_search_prev">Précédent</string>
+    <string name="file_editor_search_next">Suivant</string>
+    <string name="file_editor_search_counter">%1$d / %2$d</string>
+    <string name="file_editor_unsaved_title">Modifications non enregistrées</string>
+    <string name="file_editor_unsaved_body">Le fichier a été modifié, mais les modifications ne sont pas encore sur l\'ordinateur.</string>
+    <string name="file_editor_unsaved_discard">Ne pas enregistrer</string>
+    <string name="file_editor_unsaved_stay">Rester</string>
+
+    <!-- Tailles : l\'unité est choisie par la langue -->
+    <string name="file_size_b">%1$d B</string>
+    <string name="file_size_kb">%1$s KB</string>
+    <string name="file_size_mb">%1$s MB</string>
+    <string name="file_size_gb">%1$s GB</string>
+    <string name="file_size_tb">%1$s TB</string>
+
+    <!-- Comptages -->
+    <plurals name="file_items_count">
+        <item quantity="one">%1$d élément</item>
+        <item quantity="many">%1$d éléments</item>
+        <item quantity="other">%1$d éléments</item>
+    </plurals>
+    <plurals name="file_editor_lines">
+        <item quantity="one">%1$d ligne</item>
+        <item quantity="many">%1$d lignes</item>
+        <item quantity="other">%1$d lignes</item>
+    </plurals>
+
+    <!-- Notifications, whole folders and properties -->
+    <string name="file_notify_channel">Transferts de fichiers</string>
+    <string name="file_notify_downloading">Téléchargement : %1$s</string>
+    <string name="file_notify_sending">Envoi : %1$s</string>
+    <string name="file_notify_progress">%1$s sur %2$s · fichiers : %3$d sur %4$d</string>
+    <string name="file_notify_progress_unknown">%1$s · fichiers : %2$d sur %3$d</string>
+    <string name="file_notify_downloaded_file">Fichier téléchargé : %1$s</string>
+    <string name="file_notify_downloaded_folder">Dossier téléchargé : %1$s, %2$s</string>
+    <string name="file_notify_sent_file">Fichier envoyé sur l’ordinateur : %1$s</string>
+    <string name="file_notify_sent_files">Fichiers envoyés sur l’ordinateur : %1$d</string>
+    <string name="file_notify_sent_folder">Dossier envoyé sur l’ordinateur : %1$s, %2$s</string>
+    <string name="file_notify_failed_download_file">Impossible de télécharger le fichier : %1$s</string>
+    <string name="file_notify_failed_download_folder">Impossible de télécharger le dossier : %1$s</string>
+    <string name="file_notify_failed_send_file">Impossible d’envoyer le fichier : %1$s</string>
+    <string name="file_notify_failed_send_folder">Impossible d’envoyer le dossier : %1$s</string>
+    <string name="file_notify_canceled">Transfert annulé : %1$s</string>
+    <string name="file_notify_failed_list">Non transférés : %1$s</string>
+    <string name="file_notify_skipped_list">Liens ignorés : %1$s</string>
+    <string name="file_notify_saved_to">Enregistré dans : %1$s</string>
+    <string name="file_notify_on_computer">Sur l’ordinateur : %1$s</string>
+    <string name="file_action_download_folder">Télécharger ce dossier</string>
+    <string name="file_action_send_folder">Envoyer ce dossier sur l’ordinateur…</string>
+    <string name="file_action_properties">Propriétés</string>
+    <string name="file_action_close">Fermer</string>
+    <string name="file_action_send">Envoyer</string>
+    <string name="file_folder_scanning">Comptage du dossier…</string>
+    <string name="file_folder_scan_summary">Fichiers : %1$d · dossiers : %2$d · taille : %3$s</string>
+    <string name="file_folder_scan_summary_limited">Fichiers : au moins %1$d · dossiers : %2$d · taille : au moins %3$s</string>
+    <string name="file_folder_links">Liens ignorés : %1$d</string>
+    <string name="file_folder_large">Ce dossier est gros : plus de 1 GB ou plus de 5000 fichiers. Le transfert peut prendre du temps. Continuer ?</string>
+    <string name="file_folder_deep_note">Les dossiers plus profonds que %1$d niveaux seront ignorés.</string>
+    <string name="file_folder_scan_limit">Le dossier est très gros : le comptage s’est arrêté à %1$d éléments. Le transfert suivra les mêmes limites.</string>
+    <string name="file_folder_conflict">Si un dossier ou fichier du même nom existe déjà, la copie reçoit « (2) » dans son nom.</string>
+    <string name="file_folder_download_title">Télécharger le dossier ?</string>
+    <string name="file_folder_send_title">Envoyer le dossier sur l’ordinateur ?</string>
+    <string name="file_transfer_busy">Un transfert est déjà en cours. Attendez la fin ou annulez-le dans la notification.</string>
+    <string name="file_transfer_canceled">Transfert annulé.</string>
+    <string name="file_result_title">Résultat du transfert</string>
+    <string name="file_result_counts">Transférés : %1$d sur %2$d fichiers.</string>
+    <string name="file_result_failed">Non transférés (%1$d) :</string>
+    <string name="file_result_skipped">Liens ignorés (%1$d) :</string>
+    <string name="file_reason_too_deep">%1$s (trop profond)</string>
+    <string name="file_reason_failed">%1$s : %2$s</string>
+    <string name="file_props_title">Propriétés</string>
+    <string name="file_props_name">Nom</string>
+    <string name="file_props_path">Chemin complet</string>
+    <string name="file_props_type">Genre</string>
+    <string name="file_props_kind_file">Fichier</string>
+    <string name="file_props_kind_link">Lien symbolique</string>
+    <string name="file_props_kind_other">Autre</string>
+    <string name="file_props_size">Taille</string>
+    <string name="file_props_modified">Modifié</string>
+    <string name="file_props_accessed">Consulté</string>
+    <string name="file_props_permissions">Autorisations</string>
+    <string name="file_props_owner">Propriétaire</string>
+    <string name="file_props_group">Groupe</string>
+    <string name="file_props_link_target">Pointe vers</string>
+    <string name="file_props_hidden">Caché</string>
+    <string name="file_props_hidden_yes">Commence par un point (caché)</string>
+    <string name="file_props_hidden_no">Nom normal (visible)</string>
+    <string name="file_props_counting">Comptage…</string>
+    <string name="file_props_stop_count">Arrêter le comptage</string>
+    <string name="file_props_count_stopped">Comptage arrêté.</string>
+    <string name="file_props_count_limited">Comptage arrêté à la limite.</string>
+    <string name="file_props_folder_value">%1$s · fichiers : %2$d · dossiers : %3$d</string>
+    <string name="file_props_not_available">Indisponible</string>
+    <string name="file_props_error">Impossible de lire les propriétés : %1$s</string>
+    <plurals name="file_files_count">
+        <item quantity="one">%1$d fichier</item>
+        <item quantity="many">%1$d fichiers</item>
+        <item quantity="other">%1$d fichiers</item>
+    </plurals>
+    <string name="file_search_hint">Rechercher par nom</string>
+    <string name="file_search_deep">Chercher dans les sous-dossiers</string>
+    <string name="file_search_clear">Effacer la recherche</string>
+    <string name="file_search_running">Recherche… dossiers parcourus : %1$d</string>
+    <string name="file_search_found">Trouvés : %1$d</string>
+    <string name="file_search_found_limited">Les %1$d premiers sont affichés. Précisez le nom.</string>
+    <string name="file_search_none">Rien trouvé dans ce dossier ni ses sous-dossiers.</string>
+    <string name="file_search_failed">Dossiers impossibles à ouvrir : %1$d</string>
+    <string name="file_search_here_none">Aucun résultat dans ce dossier. Essayez la recherche dans les sous-dossiers.</string>
+</resources>

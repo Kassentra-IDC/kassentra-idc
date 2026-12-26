@@ -1,0 +1,20 @@
+{
+  "id": "windows_thermal",
+  "kind": "windows",
+  "area": "temperature",
+  "title": "windows thermal",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Температура",
+    "en": "Temperature",
+    "uk": "Температура"
+  }
+}

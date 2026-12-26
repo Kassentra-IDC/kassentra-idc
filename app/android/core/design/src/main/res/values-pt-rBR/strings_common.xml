@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navegação e títulos das telas -->
+    <string name="common_nav_home">Início</string>
+    <string name="common_nav_terminal">Terminal</string>
+    <string name="common_nav_editor">Editor</string>
+    <string name="common_nav_files">Arquivos</string>
+    <string name="common_nav_more">Mais</string>
+    <string name="common_nav_devices">Computadores</string>
+    <string name="common_nav_monitor">Monitoramento</string>
+    <string name="common_nav_tasks">Tarefas</string>
+    <string name="common_nav_settings">Configurações</string>
+    <string name="common_nav_ai_access">Acesso de IA</string>
+    <string name="common_nav_ssh_keys">Chaves SSH</string>
+    <string name="common_nav_machines">Máquinas</string>
+    <string name="common_nav_help">Ajuda</string>
+    <string name="common_nav_about">Sobre</string>
+    <string name="common_nav_prompts">Prompts</string>
+    <string name="common_nav_passwords">Senhas</string>
+
+    <!-- Ações comuns -->
+    <string name="common_action_back">Voltar</string>
+    <string name="common_action_cancel">Cancelar</string>
+    <string name="common_action_save">Salvar</string>
+    <string name="common_action_delete">Excluir</string>
+    <string name="common_action_edit">Editar</string>
+    <string name="common_action_copy">Copiar</string>
+    <string name="common_action_copied">Copiado</string>
+    <string name="common_action_select">Selecionar</string>
+    <string name="common_action_connect">Conectar</string>
+    <string name="common_action_allow">Permitir</string>
+    <string name="common_action_deny">Negar</string>
+    <string name="common_action_reject">Recusar</string>
+    <string name="common_action_extend">Estender</string>
+    <string name="common_action_resume">Retomar</string>
+    <string name="common_action_stop">PARAR</string>
+    <string name="common_action_really_delete">Confirmar exclusão</string>
+    <string name="common_action_open">Abrir</string>
+    <string name="common_action_retry">Tentar de novo</string>
+    <string name="common_action_no">Não</string>
+    <string name="common_action_refresh">Atualizar</string>
+    <string name="common_action_close">Fechar</string>
+    <string name="common_action_remove">Remover</string>
+    <string name="common_action_rename">Renomear</string>
+
+    <!-- Estados comuns -->
+    <string name="common_state_online">online</string>
+    <string name="common_state_offline">offline</string>
+    <string name="common_state_checking">verificando</string>
+    <string name="common_state_loading">Carregando…</string>
+    <string name="common_state_error">Erro</string>
+    <string name="common_state_no_machine_data">Sem dados do computador</string>
+
+    <!-- Abas da máquina -->
+    <string name="common_tab_status">Estado</string>
+    <string name="common_tab_tasks">Tarefas</string>
+    <string name="common_tab_files">Arquivos</string>
+    <string name="common_tab_profiles">Perfis</string>
+
+    <!-- A tela “Mais” -->
+    <string name="common_section_app">Aplicativo</string>
+    <string name="common_section_machine_work">Trabalho com computadores</string>
+    <string name="common_row_passwords_title">Senhas e tokens</string>
+    <string name="common_row_passwords_subtitle">Ficam só neste celular e são salvos exatamente como digitados</string>
+    <string name="common_row_keys_title">Chaves SSH</string>
+    <string name="common_row_keys_subtitle">Chaves de acesso, importação e chave pública</string>
+    <string name="common_row_settings_title">Configurações</string>
+    <string name="common_row_settings_subtitle">Tema, idioma e texto do terminal</string>
+    <string name="common_row_help_title">Ajuda</string>
+    <string name="common_row_help_subtitle">Como tudo funciona e o que fazer quando algo falha</string>
+    <string name="common_row_about_title">Sobre</string>
+    <string name="common_row_about_subtitle">Versão, compilação e autor</string>
+    <string name="common_row_prompts_title">Prompts para agentes</string>
+    <string name="common_row_prompts_subtitle">Tarefas prontas: copie ou entregue a um agente</string>
+    <string name="common_row_files_title">Arquivos</string>
+    <string name="common_row_files_subtitle">Pastas e arquivos do computador selecionado</string>
+    <string name="common_row_editor_title">Editor</string>
+    <string name="common_row_editor_subtitle">O último arquivo aberto</string>
+    <string name="common_row_exit_title">Sair do aplicativo</string>
+    <string name="common_row_exit_subtitle">Fecha os terminais e as conexões com os computadores</string>
+
+    <!-- Sair do aplicativo -->
+    <string name="common_exit_title">Sair do aplicativo?</string>
+    <string name="common_exit_body_terminal">Os terminais e as conexões com os computadores são fechados.</string>
+    <string name="common_exit_body_notifications">As notificações sobre solicitações de IA ficam suspensas até a próxima abertura do aplicativo.</string>
+    <string name="common_exit_body_ai">Os turnos abertos e as tarefas de IA continuam em andamento. Para interrompê-los, toque em “PARAR”.</string>
+    <string name="common_exit_body_unsaved">As alterações não salvas no editor serão perdidas.</string>
+    <string name="common_exit_confirm">Sair</string>
+    <string name="common_press_again_minimize">Pressione de novo para minimizar</string>
+
+    <!-- Sobre o aplicativo -->
+    <string name="common_about_version">Versão</string>
+    <string name="common_about_build">Compilação</string>
+    <string name="common_about_build_date">Data da compilação</string>
+    <string name="common_about_copy_version">Copiar versão</string>
+    <string name="common_about_copied">Copiado</string>
+    <string name="common_about_version_line">Kassentra IDC %1$s (compilação %2$s, %3$s)</string>
+    <string name="common_about_project_title">Sobre o projeto</string>
+    <string name="common_about_project_lead">Kassentra IDC é um painel de controle em que assistentes de IA trabalham com seus computadores com Linux, SteamOS e Windows 11 e com dispositivos Android. Toda ação da IA passa pelo seu próprio servidor e só acontece quando você abre o acesso.</string>
+    <string name="common_about_project_body">O projeto foi feito por uma pessoa por conveniência, acessibilidade e uso gratuito. Primeiro para uso próprio, depois para qualquer pessoa que precise de uma forma simples e honesta de deixar a IA trabalhar no computador sem entregar as chaves de tudo.</string>
+    <string name="common_about_project_tail">Sem assinaturas, sem anúncios. Chaves, senhas e dados ficam com você: neste celular e nos seus computadores.</string>
+    <string name="common_about_components_title">Componentes de código aberto</string>
+    <string name="common_about_exo_font">Fonte Exo 2</string>
+    <string name="common_nav_master">Diagnóstico e reparo</string>
+    <string name="common_nav_master_experience">Diagnóstico e reparo: experiência e habilidades</string>
+    <string name="common_row_master_subtitle">Habilidades, casos, memória, modelo e limite diário</string>
+    <string name="common_backup_restore_title">Depois de restaurar</string>
+    <string name="common_backup_restore_keys">As configurações e a lista de máquinas voltaram, mas as chaves SSH não são copiadas. Vincule as chaves de novo: abra «Chaves SSH», crie ou importe uma chave e escolha-a no perfil da máquina.</string>
+    <string name="common_backup_restore_servers">Os servidores de acesso de IA da cópia precisam ser vinculados de novo: %1$s</string>
+    <string name="common_backup_action_keys">Vincular chaves SSH</string>
+    <string name="common_backup_action_servers">Abrir acesso de IA</string>
+</resources>

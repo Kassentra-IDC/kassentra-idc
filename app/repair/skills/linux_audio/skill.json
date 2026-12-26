@@ -1,0 +1,19 @@
+{
+  "id": "linux_audio",
+  "kind": "linux",
+  "area": "audio",
+  "title": "linux audio",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Звук и аудио",
+    "en": "Sound and audio",
+    "uk": "Звук і аудіо"
+  }
+}

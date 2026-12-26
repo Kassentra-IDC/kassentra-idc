@@ -1,0 +1,19 @@
+{
+  "id": "linux_cores",
+  "kind": "linux",
+  "area": "load",
+  "title": "linux cores",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Нагрузка ядер",
+    "en": "CPU cores load",
+    "uk": "Навантаження ядер"
+  }
+}

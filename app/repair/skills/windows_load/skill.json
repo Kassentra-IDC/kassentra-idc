@@ -1,0 +1,20 @@
+{
+  "id": "windows_load",
+  "kind": "windows",
+  "area": "load",
+  "title": "windows load",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Нагрузка системы",
+    "en": "System load",
+    "uk": "Навантаження системи"
+  }
+}

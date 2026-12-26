@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_watch">Ver a tela</string>
+    <string name="screen_short">Tela</string>
+    <string name="screen_title">Tela: %1$s</string>
+    <string name="screen_pause">Pausar</string>
+    <string name="screen_resume">Continuar</string>
+    <string name="screen_close">Fechar</string>
+    <string name="screen_retry">Tentar de novo</string>
+    <string name="screen_fps">%1$s quadros/s</string>
+    <string name="screen_waiting">Aguardando o primeiro quadro…</string>
+    <string name="screen_paused">Pausado</string>
+    <string name="screen_hint">Só visualização. Pinça para ampliar, toque duplo para voltar.</string>
+    <string name="screen_err_no_desktop">Não há área de trabalho nesta máquina: ninguém entrou em uma sessão gráfica.</string>
+    <string name="screen_err_no_tool">Não há programa de captura de tela na máquina (spectacle, grim, gnome-screenshot ou import).</string>
+    <string name="screen_err_no_ffmpeg">A máquina precisa do ffmpeg para reduzir os quadros.</string>
+    <string name="screen_err_capture">Não foi possível capturar a tela. O sistema pode bloquear capturas.</string>
+    <string name="screen_err_windows">Ninguém está conectado ao Windows neste computador, então não há tela. Entre no Windows e tente de novo.</string>
+    <string name="screen_err_os">Este sistema ainda não é compatível.</string>
+    <string name="screen_err_connect">Sem conexão com a máquina: %1$s</string>
+</resources>

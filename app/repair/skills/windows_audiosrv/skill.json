@@ -1,0 +1,22 @@
+{
+  "id": "windows_audiosrv",
+  "kind": "windows",
+  "area": "services",
+  "title": "Запустить Audiosrv",
+  "rights": [
+    "read",
+    "change",
+    "admin"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Запустить службу звука",
+    "en": "Start Windows Audio",
+    "uk": "Запустити службу звуку"
+  }
+}

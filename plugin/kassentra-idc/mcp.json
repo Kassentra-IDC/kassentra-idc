@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "kassentra-idc": {
+      "type": "streamable-http",
+      "url": "https://your-server.example/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationServerBase": "https://your-server.example",
+            "authorizationUrl": "https://your-server.example/auth",
+            "tokenUrl": "https://your-server.example/token",
+            "resource": "https://your-server.example/mcp",
+            "client": {
+              "mode": "provided",
+              "clientId": "kassentra-chatgpt",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "baseScopes": [
+              "kassentra.read"
+            ],
+            "defaultScopes": []
+          }
+        }
+      }
+    }
+  }
+}

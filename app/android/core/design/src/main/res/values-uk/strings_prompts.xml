@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Бібліотека промптів: екран -->
+    <string name="prompt_lib_caption">Готові завдання для ШІ-агентів (Claude, Codex, MiniMax та інших). Заповніть поля, за бажанням додайте режим, а потім скопіюйте текст або передайте його агенту.</string>
+    <string name="prompt_language_ru">Російська</string>
+    <string name="prompt_language_en">Англійська</string>
+    <string name="prompt_field_search">Пошук</string>
+    <string name="prompt_hint_search">Пошук: чат, помилка, резервна копія…</string>
+    <string name="prompt_cat_all">Усі</string>
+    <string name="prompt_cat_mine">Мої</string>
+    <string name="prompt_cat_project">Проєкт і чати</string>
+    <string name="prompt_cat_dev">Розробка</string>
+    <string name="prompt_cat_quality">Якість</string>
+    <string name="prompt_cat_docs">Документи</string>
+    <string name="prompt_cat_machine">Комп\'ютер</string>
+    <string name="prompt_cat_git">Git</string>
+    <string name="prompt_cat_everyday">Повсякденне</string>
+    <string name="prompt_cat_modes">Режими</string>
+    <string name="prompt_action_new_prompt">Новий промпт</string>
+    <string name="prompt_empty_mine">Своїх промптів ще немає. Створіть новий або натисніть «До моїх» біля готового, щоб адаптувати його.</string>
+    <string name="prompt_empty_none">Нічого не знайдено.</string>
+
+    <!-- Бібліотека промптів: картка промпта -->
+    <string name="prompt_badge_mode">режим</string>
+    <string name="prompt_prepend">Додати на початок:</string>
+    <string name="prompt_fields_empty">Не заповнено полів: %1$d. У тексті вони залишаться як {{…}}.</string>
+    <string name="prompt_action_to_agent">Передати агенту</string>
+    <string name="prompt_action_to_mine">До моїх</string>
+
+    <!-- Бібліотека промптів: редактор власного промпта -->
+    <string name="prompt_editor_title">Ваш промпт</string>
+    <string name="prompt_field_title">Назва</string>
+    <string name="prompt_field_desc">Короткий опис</string>
+    <string name="prompt_field_body">Текст промпта</string>
+    <string name="prompt_fields_hint">Поля для заповнення пишіть так: {{Назва поля}}. Застосунок запитає їх перед копіюванням.</string>
+</resources>

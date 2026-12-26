@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Écran terminal -->
+    <string name="term_state_connecting">connexion…</string>
+    <string name="term_state_unavailable">Indisponible</string>
+    <string name="term_action_hide_metrics">Masquer les métriques</string>
+    <string name="term_action_show_metrics">Afficher les métriques</string>
+    <string name="term_action_reconnect">Reconnecter</string>
+    <string name="term_action_scroll_bottom">⤓ en bas</string>
+    <string name="term_action_clear">Effacer</string>
+    <string name="term_action_really_clear">Confirmer l\'effacement</string>
+    <string name="term_action_history">Historique</string>
+    <string name="term_section_metrics">Métriques</string>
+    <string name="term_metric_temp">TEMP</string>
+    <string name="term_notice_not_connected">Pas de connexion. Appuyez sur « Reconnecter ».</string>
+    <string name="term_notice_no_multiline_paste">Impossible de coller plusieurs lignes ici : le programme n\'a pas de mode de collage sûr</string>
+    <string name="term_notice_template_saved">★ Modèle enregistré : %1$s</string>
+    <string name="term_notice_template_removed">Modèle supprimé : %1$s</string>
+    <string name="term_notice_copied_chars">Caractères copiés : %1$d</string>
+    <string name="term_notice_clipboard_empty">Le presse-papiers est vide</string>
+    <string name="term_session_line">Session « %1$s » · %2$s</string>
+    <string name="term_session_control">pilotage : la saisie va à l\'agent</string>
+    <string name="term_session_view">lecture seule</string>
+
+    <!-- Modèles et historique -->
+    <string name="term_title_templates">Modèles</string>
+    <string name="term_templates_hint">Appuyez pour placer la commande sur la ligne de saisie sans l\'exécuter. Maintenez appuyé pour supprimer. ★ — Nouveau modèle</string>
+    <string name="term_templates_empty">★ — Nouveau modèle</string>
+    <string name="term_title_history">Historique des commandes</string>
+    <string name="term_history_hint">Commandes envoyées depuis les modèles ou l’historique</string>
+    <string name="term_history_empty">L\'historique est vide</string>
+
+    <!-- Raccourcis tmux -->
+    <string name="term_tmux_detach">Détacher</string>
+    <string name="term_tmux_new_window">Nouvelle fenêtre</string>
+    <string name="term_tmux_next_window">Fenêtre suivante</string>
+    <string name="term_tmux_prev_window">Fenêtre précédente</string>
+    <string name="term_tmux_split_horizontal">Diviser ↔</string>
+    <string name="term_tmux_split_vertical">Diviser ↕</string>
+    <string name="term_tmux_next_pane">Panneau suivant</string>
+    <string name="term_tmux_copy_mode">Mode copie</string>
+
+    <!-- Agents IA -->
+    <string name="term_home_agents_title">Agents IA au travail</string>
+    <string name="term_home_agents_no_view">Démarré sans session en direct : il figure dans la liste, mais ne peut pas être ouvert.</string>
+    <string name="term_shell">Shell</string>
+    <string name="term_agents_loading">Agents IA…</string>
+    <string name="term_agents_count">Agents IA (%1$d)</string>
+    <string name="term_agents_empty">Aucune session tmux et aucun agent en cours.</string>
+    <string name="term_agents_list_error">Impossible d\'obtenir la liste : %1$s</string>
+    <string name="term_agents_help">« Voir » est en lecture seule. « Piloter » envoie votre saisie à l\'agent. Pour quitter une session, appuyez sur Ctrl+B puis sur D (l\'agent continue de fonctionner).</string>
+    <string name="term_sessions_title">Sessions sur cet ordinateur</string>
+    <string name="term_searching">Recherche…</string>
+    <string name="term_action_view">Voir</string>
+    <string name="term_action_control">Piloter</string>
+    <string name="term_agent_line">%1$s · %2$s</string>
+    <string name="term_agent_status_line">%1$s · actif depuis %2$s</string>
+    <string name="term_agent_none">aucun agent en cours</string>
+    <string name="term_agent_outside_tmux">lancé hors tmux</string>
+    <string name="term_agent_working">en cours</string>
+    <string name="term_agent_waiting">en attente de saisie</string>
+    <string name="term_agent_stopped">arrêté</string>
+    <string name="term_agent_not_in_tmux">Lancé hors de tmux. Aucune session active à laquelle se rattacher.</string>
+    <string name="term_uptime_days">%1$d d %2$d h</string>
+    <string name="term_uptime_hours">%1$d h %2$d min</string>
+    <string name="term_uptime_minutes">%1$d min</string>
+
+    <!-- États de session -->
+    <string name="term_session_ended">Session terminée</string>
+    <string name="term_connection_lost">Connexion perdue</string>
+    <string name="term_error_connect_failed">Échec de la connexion</string>
+
+    <!-- Erreurs SSH -->
+    <string name="term_error_device_not_found">Ordinateur introuvable</string>
+    <string name="term_error_no_address_or_user">Aucune adresse ni utilisateur n\'est défini</string>
+    <string name="term_error_key_not_confirmed">La clé de l\'ordinateur n\'est pas encore confirmée. Ouvrez l\'écran « Accueil » et vérifiez l\'empreinte.</string>
+    <string name="term_error_key_rejected">La clé de l\'ordinateur n\'a pas été acceptée. La connexion a été annulée.</string>
+    <string name="term_error_host_key_changed">La clé de l\'ordinateur a changé. La connexion est bloquée.</string>
+    <string name="term_error_host_key_blocked">La clé de l\'ordinateur a changé. La connexion est bloquée.</string>
+    <string name="term_error_key_not_accepted">L\'ordinateur n\'a pas accepté la clé de l\'application</string>
+    <string name="term_error_no_connection">Aucune connexion à l\'ordinateur (LAN et Tailscale)</string>
+    <string name="term_error_connection_closed">Connexion fermée</string>
+    <string name="term_error_ssh">Erreur SSH : %1$s</string>
+
+    <!-- Notes de connexion -->
+    <string name="term_note_network_changed">Le réseau a changé</string>
+    <string name="term_note_network_back">Le réseau est revenu</string>
+    <string name="term_note_back_on_lan">De retour sur le LAN</string>
+    <string name="term_note_reconnected">%1$s · reconnecté en %2$.1f s</string>
+
+    <!-- Sonde de route -->
+    <string name="term_probe_ok">✓ %1$s %2$s · réponse en %3$d ms · %4$s</string>
+    <string name="term_probe_needs_trust">⚠ %1$s %2$s : la clé de l\'ordinateur n\'est pas encore confirmée (%3$s). Choisissez l\'ordinateur et confirmez-la</string>
+    <string name="term_probe_host_changed">✗ %1$s %2$s : la clé de l\'ordinateur a changé. La connexion est bloquée</string>
+    <string name="term_probe_failed">✗ %1$s %2$s : %3$s</string>
+    <string name="term_probe_no_route">aucune connexion via cette adresse</string>
+    <string name="term_probe_no_address">✗ Aucune adresse définie</string>
+
+    <!-- SMART -->
+    <string name="term_smart_unparsed">Impossible d\'analyser la sortie de smartctl</string>
+    <string name="term_smart_no_access">Pas d\'accès. Lancez smart-setup.sh avec sudo.</string>
+    <string name="term_smart_unsupported">SMART n\'est pas pris en charge par cet ordinateur ou cet adaptateur USB</string>
+    <string name="term_metrics_cpu_ram">CPU %1$d%%  RAM %2$d%%</string>
+    <string name="term_metrics_cpu_ram_temp">CPU %1$d%%  RAM %2$d%%  %3$d°C</string>
+    <string name="term_connection_restored">Connexion rétablie, une nouvelle session est ouverte</string>
+    <string name="term_session_windows">Fenêtres de la session (lecture seule) :</string>
+    <string name="term_agent_no_output">L’agent écrit sa sortie dans un journal. Ouvrez la fenêtre de progression, si la session en a une.</string>
+</resources>

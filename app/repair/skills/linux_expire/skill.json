@@ -1,0 +1,25 @@
+{
+  "id": "linux_expire",
+  "kind": "linux",
+  "area": "quarantine",
+  "title": "Удалить из карантина без возврата",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {
+    "item": "hex24",
+    "bytes": "integer",
+    "source": "skill",
+    "case": "case_id"
+  },
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Удалить из карантина без возврата",
+    "en": "Delete from quarantine permanently",
+    "uk": "Видалити з карантину без повернення"
+  }
+}

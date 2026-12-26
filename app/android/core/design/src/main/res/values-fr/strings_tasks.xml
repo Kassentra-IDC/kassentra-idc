@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tâches IA : le panneau et le formulaire de nouvelle tâche -->
+    <string name="task_section_title">Tâches IA</string>
+    <string name="task_action_new_task">Nouvelle tâche</string>
+    <string name="task_panel_caption">L\'agent reçoit la tâche et travaille seul sur l\'ordinateur. Dans une copie séparée, ses modifications ne sont pas intégrées à votre code tant que vous ne les avez pas vérifiées.</string>
+    <string name="task_none">Aucune tâche pour l\'instant.</string>
+    <string name="task_agent_dry_run">Essai à blanc</string>
+    <string name="task_agent_claude_caption">Claude Code modifie les fichiers sans demander. Les commandes qu\'il peut exécuter dépendent de vos réglages Claude Code. Il consomme le quota de votre abonnement.</string>
+    <string name="task_agent_codex_caption">Codex modifie les fichiers et exécute des commandes dans le dossier, sans accès au réseau. Il consomme le quota de votre abonnement.</string>
+    <string name="task_agent_minimax_caption">MiniMax Code modifie les fichiers et exécute des commandes dans le dossier, et décide seul de ce qui est sans risque. Il consomme le quota de votre compte MiniMax.</string>
+    <string name="task_guard_caption">Protection : l\'agent ne peut pas utiliser les droits d\'administrateur, redémarrer l\'ordinateur, modifier les disques, installer des programmes, lancer git push ni supprimer des fichiers en dehors du dossier de la tâche. Ces commandes sont refusées.</string>
+    <string name="task_field_folder">Dossier sur l\'ordinateur</string>
+    <string name="task_hint_folder">Dossier du projet — par exemple ~/project</string>
+    <string name="task_field_task">Tâche</string>
+    <string name="task_hint_task">Ce qu\'il faut faire, court et précis</string>
+    <string name="task_action_separate_copy">Dans une copie séparée</string>
+    <string name="task_action_in_folder">Directement dans le dossier</string>
+    <string name="task_copy_warning">Les modifications vont directement dans le dossier de travail.</string>
+    <string name="task_folder_missing">Ce dossier n\'existe pas sur l\'ordinateur</string>
+    <string name="task_folder_missing_question">Le créer et lancer la tâche à cet endroit ? Une copie séparée n\'est possible que dans un projet git, et un nouveau dossier n\'en est pas un.</string>
+    <string name="task_action_not_create">Ne pas créer</string>
+    <string name="task_action_create_and_run">Créer et lancer</string>
+    <string name="task_action_start">Lancer</string>
+    <string name="task_action_starting">Lancement…</string>
+
+    <!-- Tâches IA : la carte d\'une tâche -->
+    <string name="task_state_running">en cours</string>
+    <string name="task_state_done">terminée</string>
+    <string name="task_state_stopped">arrêtée</string>
+    <string name="task_state_not_started">non démarrée</string>
+    <string name="task_state_error_code">erreur (code %1$s)</string>
+    <string name="task_card_title">%1$s · %2$s</string>
+    <string name="task_card_copy">copie · %1$s</string>
+    <string name="task_meta_pair">%1$s · %2$s</string>
+    <plurals name="task_changes">
+        <item quantity="one">%1$d fichier modifié — %2$s</item>
+        <item quantity="many">%1$d fichiers modifiés — %2$s</item>
+        <item quantity="other">%1$d fichiers modifiés — %2$s</item>
+    </plurals>
+    <string name="task_action_log">Journal</string>
+    <string name="task_action_hide_log">Masquer le journal</string>
+    <string name="task_action_changes">Modifications</string>
+    <string name="task_action_hide_changes">Masquer les modifications</string>
+    <string name="task_action_stop">Arrêter</string>
+    <string name="task_action_really_stop">Confirmer l\'arrêt</string>
+    <string name="task_action_delete_task">Supprimer la tâche</string>
+    <string name="task_action_really_delete_task">Confirmer la suppression de la tâche</string>
+    <string name="task_action_really_delete_task_copy">Confirmer la suppression de la tâche avec sa copie</string>
+    <string name="task_empty">Vide.</string>
+
+    <!-- Tâches IA : les erreurs de l\'ordinateur distant -->
+    <string name="task_error_start">Impossible de lancer la tâche</string>
+    <string name="task_error_mkdir">Impossible de créer le dossier</string>
+    <string name="task_error_discard">Impossible de supprimer la tâche</string>
+    <string name="task_error_agent">Agent inconnu : %1$s</string>
+
+    <!-- Les mots du journal de l\'agent : les scripts tournent sur l\'ordinateur -->
+    <string name="task_log_done">terminé</string>
+    <string name="task_log_error">erreur</string>
+    <string name="task_log_result">== %1$s · %2$d tours</string>
+</resources>

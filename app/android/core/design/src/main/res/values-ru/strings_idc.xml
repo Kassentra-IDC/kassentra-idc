@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Общее -->
+    <string name="idc_app_title">Kassentra IDC</string>
+    <string name="idc_default_server_name">Мой сервер</string>
+
+    <!-- Ошибки -->
+    <string name="idc_error_disconnected">Приложение отключено на сервере. Подключите его заново.</string>
+    <string name="idc_error_code_mismatch">Код не совпал или заявка уже недоступна.</string>
+    <string name="idc_error_check_values">Проверьте введённые данные.</string>
+    <string name="idc_error_code_expired">Код неверный или устарел. Получите новый на странице владельца.</string>
+    <string name="idc_error_bad_origin">Адрес сервера: https://… без пути, например https://my-pc.tail1234.ts.net</string>
+    <string name="idc_error_shift_changed">Доступ или запрос изменились. Проверьте время окончания.</string>
+    <string name="idc_error_shift_busy">На этом компьютере уже открыт доступ.</string>
+    <string name="idc_error_save_failed">Не удалось сохранить подключение на телефоне.</string>
+    <string name="idc_error_server_replied">Сервер ответил: %1$s</string>
+    <string name="idc_error_certificate">Сертификат сервера не прошёл проверку. Так бывает, когда VPN или фильтр трафика (например, AdGuard с фильтрацией HTTPS) подменяет соединение. Добавьте Kassentra IDC в исключения фильтра.</string>
+    <string name="idc_error_host_not_found">Адрес сервера не найден. Проверьте интернет и DNS.</string>
+    <string name="idc_error_timeout">Сервер не ответил вовремя. Проверьте, что компьютер включён.</string>
+    <string name="idc_error_refused">Сервер не принимает подключения. Проверьте, что служба запущена.</string>
+    <string name="idc_error_no_connection">Нет связи с сервером. Проверьте интернет и адрес. (%1$s)</string>
+
+    <!-- Одноразовое подключение -->
+    <string name="idc_setup_title">Подключение к серверу</string>
+    <string name="idc_setup_title_another">Ещё один сервер</string>
+    <string name="idc_setup_hint">Настраивается один раз. На странице владельца получите код для приложения на телефоне, затем введите адрес сервера и этот код.</string>
+    <string name="idc_setup_server_address">Адрес сервера</string>
+    <string name="idc_setup_code">Код</string>
+    <string name="idc_setup_name_optional">Название (необязательно)</string>
+    <string name="idc_name_hint">Название — например «Домашний компьютер»</string>
+    <string name="idc_setup_connecting">Подключение…</string>
+    <string name="idc_setup_cloud_hint">Облако: адрес вида https://….workers.dev. Код находится на странице владельца этого сервера.</string>
+
+    <!-- Длительности -->
+    <string name="idc_duration_hours">%1$d ч</string>
+    <string name="idc_duration_minutes">%1$d мин</string>
+    <string name="idc_duration_custom">Своя</string>
+    <string name="idc_shift_range">От 5 минут до 12 часов.</string>
+    <string name="idc_hours">Часы</string>
+    <string name="idc_minutes">Минуты</string>
+    <string name="idc_minutes_range">Минуты (5–720)</string>
+
+    <!-- Доступ -->
+    <string name="idc_close_shift">Закрыть доступ</string>
+    <string name="idc_open_shift">Открыть доступ на %1$s</string>
+    <string name="idc_open_shift_with_phone">Открыть доступ на %1$s с телефоном</string>
+    <string name="idc_shift_until">доступ до %1$s</string>
+    <string name="idc_shift_until_with_phone">доступ до %1$s · с телефоном</string>
+    <string name="idc_no_ai_access">ИИ без доступа</string>
+    <string name="idc_phone_debugging">Отладка телефона (ADB)</string>
+    <string name="idc_phone_debugging_note">Добавляется к любому доступу, в том числе при разрешении запроса ИИ</string>
+    <string name="idc_notify_watch">Уведомлять о запросах ИИ и новых компьютерах</string>
+
+    <!-- Продление доступа -->
+    <string name="idc_extend_plus_minutes">+%1$d мин</string>
+    <string name="idc_extend_plus_hours">+%1$d ч</string>
+    <string name="idc_extend_button_named">Продлить · %1$s</string>
+    <string name="idc_from_now_until">Сейчас и до %1$s</string>
+    <string name="idc_choose_time_after">Выберите время позже %1$s</string>
+
+    <!-- Новый компьютер хочет подключиться -->
+    <string name="idc_pairing_title">Новый компьютер хочет подключиться</string>
+    <string name="idc_pairing_hint">Сверьте код с экраном компьютера, на котором вы сейчас запускаете установку. Если вы ничего не устанавливаете, нажмите «Отклонить».</string>
+    <string name="idc_pairing_name">Имя компьютера</string>
+    <string name="idc_pairing_pair">Код совпадает — привязать</string>
+
+    <!-- Запросы и подтверждения -->
+    <string name="idc_section_requests">Запросы ИИ</string>
+    <string name="idc_requests_extension">%1$s просит продлить доступ</string>
+    <string name="idc_extension_details">%1$s · %2$s от текущего момента, до %3$s</string>
+    <string name="idc_request_access">просит доступ к %1$s на %2$d ч</string>
+    <string name="idc_request_access_with_phone">просит доступ к %1$s на %2$d ч · с телефоном</string>
+    <string name="idc_deny_request">Отклонить</string>
+    <string name="idc_section_confirm">Подтвердите действие</string>
+    <string name="idc_wants_to_run">%1$s хочет выполнить</string>
+    <string name="idc_wants_to_run_on">%1$s хочет выполнить на %2$s</string>
+    <string name="idc_confirmation_left">%1$s · осталось %2$d с</string>
+
+    <!-- Что подтверждать -->
+    <string name="idc_section_safety">Что подтверждать</string>
+    <string name="idc_safety_note">Эти действия ИИ ждут вашего «Разрешить» на телефоне. Если ответа нет 2 минуты, действие отклоняется.</string>
+    <string name="idc_safety_configure">Включено: %1$d из %2$d</string>
+    <string name="idc_safety_own_words">Свои слова</string>
+    <string name="idc_safety_own_words_hint">По одному слову в строке: спрашивать меня, если команда содержит это слово</string>
+    <string name="idc_safety_save_words">Сохранить слова</string>
+
+    <!-- Машины -->
+    <string name="idc_section_machines">Машины</string>
+    <string name="idc_no_machines">Нет привязанных компьютеров.</string>
+    <string name="idc_remove_computer">Удалить компьютер</string>
+    <string name="idc_remove_computer_question">Удалить «%1$s»?</string>
+    <string name="idc_remove_computer_note">Он исчезнет из списка на всех серверах, открытый доступ закроется, а его ключ перестанет работать. Профиль SSH этого компьютера тоже удалится с этого телефона. Отменить это нельзя. Программа на самом компьютере останется. Чтобы подключить его снова, удалите её там вместе с настройками и привязкой и установите заново.</string>
+    <string name="idc_server_unavailable">Нет связи с сервером. Последние данные.</string>
+    <string name="idc_add_ssh_hint">Добавьте SSH для этого компьютера, чтобы появились терминал и графики</string>
+    <string name="idc_add_ssh">Добавить SSH</string>
+
+    <!-- Серверы -->
+    <string name="idc_section_servers">Серверы</string>
+    <string name="idc_servers_label">Серверы</string>
+    <string name="idc_server_local">Локальный: ваш компьютер</string>
+    <string name="idc_server_cloud">Облако: Cloudflare</string>
+    <string name="idc_servers_note">Локальный сервер работает на вашем компьютере. Облачный сервер работает в Cloudflare и доступен из любой сети.</string>
+    <string name="idc_server_name">Название сервера</string>
+    <string name="idc_server_name_note">Видно только на этом телефоне. Если оставить пустым, будет «%1$s».</string>
+    <string name="idc_add_server">Добавить сервер (например, облако)</string>
+    <string name="idc_disconnect_server">Отключить этот сервер</string>
+    <string name="idc_really_disconnect_server">Точно отключить %1$s</string>
+    <string name="idc_revoke_note">Полностью отозвать доступ телефона можно на странице владельца → «Подключённые приложения».</string>
+
+    <!-- Стоп -->
+    <string name="idc_stopped_summary">Остановлено серверов: %1$d, задач ИИ: %2$d.</string>
+    <string name="idc_access_stopped_title">Доступ ИИ остановлен</string>
+    <string name="idc_access_stopped_note">Доступ везде закрыт, ИИ получает отказ на любое действие. Откройте доступ или нажмите «Возобновить».</string>
+
+    <!-- Главный экран -->
+    <string name="idc_hero_connect_server">Подключите сервер</string>
+    <string name="idc_hero_checking">Проверяем…</string>
+    <string name="idc_hero_unreachable">Нет связи с сервером</string>
+    <string name="idc_hero_ai_stopped">ИИ остановлен</string>
+    <plurals name="idc_hero_actions_to_confirm">
+        <item quantity="one">%1$d действие ждёт подтверждения</item>
+        <item quantity="few">%1$d действия ждут подтверждения</item>
+        <item quantity="many">%1$d действий ждут подтверждения</item>
+        <item quantity="other">%1$d действий ждут подтверждения</item>
+    </plurals>
+    <plurals name="idc_hero_requests_waiting">
+        <item quantity="one">%1$d запрос ждёт решения</item>
+        <item quantity="few">%1$d запроса ждут решения</item>
+        <item quantity="many">%1$d запросов ждут решения</item>
+        <item quantity="other">%1$d запросов ждут решения</item>
+    </plurals>
+    <string name="idc_hero_ai_at_work">ИИ работает</string>
+    <string name="idc_hero_all_quiet">Всё спокойно</string>
+    <string name="idc_hero_once">Нужны один раз: адрес сервера и код со страницы владельца.</string>
+    <string name="idc_hero_asking">Проверяем связь с Kassentra IDC</string>
+    <string name="idc_hero_all_shifts_closed">Доступ везде закрыт. Откройте доступ ИИ, чтобы возобновить</string>
+    <string name="idc_hero_risky_action">ИИ просит разрешить опасное действие</string>
+    <string name="idc_hero_access_requested">ИИ просит доступ к вашим компьютерам</string>
+    <string name="idc_hero_shift_until">Доступ до %1$s</string>
+    <string name="idc_hero_no_access">У ИИ сейчас нет доступа</string>
+    <string name="idc_hero_review">Проверить</string>
+    <string name="idc_hero_open_access">Открыть доступ ИИ</string>
+    <string name="idc_hero_stopping">Стоп…</string>
+
+    <!-- Каналы уведомлений -->
+    <string name="idc_channel_watching">Kassentra IDC: ожидание запросов</string>
+    <string name="idc_channel_requests">Запросы доступа ИИ</string>
+
+    <!-- Уведомления -->
+    <string name="idc_notif_waiting_requests">Жду запросы доступа от ИИ</string>
+    <plurals name="idc_notif_new_computers">
+        <item quantity="one">Новый компьютер хочет подключиться</item>
+        <item quantity="few">Новые компьютеры хотят подключиться: %1$d</item>
+        <item quantity="many">Новые компьютеры хотят подключиться: %1$d</item>
+        <item quantity="other">Новые компьютеры хотят подключиться: %1$d</item>
+    </plurals>
+    <string name="idc_notif_requests_access">%1$s просит доступ к %2$s на %3$d ч</string>
+    <string name="idc_notif_requests_access_phone">%1$s просит доступ к %2$s на %3$d ч с телефоном</string>
+    <string name="idc_notif_request_title">Запрос доступа ИИ</string>
+    <string name="idc_notif_wants_to_run">%1$s хочет выполнить:\n%2$s</string>
+    <string name="idc_notif_wants_to_run_on">%1$s хочет выполнить на %2$s:\n%3$s</string>
+    <string name="idc_notif_confirm_title">Подтвердите действие ИИ</string>
+    <string name="idc_notif_confirm_public_title">ИИ ждёт подтверждения</string>
+    <string name="idc_notif_extension_title">ИИ просит продлить доступ</string>
+    <string name="idc_notif_shift_ending_title">Доступ скоро закончится</string>
+    <string name="idc_notif_extension_text">%1$s · %2$s · %3$d мин\n%4$s</string>
+    <string name="idc_notif_shift_ending_text">%1$s · %2$s</string>
+    <string name="idc_notif_extend_hours">Продлить на %1$d ч</string>
+    <string name="idc_journal_show">Что делал ИИ</string>
+    <string name="idc_journal_note">Действия ИИ на этой машине, сначала новые. Хранятся ограниченное время.</string>
+    <string name="idc_journal_filter">ИИ-приложение</string>
+    <string name="idc_journal_filter_all">Все</string>
+    <string name="idc_journal_loading">Загружаю…</string>
+    <string name="idc_journal_empty">Пока ничего нет.</string>
+    <string name="idc_journal_error">Не удалось загрузить журнал: %1$s</string>
+    <string name="idc_journal_running">Ещё выполняется</string>
+    <string name="idc_journal_no_result">Без результата</string>
+    <string name="idc_journal_result">Итог: %1$s</string>
+    <string name="idc_journal_restore">Вернуть как было</string>
+    <string name="idc_journal_restore_confirm">Точно вернуть?</string>
+    <string name="idc_journal_restored">Файл возвращён: %1$s</string>
+    <string name="idc_journal_restore_failed">Не удалось вернуть: %1$s</string>
+    <string name="idc_journal_restore_ssh">Чтобы возвращать файлы отсюда, добавьте этот компьютер в «Машины» → «Профили».</string>
+    <string name="idc_journal_restore_missing">на компьютере нет такой копии (хранятся 7 дней)</string>
+    <string name="idc_cat_delete">Удаление файлов</string>
+    <string name="idc_cat_sudo">Права администратора (sudo)</string>
+    <string name="idc_cat_power">Перезагрузка и выключение</string>
+    <string name="idc_cat_git">Git: перезапись истории</string>
+    <string name="idc_cat_install">Установка и удаление программ</string>
+    <string name="idc_cat_system">Запись в системные папки</string>
+    <string name="idc_cat_disk">Диски и разделы</string>
+    <string name="idc_readonly_until">только чтение до %1$s</string>
+    <string name="idc_readonly_open">Доступ только на чтение…</string>
+    <string name="idc_readonly_note">ИИ сможет читать файлы рабочей папки и состояние компьютера — без команд, изменений и экрана. Удобно для компьютера, с которым вы работаете каждый день.</string>
+    <string name="idc_readonly_day">1 день</string>
+    <string name="idc_readonly_week">7 дней</string>
+    <string name="idc_readonly_month">30 дней</string>
+    <string name="idc_rules_open">Ограничения для компьютера</string>
+    <string name="idc_rules_on">Действуют ограничения</string>
+    <string name="idc_rules_title">Ограничения: %1$s</string>
+    <string name="idc_rules_note">Эти ограничения отказывают сразу, без вопроса к вам, при любом доступе к этому компьютеру. Запрещённые команды узнаются по тексту, поэтому команда, спрятанная в файле-скрипте, может пройти. Для жёсткой границы включите «Только чтение».</string>
+    <string name="idc_rules_readonly">Только чтение</string>
+    <string name="idc_rules_readonly_note">Без команд, изменений файлов и управления экраном</string>
+    <string name="idc_rules_workspace_only">Менять только рабочую папку</string>
+    <string name="idc_rules_workspace_only_note">Команды могут читать весь компьютер, но менять файлы только в рабочей папке ИИ: остальное запрещает сама система (Linux и SteamOS, Landlock). Действует со следующего доступа. На Windows пока нет.</string>
+    <string name="idc_rules_deny">Запрещённые команды</string>
+    <string name="idc_rules_folders">Разрешённые папки (по одной в строке)</string>
+    <string name="idc_rules_folders_hint">projects/app</string>
+    <string name="idc_rules_folders_note">Пути внутри рабочей папки ИИ. Пусто — любые папки. Этому подчиняются файловые инструменты; команды всё равно видят всю вашу учётную запись, поэтому для жёсткой границы включите «Только чтение».</string>
+    <string name="idc_schedule_open">Доступ по расписанию…</string>
+    <string name="idc_schedule_on">Расписание: %1$s, %2$s–%3$s</string>
+    <string name="idc_schedule_title">Расписание: %1$s</string>
+    <string name="idc_schedule_note">В выбранные дни приложение само откроет доступ в начале периода, а закончится он в конце. Если закрыть доступ раньше, до следующего дня он не откроется.</string>
+    <string name="idc_schedule_from">С</string>
+    <string name="idc_schedule_to">До</string>
+    <string name="idc_schedule_needs_watch">Включите уведомления о запросах ИИ: расписание работает через них.</string>
+    <string name="idc_schedule_bad">Выберите дни и два разных времени вида 09:00.</string>
+    <string name="idc_summary_channel">Что сделал ИИ</string>
+    <string name="idc_summary_title">Доступ к %1$s закрыт</string>
+    <string name="idc_summary_text">Действий: %1$d. Команд: %2$d. Изменено файлов: %3$d (можно вернуть: %4$d). Подробно — в «Что делал ИИ».</string>
+    <string name="idc_tile_stop">Стоп ИИ</string>
+    <string name="idc_tile_stop_done">ИИ остановлен: серверов %1$d, задач %2$d</string>
+    <string name="idc_tile_access">Доступ ИИ на 1 ч</string>
+    <string name="idc_tile_access_done">Доступ открыт на 1 час: %1$s</string>
+    <string name="idc_tile_access_already">Доступ уже открыт: %1$s</string>
+    <string name="idc_tile_access_failed">Не удалось открыть доступ: %1$s</string>
+    <string name="idc_tile_access_none">На ваших серверах ещё нет компьютеров</string>
+    <string name="idc_bio_title">Разрешить действие ИИ</string>
+    <string name="idc_bio_subtitle">Подтвердите, что это вы</string>
+    <string name="idc_bio_setting">Подтверждать отпечатком</string>
+    <string name="idc_bio_setting_note">Перед «Разрешить» телефон спросит отпечаток или блокировку экрана; в уведомлениях останется только «Отклонить».</string>
+    <string name="idc_alert_channel">Состояние компьютеров</string>
+    <string name="idc_alert_disk">Диск почти заполнен: %1$s</string>
+    <string name="idc_alert_temp">Высокая температура: %1$s</string>
+    <string name="idc_alert_failed">Сбой служб: %1$s (смотрите «Диагностика и ремонт»)</string>
+    <string name="idc_alert_setting">Оповещения о компьютерах</string>
+    <string name="idc_alert_setting_note">Каждые 30 минут по SSH, без ИИ: диск заполнен на 90%, нагрев от 85 °C, упавшие службы. Не чаще раза в 12 часов на каждое.</string>
+    <string name="idc_scen_title">Все компьютеры</string>
+    <string name="idc_scen_note">Одно касание для всех компьютеров из «Профилей», по SSH, без ИИ. Проверка и поиск: Linux и SteamOS; обновление службы: и Windows.</string>
+    <string name="idc_scen_check">Проверить все компьютеры</string>
+    <string name="idc_scen_health">%1$s: диски %2$s, температура %3$s, сбой служб %4$s</string>
+    <string name="idc_scen_unmounted">%1$s (%2$d ГБ) не подключён</string>
+    <string name="idc_scen_unreachable">%1$s: нет связи</string>
+    <string name="idc_scen_no_machines">В «Профилях» нет компьютеров Linux или SteamOS</string>
+    <string name="idc_scen_update">Обновить службу везде</string>
+    <string name="idc_scen_update_note">Новейшая служба с вашего сервера копируется на каждый компьютер и устанавливается. Компьютер, на котором сейчас работает ИИ, пропускается.</string>
+    <string name="idc_scen_update_go">Обновить</string>
+    <string name="idc_scen_downloading">Получаю службу с вашего сервера…</string>
+    <string name="idc_scen_no_bundle">На ваших серверах нет обновления службы. Его хранит только сервер на вашем компьютере.</string>
+    <string name="idc_scen_bundle">Версия службы: %1$s</string>
+    <string name="idc_scen_find_hint">Имя файла на всех компьютерах</string>
+    <string name="idc_scen_find">Найти на всех компьютерах</string>
+    <string name="idc_scen_found">%1$s: найдено %2$d (первые 40)</string>
+    <string name="idc_frames_open">Что видел ИИ</string>
+    <string name="idc_frames_title">Что видел ИИ: %1$s</string>
+    <string name="idc_frames_note">Все снимки экрана и изображения, которые смотрел ИИ. Хранятся на компьютере 7 дней.</string>
+    <string name="idc_frames_empty">Снимков пока нет. Они появятся, когда ИИ будет смотреть экран.</string>
+    <string name="idc_frames_caption">%1$d из %2$d · %3$s · %4$s</string>
+    <string name="idc_frames_prev">Раньше</string>
+    <string name="idc_frames_next">Позже</string>
+</resources>

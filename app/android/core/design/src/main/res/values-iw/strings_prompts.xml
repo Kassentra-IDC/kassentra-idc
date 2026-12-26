@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ספריית הפרומפטים: המסך -->
+    <string name="prompt_lib_caption">משימות מוכנות לסוכני AI (Claude, Codex, MiniMax ואחרים). אפשר למלא את השדות, להוסיף מצב לפי הצורך, להעתיק או להעביר לסוכן.</string>
+    <string name="prompt_language_ru">רוסית</string>
+    <string name="prompt_language_en">אנגלית</string>
+    <string name="prompt_field_search">חיפוש</string>
+    <string name="prompt_hint_search">חיפוש: צ׳אט, שגיאה, גיבוי…</string>
+    <string name="prompt_cat_all">הכול</string>
+    <string name="prompt_cat_mine">שלי</string>
+    <string name="prompt_cat_project">פרויקט וצ׳אטים</string>
+    <string name="prompt_cat_dev">פיתוח</string>
+    <string name="prompt_cat_quality">איכות</string>
+    <string name="prompt_cat_docs">מסמכים</string>
+    <string name="prompt_cat_machine">מחשב</string>
+    <string name="prompt_cat_git">Git</string>
+    <string name="prompt_cat_everyday">יום-יום</string>
+    <string name="prompt_cat_modes">מצבים</string>
+    <string name="prompt_action_new_prompt">פרומפט חדש</string>
+    <string name="prompt_empty_mine">עדיין אין פרומפטים אישיים. אפשר ליצור פרומפט חדש או לבחור ״לשלי — התאמה אישית״ בפרומפט מוכן ולערוך אותו.</string>
+    <string name="prompt_empty_none">לא נמצא דבר.</string>
+
+    <!-- ספריית הפרומפטים: כרטיס עם פרומפט -->
+    <string name="prompt_badge_mode">מצב</string>
+    <string name="prompt_prepend">הוספה בתחילת הטקסט:</string>
+    <string name="prompt_fields_empty">%1$d שדות לא מולאו — הם יישארו בטקסט בצורה {{…}}.</string>
+    <string name="prompt_action_to_agent">העברה לסוכן</string>
+    <string name="prompt_action_to_mine">הוספה לשלי</string>
+
+    <!-- ספריית הפרומפטים: העורך של הפרומפט האישי -->
+    <string name="prompt_editor_title">פרומפט אישי</string>
+    <string name="prompt_field_title">כותרת</string>
+    <string name="prompt_field_desc">תיאור קצר</string>
+    <string name="prompt_field_body">טקסט הפרומפט</string>
+    <string name="prompt_fields_hint">יש לכתוב שדות למילוי בצורה {{שם השדה}} — האפליקציה תבקש למלא אותם לפני ההעתקה.</string>
+</resources>

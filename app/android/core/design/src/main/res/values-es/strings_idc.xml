@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- General -->
+    <string name="idc_app_title">Kassentra IDC</string>
+    <string name="idc_default_server_name">Mi servidor</string>
+
+    <!-- Errores -->
+    <string name="idc_error_disconnected">La aplicación fue desconectada en el servidor. Vuelva a conectarla.</string>
+    <string name="idc_error_code_mismatch">El código no coincide o la solicitud ya no está disponible.</string>
+    <string name="idc_error_check_values">Revise los datos que ha introducido.</string>
+    <string name="idc_error_code_expired">El código es incorrecto o ha caducado. Pida uno nuevo en la página del propietario.</string>
+    <string name="idc_error_bad_origin">Dirección del servidor: https://… sin ruta, por ejemplo https://my-pc.tail1234.ts.net</string>
+    <string name="idc_error_shift_changed">El turno o la solicitud han cambiado. Compruebe la hora de fin.</string>
+    <string name="idc_error_shift_busy">Ya hay un turno abierto en este equipo.</string>
+    <string name="idc_error_save_failed">No se pudo guardar la conexión en el teléfono.</string>
+    <string name="idc_error_server_replied">El servidor respondió: %1$s</string>
+    <string name="idc_error_certificate">El certificado del servidor no superó la verificación. Esto ocurre a menudo cuando una VPN o un filtro de tráfico (por ejemplo, AdGuard con filtrado HTTPS) sustituye la conexión: añada Kassentra IDC a las excepciones del filtro.</string>
+    <string name="idc_error_host_not_found">No se encontró la dirección del servidor. Compruebe la conexión a internet y el DNS.</string>
+    <string name="idc_error_timeout">El servidor no respondió a tiempo. Compruebe que el equipo esté encendido.</string>
+    <string name="idc_error_refused">El servidor no acepta conexiones. Compruebe que el servicio esté en marcha.</string>
+    <string name="idc_error_no_connection">No se puede contactar con el servidor. Compruebe la conexión a internet y la dirección. (%1$s)</string>
+
+    <!-- Configuración inicial (una sola vez) -->
+    <string name="idc_setup_title">Conectar con el servidor</string>
+    <string name="idc_setup_title_another">Otro servidor</string>
+    <string name="idc_setup_hint">Se configura una sola vez. En la página del propietario obtenga un código para la aplicación del teléfono y luego introduzca la dirección del servidor y ese código.</string>
+    <string name="idc_setup_server_address">Dirección del servidor</string>
+    <string name="idc_setup_code">Código</string>
+    <string name="idc_setup_name_optional">Nombre (opcional)</string>
+    <string name="idc_name_hint">Nombre, por ejemplo «Equipo de casa»</string>
+    <string name="idc_setup_connecting">Conectando…</string>
+    <string name="idc_setup_cloud_hint">Nube: una dirección como https://….workers.dev. El código está en la página del propietario de ese servidor.</string>
+
+    <!-- Duraciones -->
+    <string name="idc_duration_hours">%1$d h</string>
+    <string name="idc_duration_minutes">%1$d min</string>
+    <string name="idc_duration_custom">A medida</string>
+    <string name="idc_shift_range">De 5 minutos a 12 horas.</string>
+    <string name="idc_hours">Horas</string>
+    <string name="idc_minutes">Minutos</string>
+    <string name="idc_minutes_range">Minutos (5–720)</string>
+
+    <!-- Turnos -->
+    <string name="idc_close_shift">Cerrar turno</string>
+    <string name="idc_open_shift">Abrir un turno para %1$s</string>
+    <string name="idc_open_shift_with_phone">Abrir un turno para %1$s con el teléfono</string>
+    <string name="idc_shift_until">turno hasta %1$s</string>
+    <string name="idc_shift_until_with_phone">turno hasta %1$s · con el teléfono</string>
+    <string name="idc_no_ai_access">Sin acceso de IA</string>
+    <string name="idc_phone_debugging">Depuración del teléfono (ADB)</string>
+    <string name="idc_phone_debugging_note">Se añade a todos los turnos, incluidas las solicitudes de IA aprobadas</string>
+    <string name="idc_notify_watch">Avisar de las solicitudes de IA y de los equipos nuevos</string>
+
+    <!-- Ampliación de un turno -->
+    <string name="idc_extend_plus_minutes">+%1$d min</string>
+    <string name="idc_extend_plus_hours">+%1$d h</string>
+    <string name="idc_extend_button_named">Ampliar · %1$s</string>
+    <string name="idc_from_now_until">Desde ahora hasta %1$s</string>
+    <string name="idc_choose_time_after">Elija una hora posterior a %1$s</string>
+
+    <!-- Un equipo nuevo quiere conectarse -->
+    <string name="idc_pairing_title">Un equipo nuevo quiere conectarse</string>
+    <string name="idc_pairing_hint">Compare este código con la pantalla del equipo que está configurando ahora. Si no está instalando nada, pulse «Rechazar».</string>
+    <string name="idc_pairing_name">Nombre del equipo</string>
+    <string name="idc_pairing_pair">El código coincide: emparejar</string>
+
+    <!-- Solicitudes y confirmaciones -->
+    <string name="idc_section_requests">Solicitudes de IA</string>
+    <string name="idc_requests_extension">%1$s pide una ampliación</string>
+    <string name="idc_extension_details">%1$s · %2$s desde ahora hasta %3$s</string>
+    <string name="idc_request_access">pide acceso a %1$s durante %2$d h</string>
+    <string name="idc_request_access_with_phone">pide acceso a %1$s durante %2$d h · con el teléfono</string>
+    <string name="idc_deny_request">Rechazar</string>
+    <string name="idc_section_confirm">Confirme una acción</string>
+    <string name="idc_wants_to_run">%1$s quiere ejecutar</string>
+    <string name="idc_wants_to_run_on">%1$s quiere ejecutar en %2$s</string>
+    <string name="idc_confirmation_left">%1$s · quedan %2$d s</string>
+
+    <!-- Qué confirmar -->
+    <string name="idc_section_safety">Qué confirmar</string>
+    <string name="idc_safety_note">Estas acciones de IA esperan su «Permitir» en el teléfono. Si no hay respuesta en 2 minutos, la acción se rechaza.</string>
+    <string name="idc_safety_configure">Activadas: %1$d de %2$d</string>
+    <string name="idc_safety_own_words">Sus propias palabras</string>
+    <string name="idc_safety_own_words_hint">Una palabra por línea: preguntarme si un comando la contiene</string>
+    <string name="idc_safety_save_words">Guardar palabras</string>
+
+    <!-- Máquinas -->
+    <string name="idc_section_machines">Máquinas</string>
+    <string name="idc_no_machines">No hay equipos emparejados.</string>
+    <string name="idc_remove_computer">Eliminar equipo</string>
+    <string name="idc_remove_computer_question">¿Eliminar «%1$s»?</string>
+    <string name="idc_remove_computer_note">Desaparece de todos los servidores, se cierra el turno abierto y su clave deja de funcionar. El perfil SSH de este equipo también se borra de este teléfono. Esto no se puede deshacer. El programa sigue en el equipo. Para volver a conectarlo, desinstálelo allí junto con sus ajustes y el emparejamiento y luego instálelo de nuevo.</string>
+    <string name="idc_server_unavailable">Servidor no disponible. Último estado conocido.</string>
+    <string name="idc_add_ssh_hint">Añada SSH para este equipo y aparecerán el terminal y las gráficas</string>
+    <string name="idc_add_ssh">Añadir SSH</string>
+
+    <!-- Servidores -->
+    <string name="idc_section_servers">Servidores</string>
+    <string name="idc_servers_label">Servidores</string>
+    <string name="idc_server_local">Local: su equipo</string>
+    <string name="idc_server_cloud">Nube: Cloudflare</string>
+    <string name="idc_servers_note">El servidor local es su propio equipo. El de la nube está en Cloudflare y se puede alcanzar desde cualquier sitio.</string>
+    <string name="idc_server_name">Nombre del servidor</string>
+    <string name="idc_server_name_note">Solo se ve en este teléfono. Si lo deja vacío, se usará «%1$s».</string>
+    <string name="idc_add_server">Añadir un servidor (por ejemplo, la nube)</string>
+    <string name="idc_disconnect_server">Desconectar este servidor</string>
+    <string name="idc_really_disconnect_server">Confirmar desconexión de %1$s</string>
+    <string name="idc_revoke_note">Para revocar el teléfono por completo, use la página del propietario → «Aplicaciones conectadas».</string>
+
+    <!-- Detener -->
+    <string name="idc_stopped_summary">Servidores detenidos: %1$d, tareas de IA: %2$d.</string>
+    <string name="idc_access_stopped_title">Acceso de IA detenido</string>
+    <string name="idc_access_stopped_note">Todos los turnos están cerrados y se rechaza cualquier acción de IA. Abra un turno o pulse «Reanudar».</string>
+
+    <!-- Pantalla principal -->
+    <string name="idc_hero_connect_server">Conecte su servidor</string>
+    <string name="idc_hero_checking">Comprobando…</string>
+    <string name="idc_hero_unreachable">No se puede contactar con el servidor</string>
+    <string name="idc_hero_ai_stopped">IA detenida</string>
+    <plurals name="idc_hero_actions_to_confirm">
+        <item quantity="one">%1$d acción espera confirmación</item>
+        <item quantity="many">%1$d acciones esperan confirmación</item>
+        <item quantity="other">%1$d acciones esperan confirmación</item>
+    </plurals>
+    <plurals name="idc_hero_requests_waiting">
+        <item quantity="one">%1$d solicitud espera una decisión</item>
+        <item quantity="many">%1$d solicitudes esperan una decisión</item>
+        <item quantity="other">%1$d solicitudes esperan una decisión</item>
+    </plurals>
+    <string name="idc_hero_ai_at_work">IA en marcha</string>
+    <string name="idc_hero_all_quiet">Todo tranquilo</string>
+    <string name="idc_hero_once">Solo hace falta una vez: la dirección del servidor y un código de la página del propietario.</string>
+    <string name="idc_hero_asking">Comprobando Kassentra IDC</string>
+    <string name="idc_hero_all_shifts_closed">Todos los turnos están cerrados. Abra el acceso de IA para reanudar</string>
+    <string name="idc_hero_risky_action">Una IA pide permiso para una acción arriesgada</string>
+    <string name="idc_hero_access_requested">Una IA pide acceso a sus equipos</string>
+    <string name="idc_hero_shift_until">Turno hasta %1$s</string>
+    <string name="idc_hero_no_access">Ahora mismo ninguna IA tiene acceso</string>
+    <string name="idc_hero_review">Revisar</string>
+    <string name="idc_hero_open_access">Abrir acceso de IA</string>
+    <string name="idc_hero_stopping">Deteniendo…</string>
+
+    <!-- Canales de aviso -->
+    <string name="idc_channel_watching">Kassentra IDC: vigilando</string>
+    <string name="idc_channel_requests">Solicitudes de acceso de IA</string>
+
+    <!-- Avisos -->
+    <string name="idc_notif_waiting_requests">Esperando solicitudes de acceso de IA</string>
+    <plurals name="idc_notif_new_computers">
+        <item quantity="one">Un equipo nuevo quiere conectarse</item>
+        <item quantity="many">Equipos nuevos quieren conectarse: %1$d</item>
+        <item quantity="other">Equipos nuevos quieren conectarse: %1$d</item>
+    </plurals>
+    <string name="idc_notif_requests_access">%1$s pide acceso a %2$s durante %3$d h</string>
+    <string name="idc_notif_requests_access_phone">%1$s pide acceso a %2$s durante %3$d h con el teléfono</string>
+    <string name="idc_notif_request_title">Solicitud de acceso de IA</string>
+    <string name="idc_notif_wants_to_run">%1$s quiere ejecutar:\n%2$s</string>
+    <string name="idc_notif_wants_to_run_on">%1$s quiere ejecutar en %2$s:\n%3$s</string>
+    <string name="idc_notif_confirm_title">Confirme una acción de IA</string>
+    <string name="idc_notif_confirm_public_title">La IA espera confirmación</string>
+    <string name="idc_notif_extension_title">La IA pide ampliar el turno</string>
+    <string name="idc_notif_shift_ending_title">El turno termina pronto</string>
+    <string name="idc_notif_extension_text">%1$s · %2$s · %3$d min\n%4$s</string>
+    <string name="idc_notif_shift_ending_text">%1$s · %2$s</string>
+    <string name="idc_notif_extend_hours">Ampliar por %1$d h</string>
+    <string name="idc_journal_show">Qué hizo la IA</string>
+    <string name="idc_journal_note">Acciones de la IA en este equipo, primero las nuevas. Se guardan por tiempo limitado.</string>
+    <string name="idc_journal_filter">App de IA</string>
+    <string name="idc_journal_filter_all">Todos</string>
+    <string name="idc_journal_loading">Cargando…</string>
+    <string name="idc_journal_empty">Todavía no hay nada.</string>
+    <string name="idc_journal_error">No se pudo cargar el registro: %1$s</string>
+    <string name="idc_journal_running">Aún en curso</string>
+    <string name="idc_journal_no_result">Sin resultado</string>
+    <string name="idc_journal_result">Resultado: %1$s</string>
+    <string name="idc_journal_restore">Devolver como estaba</string>
+    <string name="idc_journal_restore_confirm">¿Devolverlo de verdad?</string>
+    <string name="idc_journal_restored">Archivo devuelto: %1$s</string>
+    <string name="idc_journal_restore_failed">No se pudo devolver: %1$s</string>
+    <string name="idc_journal_restore_ssh">Para devolver archivos desde aquí, añade este ordenador en Máquinas → Perfiles.</string>
+    <string name="idc_journal_restore_missing">no hay esa copia en el ordenador (se guardan 7 días)</string>
+    <string name="idc_cat_delete">Borrar archivos</string>
+    <string name="idc_cat_sudo">Permisos de administrador (sudo)</string>
+    <string name="idc_cat_power">Reinicio y apagado</string>
+    <string name="idc_cat_git">Git: reescribir el historial</string>
+    <string name="idc_cat_install">Instalar y quitar programas</string>
+    <string name="idc_cat_system">Escribir en carpetas del sistema</string>
+    <string name="idc_cat_disk">Discos y particiones</string>
+    <string name="idc_readonly_until">solo lectura hasta %1$s</string>
+    <string name="idc_readonly_open">Acceso solo de lectura…</string>
+    <string name="idc_readonly_note">La IA podrá leer los archivos de la carpeta de trabajo y el estado del ordenador, sin comandos, cambios ni pantalla. Útil para el ordenador que usas a diario.</string>
+    <string name="idc_readonly_day">1 día</string>
+    <string name="idc_readonly_week">7 días</string>
+    <string name="idc_readonly_month">30 días</string>
+    <string name="idc_rules_open">Límites de este ordenador</string>
+    <string name="idc_rules_on">Hay límites activos</string>
+    <string name="idc_rules_title">Límites: %1$s</string>
+    <string name="idc_rules_note">Estos límites rechazan al instante, sin preguntarte, en cualquier acceso a este equipo. Los comandos prohibidos se reconocen por su texto, así que uno oculto en un archivo de script puede pasar. Para un límite estricto usa «Solo lectura».</string>
+    <string name="idc_rules_readonly">Solo lectura</string>
+    <string name="idc_rules_readonly_note">Sin comandos, cambios de archivos ni control de la pantalla</string>
+    <string name="idc_rules_workspace_only">Cambiar solo la carpeta de trabajo</string>
+    <string name="idc_rules_workspace_only_note">Los comandos pueden leer todo el equipo, pero solo cambiar archivos en la carpeta de trabajo de la IA: el propio sistema rechaza el resto (Linux y SteamOS, Landlock). Se aplica desde el próximo acceso. Aún no en Windows.</string>
+    <string name="idc_rules_deny">Comandos prohibidos</string>
+    <string name="idc_rules_folders">Carpetas permitidas (una por línea)</string>
+    <string name="idc_rules_folders_hint">projects/app</string>
+    <string name="idc_rules_folders_note">Rutas dentro de la carpeta de trabajo de la IA. Vacío = cualquier carpeta. Las herramientas de archivos lo respetan; los comandos aún ven toda tu cuenta, así que para un límite firme usa Solo lectura.</string>
+    <string name="idc_schedule_open">Acceso por horario…</string>
+    <string name="idc_schedule_on">Horario: %1$s, %2$s–%3$s</string>
+    <string name="idc_schedule_title">Horario: %1$s</string>
+    <string name="idc_schedule_note">En los días elegidos la app abre el acceso sola al inicio y termina al final. Si lo cierras antes, no se vuelve a abrir hasta el día siguiente.</string>
+    <string name="idc_schedule_from">Desde</string>
+    <string name="idc_schedule_to">Hasta</string>
+    <string name="idc_schedule_needs_watch">Activa las notificaciones de solicitudes de la IA: el horario funciona con ellas.</string>
+    <string name="idc_schedule_bad">Elige días y dos horas distintas, como 09:00.</string>
+    <string name="idc_summary_channel">Qué hizo la IA</string>
+    <string name="idc_summary_title">Terminó el acceso a %1$s</string>
+    <string name="idc_summary_text">Acciones: %1$d. Comandos: %2$d. Archivos cambiados: %3$d (se pueden devolver: %4$d). Detalles en «Qué hizo la IA».</string>
+    <string name="idc_tile_stop">Parar IA</string>
+    <string name="idc_tile_stop_done">IA detenida: servidores %1$d, tareas %2$d</string>
+    <string name="idc_tile_access">Acceso IA 1 h</string>
+    <string name="idc_tile_access_done">Acceso abierto 1 hora: %1$s</string>
+    <string name="idc_tile_access_already">El acceso ya está abierto: %1$s</string>
+    <string name="idc_tile_access_failed">No se pudo abrir el acceso: %1$s</string>
+    <string name="idc_tile_access_none">Aún no hay ordenadores en tus servidores</string>
+    <string name="idc_bio_title">Permitir la acción de la IA</string>
+    <string name="idc_bio_subtitle">Confirma que eres tú</string>
+    <string name="idc_bio_setting">Confirmar con huella</string>
+    <string name="idc_bio_setting_note">Antes de «Permitir» el teléfono pide tu huella o bloqueo de pantalla; en las notificaciones solo queda «Rechazar».</string>
+    <string name="idc_alert_channel">Estado de los ordenadores</string>
+    <string name="idc_alert_disk">Disco casi lleno: %1$s</string>
+    <string name="idc_alert_temp">Temperatura alta: %1$s</string>
+    <string name="idc_alert_failed">Servicios con fallo: %1$s (ver Diagnóstico y reparación)</string>
+    <string name="idc_alert_setting">Avisos sobre los ordenadores</string>
+    <string name="idc_alert_setting_note">Cada 30 minutos por SSH, sin IA: disco lleno al 90 %, calor desde 85 °C, servicios con fallo. Como mucho una vez cada 12 horas por aviso.</string>
+    <string name="idc_scen_title">Todos los ordenadores</string>
+    <string name="idc_scen_note">Un toque para todos los ordenadores de Perfiles, por SSH, sin IA. Comprobar y buscar: Linux y SteamOS; actualizar el servicio: también Windows.</string>
+    <string name="idc_scen_check">Comprobar todos</string>
+    <string name="idc_scen_health">%1$s: discos %2$s, temperatura %3$s, servicios con fallo %4$s</string>
+    <string name="idc_scen_unmounted">%1$s (%2$d GB) sin montar</string>
+    <string name="idc_scen_unreachable">%1$s: sin conexión</string>
+    <string name="idc_scen_no_machines">No hay ordenadores Linux o SteamOS en Perfiles</string>
+    <string name="idc_scen_update">Actualizar el servicio en todos</string>
+    <string name="idc_scen_update_note">El servicio más nuevo de tu servidor se copia a cada ordenador y se instala. Se salta el ordenador donde la IA trabaja ahora.</string>
+    <string name="idc_scen_update_go">Actualizar</string>
+    <string name="idc_scen_downloading">Obteniendo el servicio de tu servidor…</string>
+    <string name="idc_scen_no_bundle">Tus servidores no tienen actualización del servicio. Solo la guarda un servidor en tu propio ordenador.</string>
+    <string name="idc_scen_bundle">Versión del servicio: %1$s</string>
+    <string name="idc_scen_find_hint">Nombre de archivo en todos los ordenadores</string>
+    <string name="idc_scen_find">Buscar en todos los ordenadores</string>
+    <string name="idc_scen_found">%1$s: encontrados %2$d (primeros 40)</string>
+    <string name="idc_frames_open">Qué vio la IA</string>
+    <string name="idc_frames_title">Qué vio la IA: %1$s</string>
+    <string name="idc_frames_note">Todas las capturas e imágenes que miró la IA, guardadas en el ordenador 7 días.</string>
+    <string name="idc_frames_empty">Aún no hay imágenes. Aparecen cuando la IA hace capturas.</string>
+    <string name="idc_frames_caption">%1$d de %2$d · %3$s · %4$s</string>
+    <string name="idc_frames_prev">Antes</string>
+    <string name="idc_frames_next">Después</string>
+</resources>

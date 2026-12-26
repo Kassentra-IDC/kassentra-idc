@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Backup (Android 11 and older). Settings, machines and non-secret server addresses are kept.
+     Secrets sealed by Android Keystore (*.sealed, keys/), the error journal, reports and caches are never copied. -->
+<full-backup-content>
+    <include domain="file" path="backup_profiles.json"/>
+    <include domain="file" path="backup_servers.json"/>
+    <exclude domain="file" path="keys/"/>
+    <exclude domain="file" path="app_key.sealed"/>
+    <exclude domain="file" path="app_key.pub"/>
+    <exclude domain="file" path="app_key.sealed.tmp"/>
+    <exclude domain="file" path="idc.sealed"/>
+    <exclude domain="file" path="idc.sealed.tmp"/>
+    <exclude domain="file" path="passwords.sealed"/>
+    <exclude domain="file" path="passwords.sealed.tmp"/>
+    <exclude domain="file" path="author_key.sealed"/>
+    <exclude domain="file" path="author_key.tmp"/>
+    <exclude domain="file" path="pending_reports.sealed"/>
+    <exclude domain="file" path="pending_reports.tmp"/>
+    <exclude domain="file" path="error_reports/"/>
+    <exclude domain="file" path="repair_photos/"/>
+    <exclude domain="sharedpref" path="error_reports.xml"/>
+    <exclude domain="sharedpref" path="nova_hosts.xml"/>
+    <exclude domain="sharedpref" path="nova_terminal.xml"/>
+    <exclude domain="root" path="cache/"/>
+    <exclude domain="root" path="code_cache/"/>
+    <exclude domain="root" path="no_backup/"/>
+</full-backup-content>

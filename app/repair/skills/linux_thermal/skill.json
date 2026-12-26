@@ -1,0 +1,19 @@
+{
+  "id": "linux_thermal",
+  "kind": "linux",
+  "area": "temperature",
+  "title": "linux thermal",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Температура",
+    "en": "Temperature",
+    "uk": "Температура"
+  }
+}

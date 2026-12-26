@@ -1,0 +1,20 @@
+{
+  "id": "linux_pipewire",
+  "kind": "linux",
+  "area": "audio",
+  "title": "Запустить pipewire",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Запустить pipewire",
+    "en": "Start PipeWire",
+    "uk": "Запустити pipewire"
+  }
+}

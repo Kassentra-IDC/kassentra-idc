@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AI tasks: the panel and the new task form -->
+    <string name="task_section_title">AI tasks</string>
+    <string name="task_action_new_task">New task</string>
+    <string name="task_panel_caption">The agent gets the task and works on the computer on its own. In a separate copy its changes do not reach your code until you have looked at them.</string>
+    <string name="task_none">No tasks yet.</string>
+    <string name="task_agent_dry_run">Dry run</string>
+    <string name="task_agent_claude_caption">Claude Code edits files without asking. Which commands it may run is decided by your Claude Code settings. It uses the quota of your subscription.</string>
+    <string name="task_agent_codex_caption">Codex edits files and runs commands inside the folder, without network access. It uses the quota of your subscription.</string>
+    <string name="task_agent_minimax_caption">MiniMax Code edits files and runs commands in the folder and decides for itself what is safe. It uses the quota of your MiniMax account.</string>
+    <string name="task_guard_caption">Protection: the agent may not use administrator rights, reboot the computer, modify disks, install programs, run git push or delete files outside the task folder. Such commands come back with a refusal.</string>
+    <string name="task_field_folder">Folder on the computer</string>
+    <string name="task_hint_folder">Project folder, for example ~/project</string>
+    <string name="task_field_task">Task</string>
+    <string name="task_hint_task">What to do, short and precise</string>
+    <string name="task_action_separate_copy">In a separate copy</string>
+    <string name="task_action_in_folder">Straight in the folder</string>
+    <string name="task_copy_warning">The changes go straight into the working folder.</string>
+    <string name="task_folder_missing">No such folder on the computer</string>
+    <string name="task_folder_missing_question">Create it and run the task right there? A separate copy is only possible in a git project, and a new folder is not one.</string>
+    <string name="task_action_not_create">Do not create</string>
+    <string name="task_action_create_and_run">Create and run</string>
+    <string name="task_action_start">Start</string>
+    <string name="task_action_starting">Starting…</string>
+
+    <!-- AI tasks: the card of a task -->
+    <string name="task_state_running">running</string>
+    <string name="task_state_done">done</string>
+    <string name="task_state_stopped">stopped</string>
+    <string name="task_state_not_started">not started</string>
+    <string name="task_state_error_code">error (code %1$s)</string>
+    <string name="task_card_title">%1$s · %2$s</string>
+    <string name="task_card_copy">copy · %1$s</string>
+    <string name="task_meta_pair">%1$s · %2$s</string>
+    <plurals name="task_changes">
+        <item quantity="one">%1$d file changed — %2$s</item>
+        <item quantity="few">%1$d files changed — %2$s</item>
+        <item quantity="many">%1$d files changed — %2$s</item>
+        <item quantity="other">%1$d files changed — %2$s</item>
+    </plurals>
+    <string name="task_action_log">Log</string>
+    <string name="task_action_hide_log">Hide log</string>
+    <string name="task_action_changes">Changes</string>
+    <string name="task_action_hide_changes">Hide changes</string>
+    <string name="task_action_stop">Stop</string>
+    <string name="task_action_really_stop">Confirm stop</string>
+    <string name="task_action_delete_task">Delete task</string>
+    <string name="task_action_really_delete_task">Confirm delete</string>
+    <string name="task_action_really_delete_task_copy">Confirm delete with copy</string>
+    <string name="task_empty">Empty.</string>
+
+    <!-- AI tasks: the errors of the remote machine -->
+    <string name="task_error_start">Could not start the task</string>
+    <string name="task_error_mkdir">Could not create the folder</string>
+    <string name="task_error_discard">Could not delete the task</string>
+    <string name="task_error_agent">Unknown agent: %1$s</string>
+
+    <!-- The words of the agent's own log: the scripts run on the machine -->
+    <string name="task_log_done">done</string>
+    <string name="task_log_error">error</string>
+    <string name="task_log_result">== %1$s · %2$d turns</string>
+</resources>

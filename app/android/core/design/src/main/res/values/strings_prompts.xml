@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The prompt library: the screen -->
+    <string name="prompt_lib_caption">Ready-made tasks for AI agents (Claude, Codex, MiniMax and others). Fill in the fields, add a mode if you like, then copy the result or give it to an agent.</string>
+    <string name="prompt_language_ru">Russian</string>
+    <string name="prompt_language_en">English</string>
+    <string name="prompt_field_search">Search</string>
+    <string name="prompt_hint_search">Search: chat, bug, backup…</string>
+    <string name="prompt_cat_all">All</string>
+    <string name="prompt_cat_mine">Mine</string>
+    <string name="prompt_cat_project">Project &amp; chats</string>
+    <string name="prompt_cat_dev">Development</string>
+    <string name="prompt_cat_quality">Quality</string>
+    <string name="prompt_cat_docs">Docs</string>
+    <string name="prompt_cat_machine">Computer</string>
+    <string name="prompt_cat_git">Git</string>
+    <string name="prompt_cat_everyday">Everyday</string>
+    <string name="prompt_cat_modes">Modes</string>
+    <string name="prompt_action_new_prompt">New prompt</string>
+    <string name="prompt_empty_mine">No prompts of your own yet. Create one or tap “To mine” on a ready prompt to adapt it.</string>
+    <string name="prompt_empty_none">Nothing found.</string>
+
+    <!-- The prompt library: a card with a prompt -->
+    <string name="prompt_badge_mode">mode</string>
+    <string name="prompt_prepend">Prepend:</string>
+    <string name="prompt_fields_empty">Empty fields: %1$d. They stay as {{…}} in the text.</string>
+    <string name="prompt_action_to_agent">To an agent</string>
+    <string name="prompt_action_to_mine">To mine</string>
+
+    <!-- The prompt library: the editor of your own prompt -->
+    <string name="prompt_editor_title">Your prompt</string>
+    <string name="prompt_field_title">Title</string>
+    <string name="prompt_field_desc">Short description</string>
+    <string name="prompt_field_body">Prompt text</string>
+    <string name="prompt_fields_hint">Write fields to fill like {{Field name}}. The app asks for them before copying.</string>
+</resources>

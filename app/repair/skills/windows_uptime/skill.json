@@ -1,0 +1,20 @@
+{
+  "id": "windows_uptime",
+  "kind": "windows",
+  "area": "boot",
+  "title": "windows uptime",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Время работы",
+    "en": "Uptime",
+    "uk": "Час роботи"
+  }
+}

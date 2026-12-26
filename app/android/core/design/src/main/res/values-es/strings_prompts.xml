@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- La biblioteca de prompts: la pantalla -->
+    <string name="prompt_lib_caption">Tareas listas para agentes de IA (Claude, Codex, MiniMax y otros). Rellene los campos, añada un modo si quiere y luego copie el resultado o entrégueselo a un agente.</string>
+    <string name="prompt_language_ru">Ruso</string>
+    <string name="prompt_language_en">Inglés</string>
+    <string name="prompt_field_search">Buscar</string>
+    <string name="prompt_hint_search">Buscar: chat, error, copia de seguridad…</string>
+    <string name="prompt_cat_all">Todos</string>
+    <string name="prompt_cat_mine">Míos</string>
+    <string name="prompt_cat_project">Proyecto y chats</string>
+    <string name="prompt_cat_dev">Desarrollo</string>
+    <string name="prompt_cat_quality">Calidad</string>
+    <string name="prompt_cat_docs">Documentación</string>
+    <string name="prompt_cat_machine">Equipo</string>
+    <string name="prompt_cat_git">Git</string>
+    <string name="prompt_cat_everyday">Cotidiano</string>
+    <string name="prompt_cat_modes">Modos</string>
+    <string name="prompt_action_new_prompt">Nuevo prompt</string>
+    <string name="prompt_empty_mine">Todavía no tiene prompts propios. Cree uno o pulse «A los míos» en un prompt listo para adaptarlo.</string>
+    <string name="prompt_empty_none">No se encontró nada.</string>
+
+    <!-- La biblioteca de prompts: la tarjeta de un prompt -->
+    <string name="prompt_badge_mode">modo</string>
+    <string name="prompt_prepend">Añadir al principio:</string>
+    <string name="prompt_fields_empty">Campos sin rellenar: %1$d. Se quedan como {{…}} en el texto.</string>
+    <string name="prompt_action_to_agent">A un agente</string>
+    <string name="prompt_action_to_mine">A los míos</string>
+
+    <!-- La biblioteca de prompts: el editor de su propio prompt -->
+    <string name="prompt_editor_title">Su prompt</string>
+    <string name="prompt_field_title">Título</string>
+    <string name="prompt_field_desc">Descripción breve</string>
+    <string name="prompt_field_body">Texto del prompt</string>
+    <string name="prompt_fields_hint">Escriba los campos que debe rellenar así: {{Nombre del campo}}. La aplicación se los pedirá antes de copiar.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- La bibliothèque de prompts : l\'écran -->
+    <string name="prompt_lib_caption">Tâches prêtes pour les agents IA (Claude, Codex, MiniMax et d\'autres). Remplissez les champs, ajoutez un mode si vous le souhaitez, puis copiez le texte obtenu ou donnez-le à un agent.</string>
+    <string name="prompt_language_ru">Russe</string>
+    <string name="prompt_language_en">Anglais</string>
+    <string name="prompt_field_search">Rechercher</string>
+    <string name="prompt_hint_search">Rechercher : discussion, bug, sauvegarde…</string>
+    <string name="prompt_cat_all">Tous</string>
+    <string name="prompt_cat_mine">Les miens</string>
+    <string name="prompt_cat_project">Projet et discussions</string>
+    <string name="prompt_cat_dev">Développement</string>
+    <string name="prompt_cat_quality">Qualité</string>
+    <string name="prompt_cat_docs">Documentation</string>
+    <string name="prompt_cat_machine">Ordinateur</string>
+    <string name="prompt_cat_git">Git</string>
+    <string name="prompt_cat_everyday">Quotidien</string>
+    <string name="prompt_cat_modes">Modes</string>
+    <string name="prompt_action_new_prompt">Nouveau prompt</string>
+    <string name="prompt_empty_mine">Vous n\'avez pas encore de prompt à vous. Créez-en un ou appuyez sur « Dans les miens » sur un prompt prêt à l\'emploi pour l\'adapter.</string>
+    <string name="prompt_empty_none">Aucun résultat.</string>
+
+    <!-- La bibliothèque de prompts : une carte avec un prompt -->
+    <string name="prompt_badge_mode">mode</string>
+    <string name="prompt_prepend">Ajouter au début :</string>
+    <string name="prompt_fields_empty">Champs non remplis : %1$d. Ils restent sous la forme {{…}} dans le texte.</string>
+    <string name="prompt_action_to_agent">À un agent</string>
+    <string name="prompt_action_to_mine">Dans les miens</string>
+
+    <!-- La bibliothèque de prompts : l\'éditeur de votre propre prompt -->
+    <string name="prompt_editor_title">Votre prompt</string>
+    <string name="prompt_field_title">Titre</string>
+    <string name="prompt_field_desc">Description courte</string>
+    <string name="prompt_field_body">Texte du prompt</string>
+    <string name="prompt_fields_hint">Écrivez les champs à remplir sous la forme {{Nom du champ}}. L\'application vous demandera de les remplir avant de copier.</string>
+</resources>

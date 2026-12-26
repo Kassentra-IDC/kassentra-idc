@@ -1,0 +1,19 @@
+# Standalone Cloudflare Worker + D1 for Kassentra IDC user error reports.
+# Free plan only, no connection to the main Kassentra IDC server.
+# Replace the placeholders below with your own ids. Do not put secrets in this file.
+name = "kassentra-reports"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kassentra_reports"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[triggers]
+crons = ["0 3 * * *"]
+
+# Secrets (set with wrangler secret put, never commit):
+#   AUTHOR_KEY_HASH  hex SHA-256 of the author key (64 lowercase hex characters)
+#   IP_HMAC_KEY      random secret for HMAC of IP addresses with a daily salt

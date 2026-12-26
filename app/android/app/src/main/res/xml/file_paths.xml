@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone files opened in other apps from the Files screen (C199) and the master's photo preview. -->
+<paths>
+    <cache-path name="shared" path="shared/" />
+    <cache-path name="repair_photos" path="repair_photos/" />
+</paths>

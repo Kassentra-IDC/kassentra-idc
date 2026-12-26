@@ -1,0 +1,20 @@
+{
+  "id": "windows_space",
+  "kind": "windows",
+  "area": "space",
+  "title": "windows space",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Свободное место",
+    "en": "Free space",
+    "uk": "Вільний простір"
+  }
+}

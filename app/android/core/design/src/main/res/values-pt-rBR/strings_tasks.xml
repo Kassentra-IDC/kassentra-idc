@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tarefas de IA: o painel e o formulário de nova tarefa -->
+    <string name="task_section_title">Tarefas de IA</string>
+    <string name="task_action_new_task">Nova tarefa</string>
+    <string name="task_panel_caption">O agente recebe a tarefa e trabalha sozinho no computador. Em uma cópia separada, as alterações dele não chegam ao seu código até você revisá-las.</string>
+    <string name="task_none">Ainda não há tarefas.</string>
+    <string name="task_agent_dry_run">Execução de teste</string>
+    <string name="task_agent_claude_caption">O Claude Code edita arquivos sem perguntar. As suas configurações do Claude Code definem quais comandos ele pode executar. Ele usa a cota da sua assinatura.</string>
+    <string name="task_agent_codex_caption">O Codex edita arquivos e executa comandos dentro da pasta, sem acesso à rede. Ele usa a cota da sua assinatura.</string>
+    <string name="task_agent_minimax_caption">O MiniMax Code edita arquivos e executa comandos na pasta e decide por conta própria o que é seguro. Ele usa a cota da sua conta MiniMax.</string>
+    <string name="task_guard_caption">Proteção: o agente não pode usar direitos de administrador, reiniciar o computador, modificar discos, instalar programas, executar git push nem excluir arquivos fora da pasta da tarefa. Esses comandos voltam com uma recusa.</string>
+    <string name="task_field_folder">Pasta no computador</string>
+    <string name="task_hint_folder">Pasta do projeto, por exemplo ~/project</string>
+    <string name="task_field_task">Tarefa</string>
+    <string name="task_hint_task">O que fazer, curto e preciso</string>
+    <string name="task_action_separate_copy">Em uma cópia separada</string>
+    <string name="task_action_in_folder">Direto na pasta</string>
+    <string name="task_copy_warning">As alterações vão direto para a pasta de trabalho.</string>
+    <string name="task_folder_missing">Essa pasta não existe no computador</string>
+    <string name="task_folder_missing_question">Criar a pasta e executar a tarefa ali mesmo? Uma cópia separada só é possível em um projeto git, e uma pasta nova não é um projeto git.</string>
+    <string name="task_action_not_create">Não criar</string>
+    <string name="task_action_create_and_run">Criar e executar</string>
+    <string name="task_action_start">Iniciar</string>
+    <string name="task_action_starting">Iniciando…</string>
+
+    <!-- Tarefas de IA: o cartão de uma tarefa -->
+    <string name="task_state_running">em execução</string>
+    <string name="task_state_done">concluída</string>
+    <string name="task_state_stopped">parada</string>
+    <string name="task_state_not_started">não iniciada</string>
+    <string name="task_state_error_code">erro (código %1$s)</string>
+    <string name="task_card_title">%1$s · %2$s</string>
+    <string name="task_card_copy">cópia · %1$s</string>
+    <string name="task_meta_pair">%1$s · %2$s</string>
+    <plurals name="task_changes">
+        <item quantity="one">%1$d arquivo alterado — %2$s</item>
+        <item quantity="many">%1$d arquivos alterados — %2$s</item>
+        <item quantity="other">%1$d arquivos alterados — %2$s</item>
+    </plurals>
+    <string name="task_action_log">Registro</string>
+    <string name="task_action_hide_log">Ocultar registro</string>
+    <string name="task_action_changes">Alterações</string>
+    <string name="task_action_hide_changes">Ocultar alterações</string>
+    <string name="task_action_stop">Parar</string>
+    <string name="task_action_really_stop">Confirmar parada</string>
+    <string name="task_action_delete_task">Excluir tarefa</string>
+    <string name="task_action_really_delete_task">Confirmar exclusão</string>
+    <string name="task_action_really_delete_task_copy">Confirmar exclusão com a cópia</string>
+    <string name="task_empty">Vazio.</string>
+
+    <!-- Tarefas de IA: os erros do computador remoto -->
+    <string name="task_error_start">Não foi possível iniciar a tarefa</string>
+    <string name="task_error_mkdir">Não foi possível criar a pasta</string>
+    <string name="task_error_discard">Não foi possível excluir a tarefa</string>
+    <string name="task_error_agent">Agente desconhecido: %1$s</string>
+
+    <!-- As palavras do próprio registro do agente: os scripts rodam no computador -->
+    <string name="task_log_done">pronto</string>
+    <string name="task_log_error">erro</string>
+    <string name="task_log_result">== %1$s · %2$d turnos</string>
+</resources>

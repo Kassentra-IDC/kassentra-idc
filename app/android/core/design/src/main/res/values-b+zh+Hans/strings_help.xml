@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 帮助：每一节的问题和答案 -->
+    <string name="help_caption">关于应用和 Kassentra IDC 服务器的解答。</string>
+    <string name="help_search">搜索帮助</string>
+    <string name="help_not_found">没有找到内容。请换一个词试试。</string>
+
+    <!-- 帮助顶部的筛选 -->
+    <string name="help_filter_all">全部</string>
+    <string name="help_filter_linux">Linux</string>
+    <string name="help_filter_steamos">SteamOS</string>
+    <string name="help_filter_windows">Windows</string>
+    <string name="help_filter_app">应用</string>
+
+    <!-- 图例：答案里的颜色各代表什么 -->
+    <string name="help_legend_title">答案中的颜色</string>
+    <string name="help_legend_step">步骤：一个操作</string>
+    <string name="help_legend_command">在终端中输入的命令</string>
+    <string name="help_legend_expected">应当出现的内容</string>
+    <string name="help_legend_warning">警告</string>
+    <string name="help_legend_problem">如果没有成功</string>
+
+    <!-- 彩色行前面的那个词 -->
+    <string name="help_label_command">命令：</string>
+    <string name="help_label_expected">应当出现：</string>
+    <string name="help_label_warning">注意：</string>
+    <string name="help_label_problem">如果没有成功：</string>
+
+    <string name="help_topic_project">关于 Kassentra IDC</string>
+    <string name="help_q_project_what">Kassentra IDC 是什么？</string>
+    <string name="help_a_project_what">Kassentra IDC（Intelligent Device Control）是你自己的控制面板，用来在自己的电脑上使用 AI。Claude、ChatGPT 等 AI 助手只能通过你自己的 Kassentra IDC 服务器操作你的 Linux、SteamOS 和 Windows 11 电脑以及你的手机，而且必须经你允许。应用会显示 AI 请求、开启和关闭访问，还提供终端、文件、编辑器和监控。</string>
+    <string name="help_q_project_who">是谁做的，为什么？</string>
+    <string name="help_a_project_who">这个项目由一个人制作，为了便利、易用和免费使用。起初是为自己：把电脑上的工作交给 AI，同时始终能看到并决定 AI 可以做什么。后来是为了所有需要同样简单、坦诚工具的人。没有订阅，也没有广告。密钥、密码和数据都留在你这里。</string>
+    <string name="help_q_project_vs_remote">它与普通远程访问有什么不同？</string>
+    <string name="help_a_project_vs_remote">AI 不会获得你电脑的长期密钥。它会请求访问，你在手机上看到请求，并为你选择的时间开启班次。班次会自行结束，你也可以随时关闭它。AI 所做的一切都经过你自己的服务器。</string>
+    <string name="help_q_project_parts">这个系统由哪些部分组成？</string>
+    <string name="help_a_project_parts">系统由三部分组成。你电脑上的 Kassentra IDC 服务器（如果你连接了云端，还包括 Cloudflare 云端）是 AI 获得访问的途径。每台电脑上的服务负责执行命令。这个应用是供所有者使用的控制面板：权限、终端、文件、监控。</string>
+
+    <string name="help_topic_access">AI 访问</string>
+    <string name="help_q_access_shift">班次是什么？</string>
+    <string name="help_a_access_shift">班次是 AI 可以访问电脑的时间：从 5 分钟到 12 小时。班次进行期间，首页顶部栏为绿色，并显示“AI 正在工作”和结束时间。你可以随时用“关闭班次”关闭班次。</string>
+    <string name="help_q_access_open_shift">如何自行开启班次？</string>
+    <string name="help_a_access_open_shift">1) 打开「AI 访问」。\n2) 在「开放访问」中选择时长。「自定义」可设 5 分钟到 12 小时。\n3) 在下方找到电脑并点「开放访问 …」。\n= 电脑旁会显示「访问至 …」和剩余时间。\n? 如果列表中没有你的电脑，说明应用还未连接服务器：打开「AI 访问」查看顶部的服务器。</string>
+    <string name="help_q_access_stop_ai">如何停止 AI？</string>
+    <string name="help_a_access_stop_ai">1) 单台电脑：打开「AI 访问」，找到电脑并点「关闭访问」。\n2) 全部电脑：在「首页」点「停止」，或在「AI 访问」顶部点「全部停止」。\n= 「首页」标题不再是绿色，「正在运行的 AI 代理」为空。</string>
+    <string name="help_q_access_now">AI 现在在做什么？</string>
+    <string name="help_a_access_now">首页会显示“当前正在工作的 AI 智能体”区块：哪个智能体正在工作、在哪台电脑上、已经运行了多久。点“查看”可以实时观察智能体：这是只读模式，不会打扰它。点“屏幕”可以查看电脑屏幕；这也只是查看。\n这个区块显示的是在“设备” → “配置”中通过 SSH 添加的电脑。没有实时会话的智能体会列在列表中，但无法打开。</string>
+    <string name="help_q_access_journal">在哪里看 AI 在这台电脑上做了什么？</string>
+    <string name="help_a_access_journal">1) 打开「AI 访问」并找到电脑。\n2) 点 ⋮ →「AI 做了什么」。日志会在窗口中打开。\n3) 在列表中选择 AI 应用只看它的操作，点「刷新」加载新的。\n= 显示日期时间、操作、AI 应用、简要和结果，新的在前，最多 100 条。\n! 服务器保存日志 7 天，最多 2000 条。不保存命令文本和输入：只记录程序名和字符数。不含密码、密钥、文件内容、搜索模式、提示词或剪贴板。</string>
+    <string name="help_q_access_confirm">班次进行中为什么会收到确认请求？</string>
+    <string name="help_a_access_confirm">AI 想要执行有风险的操作，例如删除文件。没有你的“允许”，操作就不会执行。你有一小段时间作答，之后请求会自动取消。哪些操作算有风险，由你在“AI 访问”中设置。</string>
+    <string name="help_q_access_confirm_block">如何更改哪些操作需要我的确认？</string>
+    <string name="help_a_access_confirm_block">1) 打开“AI 访问”。\n2) 点“需要确认的操作”区块。初始时它是收起的，并显示已开启多少类操作，例如“已开启：2，共 5 项”。\n3) 再点一次区块标题，即可展开操作类别列表。\n4) 开启或关闭操作类别，或填写你自己的词语。\n包含你的词语中任意一个的命令都会等待你的“允许”。\n! 收起区块时，你填写的词语不会丢失。它们会一直保留，直到你保存。</string>
+    <string name="help_q_access_extend">如何延长班次？</string>
+    <string name="help_a_access_extend">1) 在首页或“AI 访问”中，在你需要的电脑旁点“延长”。\n2) 选择 +15 分钟、+1 小时或 +4 小时，或输入 5 到 720 分钟。时间从现在算起。\n3) 核对新的结束时间并确认。\n= 电脑卡片会显示新的结束时间。\n! 结束前 10 分钟，可以从通知中延长。如果 AI 自己请求更多时间，决定权仍在你手中。点“停止”之后，需要开启新的班次。</string>
+    <string name="help_q_access_requests">请求从哪里来？</string>
+    <string name="help_a_access_requests">AI 请求访问时，服务器上会出现一条请求。你会在“AI 访问”中看到它，并收到通知，同时首页顶部栏会变成橙色。“允许”会按请求中的时长开启班次，“驳回”则拒绝请求。</string>
+    <string name="help_q_access_server_where">服务器在哪里运行？</string>
+    <string name="help_a_access_server_where">服务器以 kassentra-idc-server 服务运行在你的电脑上，并通过 Tailscale Funnel 从互联网访问。连接后它也可在 Cloudflare 云中运行。应用两者都支持。重命名、添加或断开服务器：在「AI 访问」底部 →「服务器」。</string>
+    <string name="help_q_access_connect_app">如何将应用连接到服务器？</string>
+    <string name="help_a_access_connect_app">1) 在电脑的浏览器中打开服务器的所有者页面。\n2) 点“连接手机应用”，然后点“获取验证码”。\n3) 在应用中打开“AI 访问”，输入服务器地址和验证码。\n= 服务器会出现在“AI 访问”的服务器列表中。\n! 验证码有效期为 10 分钟，而且只能使用一次。不要把它发给任何人。</string>
+    <string name="help_q_access_adb">“手机调试（ADB）”是什么意思？</string>
+    <string name="help_a_access_adb">ADB 是 Android 从电脑控制手机的标准通道。勾选此项后，每个班次还会给 AI 通过 ADB 访问这台手机的权限：它可以截屏、安装应用和点击按钮。不勾选时，手机保持关闭。</string>
+    <string name="help_q_access_revoke_phone">如何彻底断开手机连接？</string>
+    <string name="help_a_access_revoke_phone">1) 在所有者页面打开“已连接的应用”。\n2) 找到这台手机并撤销它。\n= 这台手机会从已连接的应用列表中消失。\n! 应用中的“断开此服务器”按钮只会移除手机上的连接。服务器仍会在列表中保留这台手机。</string>
+
+    <string name="help_topic_newpc">连接新电脑</string>
+    <string name="help_q_newpc_need">开始需要什么？</string>
+    <string name="help_a_newpc_need">1) Kassentra IDC 安装向导。Windows 上是文件 KassentraIDC-Setup.exe，Linux 和 SteamOS 上是压缩包 kassentra-idc-setup。请向服务器所有者获取。\n2) 服务器地址。你可以在应用中查看：“AI 访问”里服务器名称下方。\n3) 已连接应用的这台手机。\n! 这一步不需要管理员权限，也不需要 SSH。</string>
+    <string name="help_q_newpc_install_windows">如何在 Windows 上安装？</string>
+    <string name="help_a_newpc_install_windows">1) 打开存放 KassentraIDC-Setup.exe 的文件夹，双击该文件，不要以管理员身份运行。\n2) 点“下一步”并选择要安装的内容。服务是必需的。只有需要通过这台电脑让 AI 操作手机时才需要 ADB。\n3) 勾选“我允许下载和安装”。\n4) 输入服务器地址，点“检查”。如果你有两个服务器，请再添加第二个地址。\n5) 点“下一步”。\n= 向导会显示一个八字符的验证码。请将它和手机上的验证码核对。\n! 向导尚未进行数字签名，因此 Windows 可能会警告未知发布者。只运行你从服务器所有者那里获得的文件。</string>
+    <string name="help_q_newpc_install_linux">如何在 Linux 或 SteamOS 上安装？</string>
+    <string name="help_a_newpc_install_linux">需要带有 systemd 和 Python 3.9 或更高版本的 Linux x86_64。\n1) 打开存放压缩包的文件夹，在空白处右键，选择在此打开终端（SteamOS 上是“在此打开 Konsole”）。用下面的命令解压压缩包，然后按 Enter。\n$ tar xzf kassentra-idc-setup-*-linux-x86_64.tar.gz\n2) 不用 sudo 启动向导。\n$ ./kassentra-idc-setup/install.sh\n3) 其余步骤与 Windows 相同：组件、服务器地址、验证码。\n在没有屏幕的电脑上，向导会在终端中询问同样的问题。在有桌面的电脑上，可以用 ./install.sh --console 启动终端版本。\n! 不要用 sudo 启动：向导必须以你自己的用户身份运行。</string>
+    <string name="help_q_newpc_confirm_pc">如何在手机上确认这台电脑？</string>
+    <string name="help_a_newpc_confirm_pc">1) 打开“有一台新电脑想要连接”通知，或打开“首页”页面。\n2) 将手机上的验证码与向导中的验证码核对。\n3) 输入电脑名称，点“验证码一致 — 配对”。\n4) 如果你有两个服务器，会收到两张验证码相同的卡片。请两张都确认。\n= 这台电脑会出现在已配对电脑列表中。\n! 你有 10 分钟时间确认。超时后向导会发现并停止安装。</string>
+    <string name="help_q_newpc_unexpected">收到了请求，但我并没有在安装任何东西</string>
+    <string name="help_a_newpc_unexpected">点“驳回”。没有你的确认，另一台电脑会保持未连接状态。</string>
+    <string name="help_q_newpc_timeout">如果 10 分钟已过怎么办？</string>
+    <string name="help_a_newpc_timeout">请重新启动向导，并重新完成这些步骤。会出现一张新卡片。</string>
+    <string name="help_q_newpc_no_phone">手机不在身边时如何确认？</string>
+    <string name="help_a_newpc_no_phone">1) 在向导中点“复制长验证码”，然后点“在浏览器中打开”。\n2) 用所有者密钥登录。\n3) 在“新设备”中粘贴验证码，输入名称，点“绑定设备”。\n= 电脑已绑定到服务器。\n! 不要把这个验证码发给任何人。</string>
+    <string name="help_q_newpc_update">如何更新程序或返回上一个版本？</string>
+    <string name="help_a_newpc_update">1) 重新启动向导。Windows 上它位于已安装程序列表中，Linux 上位于应用程序菜单中。\n2) 点“更新或重新安装”。\n= 新版本已安装，电脑的绑定关系会保留。\n3) 第一次更新之后，向导还会提供“恢复上一个版本”。\n! 在 Linux 上，AI 正在运行任务时向导不会更新服务：请先关闭班次。</string>
+    <string name="help_q_newpc_remove_pc">如何彻底移除这台电脑？</string>
+    <string name="help_a_newpc_remove_pc">1) 在电脑上运行向导并点「Remove Kassentra IDC」。勾选「Also remove the settings and the binding」。\n2) 在应用中打开「AI 访问」，找到电脑并点 ⋮ →「移除电脑」。\n= 电脑会从所有服务器消失，其密钥失效，手机上的 SSH 配置也会删除。\n! 无法撤销。要再次连接，请重新安装程序。</string>
+    <string name="help_q_newpc_new_phone">我换了手机，如何连接新手机？</string>
+    <string name="help_a_newpc_new_phone">1) 在浏览器的所有者页面点“连接手机应用”和“获取验证码”。\n2) 在应用中打开“AI 访问”，输入服务器地址和验证码。\n= 新手机已连接。验证码有效期为 10 分钟。\n3) 在所有者页面的“已连接的应用”中撤销旧手机。</string>
+
+    <string name="help_topic_where">找不到位置？应用里的各项功能在哪里</string>
+    <string name="help_q_where_now">我现在在哪里，如何停止 AI？</string>
+    <string name="help_a_where_now">1) “首页”显示选中的电脑、请求和班次。“停止”按钮就在这里。\n2) “AI 访问”用于连接服务器、开启班次和回应请求。\n= 班次进行期间，“首页”的顶部栏为绿色。</string>
+    <string name="help_q_where_commands">在哪里输入命令和查找文件？</string>
+    <string name="help_a_where_commands">1) “终端”通过 SSH 打开所选电脑的命令行。\n2) 在“设备”中选择顶部的电脑。\n= 会出现带有用户名的 shell 提示符。</string>
+    <string name="help_q_where_tabs">“设备”中的标签页分别打开什么？</string>
+    <string name="help_a_where_tabs">1)「状态」显示连接、处理器、内存和磁盘，并有「查看屏幕」按钮。\n2)「任务」显示 AI 任务、tmux 会话和进程。\n3)「文件」打开电脑的文件夹并传输文件。\n4)「配置」保存 SSH 地址和设置，在这里添加和删除电脑。\n5)「修复」打开此电脑的助手：快速检查、新记录和历史。\n6)「网络」查找家庭网络中的设备并检查：ping、端口、路由、网络唤醒和互联网检查。</string>
+    <string name="help_q_where_keys">在“更多”中哪里能找到密钥和设置？</string>
+    <string name="help_a_where_keys">1) “密码和令牌”在手机上保存机密内容。\n2) 在“SSH 密钥”中可以创建或导入密钥，并分享其公钥部分。\n3) “设置”用于更改主题、语言和终端文字大小。</string>
+    <string name="help_q_where_more">“更多”里还有什么？</string>
+    <string name="help_a_where_more">1) “密码和令牌”把机密保存在手机上。\n2) “SSH 密钥”用来创建或导入密钥，并分享公钥部分。\n3) “设置”更改主题、语言和文字大小。\n4) “帮助”打开这些说明，“关于”显示版本和作者。\n5) 在“电脑操作”分区里有“诊断与维修：经验与技能”、“给智能体的提示词”、“文件”、“编辑器”和“退出应用”。\n6) “报告问题”会在你允许时把说明和记录一起发给作者。</string>
+    <string name="help_q_where_exit">如何退出应用？</string>
+    <string name="help_a_where_exit">1) 打开“更多”，点“退出应用”。\n2) 阅读应用显示的提示，然后用“退出”确认。\n终端以及与电脑的连接会被关闭。\n! 已开启的班次和 AI 任务会继续运行。要停止它们，请使用“停止”。如果编辑器中有未保存的修改，应用会提醒你。\n? “首页”上的返回按钮会最小化应用：第一次点按会显示提示，两秒内再点一次就会最小化。</string>
+
+    <string name="help_topic_linux">Linux（Debian、Ubuntu 等）</string>
+    <string name="help_q_linux_start">需要什么，从哪里开始？</string>
+    <string name="help_a_linux_start">本说明适用于从手机通过 SSH 手动登录：终端、文件和图表。要把 AI 助手连接到电脑，不需要 SSH：请打开“连接新电脑”一节。\n1) 将手机连接到与电脑相同的家庭网络。\n2) 启动电脑并登录你自己的账户。\n现在电脑和手机处于同一网络。\n! 电脑和手机必须在同一个家庭网络中，不能通过移动网络连接。</string>
+    <string name="help_q_linux_terminal">如何打开终端？</string>
+    <string name="help_a_linux_terminal">1) 在电脑上按 Ctrl+Alt+T。\n= 会打开一个带有光标的窗口。\n2) 如果没有反应，请打开系统的应用程序菜单并启动“终端”。\n= 会打开一个黑色窗口，里面有光标和你的用户名。\n! 终端就是你输入命令的窗口。它以你自己的用户身份打开，而不是 root。</string>
+    <string name="help_q_linux_user_ip">如何查看我的登录名和电脑地址？</string>
+    <string name="help_a_linux_user_ip">1) 查看你账户的登录名。\n$ whoami\n= 你的用户名，例如 kassentra。\n2) 查看电脑在家庭网络中的地址。\n$ ip -4 addr\n= 一行以“inet”开头并带有类似 192.168.1.10 地址的内容。稍后你会用到这个地址。\n! 需要的是家庭网络地址，而不是 docker0 之类的虚拟网卡地址。</string>
+    <string name="help_q_linux_ssh">如何在 Debian 或 Ubuntu 上启用 SSH？</string>
+    <string name="help_a_linux_ssh">1) 安装 SSH 服务器。如果软件包已经安装，终端会提示。\n$ sudo apt install openssh-server\n= 最后一行会说明最新版本已经安装，或者已配置新版本。\n2) 立即启用 SSH，并让它开机自启。\n$ sudo systemctl enable --now ssh\n= 没有输出：命令结束时没有错误。（Created symlink … = OK）\n! 终端会在“sudo”之前要求输入密码。输入后按 Enter。输入时屏幕上不会显示密码，这是正常的。“sudo”表示以电脑管理员的身份运行这一条命令。</string>
+    <string name="help_q_linux_ssh_check">如何检查 SSH 是否正常工作？</string>
+    <string name="help_a_linux_ssh_check">1) 向系统询问 SSH 是否正在运行。\n$ systemctl is-active ssh\n= 单词 active。\n? 如果看到“inactive”，说明服务没有启动。请再运行一次下面的命令：\n$ sudo systemctl enable --now ssh\n? 如果看到“failed”，请查看服务日志的最后几行：\n$ sudo journalctl -u ssh -n 20 --no-pager</string>
+    <string name="help_q_linux_pubkey">在哪里获取这台手机的公钥？</string>
+    <string name="help_a_linux_pubkey">1) 在应用中点“更多”。\n2) 打开“SSH 密钥”。\n3) 在“应用密钥”中点“分享公钥”。\n会打开分享面板，其中有一行以 ssh-ed25519 开头的内容。\n! 请通过可信的渠道发送整行内容。私钥留在手机上，绝对不要发送。</string>
+    <string name="help_q_linux_key_auth">如何允许使用密钥登录？</string>
+    <string name="help_a_linux_key_auth">1) 在终端中，以同一用户身份创建密钥文件夹。\n$ mkdir -p ~/.ssh\n命令不会输出任何内容，这是正常的。\n2) 将文件夹对其他用户关闭。\n$ chmod 700 ~/.ssh\n命令不会输出任何内容，这是正常的。\n3) 确保下一行从新的一行开始。文件不会被清空。\n$ echo &gt;&gt; ~/.ssh/authorized_keys\n命令不会输出任何内容，这是正常的。\n4) 开始写入文件末尾。\n$ cat &gt;&gt; ~/.ssh/authorized_keys\n= 光标会等待你输入文本。\n5) 将公钥作为一行粘贴进去。在终端中用 Ctrl+Shift+V 粘贴。\n6) 按 Enter，再按 Ctrl+D 结束输入。\n= 光标会返回，shell 会再次显示提示符。\n7) 将文件对其他用户关闭。\n$ chmod 600 ~/.ssh/authorized_keys\n命令不会输出任何内容，这是正常的。\n! authorized_keys 会保留原有的密钥：新密钥会添加到末尾。如果粘贴没有成功，请用“cat ~/.ssh/authorized_keys”检查文件，然后重复这一步。</string>
+    <string name="help_q_linux_add_machine">如何将电脑添加到应用？</string>
+    <string name="help_a_linux_add_machine">1) 点“设备”。\n2) 打开“配置”标签页。\n3) 点“添加电脑”。\n4) 在“名称（任意字符）”中填写你喜欢的名称。\n5) 在“SSH 用户”中输入第一步查到的登录名。\n6) 在“端口”中输入 SSH 端口，通常是 22。\n7) 在“LAN 地址（IP 或名称）”中输入电脑地址。\n8) 点“保存”。\n= 电脑卡片会出现在配置列表中。\n9) 在已保存的卡片中，“登录密钥”保留为“应用密钥”。\n! 先不要点“信任”：手机需要先显示这台电脑的指纹。</string>
+    <string name="help_q_linux_verify">如何确认这就是我的电脑？</string>
+    <string name="help_a_linux_verify">1) 在“配置”标签页中，如果电脑还没有“活跃”标记，请点它旁边的“选择”。\n2) 打开“状态”标签页。\n3) 在电脑本身上打印 Ed25519 密钥的指纹。\n$ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub\n= 一行以 256 开头、以 SHA256:… 结尾的内容。\n4) 将整行 SHA256:… 与手机上的内容核对。如果使用其他密钥类型或单独的 SSH 服务器，需要这台服务器本身的公钥。\n5) 只有完全一致时才点“信任”。\n= 会出现这台电脑的处理器和内存数据。\n? 如果指纹不一致，请不要信任：这个地址可能属于另一台电脑。</string>
+    <string name="help_q_linux_connection">如何从手机检查连接？</string>
+    <string name="help_a_linux_connection">1) 在“状态”标签页中查看是否出现了处理器和内存数据。\n2) 打开“终端”。\n3) 用下面的命令检查用户名。\n$ whoami\n= 你的用户名。\n4) 点“设备”，打开“文件”标签页。\n= 会出现文件夹列表。\n? 如果终端完全打不开，说明连接没有建立：请在电脑卡片中点“测试连接”。</string>
+    <string name="help_q_linux_connection_lost">连接中断了怎么办？</string>
+    <string name="help_a_linux_connection_lost">1) 检查电脑是否已开机，并且与手机处于同一网络。\n2) 在“配置”标签页中，点电脑旁的“测试连接”。\n= 卡片会显示电脑在线，并给出新地址。\n3) 如果电脑地址已更改，请打开卡片，修改“LAN 地址（IP 或名称）”，然后点“保存”。\n? 如果回答是“host key changed”，说明系统被重新安装过：请先核对电脑上的指纹与手机上的指纹，然后才可以点“重置信任”和“确认重置信任”。</string>
+    <string name="help_q_linux_service_log">在哪里检查服务和日志？</string>
+    <string name="help_a_linux_service_log">1) 在电脑上检查服务状态。预期结果是 active (running)。\n$ systemctl --user status kassentra-idc-device.service --no-pager\n= 一行包含“active (running)”以及运行时长。\n2) 查看日志的最后几条记录。\n$ journalctl --user -u kassentra-idc-device.service -n 30 --no-pager\n= 服务日志的最后几行。\n! 服务以你自己的用户身份运行，因此必须用安装它的同一用户执行命令。WAIT_OWNER_GRANT 表示正在等待许可，SHIFT_ACTIVE 表示班次已开启。</string>
+    <string name="help_q_linux_ai_can">AI 能做什么？</string>
+    <string name="help_a_linux_ai_can">AI 可以以你自己的用户身份运行 shell 命令、处理你账户中的文件、查看有桌面的电脑上的屏幕和窗口、控制鼠标和键盘、使用剪贴板并读取电脑状态。没有屏幕时，只能使用命令和文件。\n\n这一切只在班次开启期间有效。当你移动鼠标或自己打字时，AI 会等待。\n\nAI 还能在 idc-workspace 文件夹里搜索文件，并读取 PDF、Word 和 Excel 文档。详情见“AI 能在机器上做什么”一节。</string>
+
+    <string name="help_topic_steamos">SteamOS（Steam Deck）</string>
+    <string name="help_q_steamos_start">需要什么，从哪里开始？</string>
+    <string name="help_a_steamos_start">本说明适用于从手机通过 SSH 手动登录：终端、文件和图表。要把 AI 助手连接到 Deck，不需要 SSH：请打开“连接新电脑”一节。\n1) 将手机连接到与 Steam Deck 相同的网络。\n2) 启动 Deck 并登录你自己的账户。\n现在 Deck 和手机处于同一网络。\n! Deck 和手机必须在同一个家庭网络中，不能通过移动网络连接。</string>
+    <string name="help_q_steamos_terminal">如何打开终端？</string>
+    <string name="help_a_steamos_terminal">1) 将 Deck 切换到桌面模式：长按电源键，选择“Switch to Desktop”。\n= 会出现 Deck 的桌面，左侧是应用程序菜单。\n2) 打开左侧的应用程序菜单，启动“Konsole”。\n= 会打开一个带有光标的窗口。Konsole 是 Deck 的终端应用。\n3) 完成后，打开应用程序菜单并选择“Return to Gaming Mode”。</string>
+    <string name="help_q_steamos_user_ip">如何查看我的登录名和 Deck 地址？</string>
+    <string name="help_a_steamos_user_ip">1) 查看你账户的登录名。\n$ whoami\n= 你的用户名，例如 deck。\n2) 查看 Deck 在家庭网络中的地址。\n$ ip -4 addr\n= 一行以“inet”开头并带有类似 192.168.1.10 地址的内容。稍后你会用到这个地址。\n! 需要的是家庭网络地址，而不是虚拟网卡的地址。</string>
+    <string name="help_q_steamos_ssh">如何在 SteamOS 上启用 SSH？</string>
+    <string name="help_a_steamos_ssh">1) 如果你的账户还没有密码，请先设置一个。Deck 上有用户 deck，SSH 第一次连接时会要求输入这个密码。\n$ passwd\n= 终端会两次要求输入新密码。输入时屏幕上不会显示密码，这是正常的。\n2) 立即启用 SSH，并让它开机自启。\n$ sudo systemctl enable --now sshd\n= 没有输出：命令结束时没有错误。（Created symlink … = OK）\n! 终端会在“sudo”之前要求输入密码。输入后按 Enter。“sudo”表示以电脑管理员的身份运行这一条命令。</string>
+    <string name="help_q_steamos_ssh_check">如何检查 SSH 是否正常工作？</string>
+    <string name="help_a_steamos_ssh_check">1) 向系统询问 SSH 是否正在运行。\n$ systemctl is-active sshd\n= 单词 active。\n? 如果看到“inactive”，说明服务没有启动。请再运行一次下面的命令：\n$ sudo systemctl enable --now sshd\n? 如果看到“failed”，请查看服务日志的最后几行：\n$ sudo journalctl -u sshd -n 20 --no-pager</string>
+    <string name="help_q_steamos_pubkey">在哪里获取这台手机的公钥？</string>
+    <string name="help_a_steamos_pubkey">1) 在应用中点“更多”。\n2) 打开“SSH 密钥”。\n3) 在“应用密钥”中点“分享公钥”。\n会打开分享面板，其中有一行以 ssh-ed25519 开头的内容。\n! 请通过可信的渠道发送整行内容。私钥留在手机上，绝对不要发送。</string>
+    <string name="help_q_steamos_key_auth">如何允许使用密钥登录？</string>
+    <string name="help_a_steamos_key_auth">1) 在 Konsole 中，以同一用户身份创建密钥文件夹。\n$ mkdir -p ~/.ssh\n命令不会输出任何内容，这是正常的。\n2) 将文件夹对其他用户关闭。\n$ chmod 700 ~/.ssh\n命令不会输出任何内容，这是正常的。\n3) 确保下一行从新的一行开始。文件不会被清空。\n$ echo &gt;&gt; ~/.ssh/authorized_keys\n命令不会输出任何内容，这是正常的。\n4) 开始写入文件末尾。\n$ cat &gt;&gt; ~/.ssh/authorized_keys\n= 光标会等待你输入文本。\n5) 将公钥作为一行粘贴进去。在 Konsole 中用 Ctrl+Shift+V 粘贴。\n6) 按 Enter，再按 Ctrl+D 结束输入。\n= 光标会返回，shell 会再次显示提示符。\n7) 将文件对其他用户关闭。\n$ chmod 600 ~/.ssh/authorized_keys\n命令不会输出任何内容，这是正常的。\n! authorized_keys 会保留原有的密钥：新密钥会添加到末尾。如果粘贴没有成功，请用“cat ~/.ssh/authorized_keys”检查文件，然后重复这一步。</string>
+    <string name="help_q_steamos_add_machine">如何将 Deck 添加到应用？</string>
+    <string name="help_a_steamos_add_machine">1) 点“设备”。\n2) 打开“配置”标签页。\n3) 点“添加电脑”。\n4) 在“名称（任意字符）”中填写你喜欢的名称。\n5) 在“SSH 用户”中输入第一步查到的登录名。\n6) 在“端口”中输入 SSH 端口，通常是 22。\n7) 在“LAN 地址（IP 或名称）”中输入 Deck 地址。\n8) 点“保存”。\n= 电脑卡片会出现在配置列表中。\n9) 在已保存的卡片中，“登录密钥”保留为“应用密钥”。\n! 先不要点“信任”：手机需要先显示这台 Deck 的指纹。</string>
+    <string name="help_q_steamos_verify">如何确认这就是我的 Deck？</string>
+    <string name="help_a_steamos_verify">1) 在“配置”标签页中，如果电脑还没有“活跃”标记，请点它旁边的“选择”。\n2) 打开“状态”标签页。\n3) 在 Deck 上用 Konsole 打印 Ed25519 密钥的指纹。\n$ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub\n= 一行以 256 开头、以 SHA256:… 结尾的内容。\n4) 将整行 SHA256:… 与手机上的内容核对。如果使用其他密钥类型或单独的 SSH 服务器，需要这台服务器本身的公钥。\n5) 只有完全一致时才点“信任”。\n= 会出现这台电脑的处理器和内存数据。\n? 如果指纹不一致，请不要信任：这个地址可能属于另一台电脑。</string>
+    <string name="help_q_steamos_connection">如何从手机检查连接？</string>
+    <string name="help_a_steamos_connection">1) 在“状态”标签页中查看是否出现了处理器和内存数据。\n2) 打开“终端”。\n3) 用下面的命令检查用户名。\n$ whoami\n= 你的用户名。\n4) 点“设备”，打开“文件”标签页。\n= 会出现文件夹列表。\n? 如果终端完全打不开，说明连接没有建立：请在电脑卡片中点“测试连接”。</string>
+    <string name="help_q_steamos_connection_lost">连接中断了怎么办？</string>
+    <string name="help_a_steamos_connection_lost">1) 检查 Deck 是否已开机，并且与手机处于同一网络。\n2) 在“配置”标签页中，点电脑旁的“测试连接”。\n= 卡片会显示电脑在线，并给出新地址。\n3) 如果 Deck 地址已更改，请打开卡片，修改“LAN 地址（IP 或名称）”，然后点“保存”。\n? 如果回答是“host key changed”，说明系统被重新安装过：请先核对 Deck 上的指纹与手机上的指纹，然后才可以点“重置信任”和“确认重置信任”。</string>
+    <string name="help_q_steamos_service_log">在哪里检查服务和日志？</string>
+    <string name="help_a_steamos_service_log">1) 在 Deck 上用 Konsole 检查服务状态。预期结果是 active (running)。\n$ systemctl --user status kassentra-idc-device.service --no-pager\n= 一行包含“active (running)”以及运行时长。\n2) 查看日志的最后几条记录。\n$ journalctl --user -u kassentra-idc-device.service -n 30 --no-pager\n= 服务日志的最后几行。\n! 服务以你自己的用户身份运行，因此必须用安装它的同一用户执行命令。WAIT_OWNER_GRANT 表示正在等待许可，SHIFT_ACTIVE 表示班次已开启。</string>
+    <string name="help_q_steamos_ai_can">AI 能做什么？</string>
+    <string name="help_a_steamos_ai_can">AI 可以以你自己的用户身份运行 shell 命令、处理你账户中的文件、查看 Deck 的屏幕和窗口、控制鼠标和键盘、使用剪贴板并读取电脑状态。这一切只在桌面模式下、且只在班次开启期间有效。当你移动鼠标或自己打字时，AI 会等待。\n\nAI 还能在 idc-workspace 文件夹里搜索文件，并读取 PDF、Word 和 Excel 文档。详情见“AI 能在机器上做什么”一节。</string>
+
+    <string name="help_topic_windows">Windows</string>
+    <string name="help_q_windows_start">需要什么，从哪里开始？</string>
+    <string name="help_a_windows_start">本说明适用于从手机通过 SSH 手动登录：终端、文件和图表。要把 AI 助手连接到电脑，不需要 SSH：请打开“连接新电脑”一节。\n1) 将手机连接到与电脑相同的家庭网络。\n2) 启动电脑并登录你自己的 Windows 账户。\n现在电脑和手机处于同一网络。\n! 电脑和手机必须在同一个家庭网络中，不能通过移动网络连接。</string>
+    <string name="help_q_windows_terminal">在哪个窗口中输入命令？</string>
+    <string name="help_a_windows_terminal">1) 按 Windows 键，输入“PowerShell”。\n2) 点“Windows PowerShell”。\n= 会打开一个蓝色或黑色的窗口，提示符为“PS C:\\Users\\you>”。这是普通窗口，大多数步骤用它就够了。\n3) 只有写着“以管理员身份运行”的步骤，才需要在列表中右键点“Windows PowerShell”并选择“Run as administrator”。\n= 会打开一个标题中带有“Administrator”的窗口，Windows 会询问是否允许更改。请回答“Yes”。\n! 普通窗口和管理员窗口不同：更改系统的命令必须在管理员窗口中运行。</string>
+    <string name="help_q_windows_user_ip">如何查看我的登录名和电脑地址？</string>
+    <string name="help_a_windows_user_ip">1) 查看你账户的登录名。\n$ $env:USERNAME\n= 你的用户名，例如 kassentra。\n2) 查看电脑在家庭网络中的地址。\n$ ipconfig\n= 网络适配器列表。找到家庭网络对应的适配器，读取“IPv4 Address”一行，例如 192.168.1.10。\n! 不要使用地址 127.0.0.1：那是电脑本身。</string>
+    <string name="help_q_windows_openssh">如何启用 OpenSSH Server？</string>
+    <string name="help_a_windows_openssh">1) 以管理员身份打开 PowerShell。\n2) 如果尚未安装，请安装服务器。\n$ Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0\n= 显示该功能的状态。如果已经安装，答复是“No changes needed”。\n3) 启用自动启动。\n$ Set-Service -Name sshd -StartupType Automatic\n命令不会输出任何内容，这是正常的。\n4) 启动 SSH。\n$ Start-Service sshd\n命令不会输出任何内容，这是正常的。\n! 不要关闭 Windows 安全防护、杀毒软件或 SmartScreen，也不要削弱 sshd：手机只需要应用密钥。</string>
+    <string name="help_q_windows_openssh_check">如何检查 SSH 是否正常工作？</string>
+    <string name="help_a_windows_openssh_check">1) 向 Windows 询问服务是否正在运行。\n$ Get-Service sshd\n= 此行“Status : Running”。\n? 如果看到“Stopped”，请在管理员窗口中再次启动服务：\n$ Start-Service sshd\n? 如果 Windows 提示无法启动服务，请查看最近的系统事件：\n$ Get-WinEvent -LogName System -MaxEvents 200 | Where-Object Message -match ssh | Format-List TimeCreated,Message</string>
+    <string name="help_q_windows_no_commands">不用命令可以启用 SSH 吗？</string>
+    <string name="help_a_windows_no_commands">可以。在安装向导中勾选“OpenSSH Server”，然后粘贴应用的公钥：“更多” → “SSH 密钥” → “分享公钥”。Windows 会要求管理员权限。Windows 密码登录仍会保持启用。之后请转到问题“如何将电脑添加到应用？”。</string>
+    <string name="help_q_windows_pubkey">在哪里获取这台手机的公钥？</string>
+    <string name="help_a_windows_pubkey">1) 在应用中点“更多”。\n2) 打开“SSH 密钥”。\n3) 在“应用密钥”中点“分享公钥”。\n会打开分享面板，其中有一行以 ssh-ed25519 开头的内容。\n! 请通过可信的渠道发送整行内容。私钥留在手机上，绝对不要发送。</string>
+    <string name="help_q_windows_user_key">普通用户的密钥放在哪里？</string>
+    <string name="help_a_windows_user_key">只能选一种做法。管理员组成员请看下一个问题。\n1) 在普通 PowerShell 中创建密钥文件夹。\n$ New-Item -ItemType Directory -Force \"$HOME\\.ssh\"\n= 会打印出新文件夹的名字。\n2) 把公钥传到这台电脑：在应用中打开“更多” → “SSH 密钥” → “分享公钥”，把它发给自己，例如通过邮件。在电脑上打开这封邮件，选中整行并按 Ctrl+C。\n3) 把密钥添加到你的用户文件中。文件不会被清空。\n$ Add-Content -Encoding ascii -Path \"$HOME\\.ssh\\authorized_keys\" -Value (\"`r`n\" + (Get-Clipboard -Raw).Trim())\n命令不会输出任何内容，这是正常的。\n4) 将这个文件对其他用户关闭。否则 Windows 不会读取这个密钥。\n$ icacls \"$HOME\\.ssh\\authorized_keys\" /inheritance:r /grant:r \"$($env:USERNAME):F\" \"*S-1-5-18:F\"\n= 一行提示，说明已处理 1 个文件，0 个失败。\n! 这里请使用普通 PowerShell 窗口，不要使用管理员窗口：密钥必须属于你自己的用户。</string>
+    <string name="help_q_windows_admin_key">管理员的密钥放在哪里？</string>
+    <string name="help_a_windows_admin_key">使用标准 OpenSSH 配置时，这个文件由所有管理员共用。这个密钥可以访问他们的账户。如果需要有限的访问权限，请使用普通账户。\n1) 以管理员身份打开 PowerShell。\n2) 把公钥传到这台电脑：在应用中打开“更多” → “SSH 密钥” → “分享公钥”，把它发给自己，例如通过邮件。在电脑上打开这封邮件，选中整行并按 Ctrl+C。\n3) 把密钥添加到管理员文件中。文件不会被清空。\n$ Add-Content -Encoding ascii -Path \"C:\\ProgramData\\ssh\\administrators_authorized_keys\" -Value (\"`r`n\" + (Get-Clipboard -Raw).Trim())\n命令不会输出任何内容，这是正常的。\n4) 将文件对其他用户关闭，并把完全访问权限授予系统和管理员。\n$ icacls \"C:\\ProgramData\\ssh\\administrators_authorized_keys\" /inheritance:r /grant:r \"*S-1-5-18:F\" \"*S-1-5-32-544:F\"\n= 一行提示，说明已处理 1 个文件，0 个失败。\n5) 将文件的所有者设为管理员。\n$ icacls \"C:\\ProgramData\\ssh\\administrators_authorized_keys\" /setowner \"*S-1-5-32-544\"\n= 一行提示，说明已处理 1 个文件，0 个失败。\n6) 关闭管理员窗口。</string>
+    <string name="help_q_windows_add_machine">如何将电脑添加到应用？</string>
+    <string name="help_a_windows_add_machine">1) 点“设备”。\n2) 打开“配置”标签页。\n3) 点“添加电脑”。\n4) 在“名称（任意字符）”中填写你喜欢的名称。\n5) 在“SSH 用户”中输入第一步查到的登录名。\n6) 在“端口”中输入 SSH 端口，通常是 22。\n7) 在“LAN 地址（IP 或名称）”中输入电脑地址。\n8) 点“保存”。\n= 电脑卡片会出现在配置列表中。\n9) 在已保存的卡片中，“登录密钥”保留为“应用密钥”。\n! 先不要点“信任”：手机需要先显示这台电脑的指纹。</string>
+    <string name="help_q_windows_verify">如何确认这就是我的电脑？</string>
+    <string name="help_a_windows_verify">1) 在“配置”标签页中，如果电脑还没有“活跃”标记，请点它旁边的“选择”。\n2) 打开“状态”。\n3) 在电脑上用 PowerShell 打印 Ed25519 密钥的指纹。\n$ ssh-keygen -lf C:\\ProgramData\\ssh\\ssh_host_ed25519_key.pub\n= 一行以 256 开头、以 SHA256:… 结尾的内容。\n4) 将整行 SHA256:… 与手机上的内容核对。如果使用其他密钥类型或单独的 SSH 服务器，需要这台服务器本身的公钥。\n5) 只有完全一致时才点“信任”。\n= 会出现这台电脑的处理器和内存数据。\n? 如果指纹不一致，请不要信任：这个地址可能属于另一台电脑。</string>
+    <string name="help_q_windows_connection">如何从手机检查连接？</string>
+    <string name="help_a_windows_connection">1) 在“状态”标签页中查看是否出现了处理器和内存数据。\n2) 打开“终端”。\n3) 用下面的命令检查用户名。\n$ whoami\n= 你的用户名，例如 kassentra\\yourname。\n4) 点“设备”，打开“文件”标签页。\n= 会出现文件夹列表。\n! Windows 上不显示 tmux 任务和 SMART 数据。\n? 如果终端完全打不开，说明连接没有建立：请在电脑卡片中点“测试连接”。</string>
+    <string name="help_q_windows_connection_lost">连接断了，怎么办？</string>
+    <string name="help_a_windows_connection_lost">1) 检查电脑是否已开机，并且与手机处于同一网络。\n2) 在“配置”标签页中，点电脑旁的“测试连接”。\n= 卡片会显示电脑在线，并给出新地址。\n3) 如果电脑地址已更改，请打开卡片，修改“LAN 地址（IP 或名称）”，然后点“保存”。\n? 如果回答是“host key changed”，说明 Windows 被重新安装过：请先核对电脑上的指纹与手机上的指纹，然后才可以点“重置信任”和“确认重置信任”。</string>
+    <string name="help_q_windows_service_log">在哪里检查服务和日志？</string>
+    <string name="help_a_windows_service_log">1) 在电脑上用 PowerShell 检查状态。预期结果是 Running。\n$ Get-ScheduledTask -TaskName KassentraIDC\n= “State : Running”这一行。\n2) 查看日志的最后几条记录。\n$ Get-Content \"$env:LOCALAPPDATA\\KassentraIDC\\state\\device.log\" -Tail 30 -Encoding UTF8\n= 服务日志的最后几行。\n! WAIT_OWNER_GRANT 表示正在等待许可，SHIFT_ACTIVE 表示班次已开启。</string>
+    <string name="help_q_windows_ai_can">AI 能做什么？</string>
+    <string name="help_a_windows_ai_can">AI 可以运行 cmd 和 PowerShell 命令、处理你用户目录中 idc-workspace 文件夹里的文件、查看屏幕和窗口、控制鼠标和键盘、使用剪贴板并读取电脑状态。\n\n以管理员身份打开的窗口对 AI 不可用：如果它们妨碍操作，请将其最小化。\n\n如果你移动鼠标或自己打字，AI 会等待。这一切只在班次开启期间有效。\n\nAI 在 Windows 上也能搜索文件，并能读取 Word 和 Excel 文档；在 Windows 上暂时还不能读取 PDF 文本。</string>
+
+    <string name="help_topic_machines">设备与监控</string>
+    <string name="help_q_machines_section">“设备”一节里有什么？</string>
+    <string name="help_a_machines_section">在顶部选择电脑。「状态」每 2 秒显示处理器、内存、显卡、磁盘和温度，并有「查看屏幕」。「任务」显示 AI 任务、tmux 会话和最繁忙的进程。「文件」显示文件夹和文件。「配置」保存 SSH 地址、登录密钥和电脑密钥。「修复」打开助手。「网络」查找并检查家庭网络中的设备。Kassentra IDC 服务器机器只有「状态」和「配置」。每个标签页按电脑分别记住你的位置。</string>
+    <string name="help_q_machines_gpu_load" formatted="false">为什么其他程序显示 100%，显卡这里却显示 0%？</string>
+    <string name="help_a_machines_gpu_load" formatted="false">AMD 集成显卡空闲时会报告“100%”。这是驱动的一个特殊行为。应用会根据显卡实际用于程序的时间来测量真实负载，因此在没有程序运行时如实显示 0%。</string>
+    <string name="help_q_machines_offline">为什么电脑显示“离线”？</string>
+    <string name="help_a_machines_offline">打开“出问题时怎么办”一节，找到关于显示“离线”的电脑的问题。</string>
+
+    <string name="help_topic_screen">查看屏幕</string>
+    <string name="help_q_screen_watch">如何查看电脑屏幕？</string>
+    <string name="help_a_screen_watch">1) 打开“设备”，选择这台电脑，打开“状态”标签页。点“查看屏幕”。\n2) 在首页的“当前正在工作的 AI 智能体”区块里，点智能体卡片上的“屏幕”。\n3) 在窗口里双指缩放画面，双击复原。点“暂停”暂停画面，点“继续”继续，或点“关闭”关闭。\n= 窗口里显示电脑的桌面。顶部一行显示帧率和提示：仅查看。双指缩放，双击复原。\n! 这只是查看：手机不会向电脑发送任何内容。窗口关闭、暂停或应用在后台时不会获取画面。\n? 如果机器没有桌面、没有截图程序（spectacle、grim、gnome-screenshot 或 import）或没有 ffmpeg，窗口会说明：请安装缺少的程序，再点“重试”。如果窗口显示无法连接到机器，请检查电脑是否开机并在线。</string>
+    <string name="help_q_screen_windows">如何查看 Windows 电脑的屏幕？</string>
+    <string name="help_a_screen_windows">1) 这台电脑上必须有人登录 Windows。\n2) 打开“设备”，选择电脑，点“状态”→“查看屏幕”。\n= 几秒后出现画面。观看期间，应用会在已登录的会话中运行一个隐藏的助手：不会弹出窗口，游戏也不会被最小化。关闭查看后它会被移除。\n? 如果窗口提示没有人登录，请登录 Windows 后点“重试”。</string>
+
+    <string name="help_topic_terminal">终端</string>
+    <string name="help_q_terminal_how">终端如何工作？</string>
+    <string name="help_a_terminal_how">它是所选电脑的 SSH 终端。顶部可以点“Shell”或“智能体”来切换。“⋯”按钮打开更多按键：“模板”、“历史记录”、新建模板的星号、键盘、ALT、^C、HOME、END、PGUP、PGDN、Fn、tmux 以及符号 - / | ~。只有当光标移到键盘下方时文本才会上滚，其余内容可以用手指滚动。终端文字大小在“设置”中更改。</string>
+    <string name="help_q_terminal_agents">“智能体”列表显示什么？</string>
+    <string name="help_a_terminal_agents">1) 打开“终端”，点“智能体”。\n2) 列表“这台电脑上的会话”里每个 tmux 会话一张卡片：状态点、名称、状态（正在工作、等待输入 或 已停止）、时间、两行输出，以及“查看”和“控制”按钮。\n3) 点“查看”查看会话。顶部会显示“仅查看”：你的输入不会到达智能体，只能阅读。\n4) 点“控制”可在会话里输入。顶部会显示“控制：输入会发送给智能体”。\n5) 如果一个会话有多个窗口，“会话窗口（仅查看）：”这一行会把它们显示成按钮。这样的窗口只能查看。\n6) 在 tmux 之外启动的智能体没有按钮：卡片会说明没有可连接的实时会话。\n7) 点“Shell”可回到普通终端。\n! 要离开 tmux 会话而不停止智能体，请按 Ctrl+B，再按 D。“查看”绝不会把你的输入发给智能体，“控制”会发送。\n? 如果没有会话，请检查电脑上是否装了 tmux，以及连接是否正常。</string>
+    <string name="help_q_terminal_select">如何选择和复制文本？</string>
+    <string name="help_a_terminal_select">1) 长按终端里的一个词：这个词会被选中并出现选择标记。长按空白处则打开“粘贴”。\n2) 拖动标记可扩大或缩小选择范围。把标记停在屏幕顶部或底部边缘时，历史会自动滚动。\n3) 点 Android 菜单里的“复制”；“粘贴”和“全选”也在同一个菜单里。应用会显示复制了多少个字符。\n= 有选中的文字时，轻点会重新显示菜单。没有选择时，手指滚动历史。\n! 在全屏程序（less、编辑器）里，边缘不会滚动历史，滑动会改为发送上下方向键。要看以前的输出，请先退出程序。</string>
+    <string name="help_q_terminal_history">终端历史保存什么？</string>
+    <string name="help_a_terminal_history">1) 在终端里点“⋯”，选择“模板”或“历史记录”。\n2) 在“模板”列表里，点一下会把命令放到输入行但不执行，长按则删除模板。★ 按钮添加新模板：输入命令后点“保存”。\n3) “命令历史记录”列表用法相同。它只保存从模板或历史里选出、发送时未改动的命令。手动输入或发送前改动过的命令不会保存。\n4) 要清空历史，点“清空”，再点“确认清空”。\n= 历史保存最近 200 条命令，相邻两条不重复。列表显示最新的 100 条。\n! 清空的历史无法恢复。它只保存在这台手机上，不会进入 Google 备份。</string>
+
+    <string name="help_topic_files">文件和编辑器</string>
+    <string name="help_q_files_work">如何使用文件？</string>
+    <string name="help_a_files_work">1) 打开“设备”，点“文件”标签页。\n2) 点文件夹即可打开。使用“上一级”和“主目录”导航，也可以点顶部的路径。\n3) 点文件可以打开、下载、重命名或删除。\n4) 点“更多”可以使用“上传到这里”“新建文件夹”“下载这个文件夹”“刷新”和“显示隐藏项”（以点开头的文件）。\n5) 列表滚动时，路径和按钮保持在顶部；文件夹很长时，拖动右侧的滑条可以快速移动，“回到顶部”可以回到开头。</string>
+    <string name="help_q_files_upload">如何将文件从手机上传到电脑？</string>
+    <string name="help_a_files_upload">1) 在“设备” → “文件”中打开你需要的文件夹。\n2) 点“上传到这里”。\n3) 在手机上选择文件。\n= 文件会复制到该文件夹并出现在列表中。\n! 已有的文件不会被覆盖：副本的名称中会加上“(2)”。</string>
+    <string name="help_q_files_download">如何将文件下载到手机？</string>
+    <string name="help_a_files_download">1) 在“设备” → “文件”中点文件。\n2) 点“下载”并选择保存位置。\n= 应用会显示文件保存到了哪里。\n! 手机上的文件夹选择器是系统自带的，并且会记住上次的位置。</string>
+    <string name="help_q_files_delete">可以删除什么？</string>
+    <string name="help_a_files_delete">1) 在“设备” → “文件”中点文件或空文件夹。\n2) 点“删除”并确认。\n= 文件会从列表中消失。\n! 应用不会删除含有内容的文件夹，因此不会误删。请在终端中删除它。</string>
+    <string name="help_q_files_editor">编辑器如何工作？</string>
+    <string name="help_a_files_editor">它以 UTF-8 打开任何文本文件和代码：txt、md、json、xml、yaml、kt、py、js、sh、配置文件、日志以及无扩展名的文件。大小上限为 5 MB。大文件不会显示为一个很长的输入框，而是分成可滚动的块，因此屏幕保持流畅。搜索会显示匹配数量。“保存”会安全地写入文件：权限保持不变。如果在此期间电脑上的文件已更改，应用不会悄悄覆盖，而是提供选择：“从电脑加载”以采用新版本，或“用我的版本覆盖”。如果你离开有未保存修改的文件，应用会询问：保存、不保存还是留下。</string>
+
+    <string name="help_topic_aitasks">AI 任务</string>
+    <string name="help_q_aitasks_what">什么是 AI 任务？</string>
+    <string name="help_a_aitasks_what">一种直接从手机把任务交给智能体的方式。\n1) 打开“设备”，点“任务”标签页。\n2) 点“新建任务”。\n3) 在横向滚动的那一行中选择智能体（Claude、Codex 或 MiniMax Code）。\n4) 选择项目文件夹，并简要描述任务。\n= 任务会出现在列表中，并在电脑上开始运行。\n! 智能体会在电脑上的单独会话中工作。点“日志”查看进展。</string>
+    <string name="help_q_aitasks_copy">“在单独的副本里”还是“直接在文件夹里”？</string>
+    <string name="help_a_aitasks_copy">在单独的副本中，智能体会在项目的一份副本上、自己的 ai/… 分支中工作，你的文件夹不会被动到。打开“改动”查看修改：如果改动合适，就合并这个分支。“隐藏改动”只是收起列表。只有 Git 项目才能使用单独的副本。“直接在文件夹里”会把改动直接放入工作文件夹。</string>
+    <string name="help_q_aitasks_no_folder">没有这个文件夹，怎么办？</string>
+    <string name="help_a_aitasks_no_folder">1) 在“设备” → “任务”中点“新建任务”。\n2) 输入电脑上尚不存在的文件夹名称。\n3) 点“创建并运行”。\n= 任务会直接在新文件夹中启动。</string>
+    <string name="help_q_aitasks_ready">在哪里获取现成任务？</string>
+    <string name="help_a_aitasks_ready">1) 打开“更多”，点“给智能体的提示词”。\n2) 从大约 50 个俄语和英语现成提示词中选择一个。\n3) 填写字段，并按需添加模式，例如“安全模式”或“经济模式”。\n4) 点“复制”获取文本，或点“交给智能体”用它开启新任务。\n= 文本已复制到剪贴板，或者已经用它打开了新任务。\n! “加入我的”会保存一份你可以修改的副本。</string>
+    <string name="help_q_aitasks_free">免费吗？</string>
+    <string name="help_a_aitasks_free">启动真正的智能体会消耗你自己账户的额度。Claude 和 Codex 使用你订阅的额度，MiniMax Code 使用你 MiniMax 账户的额度。应用本身不收费，也不消耗任何东西。</string>
+    <string name="help_q_aitasks_allowed">智能体可以做什么？</string>
+    <string name="help_a_aitasks_allowed">Claude Code 会直接修改文件，不会询问。它可以运行哪些命令，由电脑上的 Claude Code 设置决定。Codex 在任务文件夹内修改文件并运行命令，不使用网络。MiniMax Code 在文件夹内修改文件并运行命令，并自行判断哪些是安全的。任务文件夹受到保护：智能体不能使用管理员权限、重启电脑、修改磁盘、安装程序、运行 git push，也不能删除任务文件夹以外的文件。</string>
+
+    <string name="help_topic_passwords">密码和令牌</string>
+    <string name="help_q_passwords_why">为什么需要密码管理器？</string>
+    <string name="help_a_passwords_why">为了把令牌、密钥和密码一个字符不差地原样保存。普通的笔记应用和键盘会更改引号、添加空格和大写字母，然后一个长令牌就会失效。打开“更多” → “密码和令牌”。</string>
+    <string name="help_q_passwords_where">密码保存在哪里？</string>
+    <string name="help_a_passwords_where">密码只保存在这台手机上，并使用 Android Keystore 密钥加密。你需要用手机的屏幕锁打开这个页面：指纹、面容或 PIN。此页面不允许截图。</string>
+    <string name="help_q_passwords_check">如何确认保存正确？</string>
+    <string name="help_a_passwords_check">每条记录都会显示长度和一个简短校验值：请将它们与原始内容核对。如果文本末尾有空格、换行或弯引号，应用会提醒你。</string>
+    <string name="help_q_passwords_copy">复制时会发生什么？</string>
+    <string name="help_a_passwords_copy">剪贴板会被标记为机密内容（不会显示在键盘提示中），并在 45 秒后自动清空。</string>
+
+    <string name="help_topic_security">安全</string>
+    <string name="help_q_security_keys">密钥保存在哪里？</string>
+    <string name="help_a_security_keys">SSH 私钥和服务器令牌使用 Android Keystore 密钥加密，绝不会离开手机。你可以通过“分享公钥”按钮发送密钥的公钥部分。</string>
+    <string name="help_q_security_host_key">“电脑密钥”是什么？</string>
+    <string name="help_a_security_host_key">它是电脑 SSH 密钥的指纹。应用会在第一次连接时记住它，如果指纹发生变化就阻止连接：这样你就能发现替换。只有你自己重新安装过系统时，才应重置信任。</string>
+
+    <string name="help_topic_settings">设置</string>
+    <string name="help_q_settings_what">可以设置什么？</string>
+    <string name="help_a_settings_what">打开「更多」→「设置」。设置分为几张卡片：\n1) 外观：主题（深色、浅色或跟随手机）、文字大小、终端文字、「首页」先显示什么、动画和语言。\n2) 安全：指纹或 PIN 进入及询问频率，「允许」前验证指纹。\n3) 通知：AI 请求和新电脑、电脑警报、安静时段。\n4) 数据：用文件和密码把应用迁移到另一部手机、错误日志、清除所有应用数据。</string>
+
+    <string name="help_topic_trouble">出问题时怎么办</string>
+    <string name="help_q_trouble_no_server">“无法连接服务器”</string>
+    <string name="help_a_trouble_no_server">1) 检查手机的网络是否正常，以及电脑是否已开机。\n2) 如果开启了 VPN 或流量过滤器（例如开启了 HTTPS 过滤的 AdGuard），请将 Kassentra IDC 加入例外名单。\n= 应用会重新连接。\n! 过滤器会替换证书，应用因此拒绝连接。错误类型写在消息的括号里。如果问题仍然存在，请发送这段信息。</string>
+    <string name="help_q_trouble_ssh">SSH 无法连接</string>
+    <string name="help_a_trouble_ssh">1) 打开“设备”，点“配置”标签页。\n2) 点电脑旁的“测试连接”。\n= 卡片会显示电脑是否在线，以及哪一步失败。\n3) 如果家庭网络中的地址已更改，请打开卡片，修改“LAN 地址（IP 或名称）”，然后点“保存”。\n? 如果电脑上的 ~/.ssh/authorized_keys 中没有应用密钥，请重复“如何允许使用密钥登录？”这一步。如果电脑密钥尚未确认，请核对电脑上的指纹与手机上的指纹。</string>
+    <string name="help_q_trouble_offline">电脑显示“离线”。该检查什么？</string>
+    <string name="help_a_trouble_offline">1) 唤醒电脑。\n2) 登录安装服务的账户。\n3) 检查电脑是否已连接网络。\n4) 打开你所用系统的章节，找到问题“在哪里检查服务和日志？”。\n= 服务显示 active (running) 或 Running。\n! SSH 访问需要单独检查：测试连接在“设备” → “配置”中。</string>
+    <string name="help_q_trouble_host_key">电脑密钥已更改，可以信任吗？</string>
+    <string name="help_a_trouble_host_key">1) 在弄清楚原因之前，不要确认新密钥。\n2) 核对“设备” → “配置”中的地址。\n3) 在电脑本身上按照你所用系统的指南检查指纹。\n4) 如果这次变化出乎意料，请停止操作。\n5) 只有确认是正常更改后，才在配置卡片中点“重置信任”。\n6) 点“确认重置信任”。\n7) 在“状态”标签页中再核对一次 SHA256:…，然后再点“信任”。</string>
+    <string name="help_q_trouble_no_card">新电脑的卡片为什么没有出现？</string>
+    <string name="help_a_trouble_no_card">1) 检查向导指向的服务器是否与应用连接的服务器相同。\n2) 打开“AI 访问”，在顶部选择正确的服务器。\n3) 如果 10 分钟已过，请重新启动向导。\n= 会出现一张带有验证码的新卡片。</string>
+    <string name="help_q_trouble_owner_busy">“所有者正在使用电脑”是什么意思？</string>
+    <string name="help_a_trouble_owner_busy">1) 5 秒内不要动鼠标和键盘。\n2) 请 AI 重复刚才的操作。</string>
+    <string name="help_q_trouble_shift_closed">班次为什么关闭了？</string>
+    <string name="help_a_trouble_shift_closed">1) 打开「AI 访问」。可能时间已到或访问已被停止。\n2) 在「开放访问」中检查电脑名称和时长。\n3) 要再次授予访问，在电脑旁点「开放访问 …」。\n= 电脑旁会显示新的结束时间。</string>
+    <string name="help_q_trouble_notifications">通知为什么会延迟或收不到？</string>
+    <string name="help_a_trouble_notifications">1) 在“AI 访问”中开启“通知 AI 请求和新电脑”。\n2) 在 Android 设置中允许应用发送通知，并检查通知渠道“AI 访问请求”。\n3) 检查网络连接以及服务器是否可达。使用云端服务器时，检查可能需要约 30 秒。\n4) 允许后台运行，并关闭 Kassentra IDC 的电池优化。在小米和 POCO 的 MIUI 中，开启“自启动”，并将电池选项设为“无限制”。\n然后 AI 的请求会以通知形式送达。</string>
+    <string name="help_q_trouble_report">如何报告问题？</string>
+    <string name="help_a_trouble_report">1) 打开“更多”，点“报告问题”。\n2) 描述发生了什么。如果希望收到回复，请留下邮箱或 Telegram。\n= 是否附上日志由你决定。\n3) 点“发送”。发送前，应用会显示将发送给作者的确切内容。</string>
+    <string name="help_q_trouble_data">应用会发送哪些数据？</string>
+    <string name="help_a_trouble_data">如果你允许了错误报告，或者自己点了“发送”，应用只会向作者发送错误类型、异常类、栈帧、应用版本和构建号、手机型号、Android 版本和应用语言。描述和回复联系方式只会来自“报告问题”表单。密码、密钥、命令、文件文本和名称、路径、地址、设备名称、登录名、验证码、令牌和剪贴板内容永远不会发送。</string>
+
+    <!-- Files: notifications, whole folders and properties -->
+    <string name="help_q_files_notify">传输时和结束后会发生什么？</string>
+    <string name="help_a_files_notify">1) 把文件下载到手机或发送到电脑时，会出现带进度和“取消”按钮的通知。\n2) 可以切换到其他应用或锁屏：传输会在后台继续。\n3) 结束后，通知会说明是否成功以及移动了多少文件。点按通知可在应用中打开文件或文件夹。\n= 进度通知显示字节数和文件数。\n! 如果 Android 请求通知权限，请允许。没有它应用就无法在传输结束时通知你。\n? 如果传输失败，通知会显示错误。点按通知可打开文件夹并重试。</string>
+    <string name="help_q_files_folders">怎样整个移动文件夹？</string>
+    <string name="help_a_files_folders">1) 要从电脑复制文件夹，打开需要的文件夹并点按“下载这个文件夹”。选择保存到手机的位置。\n2) 要把文件夹从手机发送到电脑，打开文件夹并点按“把这个文件夹发送到电脑…”，然后选择电脑上的位置。\n3) 等待传输结束。文件夹会连同所有子文件夹一起复制，不打包。\n= 应用会显示里面有多少文件和文件夹，并在文件夹很大时询问：超过 1 GB 或超过 5000 个文件。\n! 符号链接不会被展开：它们会被跳过并列在结果里。太深的文件夹也会被跳过。\n? 如果一个文件没能传输，其余文件仍会完成。结束时应用会显示未传输文件的列表。已有的名称绝不会被替换：副本名称会加上“(2)”。</string>
+    <string name="help_q_files_props">怎样查看文件或文件夹的属性？</string>
+    <string name="help_a_files_props">1) 长按电脑或手机上的文件或文件夹。也可以点按文件并选择“属性”。\n2) 应用会显示名称、完整路径、类型、大小、修改和访问日期、权限、电脑上的所有者和组、符号链接及其指向，以及是否隐藏。\n3) 对于文件夹，大小以及文件和文件夹数量会在后台统计。可以停止统计，非常大的文件夹只会统计到一定上限。\n= 点按完整路径旁的“复制”即可复制路径。\n! 在手机上，通过系统选择器选择的文件夹可能没有权限、所有者和组信息。</string>
+    <string name="help_topic_master">诊断与维修</string>
+    <string name="help_q_master_what">什么是助手？</string>
+    <string name="help_a_master_what">「修复」是「机器」中针对所选电脑的标签页。助手可发现并修复电脑、服务器和 Android 设备的问题。它先只读取，只有在你同意后才会更改。经验保存在你的服务器上。\n同一个助手也可从「首页」的「设备有问题？」卡片和「更多」→「诊断与修复：经验与技能」打开。</string>
+    <string name="help_q_master_quick">如何快速检查？</string>
+    <string name="help_a_master_quick">1) 打开「机器」，在顶部选择电脑并打开「修复」。点「开始检查」。\n2) 或在「首页」的「设备有问题？」卡片中点「检查」。\n3) 顶部是汇总：检查了多少项、多少正常、多少需注意。需注意的项排在前面并显示事实和「建议」；正常项只占一行，点「详情」展开。\n= 检查磁盘、内存、温度、更新、网络和电池。可随时再次运行。</string>
+    <string name="help_q_master_case">如何开始案例？</string>
+    <string name="help_a_master_case">1) 在“诊断与维修”里找到带有“从哪里开始？”问题的“新案例”区块，点“描述问题”。\n2) 在“描述问题”栏里写下哪里不对。在“示例”下面可以点一个现成的例子。\n3) 如果需要，开始前添加一张照片。\n4) 点“开始案例”并等待。案例屏幕会显示进度、报告和结果。\n= 计划准备好后，案例会请求你的同意。你可以随时用“停止案例”停止案例。\n! 助手一开始只读取。它只在计划屏幕上、并且只在得到你同意后才做更改。</string>
+    <string name="help_q_master_consent">如何安全地同意更改？</string>
+    <string name="help_a_master_consent">1) 先看计划：每个步骤都有风险标记——“低风险”、“中等风险”或“高风险”——以及会发生什么变化。\n2) 只勾选你同意的步骤。展开步骤可以查看“将更改什么”、“如何回滚”和“需要”。\n3) 如果某一步无法回滚，计划会写“此步骤无法回滚”。这时请勾选单独的同意项“我同意无法回滚的步骤”。\n4) 点“修复所选步骤”。\n! 没有得到你的同意，助手什么也不做。如果出了问题，点“回滚更改”。你也可以用“停止案例”停止案例。</string>
+    <string name="help_q_master_photos">如何发送照片？</string>
+    <string name="help_a_master_photos">1) 找到“添加照片”区块，点“拍照”或“从相册选择”。\n2) 检查预览：里面不能有证件、密码和个人信息。如果照片不对，点“移除照片”。\n3) 描述完问题后点“开始案例”：照片会随案例一起发送。\n= 照片会发送到你的服务器，只保存在案例里。手机上不会留下副本。如果助手需要照片，案例屏幕上会出现“助手需要一张照片”区块：在那里添加照片，再点“发送照片”。\n! 检查照片：不要有证件、密码或个人资料。</string>
+    <string name="help_q_master_trouble">助手没有响应，怎么办？</string>
+    <string name="help_a_master_trouble">1) 检查助手是否已装在服务器上：打开“更多” → “诊断与维修：经验与技能”。\n2) 在“助手服务器”里选择装有命令 kassentra-repair 的机器。\n3) 点“检查助手”。屏幕会显示助手的版本。\n4) 如果助手还没有安装，点“在服务器上启用”并选择机器。如果已经安装，有新版本时会出现“更新助手”。\n? 如果助手没有回应，请检查电脑是否开机并在线，以及 SSH 连接是否正常（测试在“设备” → “配置”里）。如果屏幕显示“服务器需要 Python 3.11 或更高版本”，请在服务器上安装 Python 3.11 或更新版本。</string>
+    <string name="help_q_master_catalog">如何从列表中选择问题？</string>
+    <string name="help_a_master_catalog">1) 在“诊断与维修”里点“从列表中选择”。\n2) 在“这是什么设备？”列表里选择“电脑或服务器”、“手机、平板或电视盒子”、“无线设备”或“外围设备”。类别会按所选机器自动填好，只有设备不同时才需要改。\n3) 选择“问题属于哪一类？”：“硬件”或“软件”，以及“难度如何？”：“简单”、“中等”或“复杂”。\n4) 在列表里勾选问题，或在“按关键词搜索”里输入词语后点“查找”。\n5) 点“开始案例”，查看进度。\n= 屏幕会显示选了几个问题、将运行几项检查。带“拍照有帮助”标记的问题最好附上照片。\n! 如果所选问题没有对应的检查，助手只会给建议。列表和检查来自助手服务器：到“更多” → “诊断与维修：经验与技能”里检查它。</string>
+    <string name="help_q_master_manual">如何手动选择检查项？</string>
+    <string name="help_a_master_manual">1) 在“诊断与维修”里点“手动选择检查项”。\n2) 在“搜索检查项”里输入词语，或展开检查分组并勾选需要的检查。\n3) 点“开始案例”，查看进度。\n= 屏幕会显示选了几项检查。完成后，案例会显示报告和结果。\n! 检查只读取，不会做任何改动。\n! 如果这台机器没有检查项，屏幕会显示“这台电脑没有可用的检查”。\n? 如果列表没有加载出来，请检查助手服务器，再点“重试”。</string>
+    <string name="help_q_master_install">如何安装或更新助手？</string>
+    <string name="help_a_master_install">1) 打开“设备” → “诊断与维修”（或首页上的卡片），找到“助手服务器”区块。\n2) 在“设备”里选择机器。列表里只有通过 SSH 连接的 Linux、SteamOS 和服务器机器。\n3) 点“在服务器上启用”，并确认关于这台机器的问题。\n4) 等待安装完成。屏幕会显示助手的版本。\n= 它会安装到您的用户主目录，无需管理员权限，约 100 KB。您的数据和经验保留在此服务器上。\n! 服务器上需要 Python 3.11 或更新版本，并且 SSH 连接必须正常。如果列表为空，屏幕会显示“没有 Linux、SteamOS 或服务器设备”。要更新，打开“更多” → “诊断与维修：经验与技能”，再点“更新助手”。</string>
+    <string name="help_q_master_experience">“诊断与维修：经验与技能”里有什么？</string>
+    <string name="help_a_master_experience">1) 打开“更多”，点“诊断与维修：经验与技能”。\n2) 在“助手服务器”里选择装好助手的机器，点“检查助手”。屏幕会显示助手的版本。\n3) 在“技能”里选择“筛选”列表：“全部”、“草稿”或“已停用”。技能按系统和类型分组：“检查”和“修复”。\n4) 展开一个分组查看状态：“就绪”、“草稿”或“已停用”。草稿可以用“批准”批准，已就绪的技能可以用“停用”停用。\n5) 在“统计”里点“完整列表”：窗口会显示每项技能，列出“技能”、“成功”、“失败”和“平均，秒”。\n6) 在“记忆与经验”里能看到案例、技能和草稿的数量以及大小。这里有“导出”、“导入”和“忘记一切”。在“助手设置”里有“模型”、“每天 AI 调用次数”和“报告语言”，以及“保存”。\n! “忘记一切”无法撤销：它会先请求确认。统计区块一开始是收起的，只显示总数，展开后才看到明细。</string>
+
+    <string name="help_topic_ai_can">AI 能在机器上做什么</string>
+    <string name="help_q_ai_search_docs">AI 能搜索文件并读取文档吗？</string>
+    <string name="help_a_ai_search_docs">AI 在工作文件夹 idc-workspace 里按内容或文件名搜索：检查正则表达式，并显示匹配的路径、行号和文本。过大的文件会跳过，不会超出该文件夹，最多返回 200 条匹配。\nAI 还会在这里读取 PDF、Word 和 Excel 文档：PDF 用 pdftotext，Word 和 Excel 用 python3。文档按 8000 个字符分段返回，Excel 工作表的行会显示出来，各列用制表符分隔。\n! 读取 PDF 需要电脑上有 pdftotext 程序（poppler-utils 包），Word 和 Excel 需要 python3。\n? 在 Windows 上，AI 通过 PowerShell 读取 Word 和 Excel，无需安装；Windows 上暂不支持读取 PDF 文本。</string>
+    <string name="help_topic_backup">Google 备份</string>
+    <string name="help_q_backup_what">Google 备份里保存什么？</string>
+    <string name="help_a_backup_what">Android 只保存安全的设置：语言、主题、文字大小和机器配置——名称、用户、端口、LAN 和 Tailscale、系统和颜色——以及 Kassentra IDC 服务器地址。\nSSH 密钥和服务器令牌、密码、终端模板和历史、提示词、错误报告、案例里的照片以及“AI 做了什么”日志都不会保存。</string>
+    <string name="help_q_backup_restore">恢复备份后会怎样？</string>
+    <string name="help_a_backup_restore">1) 安装应用，并登录手机上同一个 Google 账号。\n2) Android 会从备份恢复设置和设备列表。\n= 在主页会出现“恢复之后”卡片：设置和设备回来了，但没有密钥。\n3) 点“关联 SSH 密钥”，打开“SSH 密钥”，创建或导入密钥，然后在设备配置里选中它。\n4) 对于 AI 访问服务器，点“打开 AI 访问”，重新关联服务器。\n! SSH 密钥、服务器令牌和密码属于机密，永远不会被复制。终端历史和其他数据需要重新设置。</string>
+    <string name="help_q_access_readonly">如何让 AI 只读，持续几天？</string>
+    <string name="help_a_access_readonly">1) 打开“AI 访问”，找到这台电脑。\n2) 点“只读访问…”，选择 1、7 或 30 天。\n= 卡片上会显示“只读，至 …”。AI 可以读取其工作文件夹中的文件和电脑状态，但不能执行命令、修改文件或使用屏幕。\n! 长时间只读访问期间电脑可以休眠。</string>
+    <string name="help_q_access_rules">如何在一台电脑上限制 AI？</string>
+    <string name="help_a_access_rules">1) 在「AI 访问」中点电脑旁的 ⋮ →「电脑限制」。\n2) 开启「只读」，勾选禁止的命令类型或列出允许的文件夹。\n3) 点「保存」。\n= 电脑旁显示「限制生效」。被禁止的操作会立即拒绝，不再询问你。\n! 文件夹只限制文件工具：命令仍能看到整个账户。要严格限制请开启「只读」。</string>
+    <string name="help_q_access_schedule">访问能否按计划自动开启？</string>
+    <string name="help_a_access_schedule">1) 在「AI 访问」中点电脑旁的 ⋮ →「按计划访问…」。\n2) 选择日期和时间，例如 09:00–18:00；需要时勾选「只读」。\n3) 点「保存」。\n= 在这些日子里，应用会在时段开始时开放访问，在结束时关闭。若提前关闭，当天不会再开放。\n! 只要 AI 请求通知开启，计划就会生效。</string>
+    <string name="help_q_access_summary">访问结束时我能知道 AI 做了什么吗？</string>
+    <string name="help_a_access_summary">会。访问结束时会收到通知：有多少操作和命令、修改了多少文件、其中多少可以恢复。点通知打开应用；完整列表在“AI 做了什么”中。\n! 需要开启 AI 请求通知。</string>
+    <string name="help_q_access_restore">AI 改坏了文件，能恢复吗？</string>
+    <string name="help_a_access_restore">1) 打开这台电脑的“AI 做了什么”。\n2) 找到那次修改：结果里写有备份（b-…）。\n3) 点“恢复原样”，再点“确定恢复？”。\n= 应用会显示“文件已恢复”。恢复前的内容也会保留。\n! 备份在电脑上保存 7 天。电脑需在“设备”→“配置”中（Linux 和 SteamOS）。</string>
+    <string name="help_q_access_frames">能看到 AI 在屏幕上看到了什么吗？</string>
+    <string name="help_a_access_frames">1) 打开这台电脑的“AI 做了什么”。\n2) 点“AI 看到了什么”。\n= AI 看过的所有截图和图片，附时间和工具；用“更早”“更晚”翻看。\n! 图片在电脑上保存 7 天（最多 300 MB）。实时屏幕在“设备”→“状态”→“查看屏幕”。</string>
+    <string name="help_q_access_tiles">能从下拉通知栏停止 AI 或开启访问吗？</string>
+    <string name="help_a_access_tiles">1) 下拉通知栏两次，点铅笔（编辑图块）。\n2) 把“停止 AI”和“AI 访问 1 小时”拖到你的图块中。\n= “停止 AI”像停止按钮一样立即停止所有 AI。“AI 访问 1 小时”为应用中选中的电脑（或第一台）开启一小时。</string>
+    <string name="help_q_access_fingerprint">“允许”可以要求指纹吗？</string>
+    <string name="help_a_access_fingerprint">1) 打开「更多」→「设置」→「安全」。\n2) 开启「用指纹确认」。\n= 对危险操作点「允许」前，手机会要求指纹或屏幕锁。通知中只剩「拒绝」：允许需在应用内操作。</string>
+    <string name="help_q_files_search">如何按名称查找文件？</string>
+    <string name="help_a_files_search">1) 在“文件”中打开一个文件夹（电脑或手机）。\n2) 在“按名称搜索”中输入部分名称：列表只显示匹配项。\n3) 点“在子文件夹中搜索”深入查找；“停止”可中止。\n= 找到的文件会显示路径；点一下打开所在文件夹并选中文件。\n? 支持 * 和 ? 通配符，例如 *.pdf。要同时在所有电脑上查找，请用“AI 访问”中的“所有电脑”。</string>
+    <string name="help_q_access_all">如何一次检查或更新所有电脑？</string>
+    <string name="help_a_access_all">“AI 访问”中的“所有电脑”区块作用于“设备”→“配置”中每台 Linux 和 SteamOS 电脑，通过 SSH，无需 AI：\n1)“检查所有电脑”：每台电脑最满的磁盘、温度和失败的服务。\n2)“在所有电脑上更新服务”：把你服务器上的最新服务安装到每台电脑；正由 AI 工作的电脑会被跳过。\n3)“在所有电脑上查找”：按文件名查找，每台电脑最多前 40 个结果。\n! 更新只保存在你自己电脑上的服务器中，云端服务器没有。</string>
+    <string name="help_q_access_alerts">应用会提醒我磁盘满了或过热吗？</string>
+    <string name="help_a_access_alerts">会，只要开启了 AI 请求通知。应用每 30 分钟通过 SSH 检查每台 Linux 和 SteamOS 电脑：磁盘占用 90%、温度达 85 °C、服务失败。每项提醒 12 小时内最多一次。可在“需要确认的操作”→“电脑提醒”中关闭。</string>
+    <string name="help_q_ai_tools_new">开启访问时 AI 还能做什么？</string>
+    <string name="help_a_ai_tools_new">除了命令和文件，AI 现在还能：长命令最多等待 50 秒（之后转入后台继续），一次调用运行最多 10 条命令，在多次调用之间保持一个打开的 shell，按行读取文本文件（结尾、范围或仅含某词的行），按行号修改，查看图片或 PDF 页面，并从备份恢复文件。手机上：电池、通知、应用列表、停止应用和录屏。\n! 每次修改文件都会保留 7 天的备份。</string>
+    <string name="help_topic_network">网络分析</string>
+    <string name="help_q_net_what">「网络」标签页有什么用？</string>
+    <string name="help_a_net_what">显示家庭网络中有哪些设备，并帮助找出连接问题出在哪里。搜索从顶部所选电脑（装有 python3 的 Linux）运行，而不是从手机。它只读取网络，不做任何更改。\n! 列表以及你设置的名称和类型保存在手机上。</string>
+    <string name="help_q_net_find">如何查找设备？</string>
+    <string name="help_a_net_find">1) 打开「机器」，在顶部选择一台 Linux 电脑并打开「网络」。\n2) 点「查找设备」，约需 10 秒。\n= 列表显示名称、IP、制造商和类型。绿点表示设备当前有响应。\n3) 筛选：「全部」「电脑」「手机」「其他」。\n! 上次搜索时没有的设备会以「新设备」显示在顶部。点「这是谁？」查看并命名。\n? 手机常用随机地址：此时无法识别制造商，类型推测为「手机」。</string>
+    <string name="help_q_net_device">可以对设备做什么？</string>
+    <string name="help_a_net_device">点列表中的设备。卡片显示 IP、MAC、制造商、网络中的名称和首次发现时间。\n1)「Ping」：5 个包——几个响应以及平均延迟。\n2)「端口」：哪些常见服务开放（SSH、SMB、RDP、HTTP、ADB、打印等）。\n3)「路由」：到设备途中的节点。\n4)「名称和类型」：自定义名称和正确类型，保存在手机上。\n! 设备可能已开机但不响应 ping：Windows 默认如此。</string>
+    <string name="help_q_net_internet">网速慢或断网，问题在哪？</string>
+    <string name="help_a_net_internet">1) 在「网络」标签页的「互联网」中点「检查」。\n= 电脑会 ping 路由器和两个外部地址（1.1.1.1 和 8.8.8.8），并测量域名解析（DNS）。下方显示每项的延迟和丢包，以及一行结论。\n2) 阅读结论：路由器无响应——问题在家里或路由器；路由器有响应但互联网没有——运营商或路由器设置；有互联网但无法解析域名——DNS；丢包或延迟高——连接弱或网络拥堵。\n! 不测量以兆比特计的网速。</string>
+    <string name="help_q_net_wake">如何通过网络开机？</string>
+    <string name="help_a_net_wake">1) 在需要唤醒的电脑上设置一次：在 BIOS/UEFI 和网卡设置中开启 Wake-on-LAN。有线可用，Wi-Fi 很少支持。\n2) 在「网络」中点该电脑，再点「网络唤醒」。\n= 顶部所选电脑会向家庭网络发送唤醒信号。若允许 Wake-on-LAN，电脑会在一分钟内启动。\n? 没有反应：检查 BIOS 设置、网线是否连接，以及电脑是关机或睡眠而不是断电。</string>
+    <string name="help_q_settings_lock">如何用指纹或 PIN 锁定应用？</string>
+    <string name="help_a_settings_lock">1) 先在手机上设置屏幕锁。\n2) 打开「更多」→「设置」→「安全」，开启「指纹或 PIN 进入」。\n3) 选择「再次询问间隔」：5 分钟、10 分钟、自定义（1–240 分钟）或「一次」——每次解锁手机后询问一次。\n= 打开应用时会要求指纹或手机 PIN。旋转屏幕或 30 秒内快速切换到其他应用不会锁定。\n! 锁定开启期间，应用在最近任务列表中被隐藏。</string>
+    <string name="help_q_settings_transfer">如何把应用迁移到新手机？</string>
+    <string name="help_a_settings_transfer">1) 在旧手机上：「更多」→「设置」→「数据」→「保存到文件」。设置至少 8 位的密码，输入两次。\n2) 用任意方式把文件传到新手机。\n3) 在新手机上安装应用，点「从文件加载」并输入同一密码。\n= 电脑配置、服务器和设置会恢复。\n! 文件已加密：没有密码谁都无法打开，包括作者。文件中不含 SSH 密钥：请在「机器」→「配置」中重新添加。</string>
+    <string name="help_q_settings_wipe">如何清除这部手机上的全部数据？</string>
+    <string name="help_a_settings_wipe">1) 打开「更多」→「设置」→「数据」→「清除所有应用数据…」。\n2) 阅读窗口并点「全部清除」。\n= 手机上的 SSH 密钥、电脑配置、密码、已连接服务器和设置都会被删除，应用像新安装一样启动。\n! 无法撤销。电脑和服务器继续工作；要让服务器不再接受这部手机，请在服务器所有者页面撤销它。</string>
+    <string name="help_topic_support">许可与支持</string>
+    <string name="help_q_support_contact">如何联系作者？</string>
+    <string name="help_a_support_contact">邮箱：kassentra.idc@gmail.com。应用内：「更多」→「联系作者」。\n报告错误请用「更多」→「报告问题」：发送前可以看到将发送的全部内容。\n! 切勿发送密码、密钥、令牌或配对码。</string>
+    <string name="help_q_support_donate">如何支持这个项目？</string>
+    <string name="help_a_support_donate">1) 打开「更多」→「支持开发」。\n2) 选择网络：Tron、Bitcoin、Ethereum、BNB Chain 或 TON。点「复制地址」或用钱包扫描二维码。\n3) 发送前核对地址的开头和结尾字符与钱包中一致。\n! 钱包中请选择与此处相同的网络。这里只接受 Tron（TRC-20）网络上的 USDT；在其他网络转账可能丢失。</string>
+    <string name="help_q_support_license">可以分享和修改这个应用吗？</string>
+    <string name="help_a_support_license">可以，用于任何非商业用途：家用、学习、爱好、研究、慈善和教育机构。你可以分享应用和源码，也可以自行构建。\n! 若要用它赚钱（销售、付费托管或支持、公司工作），需要作者许可。\n三条规则：修改后的版本须使用不同的名称和标志；名为 Kassentra IDC 的版本中的捐赠地址不得更改；发给作者的代码可用于本项目。\n应用按原样提供，不附带任何担保。全文见 LICENSE 和 LICENSE-ADDENDUM.md 文件（PolyForm Noncommercial 1.0.0）。</string>
+</resources>

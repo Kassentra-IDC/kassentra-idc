@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Навігація та назви екранів -->
+    <string name="common_nav_home">Головна</string>
+    <string name="common_nav_terminal">Термінал</string>
+    <string name="common_nav_editor">Редактор</string>
+    <string name="common_nav_files">Файли</string>
+    <string name="common_nav_more">Ще</string>
+    <string name="common_nav_devices">Комп\'ютери</string>
+    <string name="common_nav_monitor">Моніторинг</string>
+    <string name="common_nav_tasks">Задачі</string>
+    <string name="common_nav_settings">Налаштування</string>
+    <string name="common_nav_ai_access">Доступ ШІ</string>
+    <string name="common_nav_ssh_keys">SSH-ключі</string>
+    <string name="common_nav_machines">Машини</string>
+    <string name="common_nav_help">Довідка</string>
+    <string name="common_nav_about">Про застосунок</string>
+    <string name="common_nav_prompts">Промпти</string>
+    <string name="common_nav_passwords">Паролі</string>
+
+    <!-- Спільні дії -->
+    <string name="common_action_back">Назад</string>
+    <string name="common_action_cancel">Скасувати</string>
+    <string name="common_action_save">Зберегти</string>
+    <string name="common_action_delete">Видалити</string>
+    <string name="common_action_edit">Змінити</string>
+    <string name="common_action_copy">Копіювати</string>
+    <string name="common_action_copied">Скопійовано</string>
+    <string name="common_action_select">Вибрати</string>
+    <string name="common_action_connect">Підключити</string>
+    <string name="common_action_allow">Дозволити</string>
+    <string name="common_action_deny">Заборонити</string>
+    <string name="common_action_reject">Відхилити</string>
+    <string name="common_action_extend">Подовжити</string>
+    <string name="common_action_resume">Відновити</string>
+    <string name="common_action_stop">СТОП</string>
+    <string name="common_action_really_delete">Підтвердити видалення</string>
+    <string name="common_action_open">Відкрити</string>
+    <string name="common_action_retry">Повторити</string>
+    <string name="common_action_no">Ні</string>
+    <string name="common_action_refresh">Оновити</string>
+    <string name="common_action_close">Закрити</string>
+    <string name="common_action_remove">Прибрати</string>
+    <string name="common_action_rename">Перейменувати</string>
+
+    <!-- Спільні стани -->
+    <string name="common_state_online">на зв\'язку</string>
+    <string name="common_state_offline">не на зв\'язку</string>
+    <string name="common_state_checking">перевірка</string>
+    <string name="common_state_loading">Завантаження…</string>
+    <string name="common_state_error">Помилка</string>
+    <string name="common_state_no_machine_data">Немає даних про комп\'ютер</string>
+
+    <!-- Вкладки комп'ютера -->
+    <string name="common_tab_status">Стан</string>
+    <string name="common_tab_tasks">Задачі</string>
+    <string name="common_tab_files">Файли</string>
+    <string name="common_tab_profiles">Профілі</string>
+
+    <!-- Екран “Ще” -->
+    <string name="common_section_app">Застосунок</string>
+    <string name="common_section_machine_work">Робота з комп\'ютерами</string>
+    <string name="common_row_passwords_title">Паролі та токени</string>
+    <string name="common_row_passwords_subtitle">Лише на цьому телефоні й точно такими, як ви їх ввели</string>
+    <string name="common_row_keys_title">SSH-ключі</string>
+    <string name="common_row_keys_subtitle">Ключі для входу, імпорт, відкритий ключ</string>
+    <string name="common_row_settings_title">Налаштування</string>
+    <string name="common_row_settings_subtitle">Тема, мова, текст термінала</string>
+    <string name="common_row_help_title">Довідка</string>
+    <string name="common_row_help_subtitle">Як це працює і що робити, якщо не працює</string>
+    <string name="common_row_about_title">Про застосунок</string>
+    <string name="common_row_about_subtitle">Версія, збірка та автор</string>
+    <string name="common_row_prompts_title">Промпти для агентів</string>
+    <string name="common_row_prompts_subtitle">Готові завдання: скопіювати або передати агенту</string>
+    <string name="common_row_files_title">Файли</string>
+    <string name="common_row_files_subtitle">Теки та файли вибраного комп\'ютера</string>
+    <string name="common_row_editor_title">Редактор</string>
+    <string name="common_row_editor_subtitle">Останній відкритий файл</string>
+    <string name="common_row_exit_title">Вийти із застосунку</string>
+    <string name="common_row_exit_subtitle">Закрити термінали та з\'єднання з комп\'ютерами</string>
+
+    <!-- Вихід із застосунку -->
+    <string name="common_exit_title">Вийти із застосунку?</string>
+    <string name="common_exit_body_terminal">Термінали та з\'єднання з комп\'ютерами закриються.</string>
+    <string name="common_exit_body_notifications">Сповіщення про запити ШІ припиняться до наступного запуску застосунку.</string>
+    <string name="common_exit_body_ai">Відкриті зміни та задачі ШІ працюватимуть далі. Щоб зупинити їх, натисніть «СТОП».</string>
+    <string name="common_exit_body_unsaved">Незбережені зміни в редакторі буде втрачено.</string>
+    <string name="common_exit_confirm">Вийти</string>
+    <string name="common_press_again_minimize">Натисніть ще раз, щоб згорнути</string>
+
+    <!-- Про застосунок -->
+    <string name="common_about_version">Версія</string>
+    <string name="common_about_build">Збірка</string>
+    <string name="common_about_build_date">Дата збірки</string>
+    <string name="common_about_copy_version">Скопіювати версію</string>
+    <string name="common_about_copied">Скопійовано</string>
+    <string name="common_about_version_line">Kassentra IDC %1$s (збірка %2$s, %3$s)</string>
+    <string name="common_about_project_title">Про проєкт</string>
+    <string name="common_about_project_lead">Kassentra IDC — пульт керування, через який ШІ-помічники працюють із вашими комп\'ютерами на Linux, SteamOS і Windows 11, а також із пристроями на Android. Кожна дія ШІ проходить через ваш власний сервер і лише тоді, коли ви самі відкрили доступ.</string>
+    <string name="common_about_project_body">Проєкт створила одна людина для зручності, доступності та безкоштовного використання. Спершу для себе, а потім для всіх, кому потрібен простий і чесний спосіб довірити ШІ роботу з комп\'ютером, не віддаючи йому ключі від усього.</string>
+    <string name="common_about_project_tail">Без підписок і реклами. Ключі, паролі та дані залишаються у вас: на цьому телефоні й на ваших комп\'ютерах.</string>
+    <string name="common_about_components_title">Відкриті компоненти</string>
+    <string name="common_about_exo_font">Шрифт Exo 2</string>
+    <string name="common_nav_master">Діагностика і ремонт</string>
+    <string name="common_nav_master_experience">Діагностика і ремонт: досвід і навички</string>
+    <string name="common_row_master_subtitle">Навички, справи, пам’ять, модель і ліміт на день</string>
+    <string name="common_backup_restore_title">Після відновлення</string>
+    <string name="common_backup_restore_keys">Налаштування й список машин повернулися, але ключі SSH не копіюються. Прив’яжіть ключі знову: відкрийте «Ключі SSH», створіть або імпортуйте ключ, потім виберіть його в профілі машини.</string>
+    <string name="common_backup_restore_servers">Сервери доступу ШІ з копії потрібно прив’язати знову: %1$s</string>
+    <string name="common_backup_action_keys">Прив’язати ключі SSH</string>
+    <string name="common_backup_action_servers">Відкрити доступ ШІ</string>
+</resources>

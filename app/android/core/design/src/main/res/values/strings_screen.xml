@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_watch">Watch the screen</string>
+    <string name="screen_short">Screen</string>
+    <string name="screen_title">Screen: %1$s</string>
+    <string name="screen_pause">Pause</string>
+    <string name="screen_resume">Resume</string>
+    <string name="screen_close">Close</string>
+    <string name="screen_retry">Try again</string>
+    <string name="screen_fps">%1$s frames/s</string>
+    <string name="screen_waiting">Waiting for the first frame…</string>
+    <string name="screen_paused">Paused</string>
+    <string name="screen_hint">View only. Pinch to zoom, double-tap to reset.</string>
+    <string name="screen_err_no_desktop">No desktop on this machine: nobody is signed in to a graphical session.</string>
+    <string name="screen_err_no_tool">No screenshot program on the machine (spectacle, grim, gnome-screenshot or import).</string>
+    <string name="screen_err_no_ffmpeg">The machine needs ffmpeg to shrink the frames.</string>
+    <string name="screen_err_capture">Could not capture the screen. The system may block screenshots.</string>
+    <string name="screen_err_windows">No one is signed in to Windows on this computer, so there is no screen to show. Sign in and try again.</string>
+    <string name="screen_err_os">This system is not supported yet.</string>
+    <string name="screen_err_connect">No connection to the machine: %1$s</string>
+</resources>

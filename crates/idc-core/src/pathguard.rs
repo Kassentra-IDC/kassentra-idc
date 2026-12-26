@@ -1,0 +1,582 @@
+//! Безопасные пути на cap-std.
+//!
+//! Содержание обеспечивается самим открытием относительно дескриптора корня (`Dir`):
+//! на Linux это `openat2(RESOLVE_BENEATH | RESOLVE_NO_MAGICLINKS)`, на остальных ОС —
+//! пошаговое разрешение компонентов внутри cap-primitives. Отдельной проверки пути
+//! до открытия нет, поэтому гонки «проверка — использование» не существует.
+//!
+//! Дополнительные проверки после открытия (уже по дескриптору, без повторного
+//! разрешения пути):
+//! - точка монтирования: `st_dev` открытого объекта и всех промежуточных каталогов
+//!   обязан совпадать с `st_dev` корня;
+//! - защищённые каталоги: путь из `/proc/self/fd` не должен попадать в список
+//!   запрещённых (каталог состояния агента), даже если внутрь корня ведёт симлинк;
+//! - hard links: в ограниченном профиле файлы с числом ссылок больше одной не читаются.
+//!
+//! Ограничения: проверка `st_dev` выполняется только по каталогам, поэтому
+//! bind-монтирование отдельного файла (например, `/etc/hosts` в контейнере)
+//! не обнаруживается; bind-монтирование каталога того же устройства тоже
+//! не обнаруживается. Проверка через `/proc/self/fd` работает только на Linux.
+
+use std::path::{Component, Path, PathBuf};
+use std::sync::Arc;
+
+use cap_std::fs::{Dir, File, Metadata, OpenOptions};
+
+use crate::error::{IdcError, Result};
+
+pub struct Root {
+    pub path: PathBuf,
+    pub dir: Arc<Dir>,
+    /// Устройство файловой системы корня (`st_dev`); 0 там, где понятия нет.
+    dev: u64,
+}
+
+pub struct Guard {
+    roots: Vec<Root>,
+    allow_symlinks: bool,
+    /// Каталоги, закрытые для доступа даже внутри разрешённых корней.
+    denied: Vec<PathBuf>,
+}
+
+fn denied(msg: impl Into<String>) -> IdcError {
+    IdcError::PathDenied(msg.into())
+}
+
+#[cfg(unix)]
+fn dev_of(meta: &Metadata) -> u64 {
+    use cap_std::fs::MetadataExt;
+    meta.dev()
+}
+
+#[cfg(not(unix))]
+fn dev_of(_meta: &Metadata) -> u64 {
+    0
+}
+
+#[cfg(unix)]
+fn nlink_of(meta: &Metadata) -> u64 {
+    use cap_std::fs::MetadataExt;
+    meta.nlink()
+}
+
+#[cfg(not(unix))]
+fn nlink_of(_meta: &Metadata) -> u64 {
+    1
+}
+
+/// Отказ по пути: выход за корень, симлинк под `O_NOFOLLOW`, не каталог.
+/// `ErrorKind::FilesystemLoop` и `NotADirectory` ещё нестабильны, поэтому коды берём сырыми.
+fn is_path_refusal(e: &std::io::Error) -> bool {
+    if e.kind() == std::io::ErrorKind::PermissionDenied {
+        return true;
+    }
+    match e.raw_os_error() {
+        #[cfg(unix)]
+        Some(code) => code == libc::ELOOP || code == libc::ENOTDIR,
+        #[cfg(windows)]
+        Some(code) => {
+            // ERROR_STOPPED_ON_SYMLINK, ERROR_CANT_RESOLVE_FILENAME
+            code == 681 || code == 1921
+        }
+        #[cfg(not(any(unix, windows)))]
+        Some(_) => false,
+        None => false,
+    }
+}
+
+/// Классифицирует ошибку открытия. `strict` — ограниченный профиль: любая ошибка,
+/// кроме «не найдено», считается отказом по пути (симлинк, не каталог, выход за корень).
+fn classify(e: &std::io::Error, what: &str, strict: bool) -> IdcError {
+    if e.kind() == std::io::ErrorKind::NotFound {
+        return IdcError::NotFound(what.to_string());
+    }
+    if is_path_refusal(e) {
+        return denied(what.to_string());
+    }
+    if strict {
+        denied(format!("{what}: {e}"))
+    } else {
+        IdcError::Io(format!("{what}: {e}"))
+    }
+}
+impl Guard {
+    pub fn open(roots: &[PathBuf], allow_symlinks: bool) -> Result<Self> {
+        Self::open_with_denied(roots, allow_symlinks, &[])
+    }
+
+    /// Открывает корни и запоминает закрытые каталоги (например, каталог состояния агента).
+    pub fn open_with_denied(
+        roots: &[PathBuf],
+        allow_symlinks: bool,
+        denied: &[PathBuf],
+    ) -> Result<Self> {
+        if roots.is_empty() {
+            return Err(IdcError::InvalidArgs("no roots configured".into()));
+        }
+        let mut out = Vec::new();
+        for r in roots {
+            let dir = Dir::open_ambient_dir(r, cap_std::ambient_authority())
+                .map_err(|e| IdcError::Io(format!("root {}: {e}", r.display())))?;
+            let canon = canonical(r)
+                .map_err(|e| IdcError::NotFound(format!("root {}: {e}", r.display())))?;
+            let dev = dir.dir_metadata().map(|m| dev_of(&m)).unwrap_or(0);
+            out.push(Root {
+                path: canon,
+                dir: Arc::new(dir),
+                dev,
+            });
+        }
+        let denied = denied
+            .iter()
+            .map(|p| canonical(p).unwrap_or_else(|_| p.clone()))
+            .collect();
+        Ok(Self {
+            roots: out,
+            allow_symlinks,
+            denied,
+        })
+    }
+
+    pub fn dir(&self, index: usize) -> &Dir {
+        &self.roots[index].dir
+    }
+
+    pub fn len(&self) -> usize {
+        self.roots.len()
+    }
+
+    /// Разрешены ли симлинки внутри корней (доверенный профиль).
+    pub fn allows_symlinks(&self) -> bool {
+        self.allow_symlinks
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.roots.is_empty()
+    }
+
+    /// Канонический путь корня — для отображения и для записи в журнал аудита.
+    pub fn root_path(&self, index: usize) -> &Path {
+        &self.roots[index].path
+    }
+
+    /// Все канонические корни — для системных сведений.
+    pub fn root_paths(&self) -> Vec<String> {
+        self.roots
+            .iter()
+            .map(|r| r.path.display().to_string())
+            .collect()
+    }
+
+    /// Закрытые каталоги.
+    pub fn denied_paths(&self) -> Vec<String> {
+        self.denied
+            .iter()
+            .map(|p| p.display().to_string())
+            .collect()
+    }
+
+    fn is_denied_path(&self, p: &Path) -> bool {
+        self.denied.iter().any(|d| strip_root(p, d).is_some())
+    }
+
+    /// Проверка открытого файла: защищённые каталоги и hard links.
+    ///
+    /// `st_dev` у файла не проверяется: на overlayfs обычные файлы и каталоги
+    /// возвращают разные устройства, и проверка давала бы ложные отказы.
+    /// Точки монтирования проверяются по каталогам (`verify_dir`, `verify_chain`).
+    fn verify_file(&self, file: &File, meta: &Metadata, what: &str) -> Result<()> {
+        #[cfg(unix)]
+        {
+            use std::os::unix::io::AsRawFd;
+            self.check_denied_fd(file.as_raw_fd(), what)?;
+        }
+        #[cfg(not(unix))]
+        {
+            let _ = (file, meta, what);
+        }
+        if !self.allow_symlinks && meta.is_file() && nlink_of(meta) > 1 {
+            return Err(denied(format!(
+                "{what} has hard links; not allowed in the restricted profile"
+            )));
+        }
+        Ok(())
+    }
+
+    /// Проверяет все каталоги пути, кроме последнего компонента (доверенный профиль,
+    /// где путь разрешается одним открытием и промежуточные каталоги не открываются).
+    fn verify_chain(&self, index: usize, rel: &Path) -> Result<()> {
+        let dir = self.dir(index);
+        let what = rel.display().to_string();
+        let comps: Vec<_> = rel
+            .components()
+            .filter(|c| !matches!(c, Component::CurDir))
+            .collect();
+        if comps.len() < 2 {
+            return Ok(());
+        }
+        let mut prefix = PathBuf::new();
+        for comp in &comps[..comps.len() - 1] {
+            prefix.push(comp);
+            let opened = dir
+                .open_dir(&prefix)
+                .map_err(|e| classify(&e, &what, false))?;
+            self.verify_dir(index, &opened, &what)?;
+        }
+        Ok(())
+    }
+
+    /// Проверка открытого каталога: точка монтирования и защищённые каталоги.
+    fn verify_dir(&self, index: usize, dir: &Dir, what: &str) -> Result<()> {
+        #[cfg(unix)]
+        {
+            use cap_std::fs::MetadataExt;
+            use std::os::unix::io::AsRawFd;
+            let meta = dir
+                .dir_metadata()
+                .map_err(|e| IdcError::Io(format!("{what}: {e}")))?;
+            if meta.dev() != self.roots[index].dev {
+                return Err(denied(format!(
+                    "{what} is on another filesystem than its root (mount point)"
+                )));
+            }
+            self.check_denied_fd(dir.as_raw_fd(), what)?;
+        }
+        #[cfg(not(unix))]
+        {
+            let _ = (index, dir, what);
+        }
+        Ok(())
+    }
+
+    /// Путь, который реально открыт дескриптором, не должен вести в закрытый каталог.
+    #[cfg(unix)]
+    fn check_denied_fd(&self, fd: std::os::raw::c_int, what: &str) -> Result<()> {
+        if self.denied.is_empty() {
+            return Ok(());
+        }
+        #[cfg(target_os = "linux")]
+        {
+            if let Ok(real) = std::fs::read_link(format!("/proc/self/fd/{fd}")) {
+                if self.is_denied_path(&real) {
+                    return Err(denied(format!(
+                        "{what} resolves into a protected directory"
+                    )));
+                }
+            }
+        }
+        let _ = (fd, what);
+        Ok(())
+    }
+
+    /// Сопоставляет абсолютный путь с корнем и возвращает относительный путь.
+    /// Путь не канонизируется: содержание обеспечивается открытием относительно `Dir`.
+    pub fn locate(&self, candidate: &str) -> Result<(usize, PathBuf)> {
+        if candidate.trim().is_empty() {
+            return Err(IdcError::InvalidArgs("path is empty".into()));
+        }
+        let raw = Path::new(candidate);
+        if !raw.is_absolute() {
+            return Err(IdcError::InvalidArgs("path must be absolute".into()));
+        }
+        if raw.components().any(|c| matches!(c, Component::ParentDir)) {
+            return Err(IdcError::InvalidArgs(
+                "parent traversal (..) is not allowed".into(),
+            ));
+        }
+        if self.is_denied_path(raw) {
+            return Err(denied(format!(
+                "{candidate} is inside a protected directory"
+            )));
+        }
+
+        for (i, root) in self.roots.iter().enumerate() {
+            if let Some(rel) = strip_root(raw, &root.path) {
+                if rel.as_os_str().is_empty() {
+                    return Ok((i, PathBuf::from(".")));
+                }
+                return Ok((i, rel));
+            }
+        }
+        Err(denied(format!("{candidate} is outside allowed roots")))
+    }
+    /// Открывает все компоненты пути, кроме последнего, по шагам: каждый шаг — одно
+    /// открытие относительно уже открытого каталога без следования по симлинкам.
+    /// Возвращает каталог-родитель и имя последнего компонента.
+    ///
+    /// Проверка и открытие не разделены, поэтому подмена каталога на симлинк
+    /// между шагами приводит к отказу, а не к выходу за корень. Каждый шаг
+    /// дополнительно проверяется на точку монтирования и защищённые каталоги.
+    fn walk_parent(
+        &self,
+        index: usize,
+        dir: &Dir,
+        rel: &Path,
+    ) -> Result<(Dir, std::ffi::OsString)> {
+        let comps: Vec<_> = rel
+            .components()
+            .filter(|c| !matches!(c, Component::CurDir))
+            .collect();
+        if comps.is_empty() {
+            return Err(IdcError::InvalidArgs("path is empty".into()));
+        }
+        let what = rel.display().to_string();
+        let mut cur = dir.try_clone().map_err(|e| IdcError::Io(e.to_string()))?;
+        for comp in &comps[..comps.len() - 1] {
+            let name = comp.as_os_str();
+            let mut o = OpenOptions::new();
+            o.read(true);
+            #[cfg(unix)]
+            {
+                use cap_std::fs::OpenOptionsExt;
+                o.custom_flags(libc::O_NOFOLLOW | libc::O_DIRECTORY | libc::O_NONBLOCK);
+            }
+            #[cfg(windows)]
+            {
+                use cap_std::fs::OpenOptionsExt;
+                o.custom_flags(0x0020_0000); // FILE_FLAG_OPEN_REPARSE_POINT
+            }
+            let f = cur
+                .open_with(name, &o)
+                .map_err(|e| classify(&e, &what, true))?;
+            cur = Dir::from_std_file(f.into_std());
+            self.verify_dir(index, &cur, &what)?;
+        }
+        Ok((cur, comps[comps.len() - 1].as_os_str().to_os_string()))
+    }
+
+    /// Добавляет флаги «не следовать по симлинкам» и «не блокироваться».
+    ///
+    /// `custom_flags` в cap-primitives заменяет, а не складывает значение, поэтому
+    /// флаги вызывающего кода здесь теряются: безопасность важнее.
+    fn no_follow_flags(o: &mut OpenOptions, directory: bool) {
+        #[cfg(unix)]
+        {
+            use cap_std::fs::OpenOptionsExt;
+            let mut flags = libc::O_NOFOLLOW | libc::O_NONBLOCK;
+            if directory {
+                flags |= libc::O_DIRECTORY;
+            }
+            o.custom_flags(flags);
+        }
+        #[cfg(windows)]
+        {
+            use cap_std::fs::OpenOptionsExt;
+            let _ = directory;
+            o.custom_flags(0x0020_0000); // FILE_FLAG_OPEN_REPARSE_POINT
+        }
+    }
+
+    /// Открывает файл относительно корня и проверяет, что это обычный файл.
+    pub fn open_file(
+        &self,
+        index: usize,
+        rel: &Path,
+        opts: &OpenOptions,
+    ) -> Result<(File, Metadata)> {
+        let dir = self.dir(index);
+        let what = rel.display().to_string();
+        let file = if self.allow_symlinks {
+            // Доверенный профиль: симлинки внутри корня разрешены, выход за корень
+            // блокируется самим открытием относительно Dir (RESOLVE_BENEATH).
+            // O_NONBLOCK: открытие FIFO на чтение иначе зависнет до появления писателя.
+            let mut owned = opts.clone();
+            #[cfg(unix)]
+            {
+                use cap_std::fs::OpenOptionsExt;
+                owned.custom_flags(libc::O_NONBLOCK);
+            }
+            self.verify_chain(index, rel)?;
+            dir.open_with(rel, &owned)
+                .map_err(|e| classify(&e, &what, false))?
+        } else {
+            // Ограниченный профиль: пошаговое открытие без следования по симлинкам.
+            let (parent, name) = self.walk_parent(index, dir, rel)?;
+            let mut o = opts.clone();
+            Self::no_follow_flags(&mut o, false);
+            parent
+                .open_with(&name, &o)
+                .map_err(|e| classify(&e, &what, true))?
+        };
+        self.validate_open_file(file, &what)
+    }
+
+    /// Читает один компонент относительно уже проверенного и заблокированного родителя.
+    pub fn open_file_in_parent(
+        &self,
+        parent: &Dir,
+        name: &std::ffi::OsStr,
+    ) -> Result<(File, Metadata)> {
+        if !matches!(Path::new(name).components().next(),
+            Some(Component::Normal(component)) if component == name
+        ) {
+            return Err(denied("expected a single file name"));
+        }
+
+        let what = name.to_string_lossy();
+        let mut opts = OpenOptions::new();
+        opts.read(true);
+        if self.allow_symlinks {
+            #[cfg(unix)]
+            {
+                use cap_std::fs::OpenOptionsExt;
+                opts.custom_flags(libc::O_NONBLOCK);
+            }
+        } else {
+            Self::no_follow_flags(&mut opts, false);
+        }
+        let file = parent
+            .open_with(name, &opts)
+            .map_err(|e| classify(&e, &what, !self.allow_symlinks))?;
+        self.validate_open_file(file, &what)
+    }
+
+    fn validate_open_file(&self, file: File, what: &str) -> Result<(File, Metadata)> {
+        let meta = file
+            .metadata()
+            .map_err(|e| IdcError::Io(format!("{what}: {e}")))?;
+        if !meta.is_file() {
+            return Err(IdcError::Unsupported(format!(
+                "{what} is not a regular file"
+            )));
+        }
+        self.verify_file(&file, &meta, what)?;
+        Ok((file, meta))
+    }
+
+    /// Открывает каталог-родитель и возвращает имя последнего компонента.
+    ///
+    /// Нужен для атомарной записи и переименования: родитель открывается один раз,
+    /// поэтому подмена каталога на симлинк после открытия уже не влияет на операцию.
+    pub fn open_parent(&self, index: usize, rel: &Path) -> Result<(Dir, std::ffi::OsString)> {
+        let dir = self.dir(index);
+        let what = rel.display().to_string();
+        let comps: Vec<_> = rel
+            .components()
+            .filter(|c| !matches!(c, Component::CurDir))
+            .collect();
+        let Some(last) = comps.last() else {
+            return Err(IdcError::InvalidArgs("path is empty".into()));
+        };
+        let name = last.as_os_str().to_os_string();
+        if comps.len() == 1 {
+            let parent = dir
+                .try_clone()
+                .map_err(|e| IdcError::Io(format!("{what}: {e}")))?;
+            return Ok((parent, name));
+        }
+        let parent_rel: PathBuf = comps[..comps.len() - 1].iter().collect();
+        if self.allow_symlinks {
+            self.verify_chain(index, rel)?;
+            let parent = dir
+                .open_dir(&parent_rel)
+                .map_err(|e| classify(&e, &what, false))?;
+            self.verify_dir(index, &parent, &what)?;
+            Ok((parent, name))
+        } else {
+            self.walk_parent(index, dir, rel)
+        }
+    }
+
+    /// Метаданные пути. В ограниченном профиле симлинк не разыменовывается.
+    pub fn metadata(&self, index: usize, rel: &Path) -> Result<Metadata> {
+        let dir = self.dir(index);
+        let what = rel.display().to_string();
+        // Сам корень: метаданные дескриптора корня.
+        let is_root =
+            rel.as_os_str().is_empty() || rel.components().all(|c| matches!(c, Component::CurDir));
+        if is_root {
+            return dir
+                .dir_metadata()
+                .map_err(|e| IdcError::Io(format!("{what}: {e}")));
+        }
+        if self.allow_symlinks {
+            self.verify_chain(index, rel)?;
+            return dir.metadata(rel).map_err(|e| classify(&e, &what, false));
+        }
+        let (parent, name) = self.walk_parent(index, dir, rel)?;
+        let mut o = OpenOptions::new();
+        o.read(true);
+        Self::no_follow_flags(&mut o, false);
+        let f = parent
+            .open_with(&name, &o)
+            .map_err(|e| classify(&e, &what, true))?;
+        let meta = f
+            .metadata()
+            .map_err(|e| IdcError::Io(format!("{what}: {e}")))?;
+        if meta.is_file() && nlink_of(&meta) > 1 {
+            return Err(denied(format!(
+                "{what} has hard links; not allowed in the restricted profile"
+            )));
+        }
+        Ok(meta)
+    }
+
+    pub fn open_dir(&self, index: usize, rel: &Path) -> Result<Dir> {
+        let dir = self.dir(index);
+        let what = rel.display().to_string();
+        // Сам корень: обходить нечего, возвращаем копию дескриптора корня.
+        let is_root =
+            rel.as_os_str().is_empty() || rel.components().all(|c| matches!(c, Component::CurDir));
+        if is_root {
+            return dir
+                .try_clone()
+                .map_err(|e| IdcError::Io(format!("{what}: {e}")));
+        }
+        if self.allow_symlinks {
+            self.verify_chain(index, rel)?;
+            let opened = dir.open_dir(rel).map_err(|e| classify(&e, &what, false))?;
+            self.verify_dir(index, &opened, &what)?;
+            return Ok(opened);
+        }
+        let (parent, name) = self.walk_parent(index, dir, rel)?;
+        let mut o = OpenOptions::new();
+        o.read(true);
+        Self::no_follow_flags(&mut o, true);
+        let f = parent
+            .open_with(&name, &o)
+            .map_err(|e| classify(&e, &what, true))?;
+        let opened = Dir::from_std_file(f.into_std());
+        self.verify_dir(index, &opened, &what)?;
+        Ok(opened)
+    }
+}
+
+/// Канонический путь корня. На Windows `canonicalize` даёт форму `\\?\C:\...`,
+/// а пути от клиентов приходят как `C:\...`: приводим к обычной форме (C206).
+pub fn canonical(p: &Path) -> std::io::Result<PathBuf> {
+    let c = std::fs::canonicalize(p)?;
+    #[cfg(windows)]
+    {
+        let s = c.to_string_lossy();
+        if let Some(rest) = s.strip_prefix(r"\\?\UNC\") {
+            return Ok(PathBuf::from(format!(r"\\{rest}")));
+        }
+        if let Some(rest) = s.strip_prefix(r"\\?\") {
+            return Ok(PathBuf::from(rest));
+        }
+    }
+    Ok(c)
+}
+
+/// Относительный путь `p` внутри `root` или None. На Windows сравнение без учёта
+/// регистра (как в самой файловой системе), на Unix — точное по компонентам.
+fn strip_root(p: &Path, root: &Path) -> Option<PathBuf> {
+    #[cfg(windows)]
+    {
+        let mut a = p.components();
+        for r in root.components() {
+            let x = a.next()?;
+            if !x.as_os_str().eq_ignore_ascii_case(r.as_os_str())
+                && x.as_os_str().to_string_lossy().to_lowercase() != r.as_os_str().to_string_lossy().to_lowercase()
+            {
+                return None;
+            }
+        }
+        Some(a.as_path().to_path_buf())
+    }
+    #[cfg(not(windows))]
+    {
+        p.strip_prefix(root).ok().map(Path::to_path_buf)
+    }
+}

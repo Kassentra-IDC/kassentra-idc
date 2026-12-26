@@ -1,0 +1,4 @@
+snapshot android_animation
+apply android_animation
+verify android_animation
+rollback android_animation

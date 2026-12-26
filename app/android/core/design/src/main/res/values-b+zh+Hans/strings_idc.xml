@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 通用 -->
+    <string name="idc_app_title">Kassentra IDC</string>
+    <string name="idc_default_server_name">我的服务器</string>
+
+    <!-- 错误 -->
+    <string name="idc_error_disconnected">应用已在服务器上断开连接。请重新连接。</string>
+    <string name="idc_error_code_mismatch">验证码不匹配，或请求已失效。</string>
+    <string name="idc_error_check_values">请检查输入的内容。</string>
+    <string name="idc_error_code_expired">验证码错误或已过期。请在所有者页面获取新的。</string>
+    <string name="idc_error_bad_origin">服务器地址：https://…，不带路径，例如 https://my-pc.tail1234.ts.net</string>
+    <string name="idc_error_shift_changed">班次或请求已发生变化。请检查结束时间。</string>
+    <string name="idc_error_shift_busy">这台电脑上已经开启了班次。</string>
+    <string name="idc_error_save_failed">无法在手机上保存这个连接。</string>
+    <string name="idc_error_server_replied">服务器回复：%1$s</string>
+    <string name="idc_error_certificate">服务器证书未通过验证。这通常是因为 VPN 或流量过滤器（例如开启了 HTTPS 过滤的 AdGuard）替换了连接。请将 Kassentra IDC 加入过滤器的例外名单。</string>
+    <string name="idc_error_host_not_found">找不到服务器地址。请检查网络连接和 DNS。</string>
+    <string name="idc_error_timeout">服务器未及时响应。请检查电脑是否已开机。</string>
+    <string name="idc_error_refused">服务器不接受连接。请检查服务是否正在运行。</string>
+    <string name="idc_error_no_connection">无法连接到服务器。请检查网络连接和地址。（%1$s）</string>
+
+    <!-- 一次性设置 -->
+    <string name="idc_setup_title">连接到服务器</string>
+    <string name="idc_setup_title_another">另一个服务器</string>
+    <string name="idc_setup_hint">只需设置一次。请在所有者页面获取手机应用的验证码，然后输入服务器地址和验证码。</string>
+    <string name="idc_setup_server_address">服务器地址</string>
+    <string name="idc_setup_code">验证码</string>
+    <string name="idc_setup_name_optional">名称（可选）</string>
+    <string name="idc_name_hint">名称，例如“家里的电脑”</string>
+    <string name="idc_setup_connecting">正在连接…</string>
+    <string name="idc_setup_cloud_hint">云端：地址形如 https://….workers.dev。验证码在该服务器的所有者页面上。</string>
+
+    <!-- 时长 -->
+    <string name="idc_duration_hours">%1$d 小时</string>
+    <string name="idc_duration_minutes">%1$d 分钟</string>
+    <string name="idc_duration_custom">自定义</string>
+    <string name="idc_shift_range">从 5 分钟到 12 小时。</string>
+    <string name="idc_hours">小时</string>
+    <string name="idc_minutes">分钟</string>
+    <string name="idc_minutes_range">分钟（5–720）</string>
+
+    <!-- 班次 -->
+    <string name="idc_close_shift">关闭班次</string>
+    <string name="idc_open_shift">为 %1$s 开启班次</string>
+    <string name="idc_open_shift_with_phone">为 %1$s 开启含手机的班次</string>
+    <string name="idc_shift_until">班次到 %1$s</string>
+    <string name="idc_shift_until_with_phone">班次到 %1$s · 含手机</string>
+    <string name="idc_no_ai_access">无 AI 访问</string>
+    <string name="idc_phone_debugging">手机调试（ADB）</string>
+    <string name="idc_phone_debugging_note">会加入每个班次，包括已批准的 AI 请求</string>
+    <string name="idc_notify_watch">通知 AI 请求和新电脑</string>
+
+    <!-- 延长班次 -->
+    <string name="idc_extend_plus_minutes">+%1$d 分钟</string>
+    <string name="idc_extend_plus_hours">+%1$d 小时</string>
+    <string name="idc_extend_button_named">延长 · %1$s</string>
+    <string name="idc_from_now_until">从现在起至 %1$s</string>
+    <string name="idc_choose_time_after">选择 %1$s 之后的时间</string>
+
+    <!-- 新电脑想连接 -->
+    <string name="idc_pairing_title">有一台新电脑想要连接</string>
+    <string name="idc_pairing_hint">请将这个验证码与你正在设置的电脑屏幕上的验证码核对。如果你没有在安装任何东西，请点“驳回”。</string>
+    <string name="idc_pairing_name">电脑名称</string>
+    <string name="idc_pairing_pair">验证码一致 — 配对</string>
+
+    <!-- 请求和确认 -->
+    <string name="idc_section_requests">AI 请求</string>
+    <string name="idc_requests_extension">%1$s 请求延长班次</string>
+    <string name="idc_extension_details">%1$s · 从现在起 %2$s，至 %3$s</string>
+    <string name="idc_request_access">请求访问 %1$s，时长 %2$d 小时</string>
+    <string name="idc_request_access_with_phone">请求访问 %1$s，时长 %2$d 小时 · 含手机</string>
+    <string name="idc_deny_request">驳回</string>
+    <string name="idc_section_confirm">确认操作</string>
+    <string name="idc_wants_to_run">%1$s 想要运行</string>
+    <string name="idc_wants_to_run_on">%1$s 想要在 %2$s 上运行</string>
+    <string name="idc_confirmation_left">%1$s · 还剩 %2$d 秒</string>
+
+    <!-- 需要确认的操作 -->
+    <string name="idc_section_safety">需要确认的操作</string>
+    <string name="idc_safety_note">这些 AI 操作会等待你在手机上点“允许”。如果 2 分钟内没有回应，该操作会被拒绝。</string>
+    <string name="idc_safety_configure">已开启：%1$d，共 %2$d 项</string>
+    <string name="idc_safety_own_words">自定义词语</string>
+    <string name="idc_safety_own_words_hint">每行一个词：命令中包含该词时询问我</string>
+    <string name="idc_safety_save_words">保存词语</string>
+
+    <!-- 设备 -->
+    <string name="idc_section_machines">设备</string>
+    <string name="idc_no_machines">没有已配对的电脑。</string>
+    <string name="idc_remove_computer">移除电脑</string>
+    <string name="idc_remove_computer_question">移除“%1$s”？</string>
+    <string name="idc_remove_computer_note">它会从所有服务器上消失，已开启的班次会结束，它的密钥也会失效。这台电脑的 SSH 配置也会从这台手机上删除。此操作无法撤销。电脑上的程序会保留。要重新连接，请在电脑上将它连同设置和配对一起卸载，然后重新安装。</string>
+    <string name="idc_server_unavailable">服务器不可用，显示的是最后已知状态。</string>
+    <string name="idc_add_ssh_hint">为这台电脑添加 SSH，即可使用终端和图表</string>
+    <string name="idc_add_ssh">添加 SSH</string>
+
+    <!-- 服务器 -->
+    <string name="idc_section_servers">服务器</string>
+    <string name="idc_servers_label">服务器</string>
+    <string name="idc_server_local">本地：你的电脑</string>
+    <string name="idc_server_cloud">云端：Cloudflare</string>
+    <string name="idc_servers_note">本地服务器运行在你自己的电脑上。云端服务器运行在 Cloudflare 上，可以从任何地方访问。</string>
+    <string name="idc_server_name">服务器名称</string>
+    <string name="idc_server_name_note">只在这台手机上可见。留空则使用“%1$s”。</string>
+    <string name="idc_add_server">添加服务器（例如云端）</string>
+    <string name="idc_disconnect_server">断开此服务器</string>
+    <string name="idc_really_disconnect_server">确认断开 %1$s</string>
+    <string name="idc_revoke_note">要彻底撤销手机的权限，请使用所有者页面 → “已连接的应用”。</string>
+
+    <!-- 停止 -->
+    <string name="idc_stopped_summary">已停止服务器：%1$d，AI 任务：%2$d。</string>
+    <string name="idc_access_stopped_title">AI 访问已停止</string>
+    <string name="idc_access_stopped_note">所有班次都已关闭，任何 AI 操作都会被拒绝。请开启一个班次，或点“继续”。</string>
+
+    <!-- 首页主区域 -->
+    <string name="idc_hero_connect_server">连接你的服务器</string>
+    <string name="idc_hero_checking">正在检查…</string>
+    <string name="idc_hero_unreachable">无法连接服务器</string>
+    <string name="idc_hero_ai_stopped">AI 已停止</string>
+    <plurals name="idc_hero_actions_to_confirm">
+        <item quantity="other">%1$d 个操作等待确认</item>
+    </plurals>
+    <plurals name="idc_hero_requests_waiting">
+        <item quantity="other">%1$d 个请求等待决定</item>
+    </plurals>
+    <string name="idc_hero_ai_at_work">AI 正在工作</string>
+    <string name="idc_hero_all_quiet">一切安静</string>
+    <string name="idc_hero_once">只需一次：服务器地址和所有者页面上的验证码。</string>
+    <string name="idc_hero_asking">正在检查与 Kassentra IDC 的连接</string>
+    <string name="idc_hero_all_shifts_closed">所有班次都已关闭。打开 AI 访问即可继续</string>
+    <string name="idc_hero_risky_action">有 AI 请求允许一项危险操作</string>
+    <string name="idc_hero_access_requested">有 AI 请求访问你的电脑</string>
+    <string name="idc_hero_shift_until">班次到 %1$s</string>
+    <string name="idc_hero_no_access">目前没有 AI 拥有访问权限</string>
+    <string name="idc_hero_review">查看</string>
+    <string name="idc_hero_open_access">打开 AI 访问</string>
+    <string name="idc_hero_stopping">正在停止…</string>
+
+    <!-- 通知渠道 -->
+    <string name="idc_channel_watching">Kassentra IDC：监控中</string>
+    <string name="idc_channel_requests">AI 访问请求</string>
+
+    <!-- 通知 -->
+    <string name="idc_notif_waiting_requests">正在等待 AI 访问请求</string>
+    <plurals name="idc_notif_new_computers">
+        <item quantity="other">有 %1$d 台新电脑想要连接</item>
+    </plurals>
+    <string name="idc_notif_requests_access">%1$s 请求访问 %2$s，时长 %3$d 小时</string>
+    <string name="idc_notif_requests_access_phone">%1$s 请求访问 %2$s，时长 %3$d 小时，含手机</string>
+    <string name="idc_notif_request_title">AI 访问请求</string>
+    <string name="idc_notif_wants_to_run">%1$s 想要运行：\n%2$s</string>
+    <string name="idc_notif_wants_to_run_on">%1$s 想要在 %2$s 上运行：\n%3$s</string>
+    <string name="idc_notif_confirm_title">确认 AI 操作</string>
+    <string name="idc_notif_confirm_public_title">AI 正在等待确认</string>
+    <string name="idc_notif_extension_title">AI 请求延长班次</string>
+    <string name="idc_notif_shift_ending_title">班次即将结束</string>
+    <string name="idc_notif_extension_text">%1$s · %2$s · %3$d 分钟\n%4$s</string>
+    <string name="idc_notif_shift_ending_text">%1$s · %2$s</string>
+    <string name="idc_notif_extend_hours">延长 %1$d 小时</string>
+    <string name="idc_journal_show">AI 做了什么</string>
+    <string name="idc_journal_note">AI 在这台机器上的操作，最新的在前。只保存有限时间。</string>
+    <string name="idc_journal_filter">AI 应用</string>
+    <string name="idc_journal_filter_all">全部</string>
+    <string name="idc_journal_loading">正在加载…</string>
+    <string name="idc_journal_empty">暂无记录。</string>
+    <string name="idc_journal_error">无法加载日志：%1$s</string>
+    <string name="idc_journal_running">仍在执行</string>
+    <string name="idc_journal_no_result">没有结果</string>
+    <string name="idc_journal_result">结果：%1$s</string>
+    <string name="idc_journal_restore">恢复原样</string>
+    <string name="idc_journal_restore_confirm">确定恢复？</string>
+    <string name="idc_journal_restored">文件已恢复：%1$s</string>
+    <string name="idc_journal_restore_failed">无法恢复：%1$s</string>
+    <string name="idc_journal_restore_ssh">要从这里恢复文件，请在“设备”→“配置”中添加这台电脑。</string>
+    <string name="idc_journal_restore_missing">电脑上没有该备份（保留 7 天）</string>
+    <string name="idc_cat_delete">删除文件</string>
+    <string name="idc_cat_sudo">管理员权限（sudo）</string>
+    <string name="idc_cat_power">重启和关机</string>
+    <string name="idc_cat_git">Git：改写历史</string>
+    <string name="idc_cat_install">安装和卸载程序</string>
+    <string name="idc_cat_system">写入系统文件夹</string>
+    <string name="idc_cat_disk">磁盘和分区</string>
+    <string name="idc_readonly_until">只读，至 %1$s</string>
+    <string name="idc_readonly_open">只读访问…</string>
+    <string name="idc_readonly_note">AI 可以读取工作文件夹中的文件和电脑状态，不能执行命令、修改或查看屏幕。适合每天使用的电脑。</string>
+    <string name="idc_readonly_day">1 天</string>
+    <string name="idc_readonly_week">7 天</string>
+    <string name="idc_readonly_month">30 天</string>
+    <string name="idc_rules_open">这台电脑的限制</string>
+    <string name="idc_rules_on">限制已启用</string>
+    <string name="idc_rules_title">限制：%1$s</string>
+    <string name="idc_rules_note">这些限制会在对这台电脑的任何访问中直接拒绝，不再询问你。禁止的命令按文本识别，因此藏在脚本文件里的命令可能会漏过。若要硬性限制，请使用“只读”。</string>
+    <string name="idc_rules_readonly">只读</string>
+    <string name="idc_rules_readonly_note">不能执行命令、修改文件或控制屏幕</string>
+    <string name="idc_rules_workspace_only">只允许修改工作文件夹</string>
+    <string name="idc_rules_workspace_only_note">命令可以读取整台电脑，但只能修改 AI 工作文件夹中的文件：其余由系统本身拒绝（Linux 和 SteamOS，Landlock）。从下一次访问起生效。Windows 暂不支持。</string>
+    <string name="idc_rules_deny">禁止的命令</string>
+    <string name="idc_rules_folders">允许的文件夹（每行一个）</string>
+    <string name="idc_rules_folders_hint">projects/app</string>
+    <string name="idc_rules_folders_note">AI 工作文件夹内的路径。留空表示任意文件夹。文件工具会遵守；命令仍能看到整个账户，如需严格限制请开启“只读”。</string>
+    <string name="idc_schedule_open">按计划访问…</string>
+    <string name="idc_schedule_on">计划：%1$s，%2$s–%3$s</string>
+    <string name="idc_schedule_title">计划：%1$s</string>
+    <string name="idc_schedule_note">在所选日期，应用会在开始时间自动开启访问，并在结束时间关闭。如果提前关闭，当天不会再次开启。</string>
+    <string name="idc_schedule_from">从</string>
+    <string name="idc_schedule_to">到</string>
+    <string name="idc_schedule_needs_watch">请开启 AI 请求通知：计划依靠它运行。</string>
+    <string name="idc_schedule_bad">请选择日期和两个不同的时间，如 09:00。</string>
+    <string name="idc_summary_channel">AI 做了什么</string>
+    <string name="idc_summary_title">对 %1$s 的访问已结束</string>
+    <string name="idc_summary_text">操作：%1$d。命令：%2$d。修改的文件：%3$d（可恢复：%4$d）。详情见“AI 做了什么”。</string>
+    <string name="idc_tile_stop">停止 AI</string>
+    <string name="idc_tile_stop_done">AI 已停止：服务器 %1$d，任务 %2$d</string>
+    <string name="idc_tile_access">AI 访问 1 小时</string>
+    <string name="idc_tile_access_done">已开启 1 小时访问：%1$s</string>
+    <string name="idc_tile_access_already">访问已开启：%1$s</string>
+    <string name="idc_tile_access_failed">无法开启访问：%1$s</string>
+    <string name="idc_tile_access_none">你的服务器上还没有电脑</string>
+    <string name="idc_bio_title">允许 AI 操作</string>
+    <string name="idc_bio_subtitle">请确认是你本人</string>
+    <string name="idc_bio_setting">用指纹确认</string>
+    <string name="idc_bio_setting_note">点“允许”前手机会要求指纹或锁屏验证；通知中只保留“拒绝”。</string>
+    <string name="idc_alert_channel">电脑状态</string>
+    <string name="idc_alert_disk">磁盘快满了：%1$s</string>
+    <string name="idc_alert_temp">温度过高：%1$s</string>
+    <string name="idc_alert_failed">失败的服务：%1$s（见“诊断与修复”）</string>
+    <string name="idc_alert_setting">电脑提醒</string>
+    <string name="idc_alert_setting_note">每 30 分钟通过 SSH 检查，无需 AI：磁盘占用 90%、温度达 85 °C、服务失败。每项 12 小时内最多提醒一次。</string>
+    <string name="idc_scen_title">所有电脑</string>
+    <string name="idc_scen_note">一键处理“配置”中的所有电脑，通过 SSH，无需 AI。检查和搜索：Linux 和 SteamOS；更新服务：也包括 Windows。</string>
+    <string name="idc_scen_check">检查所有电脑</string>
+    <string name="idc_scen_health">%1$s：磁盘 %2$s，温度 %3$s，失败的服务 %4$s</string>
+    <string name="idc_scen_unmounted">%1$s（%2$d GB）未挂载</string>
+    <string name="idc_scen_unreachable">%1$s：无法连接</string>
+    <string name="idc_scen_no_machines">“配置”中没有 Linux 或 SteamOS 电脑</string>
+    <string name="idc_scen_update">在所有电脑上更新服务</string>
+    <string name="idc_scen_update_note">将你服务器上的最新服务复制到每台电脑并安装。正在由 AI 工作的电脑会被跳过。</string>
+    <string name="idc_scen_update_go">更新</string>
+    <string name="idc_scen_downloading">正在从你的服务器获取服务…</string>
+    <string name="idc_scen_no_bundle">你的服务器上没有服务更新。只有你自己电脑上的服务器会保存它。</string>
+    <string name="idc_scen_bundle">服务版本：%1$s</string>
+    <string name="idc_scen_find_hint">在所有电脑上查找的文件名</string>
+    <string name="idc_scen_find">在所有电脑上查找</string>
+    <string name="idc_scen_found">%1$s：找到 %2$d（前 40 个）</string>
+    <string name="idc_frames_open">AI 看到了什么</string>
+    <string name="idc_frames_title">AI 看到了什么：%1$s</string>
+    <string name="idc_frames_note">AI 看过的所有截图和图片，在电脑上保存 7 天。</string>
+    <string name="idc_frames_empty">还没有图片。AI 截图后会出现在这里。</string>
+    <string name="idc_frames_caption">第 %1$d / %2$d · %3$s · %4$s</string>
+    <string name="idc_frames_prev">更早</string>
+    <string name="idc_frames_next">更晚</string>
+</resources>

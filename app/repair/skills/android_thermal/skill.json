@@ -1,0 +1,20 @@
+{
+  "id": "android_thermal",
+  "kind": "android",
+  "area": "temperature",
+  "title": "android thermal",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Температура",
+    "en": "Temperature",
+    "uk": "Температура"
+  }
+}

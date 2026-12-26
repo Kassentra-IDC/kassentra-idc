@@ -1,0 +1,11 @@
+# Безопасный тестовый конфиг: ограниченный профиль, только чтение.
+# Скопируйте файл, поправьте roots и передайте: idc-agent mcp --config <путь>
+profile = "restricted"
+roots = ["/tmp/idc-test"]
+policy_default = "deny"
+
+[policy.tools]
+idc_list_dir = "allow"
+idc_read_file = "allow"
+idc_file_info = "allow"
+idc_list_sessions = "allow"

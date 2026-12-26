@@ -1,0 +1,20 @@
+{
+  "id": "android_release",
+  "kind": "android",
+  "area": "version",
+  "title": "android release",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "33",
+    "34",
+    "35"
+  ],
+  "titles": {
+    "ru": "Версия Android",
+    "en": "Android version",
+    "uk": "Версія Android"
+  }
+}

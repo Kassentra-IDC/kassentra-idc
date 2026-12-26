@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- משימות AI: הפאנל וטופס המשימה החדשה -->
+    <string name="task_section_title">משימות AI</string>
+    <string name="task_action_new_task">משימה חדשה</string>
+    <string name="task_panel_caption">הסוכן מקבל משימה ועובד עצמאית במחשב. בעבודה בעותק נפרד, השינויים שלו לא ייכנסו לקוד שלך לפני שתיבדק העבודה.</string>
+    <string name="task_none">אין עדיין משימות.</string>
+    <string name="task_agent_dry_run">הרצת ניסיון</string>
+    <string name="task_agent_claude_caption">Claude Code עורך קבצים בלי לבקש אישור. ההגדרות שלך ב-Claude Code קובעות אילו פקודות מותר לו להריץ. הפעילות מנצלת את מכסת המינוי שלך.</string>
+    <string name="task_agent_codex_caption">Codex: עורך קבצים ומריץ פקודות בתוך התיקייה (ללא גישה לרשת). הפעילות מנצלת את מכסת המינוי שלך.</string>
+    <string name="task_agent_minimax_caption">MiniMax Code: עורך קבצים ומריץ פקודות בתיקייה, ומחליט בעצמו מה בטוח. הפעילות מנצלת את המכסה בחשבון MiniMax שלך.</string>
+    <string name="task_guard_caption">הגנה: לסוכן אסור להשתמש בהרשאות מנהל, להפעיל מחדש את המחשב, לבצע פעולות בכוננים, להתקין תוכנות, להריץ git push או למחוק קבצים מחוץ לתיקיית המשימה. פקודות כאלה ייחסמו.</string>
+    <string name="task_field_folder">תיקייה במחשב</string>
+    <string name="task_hint_folder">תיקיית הפרויקט — לדוגמה ~/project</string>
+    <string name="task_field_task">משימה</string>
+    <string name="task_hint_task">מה לעשות — קצר ומדויק</string>
+    <string name="task_action_separate_copy">בעותק נפרד</string>
+    <string name="task_action_in_folder">ישירות בתוך התיקייה</string>
+    <string name="task_copy_warning">השינויים ייכנסו מיד לתיקיית העבודה.</string>
+    <string name="task_folder_missing">התיקייה לא קיימת במחשב</string>
+    <string name="task_folder_missing_question">ליצור את התיקייה ולהריץ בה את המשימה? אפשר ליצור עותק נפרד רק מפרויקט git, והתיקייה החדשה אינה פרויקט כזה.</string>
+    <string name="task_action_not_create">לא ליצור</string>
+    <string name="task_action_create_and_run">יצירה והרצה</string>
+    <string name="task_action_start">הרצה</string>
+    <string name="task_action_starting">המשימה מופעלת…</string>
+
+    <!-- משימות AI: כרטיס המשימה -->
+    <string name="task_state_running">רצה</string>
+    <string name="task_state_done">הושלמה</string>
+    <string name="task_state_stopped">נעצרה</string>
+    <string name="task_state_not_started">לא התחילה</string>
+    <string name="task_state_error_code">שגיאה (קוד %1$s)</string>
+    <string name="task_card_title">%1$s · %2$s</string>
+    <string name="task_card_copy">עותק · %1$s</string>
+    <string name="task_meta_pair">%1$s · %2$s</string>
+    <plurals name="task_changes">
+        <item quantity="one">קבצים ששונו: %1$d — %2$s</item>
+        <item quantity="two">%1$d קבצים שונו — %2$s</item>
+        <item quantity="other">קבצים ששונו: %1$d — %2$s</item>
+    </plurals>
+    <string name="task_action_log">יומן</string>
+    <string name="task_action_hide_log">הסתרת היומן</string>
+    <string name="task_action_changes">שינויים</string>
+    <string name="task_action_hide_changes">הסתרת השינויים</string>
+    <string name="task_action_stop">עצור</string>
+    <string name="task_action_really_stop">אישור עצירה</string>
+    <string name="task_action_delete_task">מחיקת המשימה</string>
+    <string name="task_action_really_delete_task">אישור מחיקת המשימה</string>
+    <string name="task_action_really_delete_task_copy">אישור מחיקת המשימה והעותק</string>
+    <string name="task_empty">ריק.</string>
+
+    <!-- משימות AI: שגיאות מהמכונה הרחוקה -->
+    <string name="task_error_start">לא ניתן להפעיל את המשימה</string>
+    <string name="task_error_mkdir">לא ניתן ליצור את התיקייה</string>
+    <string name="task_error_discard">לא ניתן לבצע את המחיקה</string>
+    <string name="task_error_agent">סוכן לא ידוע: %1$s</string>
+
+    <!-- מילים של יומן הסוכן: הסקריפטים רצים על המכונה -->
+    <string name="task_log_done">הושלם</string>
+    <string name="task_log_error">שגיאה</string>
+    <string name="task_log_result">== %1$s · %2$d סבבים</string>
+</resources>

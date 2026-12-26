@@ -1,0 +1,20 @@
+{
+  "id": "windows_link",
+  "kind": "windows",
+  "area": "network",
+  "title": "windows link",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Сетевое подключение",
+    "en": "Network connection",
+    "uk": "Мережеве з’єднання"
+  }
+}

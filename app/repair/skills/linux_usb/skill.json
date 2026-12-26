@@ -1,0 +1,19 @@
+{
+  "id": "linux_usb",
+  "kind": "linux",
+  "area": "usb",
+  "title": "linux usb",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "USB-устройства",
+    "en": "USB devices",
+    "uk": "USB-пристрої"
+  }
+}

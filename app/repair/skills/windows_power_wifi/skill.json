@@ -1,0 +1,22 @@
+{
+  "id": "windows_power_wifi",
+  "kind": "windows",
+  "area": "wifi",
+  "title": "Отключить экономию Wi-Fi от сети",
+  "rights": [
+    "read",
+    "change",
+    "network"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Отключить экономию Wi-Fi от сети",
+    "en": "Turn off Wi-Fi power saving on AC",
+    "uk": "Вимкнути економію Wi-Fi від мережі"
+  }
+}

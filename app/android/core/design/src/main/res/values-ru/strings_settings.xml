@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_section_theme">Тема</string>
+    <string name="set_theme_name_kassentra">Тёмная</string>
+    <string name="set_theme_name_pearl">Светлая</string>
+    <string name="set_theme_name_graphite">Как в телефоне</string>
+    <string name="set_theme_note_kassentra">Графит и голубой</string>
+    <string name="set_theme_note_light">Тёплый белый и бирюза</string>
+    <string name="set_theme_note_graphite">Переключается вместе с тёмным режимом телефона</string>
+
+    <string name="set_home_caption">Что показывать первым после блока «Доступ ИИ»</string>
+    <string name="set_segment_machine">Компьютер</string>
+    <string name="set_segment_tasks">Задачи</string>
+
+    <string name="set_section_text_size">Размер текста</string>
+    <string name="set_size_small">Мелкий</string>
+    <string name="set_size_normal">Обычный</string>
+    <string name="set_size_large">Крупный</string>
+    <string name="set_size_huge">Огромный</string>
+
+    <string name="set_section_terminal_text">Текст терминала</string>
+
+    <string name="set_section_language">Язык</string>
+    <string name="set_language_system">Как в системе</string>
+    <string name="set_language_en">English</string>
+    <string name="set_language_ru">Русский</string>
+    <string name="set_language_uk">Українська</string>
+    <string name="set_language_he">עברית</string>
+    <string name="set_language_es">Español</string>
+    <string name="set_language_pt_br">Português (Brasil)</string>
+    <string name="set_language_de">Deutsch</string>
+    <string name="set_language_fr">Français</string>
+    <string name="set_language_ar">العربية</string>
+    <string name="set_language_zh_hans">中文（简体）</string>
+</resources>

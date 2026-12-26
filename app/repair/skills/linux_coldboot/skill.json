@@ -1,0 +1,19 @@
+{
+  "id": "linux_coldboot",
+  "kind": "linux",
+  "area": "boot",
+  "title": "linux coldboot",
+  "titles": {
+    "ru": "Зависание при холодном старте",
+    "en": "Cold start hang",
+    "uk": "Зависання при холодному старті"
+  },
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ]
+}

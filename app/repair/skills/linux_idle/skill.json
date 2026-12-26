@@ -1,0 +1,20 @@
+{
+  "id": "linux_idle",
+  "kind": "linux",
+  "area": "power",
+  "title": "Отключить простой GNOME",
+  "rights": [
+    "read",
+    "change"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Отключить простой GNOME",
+    "en": "Turn off GNOME idle lock",
+    "uk": "Вимкнути простій GNOME"
+  }
+}

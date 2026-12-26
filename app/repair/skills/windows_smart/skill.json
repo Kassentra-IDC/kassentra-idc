@@ -1,0 +1,20 @@
+{
+  "id": "windows_smart",
+  "kind": "windows",
+  "area": "smart",
+  "title": "windows smart",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "SMART",
+    "en": "SMART",
+    "uk": "SMART"
+  }
+}

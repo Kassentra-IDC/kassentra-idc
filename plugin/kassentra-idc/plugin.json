@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kassentra-idc",
+  "version": "0.1.0",
+  "description": "Kassentra Intelligent Device Control — private owner-authorized read-only device pilot.",
+  "author": {
+    "name": "Kassentra IDC"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Kassentra IDC",
+        "shortDescription": "Intelligent Device Control",
+        "longDescription": "Private OAuth connection to the Kassentra IDC gateway. This pilot lists an enrolled test device and reads its designated test file. No terminal commands, system settings or file modifications are available.",
+        "developerName": "Kassentra IDC",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": "Покажи подключённые устройства Kassentra IDC.",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

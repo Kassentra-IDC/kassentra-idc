@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Abas e seções -->
+    <string name="file_tab_machine">Computador</string>
+    <string name="file_tab_phone">Este celular</string>
+    <string name="file_section_folders">Pastas separadas</string>
+
+    <!-- Ações -->
+    <string name="file_action_up">Subir</string>
+    <string name="file_action_home">Início</string>
+    <string name="file_action_new_folder">Nova pasta</string>
+    <string name="file_action_create">Criar</string>
+    <string name="file_action_download">Baixar</string>
+    <string name="file_action_folder">Pasta</string>
+    <string name="file_action_upload_here">Enviar para cá</string>
+    <string name="file_action_hide_system">Ocultar arquivos do sistema</string>
+    <string name="file_action_show_hidden">Mostrar ocultos</string>
+    <string name="file_action_more">Mais</string>
+    <string name="file_action_to_top">Ir ao topo</string>
+    <string name="file_action_show_hidden_folders">Mostrar ocultos</string>
+    <string name="file_action_to_phone_folder">Para a pasta “%1$s” no celular</string>
+    <string name="file_action_to_machine">Para o computador…</string>
+    <string name="file_action_send_here">Enviar aqui</string>
+    <string name="file_action_choose_folder">Escolher uma pasta no celular</string>
+    <string name="file_action_another_folder">Outra pasta</string>
+    <string name="file_action_open_phone_access">Abrir acesso ao armazenamento do celular</string>
+    <string name="file_action_remove_access">Remover acesso a “%1$s”</string>
+    <string name="file_action_really_remove_access">Confirmar remoção do acesso a “%1$s”</string>
+    <string name="file_action_share_text">Compartilhar o texto</string>
+    <string name="file_action_discard">Descartar alterações</string>
+    <string name="file_action_saving">Salvando…</string>
+
+    <!-- Campos de entrada -->
+    <string name="file_field_new_folder_name">Nome da nova pasta</string>
+    <string name="file_field_new_name">Novo nome</string>
+
+    <!-- O que a tela está fazendo -->
+    <string name="file_note_creating_folder">Criando a pasta…</string>
+    <string name="file_note_folder_created">Pasta criada: %1$s</string>
+    <string name="file_note_renaming">Renomeando…</string>
+    <string name="file_note_renamed_to">Renomeado para %1$s</string>
+    <string name="file_note_deleting">Excluindo…</string>
+    <string name="file_note_deleted">Excluído: %1$s</string>
+
+    <!-- O celular -->
+    <string name="file_phone_storage">Armazenamento do celular</string>
+    <string name="file_phone_root">Celular</string>
+    <string name="file_phone_storage_caption">Permita o acesso uma única vez e todas as pastas do celular aparecem aqui: Download, DCIM, Documents e outras. Os arquivos podem ser abertos, renomeados, excluídos e movidos entre o celular e o computador.</string>
+    <string name="file_phone_access_hint">As configurações do Android vão abrir. Ative “Acesso a todos os arquivos” para o Kassentra IDC e volte. Você pode desligar isso lá quando quiser.</string>
+    <string name="file_phone_folders_title">Arquivos neste celular</string>
+    <string name="file_phone_folders_caption">Escolha uma pasta que o aplicativo pode usar, por exemplo Documents, DCIM, Pictures ou uma pasta sua. O Android lembra a escolha, e o aplicativo não vê os outros arquivos do celular. O Android não permite liberar a raiz do armazenamento nem a pasta Download inteira. Escolha uma pasta dentro delas.</string>
+    <string name="file_remove_access_note">Os arquivos não são excluídos. O aplicativo apenas para de ver esta pasta.</string>
+    <string name="file_to_machine_note">“Para o computador…” abre a escolha de pasta no computador. Um arquivo com o mesmo nome nunca é substituído.</string>
+
+    <!-- A escolha de pasta no computador -->
+    <string name="file_dialog_where_to_machine">Para onde enviar no computador</string>
+    <string name="file_dialog_file">Arquivo: %1$s</string>
+    <string name="file_dialog_no_folders">Não há pastas aqui dentro. Você pode enviar para cá.</string>
+    <string name="file_dialog_will_be_saved">Será salvo como %1$s. Se já existir um arquivo com esse nome, a cópia ganha “(2)” no nome.</string>
+
+    <!-- Estados -->
+    <string name="file_folder_empty">A pasta está vazia.</string>
+    <string name="file_list_truncated">Mostrando os primeiros 500. Abra o resto no terminal.</string>
+    <string name="file_list_truncated_short">Mostrando os primeiros 500.</string>
+    <string name="file_too_big_for_editor">Mais de 5 MB. Não abre no editor, mas você pode baixar.</string>
+    <string name="file_card_open_hint">Textos e códigos abrem no editor (UTF-8).</string>
+
+    <!-- Uma linha de detalhes sob o arquivo -->
+    <string name="file_kind_folder">Pasta</string>
+    <string name="file_kind_text">Texto</string>
+    <string name="file_kind_config">Configuração</string>
+    <string name="file_kind_log">Registro</string>
+    <string name="file_meta_pair">%1$s · %2$s</string>
+    <string name="file_size_only">%1$s</string>
+    <string name="file_items_hidden">%1$d ocultos</string>
+
+    <!-- Erros -->
+    <string name="file_error_no_such_file">Esse arquivo ou pasta não existe</string>
+    <string name="file_error_permission_denied">Sem permissão</string>
+    <string name="file_error_machine_refused">O computador recusou a operação</string>
+    <string name="file_error_is_folder">Isso é uma pasta</string>
+    <string name="file_error_too_big">O arquivo tem %1$s, grande demais para o editor. Baixe-o.</string>
+    <string name="file_error_not_text">Este é um arquivo binário, e o editor abre texto em UTF-8. Baixe o arquivo para ver o que tem dentro.</string>
+    <string name="file_error_not_utf8">O arquivo não está em UTF-8</string>
+    <string name="file_error_name_exists">Esse nome já existe</string>
+    <string name="file_error_folder_not_empty">A pasta não está vazia. Só é possível excluir pastas vazias.</string>
+    <string name="file_error_save_failed">Não foi possível salvar</string>
+    <string name="file_error_create_folder">Não foi possível criar “%1$s”. Talvez o nome já esteja em uso.</string>
+    <string name="file_error_create_on_phone">O celular não permitiu criar “%1$s”</string>
+    <string name="file_error_rename_failed">Não foi possível renomear</string>
+    <string name="file_error_rename_taken">Não foi possível renomear. Talvez o nome já esteja em uso.</string>
+    <string name="file_error_delete_failed">Não foi possível excluir</string>
+    <string name="file_error_no_app">Nenhum aplicativo consegue abrir esse tipo de arquivo.</string>
+    <string name="file_error_no_folder_access">O celular não deu acesso a esta pasta.</string>
+    <string name="file_error_folder_access">Sem acesso à pasta: %1$s</string>
+
+    <!-- O editor -->
+    <string name="file_editor_not_open">Nenhum arquivo aberto</string>
+    <string name="file_editor_hint">Abra um arquivo de texto em “Máquinas → Arquivos”. Ele aparece aqui para edição.</string>
+    <string name="file_editor_saved">Salvo no computador</string>
+    <string name="file_editor_changed_title">O arquivo mudou no computador</string>
+    <string name="file_editor_changed_body">Ele foi alterado depois que você o abriu (outro programa ou uma IA). Sua edição não foi gravada.</string>
+    <string name="file_editor_load_from_machine">Carregar do computador</string>
+    <string name="file_editor_overwrite_mine">Sobrescrever com a minha versão</string>
+    <string name="file_editor_meta">UTF-8 · %1$s</string>
+    <string name="file_editor_meta_dirty">UTF-8 · %1$s · Alterações não salvas</string>
+    <string name="file_editor_open_any">Qualquer arquivo de texto e qualquer código abrem em UTF-8: txt, md, json, xml, yaml, kt, py, js, sh, configurações, registros e arquivos sem extensão. Um arquivo binário é reconhecido pelo conteúdo, não pelo nome.</string>
+    <string name="file_editor_search">Procurar no arquivo</string>
+    <string name="file_editor_search_prev">Anterior</string>
+    <string name="file_editor_search_next">Próximo</string>
+    <string name="file_editor_search_counter">%1$d / %2$d</string>
+    <string name="file_editor_unsaved_title">Há alterações não salvas</string>
+    <string name="file_editor_unsaved_body">O arquivo foi alterado, mas as mudanças ainda não foram gravadas no computador.</string>
+    <string name="file_editor_unsaved_discard">Não salvar</string>
+    <string name="file_editor_unsaved_stay">Ficar</string>
+
+    <!-- Tamanhos: a unidade é escolhida pelo idioma -->
+    <string name="file_size_b">%1$d B</string>
+    <string name="file_size_kb">%1$s KB</string>
+    <string name="file_size_mb">%1$s MB</string>
+    <string name="file_size_gb">%1$s GB</string>
+    <string name="file_size_tb">%1$s TB</string>
+
+    <!-- Contagens -->
+    <plurals name="file_items_count">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="many">%1$d elementos</item>
+        <item quantity="other">%1$d elementos</item>
+    </plurals>
+    <plurals name="file_editor_lines">
+        <item quantity="one">%1$d linha</item>
+        <item quantity="many">%1$d linhas</item>
+        <item quantity="other">%1$d linhas</item>
+    </plurals>
+
+    <!-- Notifications, whole folders and properties -->
+    <string name="file_notify_channel">Transferências de arquivos</string>
+    <string name="file_notify_downloading">Baixando: %1$s</string>
+    <string name="file_notify_sending">Enviando: %1$s</string>
+    <string name="file_notify_progress">%1$s de %2$s · arquivos: %3$d de %4$d</string>
+    <string name="file_notify_progress_unknown">%1$s · arquivos: %2$d de %3$d</string>
+    <string name="file_notify_downloaded_file">Arquivo baixado: %1$s</string>
+    <string name="file_notify_downloaded_folder">Pasta baixada: %1$s, %2$s</string>
+    <string name="file_notify_sent_file">Arquivo enviado para o computador: %1$s</string>
+    <string name="file_notify_sent_files">Arquivos enviados para o computador: %1$d</string>
+    <string name="file_notify_sent_folder">Pasta enviada para o computador: %1$s, %2$s</string>
+    <string name="file_notify_failed_download_file">Não foi possível baixar o arquivo: %1$s</string>
+    <string name="file_notify_failed_download_folder">Não foi possível baixar a pasta: %1$s</string>
+    <string name="file_notify_failed_send_file">Não foi possível enviar o arquivo: %1$s</string>
+    <string name="file_notify_failed_send_folder">Não foi possível enviar a pasta: %1$s</string>
+    <string name="file_notify_canceled">Transferência cancelada: %1$s</string>
+    <string name="file_notify_failed_list">Não transferidos: %1$s</string>
+    <string name="file_notify_skipped_list">Links ignorados: %1$s</string>
+    <string name="file_notify_saved_to">Salvo em: %1$s</string>
+    <string name="file_notify_on_computer">No computador: %1$s</string>
+    <string name="file_action_download_folder">Baixar esta pasta</string>
+    <string name="file_action_send_folder">Enviar esta pasta para o computador…</string>
+    <string name="file_action_properties">Propriedades</string>
+    <string name="file_action_close">Fechar</string>
+    <string name="file_action_send">Enviar</string>
+    <string name="file_folder_scanning">Contando a pasta…</string>
+    <string name="file_folder_scan_summary">Arquivos: %1$d · pastas: %2$d · tamanho: %3$s</string>
+    <string name="file_folder_scan_summary_limited">Arquivos: pelo menos %1$d · pastas: %2$d · tamanho: pelo menos %3$s</string>
+    <string name="file_folder_links">Links serão ignorados: %1$d</string>
+    <string name="file_folder_large">A pasta é grande: mais de 1 GB ou mais de 5000 arquivos. A transferência pode demorar. Continuar?</string>
+    <string name="file_folder_deep_note">Pastas com mais de %1$d níveis serão ignoradas.</string>
+    <string name="file_folder_scan_limit">A pasta é muito grande: a contagem parou em %1$d itens. A transferência seguirá os mesmos limites.</string>
+    <string name="file_folder_conflict">Se já existir uma pasta ou arquivo com esse nome, a cópia receberá “(2)” no nome.</string>
+    <string name="file_folder_download_title">Baixar a pasta?</string>
+    <string name="file_folder_send_title">Enviar a pasta para o computador?</string>
+    <string name="file_transfer_busy">Já existe uma transferência em andamento. Espere terminar ou cancele na notificação.</string>
+    <string name="file_transfer_canceled">Transferência cancelada.</string>
+    <string name="file_result_title">Resultado da transferência</string>
+    <string name="file_result_counts">Transferidos: %1$d de %2$d arquivos.</string>
+    <string name="file_result_failed">Não transferidos (%1$d):</string>
+    <string name="file_result_skipped">Links ignorados (%1$d):</string>
+    <string name="file_reason_too_deep">%1$s (muito profundo)</string>
+    <string name="file_reason_failed">%1$s: %2$s</string>
+    <string name="file_props_title">Propriedades</string>
+    <string name="file_props_name">Nome</string>
+    <string name="file_props_path">Caminho completo</string>
+    <string name="file_props_type">Tipo</string>
+    <string name="file_props_kind_file">Arquivo</string>
+    <string name="file_props_kind_link">Link simbólico</string>
+    <string name="file_props_kind_other">Outro</string>
+    <string name="file_props_size">Tamanho</string>
+    <string name="file_props_modified">Modificado</string>
+    <string name="file_props_accessed">Acessado</string>
+    <string name="file_props_permissions">Permissões</string>
+    <string name="file_props_owner">Proprietário</string>
+    <string name="file_props_group">Grupo</string>
+    <string name="file_props_link_target">Aponta para</string>
+    <string name="file_props_hidden">Oculto</string>
+    <string name="file_props_hidden_yes">Começa com ponto (oculto)</string>
+    <string name="file_props_hidden_no">Nome normal (visível)</string>
+    <string name="file_props_counting">Contando…</string>
+    <string name="file_props_stop_count">Parar a contagem</string>
+    <string name="file_props_count_stopped">Contagem interrompida.</string>
+    <string name="file_props_count_limited">Contagem interrompida pelo limite.</string>
+    <string name="file_props_folder_value">%1$s · arquivos: %2$d · pastas: %3$d</string>
+    <string name="file_props_not_available">Indisponível</string>
+    <string name="file_props_error">Não foi possível ler as propriedades: %1$s</string>
+    <plurals name="file_files_count">
+        <item quantity="one">%1$d arquivo</item>
+        <item quantity="many">%1$d arquivos</item>
+        <item quantity="other">%1$d arquivos</item>
+    </plurals>
+    <string name="file_search_hint">Buscar por nome</string>
+    <string name="file_search_deep">Buscar em subpastas</string>
+    <string name="file_search_clear">Limpar busca</string>
+    <string name="file_search_running">Buscando… pastas verificadas: %1$d</string>
+    <string name="file_search_found">Encontrados: %1$d</string>
+    <string name="file_search_found_limited">Mostrando os primeiros %1$d. Seja mais preciso no nome.</string>
+    <string name="file_search_none">Nada encontrado nesta pasta e nas subpastas.</string>
+    <string name="file_search_failed">Pastas que não puderam ser abertas: %1$d</string>
+    <string name="file_search_here_none">Nada nesta pasta. Tente buscar nas subpastas.</string>
+</resources>

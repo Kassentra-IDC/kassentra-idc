@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_watch">مشاهدة الشاشة</string>
+    <string name="screen_short">الشاشة</string>
+    <string name="screen_title">الشاشة: %1$s</string>
+    <string name="screen_pause">إيقاف مؤقت</string>
+    <string name="screen_resume">متابعة</string>
+    <string name="screen_close">إغلاق</string>
+    <string name="screen_retry">إعادة المحاولة</string>
+    <string name="screen_fps">%1$s إطار/ث</string>
+    <string name="screen_waiting">في انتظار الإطار الأول…</string>
+    <string name="screen_paused">متوقف مؤقتًا</string>
+    <string name="screen_hint">عرض فقط. اقرص للتكبير، واضغط مرتين للإعادة.</string>
+    <string name="screen_err_no_desktop">لا يوجد سطح مكتب على هذا الجهاز: لم يسجّل أحد الدخول إلى جلسة رسومية.</string>
+    <string name="screen_err_no_tool">لا يوجد برنامج لالتقاط الشاشة على الجهاز (spectacle أو grim أو gnome-screenshot أو import).</string>
+    <string name="screen_err_no_ffmpeg">يحتاج الجهاز إلى برنامج ffmpeg لتصغير الإطارات.</string>
+    <string name="screen_err_capture">تعذّر التقاط الشاشة. قد يمنع النظام لقطات الشاشة.</string>
+    <string name="screen_err_windows">لم يسجّل أحد الدخول إلى Windows على هذا الكمبيوتر، لذلك لا توجد شاشة. سجّل الدخول ثم أعد المحاولة.</string>
+    <string name="screen_err_os">هذا النظام غير مدعوم بعد.</string>
+    <string name="screen_err_connect">لا يوجد اتصال بالجهاز: %1$s</string>
+</resources>

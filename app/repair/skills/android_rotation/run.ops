@@ -1,0 +1,4 @@
+snapshot android_rotation
+apply android_rotation
+verify android_rotation
+rollback android_rotation

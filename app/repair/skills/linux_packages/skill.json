@@ -1,0 +1,24 @@
+{
+  "id": "linux_packages",
+  "kind": "linux",
+  "area": "space",
+  "title": "В карантин на 7 дней: пакет из кэша APT",
+  "rights": [
+    "read",
+    "change",
+    "admin"
+  ],
+  "params": {
+    "item": "hex24",
+    "bytes": "integer"
+  },
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "В карантин на 7 дней: пакет из кэша APT",
+    "en": "Quarantine the APT cache package",
+    "uk": "У карантин на 7 днів: пакет із кешу APT"
+  }
+}

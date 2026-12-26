@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- شاشة الطرفية -->
+    <string name="term_state_connecting">جارٍ الاتصال…</string>
+    <string name="term_state_unavailable">غير متاح</string>
+    <string name="term_action_hide_metrics">إخفاء المقاييس</string>
+    <string name="term_action_show_metrics">إظهار المقاييس</string>
+    <string name="term_action_reconnect">إعادة الاتصال</string>
+    <string name="term_action_scroll_bottom">⤓ للأسفل</string>
+    <string name="term_action_clear">مسح</string>
+    <string name="term_action_really_clear">تأكيد المسح</string>
+    <string name="term_action_history">السجل</string>
+    <string name="term_section_metrics">المقاييس</string>
+    <string name="term_metric_temp">TEMP</string>
+    <string name="term_notice_not_connected">لا يوجد اتصال. اضغط «إعادة الاتصال».</string>
+    <string name="term_notice_no_multiline_paste">لا يمكن لصق عدة أسطر هنا: البرنامج لا يدعم اللصق الآمن</string>
+    <string name="term_notice_template_saved">★ تم حفظ القالب: %1$s</string>
+    <string name="term_notice_template_removed">تم حذف القالب: %1$s</string>
+    <string name="term_notice_copied_chars">الأحرف المنسوخة: %1$d</string>
+    <string name="term_notice_clipboard_empty">الحافظة فارغة</string>
+    <string name="term_session_line">الجلسة %1$s · %2$s</string>
+    <string name="term_session_control">تحكم: يذهب الإدخال إلى الوكيل</string>
+    <string name="term_session_view">عرض فقط</string>
+
+    <!-- القوالب والسجل -->
+    <string name="term_title_templates">القوالب</string>
+    <string name="term_templates_hint">اضغط لوضع الأمر في سطر الإدخال دون تشغيله. اضغط مطوّلًا لحذف القالب. ★ — قالب جديد</string>
+    <string name="term_templates_empty">★ — قالب جديد</string>
+    <string name="term_title_history">سجل الأوامر</string>
+    <string name="term_history_hint">الأوامر المرسلة من القوالب أو السجل</string>
+    <string name="term_history_empty">السجل فارغ</string>
+
+    <!-- اختصارات tmux -->
+    <string name="term_tmux_detach">فصل</string>
+    <string name="term_tmux_new_window">نافذة جديدة</string>
+    <string name="term_tmux_next_window">النافذة التالية</string>
+    <string name="term_tmux_prev_window">النافذة السابقة</string>
+    <string name="term_tmux_split_horizontal">تقسيم ↔</string>
+    <string name="term_tmux_split_vertical">تقسيم ↕</string>
+    <string name="term_tmux_next_pane">اللوحة التالية</string>
+    <string name="term_tmux_copy_mode">وضع النسخ</string>
+
+    <!-- وكلاء AI -->
+    <string name="term_home_agents_title">وكلاء AI يعملون الآن</string>
+    <string name="term_home_agents_no_view">بدأ دون جلسة مباشرة: يظهر في القائمة لكن لا يمكن فتحه.</string>
+    <string name="term_shell">Shell</string>
+    <string name="term_agents_loading">الوكلاء…</string>
+    <string name="term_agents_count">الوكلاء (%1$d)</string>
+    <string name="term_agents_empty">لا توجد جلسات tmux ولا وكلاء قيد التشغيل.</string>
+    <string name="term_agents_list_error">تعذّر عرض القائمة: %1$s</string>
+    <string name="term_agents_help">«عرض» للقراءة فقط. «تحكم» يوجّه إدخالك إلى الوكيل. للخروج من جلسة اضغط Ctrl+B ثم D (يستمر الوكيل في العمل).</string>
+    <string name="term_sessions_title">الجلسات على هذا الحاسوب</string>
+    <string name="term_searching">جارٍ البحث…</string>
+    <string name="term_action_view">عرض</string>
+    <string name="term_action_control">تحكم</string>
+    <string name="term_agent_line">%1$s · %2$s</string>
+    <string name="term_agent_status_line">%1$s · يعمل %2$s</string>
+    <string name="term_agent_none">لا يوجد وكيل قيد التشغيل</string>
+    <string name="term_agent_outside_tmux">يعمل خارج tmux</string>
+    <string name="term_agent_working">يعمل</string>
+    <string name="term_agent_waiting">بانتظار الإدخال</string>
+    <string name="term_agent_stopped">متوقف</string>
+    <string name="term_agent_not_in_tmux">بدأ خارج tmux. لا توجد جلسة مباشرة يمكن الارتباط بها.</string>
+    <string name="term_uptime_days">%1$d يوم %2$d ساعة</string>
+    <string name="term_uptime_hours">%1$d ساعة %2$d دقيقة</string>
+    <string name="term_uptime_minutes">%1$d دقيقة</string>
+
+    <!-- حالات الجلسة -->
+    <string name="term_session_ended">انتهت الجلسة</string>
+    <string name="term_connection_lost">انقطع الاتصال</string>
+    <string name="term_error_connect_failed">فشل الاتصال</string>
+
+    <!-- أخطاء SSH -->
+    <string name="term_error_device_not_found">الحاسوب غير موجود</string>
+    <string name="term_error_no_address_or_user">لم يُحدَّد عنوان أو مستخدم</string>
+    <string name="term_error_key_not_confirmed">لم يُؤكَّد مفتاح الحاسوب بعد. افتح «الرئيسية» وتحقق من البصمة.</string>
+    <string name="term_error_key_rejected">لم يُقبل مفتاح الحاسوب. أُلغي الاتصال.</string>
+    <string name="term_error_host_key_changed">تغيّر مفتاح الحاسوب. الاتصال محظور.</string>
+    <string name="term_error_host_key_blocked">تغيّر مفتاح الحاسوب. الاتصال محظور.</string>
+    <string name="term_error_key_not_accepted">لم يقبل الحاسوب مفتاح التطبيق</string>
+    <string name="term_error_no_connection">لا يوجد اتصال بالحاسوب (LAN و Tailscale)</string>
+    <string name="term_error_connection_closed">أُغلق الاتصال</string>
+    <string name="term_error_ssh">خطأ SSH: %1$s</string>
+
+    <!-- ملاحظات الاتصال -->
+    <string name="term_note_network_changed">تغيّرت الشبكة</string>
+    <string name="term_note_network_back">عادت الشبكة</string>
+    <string name="term_note_back_on_lan">عدنا إلى LAN</string>
+    <string name="term_note_reconnected">%1$s · أُعيد الاتصال خلال %2$.1f ثانية</string>
+
+    <!-- فحص المسار -->
+    <string name="term_probe_ok">✓ %1$s %2$s · %3$d مللي ثانية · %4$s</string>
+    <string name="term_probe_needs_trust">⚠ %1$s %2$s: مفتاح الحاسوب لم يُؤكَّد بعد (%3$s). اختر الحاسوب وأكّده</string>
+    <string name="term_probe_host_changed">✗ %1$s %2$s: تغيّر مفتاح الحاسوب. الاتصال محظور</string>
+    <string name="term_probe_failed">✗ %1$s %2$s: %3$s</string>
+    <string name="term_probe_no_route">لا يوجد اتصال عبر هذا العنوان</string>
+    <string name="term_probe_no_address">✗ لم يُحدَّد أي عنوان</string>
+
+    <!-- SMART -->
+    <string name="term_smart_unparsed">تعذّر تحليل مخرجات smartctl</string>
+    <string name="term_smart_no_access">لا يوجد وصول. شغّل smart-setup.sh بصلاحيات sudo.</string>
+    <string name="term_smart_unsupported">هذا الحاسوب أو جسر USB لا يدعم SMART</string>
+    <string name="term_metrics_cpu_ram">CPU %1$d%%  RAM %2$d%%</string>
+    <string name="term_metrics_cpu_ram_temp">CPU %1$d%%  RAM %2$d%%  %3$d°C</string>
+    <string name="term_connection_restored">عاد الاتصال وفُتحت جلسة جديدة</string>
+    <string name="term_session_windows">نوافذ الجلسة (عرض فقط):</string>
+    <string name="term_agent_no_output">يكتب الوكيل مخرجاته في سجل. افتح نافذة سير العمل إن وُجدت في الجلسة.</string>
+</resources>

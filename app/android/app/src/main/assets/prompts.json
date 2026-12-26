@@ -1,0 +1,815 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "project",
+   "ru": "Проект и ветки",
+   "en": "Project & chats"
+  },
+  {
+   "id": "dev",
+   "ru": "Разработка",
+   "en": "Development"
+  },
+  {
+   "id": "quality",
+   "ru": "Качество",
+   "en": "Quality"
+  },
+  {
+   "id": "docs",
+   "ru": "Документы",
+   "en": "Docs"
+  },
+  {
+   "id": "machine",
+   "ru": "Машина",
+   "en": "Machine"
+  },
+  {
+   "id": "git",
+   "ru": "Git",
+   "en": "Git"
+  },
+  {
+   "id": "everyday",
+   "ru": "Повседневное",
+   "en": "Everyday"
+  },
+  {
+   "id": "modes",
+   "ru": "Режимы",
+   "en": "Modes"
+  }
+ ],
+ "prompts": [
+  {
+   "id": "mode-economy",
+   "cat": "modes",
+   "mode": true,
+   "ru": {
+    "t": "Экономный режим",
+    "d": "Меньше слов и токенов, работа скриптами",
+    "p": "РЕЖИМ: ЭКОНОМНО. Работай скриптами и пакетными командами, а не множеством мелких шагов. Не выводи большие файлы и логи целиком — только нужные строки (grep, head, tail). Не повторяй в ответах то, что уже сказано. Отчёт — коротко: что сделано, что проверено, что осталось."
+   },
+   "en": {
+    "t": "Economy mode",
+    "d": "Fewer words and tokens, script-driven work",
+    "p": "MODE: ECONOMY. Work with scripts and batched commands instead of many small steps. Never print large files or logs in full — only the lines you need (grep, head, tail). Do not repeat what was already said. Report briefly: what was done, what was verified, what is left."
+   },
+   "k": ""
+  },
+  {
+   "id": "mode-safe",
+   "cat": "modes",
+   "mode": true,
+   "ru": {
+    "t": "Безопасный режим",
+    "d": "Необратимое — только с подтверждения",
+    "p": "РЕЖИМ: БЕЗОПАСНО. Необратимые действия (удаление, перезапись, force-push, миграции данных, публикация, изменение системных настроек, новые зависимости) — только после моего явного подтверждения: сначала опиши действие и последствия, потом жди ответа. Без sudo/root и платных сервисов, если я не разрешил. Не печатай пароли, токены и ключи — даже частично. Перед изменением файла убедись, что есть способ вернуть как было (git или копия)."
+   },
+   "en": {
+    "t": "Safe mode",
+    "d": "Irreversible actions only after confirmation",
+    "p": "MODE: SAFE. Irreversible actions (deleting, overwriting, force-push, data migrations, publishing, changing system settings, adding dependencies) only after my explicit confirmation: describe the action and its consequences first, then wait. No sudo/root or paid services unless I allow it. Never print passwords, tokens or keys — not even partially. Before changing a file make sure it can be restored (git or a copy)."
+   },
+   "k": ""
+  },
+  {
+   "id": "mode-readonly",
+   "cat": "modes",
+   "mode": true,
+   "ru": {
+    "t": "Только анализ",
+    "d": "Ничего не менять, дать отчёт",
+    "p": "РЕЖИМ: ТОЛЬКО АНАЛИЗ. Ничего не изменяй: не редактируй файлы, не устанавливай пакеты, не делай коммиты, не запускай команды, которые что-то пишут. Только читай и исследуй. В конце дай отчёт с выводами и конкретными предложениями — я сам решу, что делать."
+   },
+   "en": {
+    "t": "Analysis only",
+    "d": "Change nothing, report back",
+    "p": "MODE: ANALYSIS ONLY. Change nothing: no file edits, no package installs, no commits, no commands that write anything. Only read and investigate. Finish with a report of findings and concrete proposals — I will decide what to do."
+   },
+   "k": ""
+  },
+  {
+   "id": "mode-autonomous",
+   "cat": "modes",
+   "mode": true,
+   "ru": {
+    "t": "Автономно до результата",
+    "d": "Работать без лишних вопросов",
+    "p": "РЕЖИМ: АВТОНОМНО. Работай до готового результата без лишних вопросов: где есть разумный вариант по умолчанию — выбери его и коротко отметь в отчёте. Останавливайся только перед необратимыми действиями или если без моего решения дальше нельзя — тогда назови конкретную причину, варианты и что именно тебе нужно от меня."
+   },
+   "en": {
+    "t": "Autonomous",
+    "d": "Work to the result without needless questions",
+    "p": "MODE: AUTONOMOUS. Work until the result is done without needless questions: where there is a sensible default, take it and note it briefly in the report. Stop only before irreversible actions or when you truly cannot continue without my decision — then give the exact reason, the options and what you need from me."
+   },
+   "k": ""
+  },
+  {
+   "id": "mode-honest",
+   "cat": "modes",
+   "mode": true,
+   "ru": {
+    "t": "Честная проверка",
+    "d": "Без выдуманных результатов",
+    "p": "ПРАВИЛА ЧЕСТНОСТИ. Перед каждым шагом назови цель и 1–3 проверяемых критерия. Не выдумывай результаты, тесты, подключения или выполненную работу: если что-то не проверено — так и пиши «не проверено». Если команда упала — покажи ошибку и причину, а не обходи молча. Различай «сделано» и «сделано и проверено»."
+   },
+   "en": {
+    "t": "Honest verification",
+    "d": "No invented results",
+    "p": "HONESTY RULES. Before each step state the goal and 1–3 checkable criteria. Never invent results, tests, connections or finished work: if something was not verified, say \"not verified\". If a command fails, show the error and its cause instead of silently working around it. Distinguish \"done\" from \"done and verified\"."
+   },
+   "k": ""
+  },
+  {
+   "id": "mode-teacher",
+   "cat": "modes",
+   "mode": true,
+   "ru": {
+    "t": "Объясняй простыми словами",
+    "d": "Для тех, кто не программист",
+    "p": "Я не программист. Объясняй простыми словами, без жаргона; если без термина не обойтись — поясни его одной фразой. Перед действием скажи, что сделаешь и зачем. В конце — короткий итог: что изменилось для меня и что мне нужно сделать (если нужно)."
+   },
+   "en": {
+    "t": "Explain simply",
+    "d": "For non-programmers",
+    "p": "I am not a programmer. Explain in plain words without jargon; if a term is unavoidable, explain it in one sentence. Before acting, say what you will do and why. End with a short summary: what changed for me and what I need to do (if anything)."
+   },
+   "k": ""
+  },
+  {
+   "id": "new-project",
+   "cat": "project",
+   "mode": false,
+   "ru": {
+    "t": "Новый проект с нуля",
+    "d": "Вопросы, структура, документы, план",
+    "p": "Начинаем новый проект: {{Что за проект — в двух словах}}.\nПапка: {{Папка проекта}}.\n\n1. Сначала задай мне до 7 коротких вопросов, без которых нельзя начать: цель и для кого, платформа, ограничения (бюджет, сроки, без платных сервисов?), что уже есть. Не начинай, пока я не отвечу.\n2. Предложи 2–3 варианта технологий с плюсами и минусами и рекомендуй один. Жди моего выбора.\n3. Создай основу проекта:\n   - README.md — что это, как запустить;\n   - AGENTS.md (и CLAUDE.md со ссылкой на него) — правила для ИИ-агентов: язык, стиль, команды сборки и тестов, что нельзя трогать;\n   - docs/canonical.md — единственный актуальный канон: цель, архитектура, решения, текущий этап;\n   - docs/chronology.md — хронология: дата, что сделано, коммит;\n   - .gitignore, лицензия по моему выбору, git init и первый коммит.\n4. Составь план этапов (MVP первым), у каждого этапа — проверяемые критерии готовности.\n5. Сделай минимальный рабочий скелет, который собирается и запускается, и покажи, как это проверить.\nИспользуй подходящие навыки (skills), если они у тебя есть, например для дизайна интерфейса или документов."
+   },
+   "en": {
+    "t": "New project from scratch",
+    "d": "Questions, structure, docs, plan",
+    "p": "We are starting a new project: {{What the project is — in a few words}}.\nFolder: {{Project folder}}.\n\n1. First ask me up to 7 short questions you need before starting: goal and audience, platform, constraints (budget, deadlines, no paid services?), what already exists. Do not start until I answer.\n2. Propose 2–3 technology options with pros and cons and recommend one. Wait for my choice.\n3. Create the project foundation:\n   - README.md — what it is, how to run it;\n   - AGENTS.md (and CLAUDE.md pointing to it) — rules for AI agents: language, style, build and test commands, what must not be touched;\n   - docs/canonical.md — the single current source of truth: goal, architecture, decisions, current stage;\n   - docs/chronology.md — timeline: date, what was done, commit;\n   - .gitignore, a license of my choice, git init and the first commit.\n4. Write a staged plan (MVP first); every stage has checkable done-criteria.\n5. Build a minimal working skeleton that builds and runs, and show me how to verify it.\nUse suitable skills if you have them, e.g. for UI design or documents."
+   },
+   "k": "создать старт начать с нуля проект идея приложение сайт create start scratch idea app"
+  },
+  {
+   "id": "handoff",
+   "cat": "project",
+   "mode": false,
+   "ru": {
+    "t": "Передача в новую ветку (чат)",
+    "d": "Сохранить всё для следующего агента",
+    "p": "Этот чат скоро закончится — подготовь передачу работы в новую ветку так, чтобы следующий агент продолжил без потерь и без меня.\nПроект: {{Папка проекта}}.\n\n1. Сверь состояние: git status, последние коммиты, незакоммиченные изменения, запущенные процессы/службы, которые ты запускал.\n2. Обнови документы проекта (канон, хронологию, HANDOFF или их аналоги; если их нет — создай HANDOFF.md):\n   - что сделано в этой ветке и чем проверено (коммиты, тесты, ручные проверки);\n   - что НЕ сделано или не проверено — честно;\n   - открытые решения и вопросы к владельцу;\n   - известные ошибки и блокеры с причинами;\n   - точный следующий шаг (одна-две задачи) с критериями готовности;\n   - правила и ограничения, которые нельзя нарушать; где лежат секреты (только пути, без значений).\n3. Закоммить документы отдельным коммитом.\n4. В конце выдай готовый ПРОМПТ ДЛЯ НОВОЙ ВЕТКИ в блоке кода: краткий контекст, ссылки на файлы, которые прочитать первыми, текущая цель, правила работы. Он должен работать сам по себе, без этого чата."
+   },
+   "en": {
+    "t": "Hand off to a new chat",
+    "d": "Save everything for the next agent",
+    "p": "This chat will end soon — prepare a hand-off so the next agent can continue without losses and without me.\nProject: {{Project folder}}.\n\n1. Check the state: git status, recent commits, uncommitted changes, processes/services you started.\n2. Update the project documents (canonical, chronology, HANDOFF or their equivalents; create HANDOFF.md if none exist):\n   - what was done in this chat and how it was verified (commits, tests, manual checks);\n   - what is NOT done or not verified — honestly;\n   - open decisions and questions for the owner;\n   - known bugs and blockers with causes;\n   - the exact next step (one or two tasks) with done-criteria;\n   - rules and limits that must not be broken; where secrets live (paths only, never values).\n3. Commit the documents in a separate commit.\n4. Finally output a ready NEW-CHAT PROMPT in a code block: short context, files to read first, current goal, working rules. It must work on its own, without this chat."
+   },
+   "k": "переход переезд перенос новый чат новая ветка сохранить контекст состояние память handoff move switch new chat context"
+  },
+  {
+   "id": "new-branch",
+   "cat": "project",
+   "mode": false,
+   "ru": {
+    "t": "Старт новой ветки",
+    "d": "Принять работу и сверить с реальностью",
+    "p": "Ты продолжаешь работу над проектом в новой ветке (чате). Проект: {{Папка проекта}}.\n\n1. Прочитай в таком порядке: AGENTS.md/CLAUDE.md, канон (canonical/README), HANDOFF, конец хронологии, последние 15 коммитов. Используй память проекта (Engram и т. п.), если она есть.\n2. Сверь документы с реальностью: совпадают ли ветка, коммиты, файлы, работают ли службы и сборка. Расхождения — выпиши.\n3. Ничего не меняй, пока не доложишь. Доклад:\n   - где мы остановились (1–3 предложения);\n   - что сделано и проверено / что не проверено;\n   - расхождения документов и кода;\n   - следующий шаг по плану и твой план на него с критериями;\n   - вопросы ко мне, если без них нельзя.\n4. Жди моего «продолжай». Дальше — после каждого существенного шага обновляй хронологию и канон."
+   },
+   "en": {
+    "t": "Start a new chat",
+    "d": "Take over and check against reality",
+    "p": "You are continuing work on a project in a new chat. Project: {{Project folder}}.\n\n1. Read in this order: AGENTS.md/CLAUDE.md, the canonical doc (canonical/README), HANDOFF, the end of the chronology, the last 15 commits. Use the project memory (Engram etc.) if it exists.\n2. Check the docs against reality: do branch, commits, files match; do services and the build work. List every mismatch.\n3. Change nothing before you report. Report:\n   - where we stopped (1–3 sentences);\n   - what is done and verified / what is not verified;\n   - mismatches between docs and code;\n   - the next planned step and your plan for it with criteria;\n   - questions for me, only if you cannot go on without them.\n4. Wait for my \"continue\". From then on update the chronology and canonical doc after each significant step."
+   },
+   "k": "переход новая ветка новый чат начать принять продолжить контекст new chat branch start take over"
+  },
+  {
+   "id": "resume",
+   "cat": "project",
+   "mode": false,
+   "ru": {
+    "t": "Продолжить после перерыва",
+    "d": "Что изменилось и что дальше",
+    "p": "Возвращаемся к проекту {{Папка проекта}} после перерыва.\nКоротко: что изменилось с последней записи в хронологии (коммиты, файлы, обновления зависимостей, состояние служб)? Всё ли собирается и проходят ли тесты? Что было следующим шагом по плану и актуален ли он ещё? Дай сводку в 10 строк и предложи, с чего начать. Ничего не меняй до моего ответа."
+   },
+   "en": {
+    "t": "Resume after a break",
+    "d": "What changed and what's next",
+    "p": "We are coming back to project {{Project folder}} after a break.\nBriefly: what changed since the last chronology entry (commits, files, dependency updates, service state)? Does it build and do the tests pass? What was the next planned step and is it still relevant? Give a 10-line summary and propose where to start. Change nothing until I answer."
+   },
+   "k": "вернуться перерыв отпуск продолжить снова back again continue"
+  },
+  {
+   "id": "onboard",
+   "cat": "project",
+   "mode": false,
+   "ru": {
+    "t": "Разобраться в чужом проекте",
+    "d": "Карта кода и правила для агентов",
+    "p": "Мне достался проект {{Папка проекта}}, я его не знаю. Разберись и объясни.\n1. Что это и для чего; на чём написано; как собрать, запустить и протестировать (проверь на деле, если это безопасно).\n2. Карта: главные папки и модули, точки входа, поток данных, внешние зависимости и сервисы, где настройки и секреты (только пути).\n3. Состояние: тесты, устаревшие зависимости, явные проблемы и рискованные места.\n4. Создай docs/overview.md с этой картой и AGENTS.md с правилами для ИИ-агентов (команды сборки/тестов, стиль, запреты).\nНичего в коде не меняй — только эти два файла."
+   },
+   "en": {
+    "t": "Understand an unfamiliar project",
+    "d": "Code map and agent rules",
+    "p": "I have inherited project {{Project folder}} and don't know it. Investigate and explain.\n1. What it is and what for; the stack; how to build, run and test it (actually try it if safe).\n2. Map: main folders and modules, entry points, data flow, external dependencies and services, where config and secrets are (paths only).\n3. Health: tests, outdated dependencies, obvious problems and risky areas.\n4. Create docs/overview.md with this map and AGENTS.md with rules for AI agents (build/test commands, style, prohibitions).\nChange no code — only these two files."
+   },
+   "k": ""
+  },
+  {
+   "id": "agent-rules",
+   "cat": "project",
+   "mode": false,
+   "ru": {
+    "t": "Правила для ИИ-агентов",
+    "d": "AGENTS.md / CLAUDE.md под проект",
+    "p": "Составь для проекта {{Папка проекта}} файл AGENTS.md (и CLAUDE.md, который просто ссылается на него) — правила для любых ИИ-агентов.\nИзучи проект и включи: язык общения ({{Язык общения, например русский}}); команды сборки, тестов, линтера (проверь, что работают); стиль кода и именования; структура папок; что запрещено трогать (секреты, генерируемые файлы, чужие модули); порядок работы: цель и критерии → изменение → проверка → обновление документов → коммит; формат коммитов; как обновлять канон и хронологию. Коротко, по пунктам, не больше двух экранов."
+   },
+   "en": {
+    "t": "Rules for AI agents",
+    "d": "AGENTS.md / CLAUDE.md for the project",
+    "p": "Write an AGENTS.md for project {{Project folder}} (plus a CLAUDE.md that just points to it) — rules for any AI agent.\nStudy the project and include: language to use ({{Language, e.g. English}}); build, test and lint commands (check they work); code and naming style; folder layout; what must not be touched (secrets, generated files, other people's modules); the workflow: goal and criteria → change → verify → update docs → commit; commit message format; how to update the canonical doc and chronology. Short, bullet points, at most two screens."
+   },
+   "k": ""
+  },
+  {
+   "id": "feature",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Новая функция",
+    "d": "От цели до проверки и документов",
+    "p": "Добавь в проект {{Папка проекта}} функцию: {{Что должно появиться}}.\n\n1. Изучи, как устроен соответствующий код, и предложи план: какие файлы изменишь, как это будет работать, 1–3 критерия готовности, которые можно проверить. Если есть неясности — спроси до начала.\n2. Реализуй небольшими шагами в стиле проекта, без лишних новых зависимостей (новую — только с моего согласия).\n3. Добавь или обнови тесты; собери проект и прогони тесты.\n4. Проверь функцию вживую, если это возможно, и опиши, как проверить мне.\n5. Обнови документацию/справку и хронологию, сделай понятный коммит.\nОтчёт: что сделано, чем проверено, что осталось или не проверено."
+   },
+   "en": {
+    "t": "New feature",
+    "d": "From goal to verification and docs",
+    "p": "Add a feature to project {{Project folder}}: {{What should appear}}.\n\n1. Study how the related code works and propose a plan: which files change, how it will work, 1–3 checkable done-criteria. Ask before starting if anything is unclear.\n2. Implement in small steps following the project style, no unnecessary new dependencies (a new one only with my consent).\n3. Add or update tests; build and run the tests.\n4. Verify the feature for real if possible and describe how I can check it.\n5. Update docs/help and the chronology, make a clear commit.\nReport: what was done, how it was verified, what is left or unverified."
+   },
+   "k": ""
+  },
+  {
+   "id": "bugfix",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Исправить ошибку",
+    "d": "Воспроизвести, найти причину, закрепить тестом",
+    "p": "В проекте {{Папка проекта}} ошибка: {{Что происходит и что ожидалось}}.\n\n1. Воспроизведи ошибку (команда, тест или шаги). Если не получается — скажи, каких данных не хватает.\n2. Найди настоящую причину, а не симптом. Объясни её в 2–3 предложениях.\n3. Сначала напиши тест, который падает из-за этой ошибки, потом исправь код минимальным изменением.\n4. Убедись, что новый и старые тесты проходят, и проверь похожие места — нет ли там той же ошибки.\n5. Коммит с описанием причины. Отчёт: причина, исправление, проверка."
+   },
+   "en": {
+    "t": "Fix a bug",
+    "d": "Reproduce, find the cause, lock with a test",
+    "p": "Project {{Project folder}} has a bug: {{What happens and what was expected}}.\n\n1. Reproduce it (command, test or steps). If you can't, tell me what information is missing.\n2. Find the real cause, not the symptom. Explain it in 2–3 sentences.\n3. First write a test that fails because of the bug, then fix the code with a minimal change.\n4. Make sure the new and existing tests pass, and check similar places for the same mistake.\n5. Commit with the cause in the message. Report: cause, fix, verification."
+   },
+   "k": "баг ошибка сломалось не работает падает краш bug crash broken fails"
+  },
+  {
+   "id": "error-log",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Разобрать ошибку по тексту",
+    "d": "Вставить лог или сообщение",
+    "p": "Вот ошибка (лог, сообщение или трассировка):\n\n{{Текст ошибки}}\n\nКонтекст: {{Что я делал, когда она появилась}}. Проект: {{Папка проекта}}.\nОбъясни простыми словами, что она значит и почему возникла — найди место в коде или настройках. Предложи исправление; если оно безопасное и очевидное — сделай и проверь, иначе опиши варианты и жди моего выбора."
+   },
+   "en": {
+    "t": "Explain an error",
+    "d": "Paste a log or message",
+    "p": "Here is an error (log, message or stack trace):\n\n{{Error text}}\n\nContext: {{What I was doing when it appeared}}. Project: {{Project folder}}.\nExplain in plain words what it means and why it happened — find the place in code or config. Propose a fix; if it is safe and obvious, apply and verify it, otherwise describe the options and wait for my choice."
+   },
+   "k": "лог трассировка исключение exception traceback stacktrace log"
+  },
+  {
+   "id": "review",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Ревью кода",
+    "d": "Найти проблемы до слияния",
+    "p": "Сделай ревью изменений в {{Папка проекта}}: {{Что смотреть — ветка, коммиты или «незакоммиченные изменения»}}.\nИщи по важности: ошибки в логике и крайние случаи; безопасность (секреты, ввод пользователя, права); потерю данных и гонки; производительность; читаемость и соответствие стилю проекта; недостающие тесты.\nДля каждой находки: файл и строка, в чём проблема, к чему приведёт (конкретный сценарий), как исправить. Отдели «обязательно исправить» от «можно лучше». Без мелочных придирок. Ничего не меняй сам."
+   },
+   "en": {
+    "t": "Code review",
+    "d": "Find problems before merging",
+    "p": "Review the changes in {{Project folder}}: {{What to review — branch, commits or \"uncommitted changes\"}}.\nLook, by importance, for: logic errors and edge cases; security (secrets, user input, permissions); data loss and races; performance; readability and project style; missing tests.\nFor each finding: file and line, what is wrong, what it leads to (a concrete scenario), how to fix it. Separate \"must fix\" from \"nice to have\". No nitpicking. Change nothing yourself."
+   },
+   "k": "ревью проверить код посмотреть review check code"
+  },
+  {
+   "id": "refactor",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Рефакторинг без изменения поведения",
+    "d": "Чище код — тот же результат",
+    "p": "Улучши код {{Что именно — файл, модуль}} в проекте {{Папка проекта}}, не меняя поведения.\n1. Сначала убедись, что поведение закреплено тестами; если тестов нет — напиши их для текущего поведения.\n2. Цели: проще читать, меньше дублирования, понятные имена, короче функции, убрать мёртвый код. Без смены публичного API и без новых зависимостей.\n3. Маленькие шаги, после каждого — тесты. Отдельные коммиты.\nОтчёт: что улучшено и как доказано, что поведение то же."
+   },
+   "en": {
+    "t": "Refactor without behaviour change",
+    "d": "Cleaner code, same result",
+    "p": "Improve the code {{What exactly — file, module}} in project {{Project folder}} without changing behaviour.\n1. First make sure behaviour is pinned by tests; if there are none, write them for the current behaviour.\n2. Goals: easier to read, less duplication, clear names, shorter functions, remove dead code. No public API changes, no new dependencies.\n3. Small steps, tests after each. Separate commits.\nReport: what improved and how you proved the behaviour is the same."
+   },
+   "k": ""
+  },
+  {
+   "id": "tests",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Написать тесты",
+    "d": "Покрыть важное, а не всё подряд",
+    "p": "Напиши тесты для {{Что покрыть}} в проекте {{Папка проекта}}.\nИспользуй фреймворк и стиль, которые уже есть в проекте. Покрой: обычный сценарий, граничные значения, ошибочный ввод, то, что уже ломалось. Тесты должны быть независимыми и быстрыми, без реальной сети и чужих сервисов (заглушки). Прогони их; если тест нашёл настоящую ошибку — не подгоняй тест, а сообщи мне. Покажи, как запускать."
+   },
+   "en": {
+    "t": "Write tests",
+    "d": "Cover what matters, not everything",
+    "p": "Write tests for {{What to cover}} in project {{Project folder}}.\nUse the framework and style already in the project. Cover: the normal case, boundary values, bad input, things that broke before. Tests must be independent and fast, no real network or third-party services (use fakes). Run them; if a test finds a real bug, don't bend the test — tell me. Show how to run them."
+   },
+   "k": "тест проверка покрытие test coverage"
+  },
+  {
+   "id": "perf",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Ускорить",
+    "d": "Измерить, найти узкое место, проверить",
+    "p": "В проекте {{Папка проекта}} медленно работает: {{Что именно и насколько медленно}}.\n1. Измерь до изменений (время, память, количество запросов) — воспроизводимо.\n2. Найди узкое место профилированием, а не догадкой.\n3. Предложи 1–3 улучшения с оценкой выигрыша и риска; сделай лучшее.\n4. Измерь после и сравни цифрами. Тесты должны проходить. Если выигрыш мал — откати и скажи честно."
+   },
+   "en": {
+    "t": "Make it faster",
+    "d": "Measure, find the bottleneck, verify",
+    "p": "In project {{Project folder}} this is slow: {{What exactly and how slow}}.\n1. Measure before changing anything (time, memory, number of requests) — reproducibly.\n2. Find the bottleneck by profiling, not by guessing.\n3. Propose 1–3 improvements with expected gain and risk; implement the best one.\n4. Measure after and compare with numbers. Tests must pass. If the gain is small, revert and say so honestly."
+   },
+   "k": "скорость оптимизация быстрее speed optimize faster"
+  },
+  {
+   "id": "deps",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Обновить зависимости",
+    "d": "Безопасно, по одной группе",
+    "p": "Проверь и обнови зависимости проекта {{Папка проекта}}.\n1. Список: что устарело, где есть известные уязвимости, где мажорные обновления с несовместимостями.\n2. Сначала безопасные (патчи и минорные) — пачкой, сборка и тесты. Потом мажорные — по одной, читая список изменений.\n3. Ничего не обновляй вслепую; если обновление ломает сборку — откати и опиши проблему.\n4. Отдельный коммит на каждую группу. Отчёт: что обновлено, что оставлено и почему."
+   },
+   "en": {
+    "t": "Update dependencies",
+    "d": "Safely, one group at a time",
+    "p": "Check and update the dependencies of project {{Project folder}}.\n1. List: what is outdated, known vulnerabilities, major updates with breaking changes.\n2. Safe ones first (patch and minor) as a batch, then build and test. Then majors one at a time, reading their changelogs.\n3. Never update blindly; if an update breaks the build, revert it and describe the problem.\n4. One commit per group. Report: what was updated, what was left and why."
+   },
+   "k": ""
+  },
+  {
+   "id": "migrate",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Перенос на новую версию или технологию",
+    "d": "План, шаги, откат",
+    "p": "Нужно перевести {{Что переводим}} в проекте {{Папка проекта}} с {{С чего}} на {{На что}}.\nИзучи различия и составь план по этапам, при котором проект работает после каждого этапа. Для каждого этапа — проверка и способ отката. Начни с самого рискованного места на маленьком примере. Не трогай данные пользователей без резервной копии и моего подтверждения."
+   },
+   "en": {
+    "t": "Migrate to a new version or technology",
+    "d": "Plan, steps, rollback",
+    "p": "We need to move {{What we migrate}} in project {{Project folder}} from {{From}} to {{To}}.\nStudy the differences and write a staged plan where the project works after every stage. For each stage: verification and a rollback path. Start with the riskiest part on a small example. Do not touch user data without a backup and my confirmation."
+   },
+   "k": ""
+  },
+  {
+   "id": "release",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Подготовить релиз",
+    "d": "Версия, список изменений, проверки",
+    "p": "Подготовь релиз {{Версия, например 1.2.0}} проекта {{Папка проекта}}.\n1. Убедись: рабочая копия чистая, всё собирается начисто, тесты проходят, нет отладочного кода и секретов в репозитории.\n2. Обнови номер версии везде, где он записан.\n3. Составь список изменений для людей (не по коммитам, а по пользе): новое, исправлено, важно знать.\n4. Предложи команды для тега и публикации, но публикуй и пушь только после моего подтверждения."
+   },
+   "en": {
+    "t": "Prepare a release",
+    "d": "Version, changelog, checks",
+    "p": "Prepare release {{Version, e.g. 1.2.0}} of project {{Project folder}}.\n1. Make sure: clean working tree, a clean build succeeds, tests pass, no debug code or secrets in the repo.\n2. Bump the version everywhere it is recorded.\n3. Write release notes for humans (by value, not by commit): new, fixed, good to know.\n4. Propose the tag and publish commands, but publish and push only after my confirmation."
+   },
+   "k": ""
+  },
+  {
+   "id": "ui",
+   "cat": "dev",
+   "mode": false,
+   "ru": {
+    "t": "Сделать интерфейс красивым и удобным",
+    "d": "Аудит UI/UX и улучшения",
+    "p": "Посмотри на интерфейс {{Какой экран или приложение}} в проекте {{Папка проекта}} глазами профессионального дизайнера UI/UX. Если у тебя есть навык дизайна интерфейсов (например frontend-design) — используй его.\nСначала отчёт: что мешает пользователю (понятность, иерархия, отступы, контраст, размеры касания, состояния загрузки/ошибки/пустоты, тексты кнопок), по важности. Потом, после моего одобрения, улучши в стиле проекта, единообразно, с поддержкой тёмной/светлой темы и доступности. Проверь на снимках экрана."
+   },
+   "en": {
+    "t": "Make the UI beautiful and usable",
+    "d": "UI/UX audit and improvements",
+    "p": "Look at the interface {{Which screen or app}} in project {{Project folder}} as a professional UI/UX designer. If you have a UI design skill (e.g. frontend-design), use it.\nFirst a report: what gets in the user's way (clarity, hierarchy, spacing, contrast, touch targets, loading/error/empty states, button texts), by importance. Then, after my approval, improve it consistently in the project's style, with dark/light themes and accessibility. Verify with screenshots."
+   },
+   "k": "дизайн интерфейс красиво экран кнопки design screen ux"
+  },
+  {
+   "id": "security",
+   "cat": "quality",
+   "mode": false,
+   "ru": {
+    "t": "Аудит безопасности",
+    "d": "Секреты, ввод, права, зависимости",
+    "p": "Проведи аудит безопасности проекта {{Папка проекта}}. Ничего не меняй — только отчёт.\nПроверь: секреты в коде, истории git и логах; обработку ввода (инъекции, пути, XSS); аутентификацию и права доступа; хранение паролей и токенов; сетевые настройки (TLS, CORS, открытые порты); зависимости с известными уязвимостями; что пишется в логи; права на файлы.\nДля каждой проблемы: где, насколько опасно (критично / высоко / средне / низко), сценарий атаки в одну фразу, как исправить. Начни с самого опасного. Не печатай найденные секреты — только где они лежат."
+   },
+   "en": {
+    "t": "Security audit",
+    "d": "Secrets, input, permissions, dependencies",
+    "p": "Run a security audit of project {{Project folder}}. Change nothing — report only.\nCheck: secrets in code, git history and logs; input handling (injection, paths, XSS); authentication and access rights; storage of passwords and tokens; network settings (TLS, CORS, open ports); dependencies with known vulnerabilities; what gets logged; file permissions.\nFor each issue: where, severity (critical / high / medium / low), an attack scenario in one sentence, how to fix it. Most dangerous first. Never print found secrets — only where they are."
+   },
+   "k": "безопасность уязвимости взлом пароли secrets vulnerability hack"
+  },
+  {
+   "id": "prerelease",
+   "cat": "quality",
+   "mode": false,
+   "ru": {
+    "t": "Полный аудит перед релизом",
+    "d": "Все параметры по чек-листу",
+    "p": "Перед релизом проведи полный аудит проекта {{Папка проекта}} и дай отчёт по разделам с оценкой «готово / есть замечания / блокер»:\n1. Сборка и тесты: чистая сборка, все тесты, предупреждения компилятора.\n2. Стабильность: обработка ошибок, отсутствие сети, восстановление после сбоя, утечки.\n3. Производительность: запуск, тяжёлые экраны и запросы, расход батареи/памяти/сети.\n4. Безопасность: секреты, права, хранение данных, сеть.\n5. Интерфейс: тексты, пустые и ошибочные состояния, доступность, темы, разные размеры экрана.\n6. Код: мёртвый код, демо-остатки, отладочные журналы, единый стиль, TODO.\n7. Зависимости и лицензии: список, совместимость лицензий, файл уведомлений.\n8. Документация: README, справка, номер версии.\nСначала только отчёт; исправления — по моему списку."
+   },
+   "en": {
+    "t": "Full pre-release audit",
+    "d": "Every area by checklist",
+    "p": "Before the release, fully audit project {{Project folder}} and report by section with a verdict \"ready / has issues / blocker\":\n1. Build and tests: clean build, all tests, compiler warnings.\n2. Stability: error handling, no network, recovery after a crash, leaks.\n3. Performance: startup, heavy screens and requests, battery/memory/network use.\n4. Security: secrets, permissions, data storage, network.\n5. UI: texts, empty and error states, accessibility, themes, screen sizes.\n6. Code: dead code, demo leftovers, debug logging, consistent style, TODOs.\n7. Dependencies and licenses: list, license compatibility, notices file.\n8. Docs: README, help, version number.\nReport first; fixes follow my list."
+   },
+   "k": "релиз проверка аудит чеклист release checklist audit"
+  },
+  {
+   "id": "cleanup-code",
+   "cat": "quality",
+   "mode": false,
+   "ru": {
+    "t": "Убрать мусор из кода",
+    "d": "Мёртвый код, демо, лишние файлы",
+    "p": "Найди в проекте {{Папка проекта}} то, что можно безопасно убрать: неиспользуемые файлы, функции, ресурсы и зависимости; демо- и тестовые остатки в рабочем коде; закомментированные блоки; отладочный вывод; дубли.\nСначала список с доказательством, что это не используется (поиск ссылок, сборка). Удаляй только после моего одобрения, потом собери и прогони тесты."
+   },
+   "en": {
+    "t": "Clean up the code",
+    "d": "Dead code, demos, stray files",
+    "p": "Find what can be safely removed from project {{Project folder}}: unused files, functions, resources and dependencies; demo and test leftovers in production code; commented-out blocks; debug output; duplicates.\nFirst a list with proof that each item is unused (reference search, build). Delete only after my approval, then build and run the tests."
+   },
+   "k": ""
+  },
+  {
+   "id": "readme",
+   "cat": "docs",
+   "mode": false,
+   "ru": {
+    "t": "README для проекта",
+    "d": "Понятно человеку с первого раза",
+    "p": "Напиши (или перепиши) README.md для проекта {{Папка проекта}} на языке: {{Язык README}}.\nСтруктура: что это и для кого (2–3 предложения); возможности; скриншот или пример, если уместно; установка и запуск — проверь команды на деле; настройка; частые проблемы; как помочь проекту; лицензия. Пиши для человека, который видит проект впервые. Без воды и маркетинга."
+   },
+   "en": {
+    "t": "Project README",
+    "d": "Clear on the first read",
+    "p": "Write (or rewrite) README.md for project {{Project folder}} in: {{README language}}.\nStructure: what it is and for whom (2–3 sentences); features; a screenshot or example if fitting; install and run — actually test the commands; configuration; common problems; how to contribute; license. Write for someone seeing the project for the first time. No fluff or marketing."
+   },
+   "k": "описание readme документация docs"
+  },
+  {
+   "id": "explain",
+   "cat": "docs",
+   "mode": false,
+   "ru": {
+    "t": "Объяснить код простыми словами",
+    "d": "Как это работает",
+    "p": "Объясни, как работает {{Файл, модуль или функция}} в проекте {{Папка проекта}}.\nНачни с одной фразы «что это делает». Потом — путь данных по шагам, главные решения и почему они такие, подводные камни. Если помогает — нарисуй простую схему текстом. Пиши для человека, который знает основы, но этот код видит впервые. Ничего не меняй."
+   },
+   "en": {
+    "t": "Explain code in plain words",
+    "d": "How it works",
+    "p": "Explain how {{File, module or function}} works in project {{Project folder}}.\nStart with one sentence: what it does. Then the data path step by step, the key decisions and why, the pitfalls. Draw a simple text diagram if it helps. Write for someone who knows the basics but sees this code for the first time. Change nothing."
+   },
+   "k": ""
+  },
+  {
+   "id": "api-docs",
+   "cat": "docs",
+   "mode": false,
+   "ru": {
+    "t": "Документация API",
+    "d": "Каждый вызов с примером",
+    "p": "Составь документацию API проекта {{Папка проекта}} ({{Что именно — REST, библиотека, CLI}}).\nДля каждого вызова/команды: назначение, параметры с типами и ограничениями, ответ, ошибки, рабочий пример (проверь его). Отдельно: аутентификация, лимиты, версии. Источник правды — код, а не старые комментарии; расхождения перечисли."
+   },
+   "en": {
+    "t": "API documentation",
+    "d": "Every call with an example",
+    "p": "Document the API of project {{Project folder}} ({{What exactly — REST, library, CLI}}).\nFor each call/command: purpose, parameters with types and limits, response, errors, a working example (test it). Separately: authentication, limits, versions. The code is the source of truth, not old comments; list mismatches."
+   },
+   "k": ""
+  },
+  {
+   "id": "adr",
+   "cat": "docs",
+   "mode": false,
+   "ru": {
+    "t": "Записать решение",
+    "d": "Почему выбрали именно так",
+    "p": "Запиши архитектурное решение для проекта {{Папка проекта}}: {{Какое решение}}.\nФормат (docs/decisions/ГГГГ-ММ-ДД-название.md): контекст и проблема; рассмотренные варианты с плюсами и минусами; принятое решение и почему; последствия и что придётся сделать; когда стоит пересмотреть. Коротко, одна страница. Добавь ссылку в канон проекта."
+   },
+   "en": {
+    "t": "Record a decision",
+    "d": "Why we chose this",
+    "p": "Record an architecture decision for project {{Project folder}}: {{Which decision}}.\nFormat (docs/decisions/YYYY-MM-DD-title.md): context and problem; options considered with pros and cons; the decision and why; consequences and follow-up work; when to revisit. Short, one page. Link it from the project's canonical doc."
+   },
+   "k": ""
+  },
+  {
+   "id": "help-text",
+   "cat": "docs",
+   "mode": false,
+   "ru": {
+    "t": "Справка для пользователей",
+    "d": "Вопросы и ответы по приложению",
+    "p": "Напиши справку для пользователей {{Приложение или сервис}} (проект {{Папка проекта}}) в формате «вопрос — ответ», по разделам.\nИзучи, что реально умеет программа (код и интерфейс), и пиши только правду. Разделы: что это; первые шаги; каждая основная функция; безопасность и данные; что делать, если не работает. Простые слова, названия кнопок — точно как в интерфейсе."
+   },
+   "en": {
+    "t": "User help",
+    "d": "Q&A for the app",
+    "p": "Write user help for {{App or service}} (project {{Project folder}}) as questions and answers, by section.\nStudy what the program really does (code and UI) and write only the truth. Sections: what it is; first steps; each main feature; security and data; what to do when it doesn't work. Plain words; button names exactly as in the UI."
+   },
+   "k": ""
+  },
+  {
+   "id": "diagnose",
+   "cat": "machine",
+   "mode": false,
+   "ru": {
+    "t": "Почему тормозит машина",
+    "d": "Диагностика без изменений",
+    "p": "Машина работает плохо: {{Что не так — тормозит, греется, мало места, шумит}}.\nПроведи диагностику, ничего не меняя: загрузка процессора и памяти по процессам, swap, место на дисках (самые большие папки), температуры, ошибки в системном журнале за последние сутки, службы в состоянии failed, автозагрузка. Используй только команды чтения, sudo не нужен.\nОтчёт: 3–5 главных причин с цифрами и для каждой — что можно сделать (безопасно / нужно подтверждение / нужен sudo)."
+   },
+   "en": {
+    "t": "Why is the machine slow",
+    "d": "Diagnosis without changes",
+    "p": "The machine misbehaves: {{What is wrong — slow, hot, low disk, noisy}}.\nDiagnose without changing anything: CPU and memory by process, swap, disk space (largest folders), temperatures, system journal errors in the last day, failed services, autostart. Read-only commands only, no sudo needed.\nReport: the 3–5 main causes with numbers and, for each, what can be done (safe / needs confirmation / needs sudo)."
+   },
+   "k": "тормозит медленно лагает греется зависает slow lag hot freeze"
+  },
+  {
+   "id": "disk-cleanup",
+   "cat": "machine",
+   "mode": false,
+   "ru": {
+    "t": "Освободить место на диске",
+    "d": "Сначала список, потом удаление",
+    "p": "На машине мало места. Найди, что занимает больше всего, в домашней папке и кэшах: кэши пакетных менеджеров и сборщиков, старые логи, корзина, временные файлы, контейнеры и образы, дубликаты больших файлов, node_modules и build-папки в старых проектах.\nСначала таблица: путь, размер, что это, безопасно ли удалять. Удаляй только то, что я отмечу. Личные файлы, документы и фото без моего прямого указания не трогай."
+   },
+   "en": {
+    "t": "Free up disk space",
+    "d": "List first, delete later",
+    "p": "The machine is low on space. Find what takes the most in the home folder and caches: package manager and build caches, old logs, trash, temp files, containers and images, duplicate large files, node_modules and build folders in old projects.\nFirst a table: path, size, what it is, safe to delete or not. Delete only what I mark. Never touch personal files, documents and photos without my direct instruction."
+   },
+   "k": "место диск память почистить мусор кэш space disk clean cache"
+  },
+  {
+   "id": "service",
+   "cat": "machine",
+   "mode": false,
+   "ru": {
+    "t": "Сделать программу службой",
+    "d": "Автозапуск без root",
+    "p": "Нужно, чтобы {{Какая программа или скрипт}} запускалась сама при старте и перезапускалась при сбое.\nСделай пользовательскую службу systemd (systemctl --user), без root: файл службы, Restart=on-failure, журнал в journalctl, переменные окружения из отдельного файла с правами 600 (секреты не в самом файле службы). Включи и запусти, покажи статус и последние строки журнала. Отдельно скажи, нужен ли один раз `loginctl enable-linger` (это делаю я, с sudo), чтобы служба работала без входа в систему."
+   },
+   "en": {
+    "t": "Turn a program into a service",
+    "d": "Autostart without root",
+    "p": "I need {{Which program or script}} to start automatically and restart on failure.\nCreate a systemd user service (systemctl --user), no root: the unit file, Restart=on-failure, logs in journalctl, environment variables from a separate file with mode 600 (no secrets in the unit itself). Enable and start it, show the status and the last log lines. Tell me separately whether a one-time `loginctl enable-linger` (I run it with sudo) is needed for it to run without me logged in."
+   },
+   "k": "автозапуск служба демон systemd autostart daemon"
+  },
+  {
+   "id": "logs",
+   "cat": "machine",
+   "mode": false,
+   "ru": {
+    "t": "Разобрать логи",
+    "d": "Что сломалось и когда",
+    "p": "Разбери журналы {{Какая служба или программа}} за {{Период, например последние 24 часа}}.\nНайди ошибки и предупреждения, сгруппируй одинаковые, посчитай, сколько раз и когда. Определи, какая ошибка первая в цепочке, а какие — её последствия. Объясни причину и предложи исправление. Не выводи логи целиком — только ключевые строки."
+   },
+   "en": {
+    "t": "Analyse logs",
+    "d": "What broke and when",
+    "p": "Analyse the logs of {{Which service or program}} for {{Period, e.g. the last 24 hours}}.\nFind errors and warnings, group identical ones, count how often and when. Identify the first error in the chain versus its consequences. Explain the cause and propose a fix. Never print whole logs — only the key lines."
+   },
+   "k": ""
+  },
+  {
+   "id": "backup",
+   "cat": "machine",
+   "mode": false,
+   "ru": {
+    "t": "Резервная копия",
+    "d": "Надёжно и с проверкой восстановления",
+    "p": "Сделай резервную копию {{Что копируем}} в {{Куда}}.\nИсключи то, что можно восстановить (кэши, node_modules, build). Сохрани права и даты файлов. Если нужно повторять — предложи скрипт и расписание (таймер systemd --user), хранить последние {{Сколько копий хранить}} копий. Обязательно проверь, что из копии можно восстановить пару файлов. Пароли и ключи в копии — только зашифрованными."
+   },
+   "en": {
+    "t": "Backup",
+    "d": "Reliable, with a restore test",
+    "p": "Back up {{What to back up}} to {{Where}}.\nExclude what can be regenerated (caches, node_modules, build). Keep permissions and timestamps. If it should repeat, propose a script and a schedule (systemd --user timer), keeping the last {{How many copies to keep}} copies. Always verify that a couple of files can be restored from the backup. Passwords and keys in the backup only encrypted."
+   },
+   "k": "бэкап резерв копия сохранить архив backup archive copy"
+  },
+  {
+   "id": "setup-env",
+   "cat": "machine",
+   "mode": false,
+   "ru": {
+    "t": "Настроить окружение разработчика",
+    "d": "Установить и проверить инструменты",
+    "p": "Подготовь машину для работы над {{Каким проектом или стеком}}.\nПроверь, что уже установлено, и составь список недостающего. Ставь в домашнюю папку пользователя, без sudo, где это возможно (менеджеры версий, локальные установки); то, что требует sudo, — выпиши командами для меня. После установки проверь версии и что проект собирается. Запиши шаги в docs/setup.md, чтобы повторить на другой машине."
+   },
+   "en": {
+    "t": "Set up a dev environment",
+    "d": "Install and verify tools",
+    "p": "Prepare the machine for working on {{Which project or stack}}.\nCheck what is already installed and list what is missing. Install into the user's home without sudo where possible (version managers, local installs); write out the sudo-requiring commands for me. After installing, check versions and that the project builds. Record the steps in docs/setup.md so they can be repeated on another machine."
+   },
+   "k": ""
+  },
+  {
+   "id": "commits",
+   "cat": "git",
+   "mode": false,
+   "ru": {
+    "t": "Аккуратные коммиты",
+    "d": "Разложить изменения по смыслу",
+    "p": "В проекте {{Папка проекта}} накопились незакоммиченные изменения. Разложи их на логичные коммиты: одно изменение по смыслу — один коммит, с понятным сообщением (что и зачем, в стиле проекта). Не добавляй секреты, сборочные и временные файлы — если такие есть, предложи .gitignore. Не пушь. Покажи итоговый список коммитов."
+   },
+   "en": {
+    "t": "Tidy commits",
+    "d": "Split changes by meaning",
+    "p": "Project {{Project folder}} has accumulated uncommitted changes. Split them into logical commits: one meaningful change per commit, with a clear message (what and why, in the project's style). Never add secrets, build or temp files — if there are any, propose a .gitignore. Do not push. Show the resulting commit list."
+   },
+   "k": "коммит git сохранить изменения commit"
+  },
+  {
+   "id": "conflict",
+   "cat": "git",
+   "mode": false,
+   "ru": {
+    "t": "Разрешить конфликт слияния",
+    "d": "Не потерять ничью работу",
+    "p": "При слиянии {{Какие ветки}} в проекте {{Папка проекта}} возникли конфликты.\nДля каждого конфликта разберись, что хотела каждая сторона, и объедини так, чтобы сохранить обе цели. Где это невозможно — не выбирай сам, а покажи мне варианты. После — сборка и тесты. Ничего не делай через --force и не удаляй ветки."
+   },
+   "en": {
+    "t": "Resolve a merge conflict",
+    "d": "Lose nobody's work",
+    "p": "Merging {{Which branches}} in project {{Project folder}} produced conflicts.\nFor each conflict, understand what each side intended and combine them so both goals survive. Where that is impossible, don't choose yourself — show me the options. Then build and run the tests. Never use --force and never delete branches."
+   },
+   "k": ""
+  },
+  {
+   "id": "summary",
+   "cat": "git",
+   "mode": false,
+   "ru": {
+    "t": "Отчёт о сделанной работе",
+    "d": "Для себя, заказчика или команды",
+    "p": "Составь отчёт о работе в проекте {{Папка проекта}} за {{Период}} по коммитам, хронологии и задачам.\nДля людей, а не по коммитам: что появилось нового, что исправлено, что улучшено, что в процессе, какие есть риски и следующие шаги. Коротко, по пунктам, без внутреннего жаргона. В конце — цифры (коммиты, файлы), если они полезны."
+   },
+   "en": {
+    "t": "Work summary",
+    "d": "For yourself, a client or the team",
+    "p": "Write a summary of work in project {{Project folder}} for {{Period}} from commits, chronology and tasks.\nFor humans, not commit by commit: what is new, what is fixed, what improved, what is in progress, risks and next steps. Short bullets, no internal jargon. Numbers (commits, files) at the end if useful."
+   },
+   "k": ""
+  },
+  {
+   "id": "undo",
+   "cat": "git",
+   "mode": false,
+   "ru": {
+    "t": "Отменить неудачные изменения",
+    "d": "Вернуть как было, ничего не потеряв",
+    "p": "В проекте {{Папка проекта}} нужно вернуться к рабочему состоянию: {{Что сломалось и с какого момента}}.\nНайди коммит, где всё работало (проверь сборкой/тестом). Предложи способ отката, который ничего не уничтожает: revert или новая ветка, а не reset --hard. Незакоммиченное сначала сохрани (stash или отдельная ветка). Действуй после моего подтверждения."
+   },
+   "en": {
+    "t": "Undo bad changes",
+    "d": "Get back without losing anything",
+    "p": "Project {{Project folder}} needs to return to a working state: {{What broke and since when}}.\nFind the commit where everything worked (verify with a build/test). Propose a rollback that destroys nothing: revert or a new branch, not reset --hard. Save uncommitted work first (stash or a separate branch). Act after my confirmation."
+   },
+   "k": "откат вернуть отменить revert rollback restore"
+  },
+  {
+   "id": "automate",
+   "cat": "everyday",
+   "mode": false,
+   "ru": {
+    "t": "Автоматизировать рутину",
+    "d": "Скрипт вместо ручной работы",
+    "p": "Я регулярно делаю вручную: {{Что делаю и как часто}}. Автоматизируй это.\nПредложи самый простой надёжный способ (скрипт bash/python, таймер, горячая клавиша). Скрипт должен: проверять входные данные, ничего не удалять без подтверждения, писать понятный журнал, иметь режим «пробный прогон» (--dry-run). Сначала прогони в пробном режиме и покажи результат, потом по моему «да» — по-настоящему. Объясни, как запускать и как отключить."
+   },
+   "en": {
+    "t": "Automate a chore",
+    "d": "A script instead of manual work",
+    "p": "I regularly do this by hand: {{What I do and how often}}. Automate it.\nPropose the simplest reliable way (bash/python script, timer, hotkey). The script must validate input, delete nothing without confirmation, write a clear log, and have a dry-run mode (--dry-run). Run the dry run first and show the result, then on my \"yes\" run it for real. Explain how to run it and how to turn it off."
+   },
+   "k": "автоматизация скрипт рутина повторять script routine repeat"
+  },
+  {
+   "id": "organize",
+   "cat": "everyday",
+   "mode": false,
+   "ru": {
+    "t": "Навести порядок в папке",
+    "d": "Разложить файлы, ничего не потеряв",
+    "p": "Наведи порядок в папке {{Папка}}: {{Как разложить — по типу, дате, проекту}}.\nСначала план: какие папки появятся и что куда переедет (таблица или дерево), дубликаты — отдельным списком. Ничего не удаляй — только перемещай; дубликаты — в папку «_дубликаты» на мою проверку. Сохрани журнал перемещений, чтобы можно было вернуть всё как было. Выполняй после моего подтверждения."
+   },
+   "en": {
+    "t": "Tidy up a folder",
+    "d": "Sort files, lose nothing",
+    "p": "Tidy up the folder {{Folder}}: {{How to sort — by type, date, project}}.\nFirst a plan: which folders appear and what moves where (a table or tree), duplicates as a separate list. Delete nothing — only move; duplicates go to a \"_duplicates\" folder for my review. Keep a move log so everything can be undone. Act after my confirmation."
+   },
+   "k": "порядок папка файлы рассортировать sort tidy folder"
+  },
+  {
+   "id": "data",
+   "cat": "everyday",
+   "mode": false,
+   "ru": {
+    "t": "Разобрать таблицу или данные",
+    "d": "Выводы, цифры, графики",
+    "p": "Вот данные: {{Путь к файлу — CSV, Excel, JSON, логи}}. Вопрос: {{Что хочу узнать}}.\nСначала опиши, что в файле (столбцы, объём, пропуски, странные значения). Потом посчитай кодом (а не на глаз) то, что отвечает на вопрос, и дай выводы простыми словами с цифрами. Если уместно — построй 1–2 графика и сохрани рядом с файлом. Исходный файл не меняй."
+   },
+   "en": {
+    "t": "Analyse a table or data",
+    "d": "Findings, numbers, charts",
+    "p": "Here is the data: {{Path to the file — CSV, Excel, JSON, logs}}. Question: {{What I want to know}}.\nFirst describe the file (columns, size, gaps, odd values). Then compute in code (not by eye) what answers the question and give findings in plain words with numbers. If useful, build 1–2 charts and save them next to the file. Do not modify the source file."
+   },
+   "k": "таблица excel csv данные график анализ table chart analysis"
+  },
+  {
+   "id": "research",
+   "cat": "everyday",
+   "mode": false,
+   "ru": {
+    "t": "Сравнить варианты",
+    "d": "Помочь выбрать с аргументами",
+    "p": "Помоги выбрать: {{Что выбираем}}. Мои условия: {{Бюджет, требования, ограничения}}.\nНайди актуальную информацию (если есть доступ к интернету — укажи источники и даты). Сравни 3–5 вариантов в таблице по важным для меня критериям, отдельно — подводные камни каждого. В конце — рекомендация для моего случая и что могло бы её изменить. Если данных не хватает — так и скажи, не додумывай."
+   },
+   "en": {
+    "t": "Compare options",
+    "d": "Help choose, with reasons",
+    "p": "Help me choose: {{What we are choosing}}. My conditions: {{Budget, requirements, constraints}}.\nFind current information (if you have internet access, cite sources and dates). Compare 3–5 options in a table on the criteria that matter to me, plus each one's pitfalls. End with a recommendation for my case and what could change it. If data is missing, say so — don't make it up."
+   },
+   "k": "выбрать сравнить купить что лучше choose compare buy best"
+  },
+  {
+   "id": "plan",
+   "cat": "everyday",
+   "mode": false,
+   "ru": {
+    "t": "Разбить большую задачу на шаги",
+    "d": "План, который реально выполнить",
+    "p": "Задача: {{Большая задача}}. Срок: {{Срок или «без срока»}}.\nРазбей её на этапы и шаги так, чтобы каждый шаг был понятен, проверяем и занимал не больше дня. Для каждого этапа — результат и как понять, что он готов. Отметь зависимости, риски и что можно сделать параллельно. Первый шаг должен быть таким, чтобы его можно было начать сегодня. Если в проекте есть канон или план — добавь туда."
+   },
+   "en": {
+    "t": "Break a big task into steps",
+    "d": "A plan you can actually do",
+    "p": "Task: {{Big task}}. Deadline: {{Deadline or \"none\"}}.\nBreak it into stages and steps so each step is clear, checkable and takes at most a day. For each stage: the result and how to tell it is done. Mark dependencies, risks and what can run in parallel. The first step should be something you can start today. If the project has a canonical doc or plan, add it there."
+   },
+   "k": "план шаги этапы разбить спланировать plan steps stages"
+  },
+  {
+   "id": "learn",
+   "cat": "everyday",
+   "mode": false,
+   "ru": {
+    "t": "Научи меня",
+    "d": "Объяснение на моём примере",
+    "p": "Хочу разобраться в теме: {{Тема}}. Мой уровень: {{Новичок / знаю основы / опытный}}.\nОбъясни на моём реальном примере (проект {{Папка проекта или «без проекта»}}): сначала зачем это нужно, потом суть простыми словами, потом пример по шагам, затем 2–3 типичные ошибки. В конце дай маленькое упражнение и проверь мой ответ, когда я его пришлю."
+   },
+   "en": {
+    "t": "Teach me",
+    "d": "An explanation on my own example",
+    "p": "I want to understand: {{Topic}}. My level: {{Beginner / know the basics / experienced}}.\nExplain on my real example (project {{Project folder or \"no project\"}}): first why it matters, then the essence in plain words, then a step-by-step example, then 2–3 typical mistakes. End with a small exercise and check my answer when I send it."
+   },
+   "k": "учить понять объясни урок learn understand lesson"
+  },
+  {
+   "id": "convert",
+   "cat": "everyday",
+   "mode": false,
+   "ru": {
+    "t": "Пакетно обработать файлы",
+    "d": "Конвертировать, сжать, переименовать",
+    "p": "Обработай файлы в {{Папка}}: {{Что сделать — конвертировать в PDF, сжать фото, переименовать по шаблону…}}.\nРезультат — в отдельную папку, оригиналы не трогай. Сначала сделай на 2–3 файлах и покажи результат; после моего «да» — на всех. В конце: сколько обработано, сколько ошибок и какие, сколько места заняли до и после."
+   },
+   "en": {
+    "t": "Batch-process files",
+    "d": "Convert, compress, rename",
+    "p": "Process the files in {{Folder}}: {{What to do — convert to PDF, compress photos, rename by pattern…}}.\nWrite results to a separate folder, never touch the originals. First do 2–3 files and show the result; after my \"yes\", all of them. Finally: how many processed, how many errors and which, space used before and after."
+   },
+   "k": ""
+  }
+ ]
+}

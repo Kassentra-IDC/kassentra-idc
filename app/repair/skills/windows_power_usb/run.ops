@@ -1,0 +1,4 @@
+snapshot windows_power_usb
+apply windows_power_usb
+verify windows_power_usb
+rollback windows_power_usb

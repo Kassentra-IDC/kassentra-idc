@@ -1,0 +1,316 @@
+{
+  "allowed": [
+    "read",
+    "change",
+    "admin",
+    "network",
+    "reboot"
+  ],
+  "grants": {
+    "linux_release": [
+      "read"
+    ],
+    "linux_boot": [
+      "read"
+    ],
+    "linux_history": [
+      "read"
+    ],
+    "linux_previous": [
+      "read"
+    ],
+    "linux_kernel": [
+      "read"
+    ],
+    "linux_services": [
+      "read"
+    ],
+    "linux_disks": [
+      "read"
+    ],
+    "linux_smart": [
+      "read"
+    ],
+    "linux_space": [
+      "read"
+    ],
+    "linux_folders": [
+      "read"
+    ],
+    "linux_ram": [
+      "read"
+    ],
+    "linux_thermal": [
+      "read"
+    ],
+    "linux_load": [
+      "read"
+    ],
+    "linux_usb": [
+      "read"
+    ],
+    "linux_pci": [
+      "read"
+    ],
+    "linux_wifi": [
+      "read"
+    ],
+    "linux_link": [
+      "read"
+    ],
+    "linux_bluetooth": [
+      "read"
+    ],
+    "linux_audio": [
+      "read"
+    ],
+    "linux_updates": [
+      "read"
+    ],
+    "linux_battery": [
+      "read"
+    ],
+    "windows_release": [
+      "read"
+    ],
+    "windows_startup": [
+      "read"
+    ],
+    "windows_services": [
+      "read"
+    ],
+    "windows_space": [
+      "read"
+    ],
+    "windows_temp": [
+      "read"
+    ],
+    "windows_disks": [
+      "read"
+    ],
+    "windows_smart": [
+      "read"
+    ],
+    "windows_events": [
+      "read"
+    ],
+    "windows_drivers": [
+      "read"
+    ],
+    "windows_usb": [
+      "read"
+    ],
+    "windows_wifi": [
+      "read"
+    ],
+    "windows_channels": [
+      "read"
+    ],
+    "windows_bluetooth": [
+      "read"
+    ],
+    "windows_energy": [
+      "read"
+    ],
+    "windows_updates": [
+      "read"
+    ],
+    "windows_thermal": [
+      "read"
+    ],
+    "windows_ram": [
+      "read"
+    ],
+    "windows_load": [
+      "read"
+    ],
+    "windows_link": [
+      "read"
+    ],
+    "android_release": [
+      "read"
+    ],
+    "android_battery": [
+      "read"
+    ],
+    "android_space": [
+      "read"
+    ],
+    "android_apps": [
+      "read"
+    ],
+    "android_wake": [
+      "read"
+    ],
+    "android_thermal": [
+      "read"
+    ],
+    "android_wifi": [
+      "read"
+    ],
+    "android_bluetooth": [
+      "read"
+    ],
+    "android_ram": [
+      "read"
+    ],
+    "android_load": [
+      "read"
+    ],
+    "android_link": [
+      "read"
+    ],
+    "android_updates": [
+      "read"
+    ],
+    "linux_temporary": [
+      "read",
+      "change"
+    ],
+    "linux_packages": [
+      "read",
+      "change",
+      "admin"
+    ],
+    "linux_thumbnails": [
+      "read",
+      "change"
+    ],
+    "linux_pipewire": [
+      "read",
+      "change"
+    ],
+    "linux_wireplumber": [
+      "read",
+      "change"
+    ],
+    "linux_pulseaudio": [
+      "read",
+      "change"
+    ],
+    "linux_idle": [
+      "read",
+      "change"
+    ],
+    "linux_animation": [
+      "read",
+      "change"
+    ],
+    "linux_mouse": [
+      "read",
+      "change"
+    ],
+    "linux_touchpad": [
+      "read",
+      "change"
+    ],
+    "android_brightness": [
+      "read",
+      "change"
+    ],
+    "android_timeout": [
+      "read",
+      "change"
+    ],
+    "android_rotation": [
+      "read",
+      "change"
+    ],
+    "android_sound": [
+      "read",
+      "change"
+    ],
+    "android_animation": [
+      "read",
+      "change"
+    ],
+    "android_saver": [
+      "read",
+      "change"
+    ],
+    "windows_spooler": [
+      "read",
+      "change",
+      "admin"
+    ],
+    "windows_audiosrv": [
+      "read",
+      "change",
+      "admin"
+    ],
+    "linux_expire": [
+      "read",
+      "change"
+    ],
+    "windows_power_usb": [
+      "read",
+      "change"
+    ],
+    "windows_power_wifi": [
+      "read",
+      "change",
+      "network"
+    ],
+    "windows_power_pcie": [
+      "read",
+      "change"
+    ],
+    "linux_wifi_power": [
+      "read",
+      "change",
+      "admin",
+      "network"
+    ],
+    "windows_onedrive_startup": [
+      "read",
+      "change"
+    ],
+    "linux_uptime": [
+      "read"
+    ],
+    "linux_swap": [
+      "read"
+    ],
+    "linux_cores": [
+      "read"
+    ],
+    "linux_clock": [
+      "read"
+    ],
+    "linux_input": [
+      "read"
+    ],
+    "windows_printers": [
+      "read"
+    ],
+    "windows_display": [
+      "read"
+    ],
+    "windows_uptime": [
+      "read"
+    ],
+    "android_display": [
+      "read"
+    ],
+    "android_usb": [
+      "read"
+    ],
+    "android_audio": [
+      "read"
+    ],
+    "android_haptic": [
+      "read",
+      "change"
+    ],
+    "android_window": [
+      "read",
+      "change"
+    ],
+    "android_backlight": [
+      "read"
+    ],
+    "linux_coldboot": [
+      "read"
+    ]
+  }
+}

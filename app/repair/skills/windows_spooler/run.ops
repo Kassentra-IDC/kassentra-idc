@@ -1,0 +1,4 @@
+snapshot windows_spooler
+apply windows_spooler
+verify windows_spooler
+rollback windows_spooler

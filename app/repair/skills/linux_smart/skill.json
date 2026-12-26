@@ -1,0 +1,19 @@
+{
+  "id": "linux_smart",
+  "kind": "linux",
+  "area": "smart",
+  "title": "linux smart",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "SMART",
+    "en": "SMART",
+    "uk": "SMART"
+  }
+}

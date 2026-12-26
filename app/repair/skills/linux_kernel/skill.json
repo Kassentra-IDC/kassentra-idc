@@ -1,0 +1,19 @@
+{
+  "id": "linux_kernel",
+  "kind": "linux",
+  "area": "drivers",
+  "title": "linux kernel",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Ядро системы",
+    "en": "Kernel",
+    "uk": "Ядро системи"
+  }
+}

@@ -1,0 +1,4134 @@
+[
+  {
+    "id": "pc_power",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_release",
+      "linux_boot",
+      "linux_history",
+      "linux_uptime",
+      "windows_release",
+      "windows_uptime"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_led",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_release",
+      "linux_boot",
+      "linux_history",
+      "linux_uptime",
+      "windows_release",
+      "windows_uptime"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_charger",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_release",
+      "linux_boot",
+      "linux_history",
+      "linux_uptime",
+      "windows_release",
+      "windows_uptime"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_dock",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_release",
+      "linux_boot",
+      "linux_history",
+      "linux_uptime",
+      "windows_release",
+      "windows_uptime"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_fan",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_thermal",
+      "linux_load",
+      "linux_cores",
+      "windows_thermal",
+      "windows_load"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_hot",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_thermal",
+      "linux_load",
+      "linux_cores",
+      "windows_thermal",
+      "windows_load"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_throttle",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_thermal",
+      "linux_load",
+      "linux_cores",
+      "windows_thermal",
+      "windows_load"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_dust",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_thermal",
+      "linux_load",
+      "linux_cores",
+      "windows_thermal",
+      "windows_load"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_ram",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_kernel",
+      "linux_ram",
+      "linux_swap",
+      "windows_events",
+      "windows_ram"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_ecc",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_kernel",
+      "linux_ram",
+      "linux_swap",
+      "windows_events",
+      "windows_ram"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_freeze",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_kernel",
+      "linux_ram",
+      "linux_swap",
+      "windows_events",
+      "windows_ram"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_xmp",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_kernel",
+      "linux_ram",
+      "linux_swap",
+      "windows_events",
+      "windows_ram"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_gpu",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_kernel",
+      "linux_thermal",
+      "linux_pci",
+      "windows_drivers",
+      "windows_thermal",
+      "windows_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_artifacts",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_kernel",
+      "linux_thermal",
+      "linux_pci",
+      "windows_drivers",
+      "windows_thermal",
+      "windows_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_black",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_kernel",
+      "linux_thermal",
+      "linux_pci",
+      "windows_drivers",
+      "windows_thermal",
+      "windows_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_vram",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_kernel",
+      "linux_thermal",
+      "linux_pci",
+      "windows_drivers",
+      "windows_thermal",
+      "windows_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_vrm",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_thermal",
+      "linux_load",
+      "windows_events",
+      "windows_thermal",
+      "windows_load"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_psu",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_thermal",
+      "linux_load",
+      "windows_events",
+      "windows_thermal",
+      "windows_load"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_pump",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_thermal",
+      "linux_load",
+      "windows_events",
+      "windows_thermal",
+      "windows_load"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_coil",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_thermal",
+      "linux_load",
+      "windows_events",
+      "windows_thermal",
+      "windows_load"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_logo",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_usb",
+      "linux_clock",
+      "windows_events",
+      "windows_drivers",
+      "windows_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_cmos",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_usb",
+      "linux_clock",
+      "windows_events",
+      "windows_drivers",
+      "windows_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_irq",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_usb",
+      "linux_clock",
+      "windows_events",
+      "windows_drivers",
+      "windows_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_post",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_usb",
+      "linux_clock",
+      "windows_events",
+      "windows_drivers",
+      "windows_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_loop",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_usb",
+      "linux_clock",
+      "windows_events",
+      "windows_drivers",
+      "windows_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_smart",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "windows_disks",
+      "windows_smart",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_ssd",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "windows_disks",
+      "windows_smart",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_hdd",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "windows_disks",
+      "windows_smart",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_nvme",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "windows_disks",
+      "windows_smart",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_bad",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "windows_disks",
+      "windows_smart",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_full",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_space",
+      "linux_folders",
+      "windows_space",
+      "windows_temp"
+    ],
+    "fixes": [
+      "linux_temporary",
+      "linux_thumbnails",
+      "linux_packages"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_temp",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_space",
+      "linux_folders",
+      "windows_space",
+      "windows_temp"
+    ],
+    "fixes": [
+      "linux_temporary",
+      "linux_thumbnails",
+      "linux_packages"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_cache",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_space",
+      "linux_folders",
+      "windows_space",
+      "windows_temp"
+    ],
+    "fixes": [
+      "linux_temporary",
+      "linux_thumbnails",
+      "linux_packages"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_thumb",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_space",
+      "linux_folders",
+      "windows_space",
+      "windows_temp"
+    ],
+    "fixes": [
+      "linux_temporary",
+      "linux_thumbnails",
+      "linux_packages"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_slow",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_ram",
+      "linux_load",
+      "linux_uptime",
+      "linux_swap",
+      "linux_cores",
+      "windows_ram",
+      "windows_load",
+      "windows_uptime"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_cpu",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_ram",
+      "linux_load",
+      "linux_uptime",
+      "linux_swap",
+      "linux_cores",
+      "windows_ram",
+      "windows_load",
+      "windows_uptime"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_leak",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_ram",
+      "linux_load",
+      "linux_uptime",
+      "linux_swap",
+      "linux_cores",
+      "windows_ram",
+      "windows_load",
+      "windows_uptime"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_swap",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_ram",
+      "linux_load",
+      "linux_uptime",
+      "linux_swap",
+      "linux_cores",
+      "windows_ram",
+      "windows_load",
+      "windows_uptime"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_browser",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_ram",
+      "linux_load",
+      "linux_uptime",
+      "linux_swap",
+      "linux_cores",
+      "windows_ram",
+      "windows_load",
+      "windows_uptime"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_login",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_uptime",
+      "windows_startup",
+      "windows_uptime"
+    ],
+    "fixes": [
+      "windows_onedrive_startup"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_startup",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_uptime",
+      "windows_startup",
+      "windows_uptime"
+    ],
+    "fixes": [
+      "windows_onedrive_startup"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_onedrive",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "windows_startup",
+      "windows_uptime"
+    ],
+    "fixes": [
+      "windows_onedrive_startup"
+    ],
+    "photo": false,
+    "os": [
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_animation",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_load",
+      "linux_pci",
+      "windows_load",
+      "windows_display"
+    ],
+    "fixes": [
+      "linux_animation"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_desktop",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_load",
+      "linux_pci",
+      "windows_load",
+      "windows_display"
+    ],
+    "fixes": [
+      "linux_animation"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_updates",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_release",
+      "linux_previous",
+      "linux_services",
+      "linux_updates",
+      "windows_release",
+      "windows_services",
+      "windows_events",
+      "windows_updates"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_pending",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_release",
+      "linux_previous",
+      "linux_services",
+      "linux_updates",
+      "windows_release",
+      "windows_services",
+      "windows_events",
+      "windows_updates"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_package",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_release",
+      "linux_previous",
+      "linux_services",
+      "linux_updates"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_repo",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_release",
+      "linux_previous",
+      "linux_services",
+      "linux_updates"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_steam",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_release",
+      "linux_previous",
+      "linux_services",
+      "linux_updates"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "steamos"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_boot",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_previous",
+      "linux_services",
+      "windows_services",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_service",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_previous",
+      "linux_services",
+      "windows_services",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_shutdown",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_previous",
+      "linux_services",
+      "windows_services",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_loginloop",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_previous",
+      "linux_services",
+      "windows_services",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_hang",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_boot",
+      "linux_history",
+      "linux_previous",
+      "linux_services",
+      "windows_services",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_sleep",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_previous",
+      "linux_battery",
+      "linux_uptime",
+      "windows_events",
+      "windows_energy",
+      "windows_uptime"
+    ],
+    "fixes": [
+      "linux_idle"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_wake",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_previous",
+      "linux_battery",
+      "linux_uptime",
+      "windows_events",
+      "windows_energy",
+      "windows_uptime"
+    ],
+    "fixes": [
+      "linux_idle"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_drain",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_previous",
+      "linux_battery",
+      "linux_uptime",
+      "windows_events",
+      "windows_energy",
+      "windows_uptime"
+    ],
+    "fixes": [
+      "linux_idle"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_lid",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_previous",
+      "linux_battery",
+      "linux_uptime",
+      "windows_events",
+      "windows_energy",
+      "windows_uptime"
+    ],
+    "fixes": [
+      "linux_idle"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_dns",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_services",
+      "linux_wifi",
+      "linux_link",
+      "linux_clock",
+      "windows_services",
+      "windows_wifi",
+      "windows_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_dhcp",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_services",
+      "linux_wifi",
+      "linux_link",
+      "linux_clock",
+      "windows_services",
+      "windows_wifi",
+      "windows_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_vpn",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_services",
+      "linux_wifi",
+      "linux_link",
+      "linux_clock",
+      "windows_services",
+      "windows_wifi",
+      "windows_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_lan",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_services",
+      "linux_wifi",
+      "linux_link",
+      "linux_clock",
+      "windows_services",
+      "windows_wifi",
+      "windows_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_clock",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_services",
+      "linux_wifi",
+      "linux_link",
+      "linux_clock",
+      "windows_services",
+      "windows_wifi",
+      "windows_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_ntfs",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "windows_disks",
+      "windows_smart",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_readonly",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_previous",
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "windows_disks",
+      "windows_smart",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_raid",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_previous",
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "windows_disks",
+      "windows_smart",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_mount",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_previous",
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "windows_disks",
+      "windows_smart",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_bitlocker",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "windows_disks",
+      "windows_smart",
+      "windows_events"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_bsod",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "windows_events",
+      "windows_drivers"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_panic",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_boot",
+      "linux_previous",
+      "linux_kernel"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_grub",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_boot",
+      "linux_previous",
+      "linux_kernel"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_recovery",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "windows_events",
+      "windows_drivers"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "pc_driver",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_boot",
+      "linux_previous",
+      "linux_kernel",
+      "windows_events",
+      "windows_drivers"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows"
+    ],
+    "class": "pc"
+  },
+  {
+    "id": "android_charge",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "android_battery",
+      "android_thermal",
+      "android_backlight"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_cable",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "android_battery",
+      "android_thermal",
+      "android_backlight"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_fast",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "android_battery",
+      "android_thermal",
+      "android_backlight"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_qi",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "android_battery",
+      "android_thermal",
+      "android_backlight"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_otg",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "android_release",
+      "android_battery",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_flash",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "android_release",
+      "android_battery",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_pad",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "android_release",
+      "android_battery",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_touch",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "android_release",
+      "android_display",
+      "android_backlight"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_ghost",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "android_release",
+      "android_display",
+      "android_backlight"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_oled",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "android_release",
+      "android_display",
+      "android_backlight"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_flicker",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "android_release",
+      "android_display",
+      "android_backlight"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_proximity",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "android_release",
+      "android_display",
+      "android_backlight"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_wear",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_thermal"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_swollen",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_thermal"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_heat",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_thermal"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_drop",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_thermal"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_water",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "android_release",
+      "android_thermal",
+      "android_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_broken",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "android_release",
+      "android_thermal",
+      "android_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_tvheat",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "android_release",
+      "android_thermal",
+      "android_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_idle",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_backlight"
+    ],
+    "fixes": [
+      "android_saver",
+      "android_timeout",
+      "android_brightness"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_screen",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_backlight"
+    ],
+    "fixes": [
+      "android_saver",
+      "android_timeout",
+      "android_brightness"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_standby",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_backlight"
+    ],
+    "fixes": [
+      "android_saver",
+      "android_timeout",
+      "android_brightness"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_timeout",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_backlight"
+    ],
+    "fixes": [
+      "android_saver",
+      "android_timeout",
+      "android_brightness"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_rotation",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_display",
+      "android_backlight"
+    ],
+    "fixes": [
+      "android_rotation"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_landscape",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_display",
+      "android_backlight"
+    ],
+    "fixes": [
+      "android_rotation"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_sound",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_battery",
+      "android_audio"
+    ],
+    "fixes": [
+      "android_sound",
+      "android_haptic"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_vibration",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_battery",
+      "android_audio"
+    ],
+    "fixes": [
+      "android_sound",
+      "android_haptic"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_space",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_space",
+      "android_apps",
+      "android_ram"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_cache",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_space",
+      "android_apps",
+      "android_ram"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_install",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "android_space",
+      "android_apps",
+      "android_ram"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_lag",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_apps",
+      "android_thermal",
+      "android_ram",
+      "android_load"
+    ],
+    "fixes": [
+      "android_animation",
+      "android_window"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_tvlag",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_apps",
+      "android_thermal",
+      "android_ram",
+      "android_load"
+    ],
+    "fixes": [
+      "android_animation",
+      "android_window"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_switch",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_apps",
+      "android_thermal",
+      "android_ram",
+      "android_load"
+    ],
+    "fixes": [
+      "android_animation",
+      "android_window"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_windows",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_apps",
+      "android_thermal",
+      "android_ram",
+      "android_load"
+    ],
+    "fixes": [
+      "android_animation",
+      "android_window"
+    ],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_wake",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_notify",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_alarm",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_sync",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_battery",
+      "android_wake",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_wifi",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_wifi",
+      "android_bluetooth",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_hotspot",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_wifi",
+      "android_bluetooth",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_cast",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_wifi",
+      "android_bluetooth",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_data",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "android_wifi",
+      "android_bluetooth",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_ota",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "android_release",
+      "android_battery",
+      "android_space",
+      "android_updates"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_bootloop",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "android_release",
+      "android_battery",
+      "android_space",
+      "android_updates"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_recovery",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "android_release",
+      "android_battery",
+      "android_space",
+      "android_updates"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_system",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "android_release",
+      "android_battery",
+      "android_space",
+      "android_updates"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_encrypt",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "android_release",
+      "android_battery",
+      "android_space",
+      "android_updates"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "android_tvboot",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "android_release",
+      "android_battery",
+      "android_space",
+      "android_updates"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "android"
+    ],
+    "class": "android"
+  },
+  {
+    "id": "wireless_noise",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_bluetooth",
+      "linux_input",
+      "windows_usb",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_mouse",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_bluetooth",
+      "linux_input",
+      "windows_usb",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_keyboard",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_bluetooth",
+      "linux_input",
+      "windows_usb",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_pad",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_bluetooth",
+      "linux_input",
+      "windows_usb",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_earbud",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_bluetooth",
+      "linux_audio",
+      "linux_battery",
+      "windows_bluetooth",
+      "android_battery",
+      "android_bluetooth",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_speaker",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_bluetooth",
+      "linux_audio",
+      "linux_battery",
+      "windows_bluetooth",
+      "android_battery",
+      "android_bluetooth",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_range",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_bluetooth",
+      "linux_audio",
+      "linux_battery",
+      "windows_bluetooth",
+      "android_battery",
+      "android_bluetooth",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_adapter",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_usb",
+      "linux_wifi",
+      "linux_link",
+      "windows_usb",
+      "windows_wifi",
+      "windows_link",
+      "android_wifi",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_power_usb",
+      "windows_power_wifi",
+      "linux_wifi_power"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_dongle",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_usb",
+      "linux_wifi",
+      "linux_link",
+      "windows_usb",
+      "windows_wifi",
+      "windows_link",
+      "android_wifi",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_power_usb",
+      "windows_power_wifi",
+      "linux_wifi_power"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_hot",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_usb",
+      "linux_wifi",
+      "linux_link",
+      "windows_usb",
+      "windows_wifi",
+      "windows_link",
+      "android_wifi",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_power_usb",
+      "windows_power_wifi",
+      "linux_wifi_power"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_antenna",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "linux_bluetooth",
+      "windows_wifi",
+      "windows_bluetooth",
+      "windows_link",
+      "android_wifi",
+      "android_bluetooth",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_radio",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "linux_bluetooth",
+      "windows_wifi",
+      "windows_bluetooth",
+      "windows_link",
+      "android_wifi",
+      "android_bluetooth",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_hinge",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "linux_bluetooth",
+      "windows_wifi",
+      "windows_bluetooth",
+      "windows_link",
+      "android_wifi",
+      "android_bluetooth",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_weak",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_slow",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_band",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_crowd",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_output",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_bluetooth",
+      "linux_audio",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_multi",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_bluetooth",
+      "linux_audio",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_volume",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_bluetooth",
+      "linux_audio",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_codec",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_bluetooth",
+      "linux_audio",
+      "windows_drivers",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_mic",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_bluetooth",
+      "linux_audio",
+      "windows_drivers",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_stereo",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_bluetooth",
+      "linux_audio",
+      "windows_drivers",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_pair",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_bluetooth",
+      "linux_audio",
+      "windows_drivers",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_wake",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [
+      "windows_power_wifi",
+      "linux_wifi_power"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_battery",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [
+      "windows_power_wifi",
+      "linux_wifi_power"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_drop",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [
+      "windows_power_wifi",
+      "linux_wifi_power"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_router",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_mesh",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_dfs",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_wpa",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "wireless_guest",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_wifi",
+      "linux_link",
+      "windows_wifi",
+      "windows_channels",
+      "windows_link",
+      "android_wifi",
+      "android_link"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "wireless"
+  },
+  {
+    "id": "peripheral_hub",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_input",
+      "windows_drivers",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_usb",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_input",
+      "windows_drivers",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_camera",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_input",
+      "windows_drivers",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_keyboard",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_input",
+      "windows_drivers",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_mouse",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_input",
+      "windows_drivers",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_monitor",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_pci",
+      "windows_drivers",
+      "windows_display",
+      "android_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_hdmi",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_pci",
+      "windows_drivers",
+      "windows_display",
+      "android_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_second",
+    "area": "hardware",
+    "level": "simple",
+    "checks": [
+      "linux_pci",
+      "windows_drivers",
+      "windows_display",
+      "android_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_power",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_disks",
+      "linux_usb",
+      "linux_link",
+      "windows_disks",
+      "windows_usb",
+      "windows_link",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_power_usb"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_slow",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_disks",
+      "linux_usb",
+      "linux_link",
+      "windows_disks",
+      "windows_usb",
+      "windows_link",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_power_usb"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_drops",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_disks",
+      "linux_usb",
+      "linux_link",
+      "windows_disks",
+      "windows_usb",
+      "windows_link",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_power_usb"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_bandwidth",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_disks",
+      "linux_usb",
+      "linux_link",
+      "windows_disks",
+      "windows_usb",
+      "windows_link",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_power_usb"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_hum",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_usb",
+      "linux_bluetooth",
+      "linux_audio",
+      "windows_usb",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_usb",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_jack",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_usb",
+      "linux_bluetooth",
+      "linux_audio",
+      "windows_usb",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_usb",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_mic",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_usb",
+      "linux_bluetooth",
+      "linux_audio",
+      "windows_usb",
+      "windows_bluetooth",
+      "android_bluetooth",
+      "android_usb",
+      "android_audio"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_click",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "linux_usb",
+      "windows_disks",
+      "windows_smart",
+      "windows_events",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_zero",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "linux_usb",
+      "windows_disks",
+      "windows_smart",
+      "windows_events",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_heat",
+    "area": "hardware",
+    "level": "complex",
+    "checks": [
+      "linux_kernel",
+      "linux_disks",
+      "linux_smart",
+      "linux_usb",
+      "windows_disks",
+      "windows_smart",
+      "windows_events",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_sound",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_services",
+      "linux_usb",
+      "linux_audio",
+      "windows_services",
+      "windows_usb",
+      "android_usb",
+      "android_audio"
+    ],
+    "fixes": [
+      "linux_pipewire",
+      "linux_wireplumber",
+      "linux_pulseaudio",
+      "windows_audiosrv"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_record",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_services",
+      "linux_usb",
+      "linux_audio",
+      "windows_services",
+      "windows_usb",
+      "android_usb",
+      "android_audio"
+    ],
+    "fixes": [
+      "linux_pipewire",
+      "linux_wireplumber",
+      "linux_pulseaudio",
+      "windows_audiosrv"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_headphones",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_services",
+      "linux_usb",
+      "linux_audio",
+      "windows_services",
+      "windows_usb",
+      "android_usb",
+      "android_audio"
+    ],
+    "fixes": [
+      "linux_pipewire",
+      "linux_wireplumber",
+      "linux_pulseaudio",
+      "windows_audiosrv"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_hdmiaudio",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_services",
+      "linux_usb",
+      "linux_audio",
+      "windows_services",
+      "windows_usb",
+      "android_usb",
+      "android_audio"
+    ],
+    "fixes": [
+      "linux_pipewire",
+      "linux_wireplumber",
+      "linux_pulseaudio",
+      "windows_audiosrv"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_accel",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_input",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [
+      "linux_mouse",
+      "linux_touchpad"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_touchpad",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_input",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [
+      "linux_mouse",
+      "linux_touchpad"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_pointer",
+    "area": "software",
+    "level": "simple",
+    "checks": [
+      "linux_usb",
+      "linux_input",
+      "windows_usb",
+      "android_usb"
+    ],
+    "fixes": [
+      "linux_mouse",
+      "linux_touchpad"
+    ],
+    "photo": false,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_offline",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_services",
+      "linux_usb",
+      "linux_link",
+      "windows_services",
+      "windows_usb",
+      "windows_link",
+      "windows_printers",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_spooler"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_queue",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_services",
+      "linux_usb",
+      "linux_link",
+      "windows_services",
+      "windows_usb",
+      "windows_link",
+      "windows_printers",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_spooler"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_spooler",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_services",
+      "linux_usb",
+      "linux_link",
+      "windows_services",
+      "windows_usb",
+      "windows_link",
+      "windows_printers",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_spooler"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_network",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_services",
+      "linux_usb",
+      "linux_link",
+      "windows_services",
+      "windows_usb",
+      "windows_link",
+      "windows_printers",
+      "android_link",
+      "android_usb"
+    ],
+    "fixes": [
+      "windows_spooler"
+    ],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_sleep",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_pci",
+      "windows_drivers",
+      "windows_energy",
+      "windows_display",
+      "android_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_refresh",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_pci",
+      "windows_drivers",
+      "windows_energy",
+      "windows_display",
+      "android_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_resolution",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_pci",
+      "windows_drivers",
+      "windows_energy",
+      "windows_display",
+      "android_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_hdr",
+    "area": "software",
+    "level": "medium",
+    "checks": [
+      "linux_pci",
+      "windows_drivers",
+      "windows_energy",
+      "windows_display",
+      "android_display"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_code43",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "windows_release",
+      "windows_events",
+      "windows_drivers",
+      "windows_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "windows"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_scanner",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_release",
+      "linux_kernel",
+      "linux_usb",
+      "windows_release",
+      "windows_events",
+      "windows_drivers",
+      "windows_usb",
+      "android_release",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_capture",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_release",
+      "linux_kernel",
+      "linux_usb",
+      "windows_release",
+      "windows_events",
+      "windows_drivers",
+      "windows_usb",
+      "android_release",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "peripheral_controller",
+    "area": "software",
+    "level": "complex",
+    "checks": [
+      "linux_release",
+      "linux_kernel",
+      "linux_usb",
+      "windows_release",
+      "windows_events",
+      "windows_drivers",
+      "windows_usb",
+      "android_release",
+      "android_usb"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server",
+      "windows",
+      "android"
+    ],
+    "class": "peripheral"
+  },
+  {
+    "id": "pc_boot_logo_hang",
+    "area": "hardware",
+    "level": "medium",
+    "checks": [
+      "linux_coldboot",
+      "linux_history",
+      "linux_previous",
+      "linux_pci",
+      "linux_kernel"
+    ],
+    "fixes": [],
+    "photo": true,
+    "os": [
+      "linux",
+      "steamos",
+      "server"
+    ],
+    "class": "pc"
+  }
+]

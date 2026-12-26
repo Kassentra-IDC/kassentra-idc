@@ -1,0 +1,19 @@
+{
+  "id": "linux_pci",
+  "kind": "linux",
+  "area": "gpu",
+  "title": "linux pci",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Графика и PCI",
+    "en": "Graphics and PCI",
+    "uk": "Графіка та PCI"
+  }
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Задачі ШІ: панель і форма нової задачі -->
+    <string name="task_section_title">Задачі ШІ</string>
+    <string name="task_action_new_task">Нова задача</string>
+    <string name="task_panel_caption">Агент отримує завдання й працює на комп\'ютері сам. В окремій копії його зміни не потрапляють у ваш код, доки ви їх не переглянете.</string>
+    <string name="task_none">Задач ще немає.</string>
+    <string name="task_agent_dry_run">Пробний запуск</string>
+    <string name="task_agent_claude_caption">Claude Code редагує файли без запитань. Які команди йому можна виконувати, визначають налаштування Claude Code. Він витрачає ліміт вашої підписки.</string>
+    <string name="task_agent_codex_caption">Codex редагує файли й виконує команди всередині теки, без доступу до мережі. Він витрачає ліміт вашої підписки.</string>
+    <string name="task_agent_minimax_caption">MiniMax Code редагує файли й виконує команди в теці та сам вирішує, що безпечно. Він витрачає ліміт вашого облікового запису MiniMax.</string>
+    <string name="task_guard_caption">Захист: агентові не можна використовувати права адміністратора, перезавантажувати комп\'ютер, працювати з дисками, встановлювати програми, виконувати git push і видаляти файли поза текою задачі. На такі команди він отримає відмову.</string>
+    <string name="task_field_folder">Тека на комп\'ютері</string>
+    <string name="task_hint_folder">Тека проєкту — наприклад ~/project</string>
+    <string name="task_field_task">Завдання</string>
+    <string name="task_hint_task">Що зробити — коротко й точно</string>
+    <string name="task_action_separate_copy">В окремій копії</string>
+    <string name="task_action_in_folder">Прямо в теці</string>
+    <string name="task_copy_warning">Зміни одразу потраплять у робочу теку.</string>
+    <string name="task_folder_missing">Такої теки на комп\'ютері немає</string>
+    <string name="task_folder_missing_question">Створити її й запустити задачу прямо в ній? Окрема копія можлива лише в git-проєкті, а нова тека не є git-проєктом.</string>
+    <string name="task_action_not_create">Не створювати</string>
+    <string name="task_action_create_and_run">Створити й запустити</string>
+    <string name="task_action_start">Запустити</string>
+    <string name="task_action_starting">Запуск…</string>
+
+    <!-- Задачі ШІ: картка задачі -->
+    <string name="task_state_running">працює</string>
+    <string name="task_state_done">готово</string>
+    <string name="task_state_stopped">зупинена</string>
+    <string name="task_state_not_started">не запущена</string>
+    <string name="task_state_error_code">помилка (код %1$s)</string>
+    <string name="task_card_title">%1$s · %2$s</string>
+    <string name="task_card_copy">копія · %1$s</string>
+    <string name="task_meta_pair">%1$s · %2$s</string>
+    <plurals name="task_changes">
+        <item quantity="one">Змінено %1$d файл — %2$s</item>
+        <item quantity="few">Змінено %1$d файли — %2$s</item>
+        <item quantity="many">Змінено %1$d файлів — %2$s</item>
+        <item quantity="other">Змінено %1$d файлу — %2$s</item>
+    </plurals>
+    <string name="task_action_log">Журнал</string>
+    <string name="task_action_hide_log">Сховати журнал</string>
+    <string name="task_action_changes">Зміни</string>
+    <string name="task_action_hide_changes">Сховати зміни</string>
+    <string name="task_action_stop">Зупинити</string>
+    <string name="task_action_really_stop">Підтвердити зупинку</string>
+    <string name="task_action_delete_task">Видалити задачу</string>
+    <string name="task_action_really_delete_task">Підтвердити видалення</string>
+    <string name="task_action_really_delete_task_copy">Підтвердити видалення з копією</string>
+    <string name="task_empty">Порожньо.</string>
+
+    <!-- Задачі ШІ: помилки віддаленої машини -->
+    <string name="task_error_start">Не вдалося запустити задачу</string>
+    <string name="task_error_mkdir">Не вдалося створити теку</string>
+    <string name="task_error_discard">Не вдалося видалити задачу</string>
+    <string name="task_error_agent">Невідомий агент: %1$s</string>
+
+    <!-- Слова журналу самого агента: скрипти працюють на машині -->
+    <string name="task_log_done">готово</string>
+    <string name="task_log_error">помилка</string>
+    <string name="task_log_result">== %1$s · кроків: %2$d</string>
+</resources>

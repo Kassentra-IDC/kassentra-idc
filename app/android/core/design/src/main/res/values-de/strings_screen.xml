@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_watch">Bildschirm ansehen</string>
+    <string name="screen_short">Bildschirm</string>
+    <string name="screen_title">Bildschirm: %1$s</string>
+    <string name="screen_pause">Anhalten</string>
+    <string name="screen_resume">Fortsetzen</string>
+    <string name="screen_close">Schließen</string>
+    <string name="screen_retry">Erneut versuchen</string>
+    <string name="screen_fps">%1$s Bilder/s</string>
+    <string name="screen_waiting">Warte auf das erste Bild…</string>
+    <string name="screen_paused">Pausiert</string>
+    <string name="screen_hint">Nur ansehen. Mit zwei Fingern zoomen, doppelt tippen zum Zurücksetzen.</string>
+    <string name="screen_err_no_desktop">Kein Desktop auf diesem Rechner: Niemand ist in einer grafischen Sitzung angemeldet.</string>
+    <string name="screen_err_no_tool">Kein Screenshot-Programm auf dem Rechner (spectacle, grim, gnome-screenshot oder import).</string>
+    <string name="screen_err_no_ffmpeg">Der Rechner braucht ffmpeg, um die Bilder zu verkleinern.</string>
+    <string name="screen_err_capture">Der Bildschirm konnte nicht aufgenommen werden. Das System blockiert eventuell Screenshots.</string>
+    <string name="screen_err_windows">Auf diesem Computer ist niemand bei Windows angemeldet, daher gibt es keinen Bildschirm. Melde dich an und versuche es erneut.</string>
+    <string name="screen_err_os">Dieses System wird noch nicht unterstützt.</string>
+    <string name="screen_err_connect">Keine Verbindung zum Rechner: %1$s</string>
+</resources>

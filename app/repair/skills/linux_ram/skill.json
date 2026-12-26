@@ -1,0 +1,19 @@
+{
+  "id": "linux_ram",
+  "kind": "linux",
+  "area": "memory",
+  "title": "linux ram",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "12",
+    "13"
+  ],
+  "titles": {
+    "ru": "Память (ОЗУ)",
+    "en": "Memory (RAM)",
+    "uk": "Пам’ять (ОЗП)"
+  }
+}

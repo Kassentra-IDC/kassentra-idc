@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- כללי -->
+    <string name="idc_app_title">Kassentra IDC</string>
+    <string name="idc_default_server_name">השרת שלי</string>
+
+    <!-- שגיאות -->
+    <string name="idc_error_disconnected">חיבור האפליקציה בוטל בשרת. יש לחבר אותה מחדש.</string>
+    <string name="idc_error_code_mismatch">הקוד לא תואם או שהבקשה כבר לא זמינה.</string>
+    <string name="idc_error_check_values">יש לבדוק את הפרטים שהוזנו.</string>
+    <string name="idc_error_code_expired">הקוד שגוי או שפג תוקפו. יש לקבל קוד חדש מדף הבעלים.</string>
+    <string name="idc_error_bad_origin">כתובת השרת: https://… ללא נתיב, לדוגמה https://my-pc.tail1234.ts.net</string>
+    <string name="idc_error_shift_changed">חלון הגישה או הבקשה השתנו. יש לבדוק את שעת הסיום.</string>
+    <string name="idc_error_shift_busy">כבר פתוח חלון גישה במחשב הזה.</string>
+    <string name="idc_error_save_failed">לא ניתן לשמור את החיבור בטלפון.</string>
+    <string name="idc_error_server_replied">השרת ענה: %1$s</string>
+    <string name="idc_error_certificate">לא ניתן לאמת את תעודת האבטחה של השרת. מצב כזה עשוי להתרחש כאשר VPN או מסנן תעבורה (למשל AdGuard עם סינון HTTPS) מחליפים את החיבור. יש להוסיף את Kassentra IDC לרשימת החריגים של המסנן.</string>
+    <string name="idc_error_host_not_found">כתובת השרת לא נמצאה. יש לבדוק את החיבור לאינטרנט ואת הגדרות ה-DNS.</string>
+    <string name="idc_error_timeout">השרת לא הגיב בזמן. יש לוודא שהמחשב פועל.</string>
+    <string name="idc_error_refused">השרת לא מקבל חיבורים. יש לוודא שהשירות פעיל.</string>
+    <string name="idc_error_no_connection">לא ניתן להתחבר לשרת. יש לבדוק את החיבור לאינטרנט ואת הכתובת. (%1$s)</string>
+
+    <!-- הגדרה חד־פעמית -->
+    <string name="idc_setup_title">חיבור לשרת</string>
+    <string name="idc_setup_title_another">שרת נוסף</string>
+    <string name="idc_setup_hint">הגדרה חד-פעמית: יש לקבל בדף הבעלים קוד לאפליקציה בטלפון, ואז להזין את כתובת השרת ואת הקוד.</string>
+    <string name="idc_setup_server_address">כתובת השרת</string>
+    <string name="idc_setup_code">קוד</string>
+    <string name="idc_setup_name_optional">שם (לא חובה)</string>
+    <string name="idc_name_hint">שם — לדוגמה ״מחשב ביתי״</string>
+    <string name="idc_setup_connecting">מתבצע חיבור…</string>
+    <string name="idc_setup_cloud_hint">ענן: כתובת בתבנית https://….workers.dev. הקוד זמין בדף הבעלים של השרת.</string>
+
+    <!-- משכי זמן -->
+    <string name="idc_duration_hours">%1$d שע׳</string>
+    <string name="idc_duration_minutes">%1$d דק׳</string>
+    <string name="idc_duration_custom">מותאם אישית</string>
+    <string name="idc_shift_range">מ־5 דקות עד 12 שעות.</string>
+    <string name="idc_hours">שעות</string>
+    <string name="idc_minutes">דקות</string>
+    <string name="idc_minutes_range">דקות (5–720)</string>
+
+    <!-- משמרות -->
+    <string name="idc_close_shift">סגירת חלון גישה</string>
+    <string name="idc_open_shift">פתיחת חלון גישה עבור %1$s</string>
+    <string name="idc_open_shift_with_phone">פתיחת חלון גישה עבור %1$s + טלפון</string>
+    <string name="idc_shift_until">גישה עד %1$s</string>
+    <string name="idc_shift_until_with_phone">גישה עד %1$s · עם הטלפון</string>
+    <string name="idc_no_ai_access">ל-AI אין גישה</string>
+    <string name="idc_phone_debugging">ניפוי שגיאות בטלפון (ADB)</string>
+    <string name="idc_phone_debugging_note">האפשרות חלה על כל חלון גישה, גם כשמאשרים בקשת גישה של AI</string>
+    <string name="idc_notify_watch">התראות על בקשות AI ועל מחשבים חדשים</string>
+
+    <!-- הארכת משמרת -->
+    <string name="idc_extend_plus_minutes">+%1$d דק׳</string>
+    <string name="idc_extend_plus_hours">+%1$d שע׳</string>
+    <string name="idc_extend_button_named">הארכה · %1$s</string>
+    <string name="idc_from_now_until">מעכשיו ועד %1$s</string>
+    <string name="idc_choose_time_after">בחירת שעה אחרי %1$s</string>
+
+    <!-- מחשב חדש רוצה להתחבר -->
+    <string name="idc_pairing_title">מחשב חדש רוצה להתחבר</string>
+    <string name="idc_pairing_hint">יש להשוות את הקוד לקוד שמופיע במסך המחשב שבו ההתקנה מתבצעת כעת. אם לא התחלת התקנה, יש ללחוץ על ״דחייה״.</string>
+    <string name="idc_pairing_name">שם המחשב</string>
+    <string name="idc_pairing_pair">הקוד תואם — שיוך</string>
+
+    <!-- בקשות ואישורים -->
+    <string name="idc_section_requests">בקשות AI</string>
+    <string name="idc_requests_extension">%1$s מבקש להאריך את חלון הגישה</string>
+    <string name="idc_extension_details">%1$s · %2$s מעכשיו, עד %3$s</string>
+    <string name="idc_request_access">מבקש גישה ל-%1$s למשך %2$d שע׳</string>
+    <string name="idc_request_access_with_phone">מבקש גישה ל-%1$s למשך %2$d שע׳ · עם הטלפון</string>
+    <string name="idc_deny_request">דחייה</string>
+    <string name="idc_section_confirm">אישור פעולה</string>
+    <string name="idc_wants_to_run">%1$s רוצה להריץ</string>
+    <string name="idc_wants_to_run_on">%1$s רוצה להריץ ב-%2$s</string>
+    <string name="idc_confirmation_left">%1$s · נותרו %2$d שנ׳</string>
+
+    <!-- מה לאשר -->
+    <string name="idc_section_safety">מה דורש אישור</string>
+    <string name="idc_safety_note">פעולות אלה של AI לא יתבצעו בלי אישור בטלפון. אם לא תתקבל תשובה תוך 2 דקות, הפעולה תידחה.</string>
+    <string name="idc_safety_configure">מופעל: %1$d מתוך %2$d</string>
+    <string name="idc_safety_own_words">מילים משלך</string>
+    <string name="idc_safety_own_words_hint">מילה אחת בכל שורה: כל פקודה שמכילה אחת מהן תדרוש את האישור שלך</string>
+    <string name="idc_safety_save_words">שמירת המילים</string>
+
+    <!-- מכונות -->
+    <string name="idc_section_machines">מחשבים</string>
+    <string name="idc_no_machines">אין מחשבים משויכים.</string>
+    <string name="idc_remove_computer">מחיקת מחשב</string>
+    <string name="idc_remove_computer_question">למחוק את ״%1$s״?</string>
+    <string name="idc_remove_computer_note">המחשב יוסר מהרשימות בכל השרתים, חלון גישה פתוח ייסגר והמפתח שלו לא יהיה תקף עוד. גם פרופיל ה-SSH של המחשב הזה יימחק מהטלפון הזה. לא ניתן לבטל את הפעולה. התוכנה שמותקנת במחשב תישאר בו. כדי לחבר אותו שוב, צריך להסיר מהמחשב את התוכנה יחד עם ההגדרות והשיוך ולהתקין אותה מחדש.</string>
+    <string name="idc_server_unavailable">אין חיבור לשרת. מוצגים הנתונים האחרונים שהתקבלו.</string>
+    <string name="idc_add_ssh_hint">לאחר הוספת SSH למחשב הזה, המסוף והגרפים יהיו זמינים</string>
+    <string name="idc_add_ssh">הוספת SSH</string>
+
+    <!-- שרתים -->
+    <string name="idc_section_servers">שרתים</string>
+    <string name="idc_servers_label">שרתים</string>
+    <string name="idc_server_local">מקומי: המחשב שלך</string>
+    <string name="idc_server_cloud">ענן: Cloudflare</string>
+    <string name="idc_servers_note">השרת המקומי פועל במחשב שלך. שרת הענן פועל ב-Cloudflare וזמין מכל רשת.</string>
+    <string name="idc_server_name">שם השרת</string>
+    <string name="idc_server_name_note">השם מוצג רק בטלפון הזה. אם השדה ריק, יוצג ״%1$s״.</string>
+    <string name="idc_add_server">הוספת שרת (למשל שרת ענן)</string>
+    <string name="idc_disconnect_server">ניתוק השרת הזה</string>
+    <string name="idc_really_disconnect_server">אישור ניתוק %1$s</string>
+    <string name="idc_revoke_note">אפשר לבטל לחלוטין את הגישה של הטלפון בדף הבעלים, תחת ״אפליקציות מחוברות״.</string>
+
+    <!-- עצור -->
+    <string name="idc_stopped_summary">שרתים שנעצרו: %1$d, משימות AI שנעצרו: %2$d.</string>
+    <string name="idc_access_stopped_title">גישת ה-AI הופסקה</string>
+    <string name="idc_access_stopped_note">כל חלונות הגישה נסגרו, וכל פעולה של AI תידחה. כדי להמשיך, יש לפתוח חלון גישה או ללחוץ על ״המשך״.</string>
+
+    <!-- מסך הבית -->
+    <string name="idc_hero_connect_server">חיבור שרת</string>
+    <string name="idc_hero_checking">בבדיקה…</string>
+    <string name="idc_hero_unreachable">אין חיבור לשרת</string>
+    <string name="idc_hero_ai_stopped">פעילות ה-AI הופסקה</string>
+    <plurals name="idc_hero_actions_to_confirm">
+        <item quantity="one">%1$d פעולה ממתינה לאישור</item>
+        <item quantity="two">%1$d פעולות ממתינות לאישור</item>
+        <item quantity="other">%1$d פעולות ממתינות לאישור</item>
+    </plurals>
+    <plurals name="idc_hero_requests_waiting">
+        <item quantity="one">%1$d בקשה ממתינה להחלטה</item>
+        <item quantity="two">%1$d בקשות ממתינות להחלטה</item>
+        <item quantity="other">%1$d בקשות ממתינות להחלטה</item>
+    </plurals>
+    <string name="idc_hero_ai_at_work">AI בפעולה</string>
+    <string name="idc_hero_all_quiet">הכול שקט</string>
+    <string name="idc_hero_once">הגדרה חד-פעמית: כתובת השרת וקוד מדף הבעלים.</string>
+    <string name="idc_hero_asking">מתבצעת בדיקה מול Kassentra IDC</string>
+    <string name="idc_hero_all_shifts_closed">כל חלונות הגישה נסגרו. כדי להמשיך, יש לפתוח גישה ל-AI</string>
+    <string name="idc_hero_risky_action">AI מבקש אישור לפעולה מסוכנת</string>
+    <string name="idc_hero_access_requested">AI מבקש גישה למחשבים שלך</string>
+    <string name="idc_hero_shift_until">גישה עד %1$s</string>
+    <string name="idc_hero_no_access">ל-AI אין כרגע גישה למחשבים</string>
+    <string name="idc_hero_review">בדיקה</string>
+    <string name="idc_hero_open_access">פתיחת גישה ל-AI</string>
+    <string name="idc_hero_stopping">עוצר…</string>
+
+    <!-- ערוצי התראות -->
+    <string name="idc_channel_watching">Kassentra IDC: המתנה לבקשות</string>
+    <string name="idc_channel_requests">בקשות גישה של AI</string>
+
+    <!-- התראות -->
+    <string name="idc_notif_waiting_requests">ממתינים לבקשות גישה מ-AI</string>
+    <plurals name="idc_notif_new_computers">
+        <item quantity="one">מחשב חדש רוצה להתחבר</item>
+        <item quantity="two">מחשבים חדשים רוצים להתחבר: %1$d</item>
+        <item quantity="other">מחשבים חדשים רוצים להתחבר: %1$d</item>
+    </plurals>
+    <string name="idc_notif_requests_access">%1$s מבקש גישה ל-%2$s למשך %3$d שע׳</string>
+    <string name="idc_notif_requests_access_phone">%1$s מבקש גישה ל-%2$s למשך %3$d שע׳ עם הטלפון</string>
+    <string name="idc_notif_request_title">בקשת גישה של AI</string>
+    <string name="idc_notif_wants_to_run">%1$s רוצה להריץ:\n%2$s</string>
+    <string name="idc_notif_wants_to_run_on">%1$s רוצה להריץ ב-%2$s:\n%3$s</string>
+    <string name="idc_notif_confirm_title">אישור פעולת AI</string>
+    <string name="idc_notif_confirm_public_title">AI ממתין לאישור</string>
+    <string name="idc_notif_extension_title">AI מבקש להאריך את חלון הגישה</string>
+    <string name="idc_notif_shift_ending_title">חלון הגישה עומד להסתיים</string>
+    <string name="idc_notif_extension_text">%1$s · %2$s · %3$d דק׳\n%4$s</string>
+    <string name="idc_notif_shift_ending_text">%1$s · %2$s</string>
+    <string name="idc_notif_extend_hours">הארכה של %1$d שע׳</string>
+    <string name="idc_journal_show">מה ה-AI עשה</string>
+    <string name="idc_journal_note">פעולות ה-AI במחשב הזה, מהחדשה לישנה. הרשומות נשמרות לזמן מוגבל.</string>
+    <string name="idc_journal_filter">אפליקציית AI</string>
+    <string name="idc_journal_filter_all">הכול</string>
+    <string name="idc_journal_loading">מתבצעת טעינה…</string>
+    <string name="idc_journal_empty">אין עדיין רשומות.</string>
+    <string name="idc_journal_error">לא ניתן לטעון את היומן: %1$s</string>
+    <string name="idc_journal_running">עדיין מתבצע</string>
+    <string name="idc_journal_no_result">ללא תוצאה</string>
+    <string name="idc_journal_result">תוצאה: %1$s</string>
+    <string name="idc_journal_restore">שחזור הקובץ</string>
+    <string name="idc_journal_restore_confirm">לשחזר את הקובץ?</string>
+    <string name="idc_journal_restored">הקובץ שוחזר: %1$s</string>
+    <string name="idc_journal_restore_failed">לא ניתן לשחזר את הקובץ: %1$s</string>
+    <string name="idc_journal_restore_ssh">כדי לשחזר קבצים מכאן, יש להוסיף את המחשב דרך ״מחשבים״ ← ״פרופילים״.</string>
+    <string name="idc_journal_restore_missing">אין גיבוי במחשב (גיבויים נשמרים למשך 7 ימים)</string>
+    <string name="idc_cat_delete">מחיקת קבצים</string>
+    <string name="idc_cat_sudo">הרשאות מנהל (sudo)</string>
+    <string name="idc_cat_power">הפעלה מחדש וכיבוי</string>
+    <string name="idc_cat_git">Git: שכתוב ההיסטוריה</string>
+    <string name="idc_cat_install">התקנה והסרה של תוכנות</string>
+    <string name="idc_cat_system">כתיבה לתיקיות מערכת</string>
+    <string name="idc_cat_disk">כוננים ומחיצות</string>
+    <string name="idc_readonly_until">קריאה בלבד עד %1$s</string>
+    <string name="idc_readonly_open">גישה לקריאה בלבד…</string>
+    <string name="idc_readonly_note">ה-AI יכול לקרוא קבצים מתיקיית העבודה ולקבל מידע על מצב המחשב, ללא הרצת פקודות, ביצוע שינויים או שימוש במסך. מתאים למחשב שמשמש לעבודה יומיומית.</string>
+    <string name="idc_readonly_day">יום</string>
+    <string name="idc_readonly_week">7 ימים</string>
+    <string name="idc_readonly_month">30 ימים</string>
+    <string name="idc_rules_open">הגבלות למחשב הזה</string>
+    <string name="idc_rules_on">ההגבלות פעילות</string>
+    <string name="idc_rules_title">הגבלות: %1$s</string>
+    <string name="idc_rules_note">ההגבלות האלה חוסמות פעולות אסורות מיד, ללא בקשת אישור, בכל גישה למחשב הזה. פקודות אסורות מזוהות לפי הטקסט שלהן, ולכן פקודה שמוסתרת בקובץ סקריפט עלולה לחמוק מהחסימה. להגבלה מוחלטת יש לבחור ב״קריאה בלבד״.</string>
+    <string name="idc_rules_readonly">קריאה בלבד</string>
+    <string name="idc_rules_readonly_note">ללא הרצת פקודות, שינויים בקבצים או שליטה במסך</string>
+    <string name="idc_rules_workspace_only">שינויים בתיקיית העבודה בלבד</string>
+    <string name="idc_rules_workspace_only_note">פקודות יכולות לקרוא נתונים מכל המחשב, אך לשנות קבצים רק בתיקיית העבודה של ה-AI. המערכת עצמה חוסמת שינויים במקומות אחרים (Linux ו-SteamOS, Landlock). ההגבלה תחול מחלון הגישה הבא. עדיין לא זמינה ב-Windows.</string>
+    <string name="idc_rules_deny">פקודות אסורות</string>
+    <string name="idc_rules_folders">תיקיות מותרות (אחת בכל שורה)</string>
+    <string name="idc_rules_folders_hint">projects/app</string>
+    <string name="idc_rules_folders_note">נתיבים בתוך תיקיית העבודה של ה-AI. כשהשדה ריק, כל התיקיות מותרות. ההגבלות על תיקיות חלות רק על כלי הקבצים. פקודות עדיין יכולות לגשת לכל חשבון המשתמש שלך; להגבלה מוחלטת יש לבחור ב״קריאה בלבד״.</string>
+    <string name="idc_schedule_open">גישה לפי לוח זמנים…</string>
+    <string name="idc_schedule_on">לוח זמנים: %1$s, %2$s–%3$s</string>
+    <string name="idc_schedule_title">לוח זמנים: %1$s</string>
+    <string name="idc_schedule_note">בימים שנבחרו, האפליקציה תפתח את הגישה אוטומטית בשעת ההתחלה ותסגור אותה בשעת הסיום. אם סוגרים את הגישה מוקדם יותר, היא לא תיפתח שוב עד למחרת.</string>
+    <string name="idc_schedule_from">מ-</string>
+    <string name="idc_schedule_to">עד</string>
+    <string name="idc_schedule_needs_watch">יש להפעיל התראות על בקשות AI. לוח הזמנים פועל באמצעותן.</string>
+    <string name="idc_schedule_bad">יש לבחור ימים ולהזין שתי שעות שונות בפורמט 09:00.</string>
+    <string name="idc_summary_channel">מה ה-AI עשה</string>
+    <string name="idc_summary_title">הגישה אל %1$s הסתיימה</string>
+    <string name="idc_summary_text">פעולות: %1$d. פקודות: %2$d. קבצים ששונו: %3$d (מתוכם %4$d ניתנים לשחזור). פירוט ב״מה ה-AI עשה״.</string>
+    <string name="idc_tile_stop">עצור AI</string>
+    <string name="idc_tile_stop_done">ה-AI נעצר: שרתים %1$d, משימות %2$d</string>
+    <string name="idc_tile_access">גישה ל-AI לשעה</string>
+    <string name="idc_tile_access_done">הגישה נפתחה לשעה: %1$s</string>
+    <string name="idc_tile_access_already">הגישה כבר פתוחה: %1$s</string>
+    <string name="idc_tile_access_failed">לא ניתן לפתוח גישה: %1$s</string>
+    <string name="idc_tile_access_none">עדיין אין מחשבים בשרתים שלך</string>
+    <string name="idc_bio_title">אישור פעולת ה-AI</string>
+    <string name="idc_bio_subtitle">אימות זהות</string>
+    <string name="idc_bio_setting">אישור בטביעת אצבע</string>
+    <string name="idc_bio_setting_note">לפני ״אישור״, הטלפון ידרוש הזדהות באמצעות טביעת אצבע או נעילת המסך. בהתראות תישאר רק האפשרות ״חסימה״.</string>
+    <string name="idc_alert_channel">מצב המחשבים</string>
+    <string name="idc_alert_disk">הכונן כמעט מלא: %1$s</string>
+    <string name="idc_alert_temp">טמפרטורה גבוהה: %1$s</string>
+    <string name="idc_alert_failed">שירותים שכשלו: %1$s (ראו ״אבחון ותיקון״)</string>
+    <string name="idc_alert_setting">התראות על המחשבים</string>
+    <string name="idc_alert_setting_note">כל 30 דקות דרך SSH, ללא AI: כוננים בתפוסה של 90% ומעלה, טמפרטורה של 85 °C ומעלה ושירותים שכשלו. כל התראה נשלחת לכל היותר פעם ב-12 שעות.</string>
+    <string name="idc_scen_title">כל המחשבים</string>
+    <string name="idc_scen_note">פעולה בלחיצה אחת בכל המחשבים שב״פרופילים״, דרך SSH וללא AI. בדיקה וחיפוש: Linux ו-SteamOS; עדכון השירות: גם Windows.</string>
+    <string name="idc_scen_check">בדיקת כל המחשבים</string>
+    <string name="idc_scen_health">%1$s: כוננים %2$s, טמפרטורה %3$s, שירותים שנכשלו: %4$s</string>
+    <string name="idc_scen_unmounted">%1$s (%2$d GB) לא מחובר</string>
+    <string name="idc_scen_unreachable">%1$s: לא ניתן להתחבר</string>
+    <string name="idc_scen_no_machines">לא נמצאו מחשבי Linux או SteamOS ב״פרופילים״</string>
+    <string name="idc_scen_update">עדכון השירות בכל המחשבים</string>
+    <string name="idc_scen_update_note">הגרסה העדכנית ביותר של השירות תועתק מהשרת שלך לכל מחשב ותותקן בו. המערכת תדלג על כל מחשב שבו ה-AI פועל כעת.</string>
+    <string name="idc_scen_update_go">עדכון</string>
+    <string name="idc_scen_downloading">מתבצעת הורדה של השירות מהשרת שלך…</string>
+    <string name="idc_scen_no_bundle">אין עדכון לשירות בשרתים שלך. העדכון נשמר רק בשרת שפועל במחשב שלך.</string>
+    <string name="idc_scen_bundle">גרסת השירות: %1$s</string>
+    <string name="idc_scen_find_hint">שם קובץ לחיפוש בכל המחשבים</string>
+    <string name="idc_scen_find">חיפוש בכל המחשבים</string>
+    <string name="idc_scen_found">%1$s: נמצאו %2$d (מוצגים 40 הראשונים)</string>
+    <string name="idc_frames_open">מה ה-AI ראה</string>
+    <string name="idc_frames_title">מה ה-AI ראה: %1$s</string>
+    <string name="idc_frames_note">כל צילומי המסך והתמונות שה-AI צפה בהם נשמרים במחשב למשך 7 ימים.</string>
+    <string name="idc_frames_empty">אין עדיין תמונות. הן יופיעו לאחר שה-AI יצלם את המסך.</string>
+    <string name="idc_frames_caption">%1$d מתוך %2$d · %3$s · %4$s</string>
+    <string name="idc_frames_prev">הקודם</string>
+    <string name="idc_frames_next">הבא</string>
+</resources>

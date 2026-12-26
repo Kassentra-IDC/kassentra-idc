@@ -1,0 +1,20 @@
+{
+  "id": "windows_bluetooth",
+  "kind": "windows",
+  "area": "bluetooth",
+  "title": "windows bluetooth",
+  "rights": [
+    "read"
+  ],
+  "params": {},
+  "versions": [
+    "19045",
+    "22631",
+    "26100"
+  ],
+  "titles": {
+    "ru": "Bluetooth",
+    "en": "Bluetooth",
+    "uk": "Bluetooth"
+  }
+}

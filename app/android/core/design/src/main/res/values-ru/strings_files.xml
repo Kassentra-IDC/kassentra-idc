@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Вкладки и разделы -->
+    <string name="file_tab_machine">Компьютер</string>
+    <string name="file_tab_phone">Этот телефон</string>
+    <string name="file_section_folders">Отдельные папки</string>
+
+    <!-- Действия -->
+    <string name="file_action_up">Вверх</string>
+    <string name="file_action_home">Домой</string>
+    <string name="file_action_new_folder">Новая папка</string>
+    <string name="file_action_create">Создать</string>
+    <string name="file_action_download">Скачать</string>
+    <string name="file_action_folder">Папка</string>
+    <string name="file_action_upload_here">Загрузить сюда</string>
+    <string name="file_action_hide_system">Скрыть системные</string>
+    <string name="file_action_show_hidden">Показать скрытые</string>
+    <string name="file_action_more">Ещё</string>
+    <string name="file_action_to_top">Наверх</string>
+    <string name="file_action_show_hidden_folders">Показать скрытые</string>
+    <string name="file_action_to_phone_folder">В папку «%1$s» на телефоне</string>
+    <string name="file_action_to_machine">На компьютер…</string>
+    <string name="file_action_send_here">Отправить сюда</string>
+    <string name="file_action_choose_folder">Выбрать папку на телефоне</string>
+    <string name="file_action_another_folder">Другая папка</string>
+    <string name="file_action_open_phone_access">Открыть доступ к памяти телефона</string>
+    <string name="file_action_remove_access">Убрать доступ к «%1$s»</string>
+    <string name="file_action_really_remove_access">Подтвердить снятие доступа к «%1$s»</string>
+    <string name="file_action_share_text">Поделиться текстом</string>
+    <string name="file_action_discard">Отменить правки</string>
+    <string name="file_action_saving">Сохранение…</string>
+
+    <!-- Поля ввода -->
+    <string name="file_field_new_folder_name">Имя новой папки</string>
+    <string name="file_field_new_name">Новое имя</string>
+
+    <!-- Что делает экран -->
+    <string name="file_note_creating_folder">Создаём папку…</string>
+    <string name="file_note_folder_created">Папка создана: %1$s</string>
+    <string name="file_note_renaming">Переименовываем…</string>
+    <string name="file_note_renamed_to">Переименовано в %1$s</string>
+    <string name="file_note_deleting">Удаляем…</string>
+    <string name="file_note_deleted">Удалено: %1$s</string>
+
+    <!-- Телефон -->
+    <string name="file_phone_storage">Память телефона</string>
+    <string name="file_phone_root">Телефон</string>
+    <string name="file_phone_storage_caption">Один раз разрешите доступ, и здесь появятся все папки телефона: Download, DCIM, Documents и другие. Файлы можно открывать, переименовывать, удалять и переносить между телефоном и компьютером.</string>
+    <string name="file_phone_access_hint">Откроются настройки Android. Включите «Доступ ко всем файлам» для Kassentra IDC и вернитесь в приложение. Отключить доступ можно там же в любой момент.</string>
+    <string name="file_phone_folders_title">Файлы этого телефона</string>
+    <string name="file_phone_folders_caption">Выберите папку для работы приложения, например Documents, DCIM, Pictures или свою папку. Android запомнит выбор, а остальные файлы телефона приложение не увидит. Корень памяти и папку Download целиком Android выдать не разрешает. Выберите папку внутри.</string>
+    <string name="file_remove_access_note">Файлы при этом не удаляются. Приложение просто перестаёт видеть эту папку.</string>
+    <string name="file_to_machine_note">«На компьютер…» откроет выбор папки на компьютере. Файл с таким же именем не заменяется.</string>
+
+    <!-- Выбор папки на машине -->
+    <string name="file_dialog_where_to_machine">Куда отправить на компьютере</string>
+    <string name="file_dialog_file">Файл: %1$s</string>
+    <string name="file_dialog_no_folders">Внутри нет папок. Можно отправить сюда.</string>
+    <string name="file_dialog_will_be_saved">Файл будет сохранён как %1$s. Если файл с таким именем уже есть, к имени копии добавится «(2)».</string>
+
+    <!-- Состояния -->
+    <string name="file_folder_empty">Папка пуста.</string>
+    <string name="file_list_truncated">Показаны первые 500. Остальное откройте в терминале.</string>
+    <string name="file_list_truncated_short">Показаны первые 500.</string>
+    <string name="file_too_big_for_editor">Больше 5 МБ. В редакторе не откроется, но его можно скачать.</string>
+    <string name="file_card_open_hint">Текст и код открываются в редакторе (UTF-8).</string>
+
+    <!-- Строка сведений под файлом -->
+    <string name="file_kind_folder">Папка</string>
+    <string name="file_kind_text">Текст</string>
+    <string name="file_kind_config">Конфигурация</string>
+    <string name="file_kind_log">Журнал</string>
+    <string name="file_meta_pair">%1$s · %2$s</string>
+    <string name="file_size_only">%1$s</string>
+    <string name="file_items_hidden">скрыто: %1$d</string>
+
+    <!-- Ошибки -->
+    <string name="file_error_no_such_file">Нет такого файла или папки</string>
+    <string name="file_error_permission_denied">Нет доступа</string>
+    <string name="file_error_machine_refused">Компьютер отклонил операцию</string>
+    <string name="file_error_is_folder">Это папка</string>
+    <string name="file_error_too_big">Файл занимает %1$s, это слишком много для редактора. Скачайте его.</string>
+    <string name="file_error_not_text">Это двоичный файл, а редактор открывает текст в UTF-8. Скачайте файл, чтобы посмотреть содержимое.</string>
+    <string name="file_error_not_utf8">Файл не в кодировке UTF-8</string>
+    <string name="file_error_name_exists">Такое имя уже занято</string>
+    <string name="file_error_folder_not_empty">Папка не пустая. Удалять можно только пустые папки.</string>
+    <string name="file_error_save_failed">Не удалось сохранить</string>
+    <string name="file_error_create_folder">Не удалось создать папку «%1$s». Возможно, такое имя уже занято.</string>
+    <string name="file_error_create_on_phone">Телефон не разрешил создать «%1$s»</string>
+    <string name="file_error_rename_failed">Не удалось переименовать</string>
+    <string name="file_error_rename_taken">Не удалось переименовать. Возможно, имя уже занято.</string>
+    <string name="file_error_delete_failed">Не удалось удалить</string>
+    <string name="file_error_no_app">Нет приложения, которое открывает такие файлы.</string>
+    <string name="file_error_no_folder_access">Телефон не дал доступ к этой папке.</string>
+    <string name="file_error_folder_access">Нет доступа к папке: %1$s</string>
+
+    <!-- Редактор -->
+    <string name="file_editor_not_open">Файл не открыт</string>
+    <string name="file_editor_hint">Откройте текстовый файл в разделе «Машины → Файлы». Он появится здесь для правки.</string>
+    <string name="file_editor_saved">Сохранено на компьютере</string>
+    <string name="file_editor_changed_title">Файл изменился на компьютере</string>
+    <string name="file_editor_changed_body">После открытия его изменили (другая программа или ИИ). Ваша правка не записана.</string>
+    <string name="file_editor_load_from_machine">Загрузить с компьютера</string>
+    <string name="file_editor_overwrite_mine">Перезаписать своей версией</string>
+    <string name="file_editor_meta">UTF-8 · %1$s</string>
+    <string name="file_editor_meta_dirty">UTF-8 · %1$s · есть несохранённые правки</string>
+    <string name="file_editor_open_any">Открывается любой текстовый файл и любой код в UTF-8: txt, md, json, xml, yaml, kt, py, js, sh, конфигурации, журналы и файлы без расширения. Двоичный файл определяется по содержимому, а не по имени.</string>
+    <string name="file_editor_search">Поиск по файлу</string>
+    <string name="file_editor_search_prev">Назад</string>
+    <string name="file_editor_search_next">Дальше</string>
+    <string name="file_editor_search_counter">%1$d / %2$d</string>
+    <string name="file_editor_unsaved_title">Есть несохранённые правки</string>
+    <string name="file_editor_unsaved_body">Файл изменён, но правки ещё не записаны на компьютер.</string>
+    <string name="file_editor_unsaved_discard">Не сохранять</string>
+    <string name="file_editor_unsaved_stay">Остаться</string>
+
+    <!-- Размеры: единицу выбирает язык -->
+    <string name="file_size_b">%1$d Б</string>
+    <string name="file_size_kb">%1$s КБ</string>
+    <string name="file_size_mb">%1$s МБ</string>
+    <string name="file_size_gb">%1$s ГБ</string>
+    <string name="file_size_tb">%1$s ТБ</string>
+
+    <!-- Счётчики -->
+    <plurals name="file_items_count">
+        <item quantity="one">%1$d элемент</item>
+        <item quantity="few">%1$d элемента</item>
+        <item quantity="many">%1$d элементов</item>
+        <item quantity="other">%1$d элемента</item>
+    </plurals>
+    <plurals name="file_editor_lines">
+        <item quantity="one">%1$d строка</item>
+        <item quantity="few">%1$d строки</item>
+        <item quantity="many">%1$d строк</item>
+        <item quantity="other">%1$d строки</item>
+    </plurals>
+
+    <!-- Notifications, whole folders and properties -->
+    <string name="file_notify_channel">Передача файлов</string>
+    <string name="file_notify_downloading">Скачивание: %1$s</string>
+    <string name="file_notify_sending">Отправка: %1$s</string>
+    <string name="file_notify_progress">%1$s из %2$s · файлов: %3$d из %4$d</string>
+    <string name="file_notify_progress_unknown">%1$s · файлов: %2$d из %3$d</string>
+    <string name="file_notify_downloaded_file">Файл скачан: %1$s</string>
+    <string name="file_notify_downloaded_folder">Папка скачана: %1$s, %2$s</string>
+    <string name="file_notify_sent_file">Файл отправлен на компьютер: %1$s</string>
+    <string name="file_notify_sent_files">Файлы отправлены на компьютер: %1$d</string>
+    <string name="file_notify_sent_folder">Папка отправлена на компьютер: %1$s, %2$s</string>
+    <string name="file_notify_failed_download_file">Не удалось скачать файл: %1$s</string>
+    <string name="file_notify_failed_download_folder">Не удалось скачать папку: %1$s</string>
+    <string name="file_notify_failed_send_file">Не удалось отправить файл: %1$s</string>
+    <string name="file_notify_failed_send_folder">Не удалось отправить папку: %1$s</string>
+    <string name="file_notify_canceled">Передача отменена: %1$s</string>
+    <string name="file_notify_failed_list">Не передано: %1$s</string>
+    <string name="file_notify_skipped_list">Пропущены ссылки: %1$s</string>
+    <string name="file_notify_saved_to">Сохранено: %1$s</string>
+    <string name="file_notify_on_computer">На компьютере: %1$s</string>
+    <string name="file_action_download_folder">Скачать эту папку</string>
+    <string name="file_action_send_folder">Отправить эту папку на компьютер…</string>
+    <string name="file_action_properties">Свойства</string>
+    <string name="file_action_close">Закрыть</string>
+    <string name="file_action_send">Отправить</string>
+    <string name="file_folder_scanning">Считаю папку…</string>
+    <string name="file_folder_scan_summary">Файлов: %1$d · папок: %2$d · размер: %3$s</string>
+    <string name="file_folder_scan_summary_limited">Файлов: не меньше %1$d · папок: %2$d · размер: не меньше %3$s</string>
+    <string name="file_folder_links">Ссылки будут пропущены: %1$d</string>
+    <string name="file_folder_large">Папка большая: больше 1 ГБ или больше 5000 файлов. Передача может занять время. Продолжить?</string>
+    <string name="file_folder_deep_note">Папки глубже %1$d уровней будут пропущены.</string>
+    <string name="file_folder_scan_limit">Папка очень большая: подсчёт остановлен на %1$d элементах. Передача будет идти с теми же ограничениями.</string>
+    <string name="file_folder_conflict">Если папка или файл с таким именем уже есть, к имени копии добавится «(2)».</string>
+    <string name="file_folder_download_title">Скачать папку?</string>
+    <string name="file_folder_send_title">Отправить папку на компьютер?</string>
+    <string name="file_transfer_busy">Передача уже идёт. Дождитесь конца или отмените её в уведомлении.</string>
+    <string name="file_transfer_canceled">Передача отменена.</string>
+    <string name="file_result_title">Результат передачи</string>
+    <string name="file_result_counts">Передано: %1$d из %2$d файлов.</string>
+    <string name="file_result_failed">Не передано (%1$d):</string>
+    <string name="file_result_skipped">Пропущены ссылки (%1$d):</string>
+    <string name="file_reason_too_deep">%1$s (слишком глубоко)</string>
+    <string name="file_reason_failed">%1$s: %2$s</string>
+    <string name="file_props_title">Свойства</string>
+    <string name="file_props_name">Имя</string>
+    <string name="file_props_path">Полный путь</string>
+    <string name="file_props_type">Тип</string>
+    <string name="file_props_kind_file">Файл</string>
+    <string name="file_props_kind_link">Символическая ссылка</string>
+    <string name="file_props_kind_other">Другое</string>
+    <string name="file_props_size">Размер</string>
+    <string name="file_props_modified">Изменён</string>
+    <string name="file_props_accessed">Открыт</string>
+    <string name="file_props_permissions">Права</string>
+    <string name="file_props_owner">Владелец</string>
+    <string name="file_props_group">Группа</string>
+    <string name="file_props_link_target">Указывает на</string>
+    <string name="file_props_hidden">Скрытый</string>
+    <string name="file_props_hidden_yes">Начинается с точки (скрытый)</string>
+    <string name="file_props_hidden_no">Обычное имя (видимый)</string>
+    <string name="file_props_counting">Считаю…</string>
+    <string name="file_props_stop_count">Остановить подсчёт</string>
+    <string name="file_props_count_stopped">Подсчёт остановлен.</string>
+    <string name="file_props_count_limited">Подсчёт остановлен на пределе.</string>
+    <string name="file_props_folder_value">%1$s · файлов: %2$d · папок: %3$d</string>
+    <string name="file_props_not_available">Недоступно</string>
+    <string name="file_props_error">Не удалось прочитать свойства: %1$s</string>
+    <plurals name="file_files_count">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="few">%1$d файла</item>
+        <item quantity="many">%1$d файлов</item>
+        <item quantity="other">%1$d файла</item>
+    </plurals>
+    <string name="file_search_hint">Поиск по имени</string>
+    <string name="file_search_deep">Искать во вложенных папках</string>
+    <string name="file_search_clear">Сбросить поиск</string>
+    <string name="file_search_running">Ищу… просмотрено папок: %1$d</string>
+    <string name="file_search_found">Найдено: %1$d</string>
+    <string name="file_search_found_limited">Показаны первые %1$d. Уточните имя.</string>
+    <string name="file_search_none">Ничего не найдено в этой папке и вложенных.</string>
+    <string name="file_search_failed">Не удалось открыть папок: %1$d</string>
+    <string name="file_search_here_none">В этой папке совпадений нет. Попробуйте поиск во вложенных папках.</string>
+</resources>

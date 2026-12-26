@@ -1,0 +1,2067 @@
+{
+  "pc_power": {
+    "title": "O PC não liga",
+    "symptoms": [
+      "o",
+      "pc",
+      "não",
+      "liga"
+    ],
+    "advice": "Verifique a energia, o carregador e os indicadores antes de tentar de novo."
+  },
+  "pc_led": {
+    "title": "O LED de energia pisca",
+    "symptoms": [
+      "o",
+      "led",
+      "de",
+      "energia",
+      "pisca"
+    ],
+    "advice": "Verifique a energia, o carregador e os indicadores antes de tentar de novo."
+  },
+  "pc_charger": {
+    "title": "O notebook não carrega",
+    "symptoms": [
+      "o",
+      "notebook",
+      "não",
+      "carrega"
+    ],
+    "advice": "Verifique a energia, o carregador e os indicadores antes de tentar de novo."
+  },
+  "pc_dock": {
+    "title": "A base não fornece energia",
+    "symptoms": [
+      "a",
+      "base",
+      "não",
+      "fornece",
+      "energia"
+    ],
+    "advice": "Verifique a energia, o carregador e os indicadores antes de tentar de novo."
+  },
+  "pc_fan": {
+    "title": "O ventilador faz ruído em repouso",
+    "symptoms": [
+      "o",
+      "ventilador",
+      "faz",
+      "ruído",
+      "em",
+      "repouso"
+    ],
+    "advice": "Limpe as entradas de ar externas e compare as temperaturas em repouso."
+  },
+  "pc_hot": {
+    "title": "A carcaça do notebook esquenta",
+    "symptoms": [
+      "a",
+      "carcaça",
+      "do",
+      "notebook",
+      "esquenta"
+    ],
+    "advice": "Limpe as entradas de ar externas e compare as temperaturas em repouso."
+  },
+  "pc_throttle": {
+    "title": "A CPU fica lenta sob carga",
+    "symptoms": [
+      "a",
+      "cpu",
+      "fica",
+      "lenta",
+      "sob",
+      "carga"
+    ],
+    "advice": "Limpe as entradas de ar externas e compare as temperaturas em repouso."
+  },
+  "pc_dust": {
+    "title": "O fluxo de ar está fraco",
+    "symptoms": [
+      "o",
+      "fluxo",
+      "de",
+      "ar",
+      "está",
+      "fraco"
+    ],
+    "advice": "Limpe as entradas de ar externas e compare as temperaturas em repouso."
+  },
+  "pc_ram": {
+    "title": "Parte da RAM não aparece",
+    "symptoms": [
+      "parte",
+      "da",
+      "ram",
+      "não",
+      "aparece"
+    ],
+    "advice": "Compare a memória instalada e a reconhecida. Agende um teste de memória fora do sistema."
+  },
+  "pc_ecc": {
+    "title": "Erros ECC corrigidos",
+    "symptoms": [
+      "erros",
+      "ecc",
+      "corrigidos"
+    ],
+    "advice": "Compare a memória instalada e a reconhecida. Agende um teste de memória fora do sistema."
+  },
+  "pc_freeze": {
+    "title": "O PC congela após ampliar a memória",
+    "symptoms": [
+      "o",
+      "pc",
+      "congela",
+      "após",
+      "ampliar",
+      "a",
+      "memória"
+    ],
+    "advice": "Compare a memória instalada e a reconhecida. Agende um teste de memória fora do sistema."
+  },
+  "pc_xmp": {
+    "title": "Travamentos com XMP",
+    "symptoms": [
+      "travamentos",
+      "com",
+      "xmp"
+    ],
+    "advice": "Compare a memória instalada e a reconhecida. Agende um teste de memória fora do sistema."
+  },
+  "pc_gpu": {
+    "title": "A placa de vídeo não aparece",
+    "symptoms": [
+      "a",
+      "placa",
+      "de",
+      "vídeo",
+      "não",
+      "aparece"
+    ],
+    "advice": "Teste outro monitor e outro cabo. Compare com o vídeo integrado se possível."
+  },
+  "pc_artifacts": {
+    "title": "Artefatos coloridos na GPU",
+    "symptoms": [
+      "artefatos",
+      "coloridos",
+      "na",
+      "gpu"
+    ],
+    "advice": "Teste outro monitor e outro cabo. Compare com o vídeo integrado se possível."
+  },
+  "pc_black": {
+    "title": "Tela preta nos jogos",
+    "symptoms": [
+      "tela",
+      "preta",
+      "nos",
+      "jogos"
+    ],
+    "advice": "Teste outro monitor e outro cabo. Compare com o vídeo integrado se possível."
+  },
+  "pc_vram": {
+    "title": "Erros na memória de vídeo",
+    "symptoms": [
+      "erros",
+      "na",
+      "memória",
+      "de",
+      "vídeo"
+    ],
+    "advice": "Teste outro monitor e outro cabo. Compare com o vídeo integrado se possível."
+  },
+  "pc_vrm": {
+    "title": "Superaquecimento do VRM",
+    "symptoms": [
+      "superaquecimento",
+      "do",
+      "vrm"
+    ],
+    "advice": "Pare os testes de estresse. Peça para revisar a refrigeração e a alimentação."
+  },
+  "pc_psu": {
+    "title": "Quedas de energia sob carga",
+    "symptoms": [
+      "quedas",
+      "de",
+      "energia",
+      "sob",
+      "carga"
+    ],
+    "advice": "Pare os testes de estresse. Peça para revisar a refrigeração e a alimentação."
+  },
+  "pc_pump": {
+    "title": "A bomba de refrigeração para",
+    "symptoms": [
+      "a",
+      "bomba",
+      "de",
+      "refrigeração",
+      "para"
+    ],
+    "advice": "Pare os testes de estresse. Peça para revisar a refrigeração e a alimentação."
+  },
+  "pc_coil": {
+    "title": "Ruído elétrico na fonte",
+    "symptoms": [
+      "ruído",
+      "elétrico",
+      "na",
+      "fonte"
+    ],
+    "advice": "Pare os testes de estresse. Peça para revisar a refrigeração e a alimentação."
+  },
+  "pc_logo": {
+    "title": "Travado no logo de inicialização",
+    "symptoms": [
+      "travado",
+      "no",
+      "logo",
+      "de",
+      "inicialização"
+    ],
+    "advice": "Fotografe a última tela e as luzes da placa. Não altere o firmware."
+  },
+  "pc_cmos": {
+    "title": "O relógio CMOS reinicia",
+    "symptoms": [
+      "o",
+      "relógio",
+      "cmos",
+      "reinicia"
+    ],
+    "advice": "Fotografe a última tela e as luzes da placa. Não altere o firmware."
+  },
+  "pc_irq": {
+    "title": "Conflito de IRQ com a controladora USB",
+    "symptoms": [
+      "conflito",
+      "de",
+      "irq",
+      "com",
+      "a",
+      "controladora",
+      "usb"
+    ],
+    "advice": "Fotografe a última tela e as luzes da placa. Não altere o firmware."
+  },
+  "pc_post": {
+    "title": "Bipes do POST e sem imagem",
+    "symptoms": [
+      "bipes",
+      "do",
+      "post",
+      "e",
+      "sem",
+      "imagem"
+    ],
+    "advice": "Fotografe a última tela e as luzes da placa. Não altere o firmware."
+  },
+  "pc_loop": {
+    "title": "Reinicia antes de carregar o sistema",
+    "symptoms": [
+      "reinicia",
+      "antes",
+      "de",
+      "carregar",
+      "o",
+      "sistema"
+    ],
+    "advice": "Fotografe a última tela e as luzes da placa. Não altere o firmware."
+  },
+  "pc_smart": {
+    "title": "O SMART avisa de falha",
+    "symptoms": [
+      "o",
+      "smart",
+      "avisa",
+      "de",
+      "falha"
+    ],
+    "advice": "Pare de gravar e proteja os dados importantes antes de trocar o disco."
+  },
+  "pc_ssd": {
+    "title": "Desgaste alto do SSD",
+    "symptoms": [
+      "desgaste",
+      "alto",
+      "do",
+      "ssd"
+    ],
+    "advice": "Pare de gravar e proteja os dados importantes antes de trocar o disco."
+  },
+  "pc_hdd": {
+    "title": "O HD faz cliques",
+    "symptoms": [
+      "o",
+      "hd",
+      "faz",
+      "cliques"
+    ],
+    "advice": "Pare de gravar e proteja os dados importantes antes de trocar o disco."
+  },
+  "pc_nvme": {
+    "title": "O NVMe desaparece sob carga",
+    "symptoms": [
+      "o",
+      "nvme",
+      "desaparece",
+      "sob",
+      "carga"
+    ],
+    "advice": "Pare de gravar e proteja os dados importantes antes de trocar o disco."
+  },
+  "pc_bad": {
+    "title": "Setores ilegíveis",
+    "symptoms": [
+      "setores",
+      "ilegíveis"
+    ],
+    "advice": "Pare de gravar e proteja os dados importantes antes de trocar o disco."
+  },
+  "pc_full": {
+    "title": "Disco do sistema cheio",
+    "symptoms": [
+      "disco",
+      "do",
+      "sistema",
+      "cheio"
+    ],
+    "advice": "Revise o tamanho dos caches. Selecione só itens descartáveis."
+  },
+  "pc_temp": {
+    "title": "Arquivos temporários se acumulam",
+    "symptoms": [
+      "arquivos",
+      "temporários",
+      "se",
+      "acumulam"
+    ],
+    "advice": "Revise o tamanho dos caches. Selecione só itens descartáveis."
+  },
+  "pc_cache": {
+    "title": "Cache de pacotes crescendo",
+    "symptoms": [
+      "cache",
+      "de",
+      "pacotes",
+      "crescendo"
+    ],
+    "advice": "Revise o tamanho dos caches. Selecione só itens descartáveis."
+  },
+  "pc_thumb": {
+    "title": "Cache de miniaturas muito grande",
+    "symptoms": [
+      "cache",
+      "de",
+      "miniaturas",
+      "muito",
+      "grande"
+    ],
+    "advice": "Revise o tamanho dos caches. Selecione só itens descartáveis."
+  },
+  "pc_slow": {
+    "title": "A área de trabalho responde devagar",
+    "symptoms": [
+      "a",
+      "área",
+      "de",
+      "trabalho",
+      "responde",
+      "devagar"
+    ],
+    "advice": "Compare a carga antes e depois de fechar apps que você não usa."
+  },
+  "pc_cpu": {
+    "title": "Uso alto de CPU",
+    "symptoms": [
+      "uso",
+      "alto",
+      "de",
+      "cpu"
+    ],
+    "advice": "Compare a carga antes e depois de fechar apps que você não usa."
+  },
+  "pc_leak": {
+    "title": "O uso de memória cresce com o tempo",
+    "symptoms": [
+      "o",
+      "uso",
+      "de",
+      "memória",
+      "cresce",
+      "com",
+      "o",
+      "tempo"
+    ],
+    "advice": "Compare a carga antes e depois de fechar apps que você não usa."
+  },
+  "pc_swap": {
+    "title": "Troca de memória excessiva",
+    "symptoms": [
+      "troca",
+      "de",
+      "memória",
+      "excessiva"
+    ],
+    "advice": "Compare a carga antes e depois de fechar apps que você não usa."
+  },
+  "pc_browser": {
+    "title": "Abas do navegador congelam",
+    "symptoms": [
+      "abas",
+      "do",
+      "navegador",
+      "congelam"
+    ],
+    "advice": "Compare a carga antes e depois de fechar apps que você não usa."
+  },
+  "pc_login": {
+    "title": "O login demora demais",
+    "symptoms": [
+      "o",
+      "login",
+      "demora",
+      "demais"
+    ],
+    "advice": "Revise os programas de inicialização e mantenha a sincronização necessária ativa."
+  },
+  "pc_startup": {
+    "title": "Programas de inicialização indesejados",
+    "symptoms": [
+      "programas",
+      "de",
+      "inicialização",
+      "indesejados"
+    ],
+    "advice": "Revise os programas de inicialização e mantenha a sincronização necessária ativa."
+  },
+  "pc_onedrive": {
+    "title": "O OneDrive abre sem querer",
+    "symptoms": [
+      "o",
+      "onedrive",
+      "abre",
+      "sem",
+      "querer"
+    ],
+    "advice": "Revise os programas de inicialização e mantenha a sincronização necessária ativa."
+  },
+  "pc_animation": {
+    "title": "Animações de janelas travam",
+    "symptoms": [
+      "animações",
+      "de",
+      "janelas",
+      "travam"
+    ],
+    "advice": "Compare a resposta da área de trabalho com as animações desativadas."
+  },
+  "pc_desktop": {
+    "title": "Efeitos da área de trabalho lentos",
+    "symptoms": [
+      "efeitos",
+      "da",
+      "área",
+      "de",
+      "trabalho",
+      "lentos"
+    ],
+    "advice": "Compare a resposta da área de trabalho com as animações desativadas."
+  },
+  "pc_updates": {
+    "title": "Atualizações não instalam",
+    "symptoms": [
+      "atualizações",
+      "não",
+      "instalam"
+    ],
+    "advice": "Verifique o espaço livre e o histórico de atualizações oficiais antes de tentar de novo."
+  },
+  "pc_pending": {
+    "title": "Pede para reiniciar várias vezes",
+    "symptoms": [
+      "pede",
+      "para",
+      "reiniciar",
+      "várias",
+      "vezes"
+    ],
+    "advice": "Verifique o espaço livre e o histórico de atualizações oficiais antes de tentar de novo."
+  },
+  "pc_package": {
+    "title": "Gerenciador de pacotes travado",
+    "symptoms": [
+      "gerenciador",
+      "de",
+      "pacotes",
+      "travado"
+    ],
+    "advice": "Verifique o espaço livre e o histórico de atualizações oficiais antes de tentar de novo."
+  },
+  "pc_repo": {
+    "title": "Assinatura do repositório rejeitada",
+    "symptoms": [
+      "assinatura",
+      "do",
+      "repositório",
+      "rejeitada"
+    ],
+    "advice": "Verifique o espaço livre e o histórico de atualizações oficiais antes de tentar de novo."
+  },
+  "pc_steam": {
+    "title": "Atualização do SteamOS travada",
+    "symptoms": [
+      "atualização",
+      "do",
+      "steamos",
+      "travada"
+    ],
+    "advice": "Verifique o espaço livre e o histórico de atualizações oficiais antes de tentar de novo."
+  },
+  "pc_boot": {
+    "title": "Inicialização do sistema lenta",
+    "symptoms": [
+      "inicialização",
+      "do",
+      "sistema",
+      "lenta"
+    ],
+    "advice": "Compare os serviços com erro com a inicialização anterior. Deixe a mídia de recuperação à mão."
+  },
+  "pc_service": {
+    "title": "Um serviço falha ao iniciar",
+    "symptoms": [
+      "um",
+      "serviço",
+      "falha",
+      "ao",
+      "iniciar"
+    ],
+    "advice": "Compare os serviços com erro com a inicialização anterior. Deixe a mídia de recuperação à mão."
+  },
+  "pc_shutdown": {
+    "title": "O desligamento demora minutos",
+    "symptoms": [
+      "o",
+      "desligamento",
+      "demora",
+      "minutos"
+    ],
+    "advice": "Compare os serviços com erro com a inicialização anterior. Deixe a mídia de recuperação à mão."
+  },
+  "pc_loginloop": {
+    "title": "A tela de login volta sempre",
+    "symptoms": [
+      "a",
+      "tela",
+      "de",
+      "login",
+      "volta",
+      "sempre"
+    ],
+    "advice": "Compare os serviços com erro com a inicialização anterior. Deixe a mídia de recuperação à mão."
+  },
+  "pc_hang": {
+    "title": "A área de trabalho não carrega",
+    "symptoms": [
+      "a",
+      "área",
+      "de",
+      "trabalho",
+      "não",
+      "carrega"
+    ],
+    "advice": "Compare os serviços com erro com a inicialização anterior. Deixe a mídia de recuperação à mão."
+  },
+  "pc_sleep": {
+    "title": "Entra em suspensão durante a reprodução",
+    "symptoms": [
+      "entra",
+      "em",
+      "suspensão",
+      "durante",
+      "a",
+      "reprodução"
+    ],
+    "advice": "Revise os tempos de suspensão e os eventos de despertar."
+  },
+  "pc_wake": {
+    "title": "Acorda sozinho",
+    "symptoms": [
+      "acorda",
+      "sozinho"
+    ],
+    "advice": "Revise os tempos de suspensão e os eventos de despertar."
+  },
+  "pc_drain": {
+    "title": "A bateria descarrega em suspensão",
+    "symptoms": [
+      "a",
+      "bateria",
+      "descarrega",
+      "em",
+      "suspensão"
+    ],
+    "advice": "Revise os tempos de suspensão e os eventos de despertar."
+  },
+  "pc_lid": {
+    "title": "A ação de fechar a tampa está errada",
+    "symptoms": [
+      "a",
+      "ação",
+      "de",
+      "fechar",
+      "a",
+      "tampa",
+      "está",
+      "errada"
+    ],
+    "advice": "Revise os tempos de suspensão e os eventos de despertar."
+  },
+  "pc_dns": {
+    "title": "Nomes DNS falham",
+    "symptoms": [
+      "nomes",
+      "dns",
+      "falham"
+    ],
+    "advice": "Verifique o estado da conexão, a hora local e as configurações com o dono da rede."
+  },
+  "pc_dhcp": {
+    "title": "Sem endereço DHCP",
+    "symptoms": [
+      "sem",
+      "endereço",
+      "dhcp"
+    ],
+    "advice": "Verifique o estado da conexão, a hora local e as configurações com o dono da rede."
+  },
+  "pc_vpn": {
+    "title": "A VPN corta a conexão",
+    "symptoms": [
+      "a",
+      "vpn",
+      "corta",
+      "a",
+      "conexão"
+    ],
+    "advice": "Verifique o estado da conexão, a hora local e as configurações com o dono da rede."
+  },
+  "pc_lan": {
+    "title": "A conexão Ethernet cai",
+    "symptoms": [
+      "a",
+      "conexão",
+      "ethernet",
+      "cai"
+    ],
+    "advice": "Verifique o estado da conexão, a hora local e as configurações com o dono da rede."
+  },
+  "pc_clock": {
+    "title": "Falha na sincronização do relógio",
+    "symptoms": [
+      "falha",
+      "na",
+      "sincronização",
+      "do",
+      "relógio"
+    ],
+    "advice": "Verifique o estado da conexão, a hora local e as configurações com o dono da rede."
+  },
+  "pc_ntfs": {
+    "title": "NTFS corrompido após queda de energia",
+    "symptoms": [
+      "ntfs",
+      "corrompido",
+      "após",
+      "queda",
+      "de",
+      "energia"
+    ],
+    "advice": "Faça uma imagem do disco primeiro. Procure ajuda de recuperação antes de reparar o sistema de arquivos."
+  },
+  "pc_readonly": {
+    "title": "Sistema de arquivos ficou somente leitura",
+    "symptoms": [
+      "sistema",
+      "de",
+      "arquivos",
+      "ficou",
+      "somente",
+      "leitura"
+    ],
+    "advice": "Faça uma imagem do disco primeiro. Procure ajuda de recuperação antes de reparar o sistema de arquivos."
+  },
+  "pc_raid": {
+    "title": "RAID degradado",
+    "symptoms": [
+      "raid",
+      "degradado"
+    ],
+    "advice": "Faça uma imagem do disco primeiro. Procure ajuda de recuperação antes de reparar o sistema de arquivos."
+  },
+  "pc_mount": {
+    "title": "O volume de dados não monta",
+    "symptoms": [
+      "o",
+      "volume",
+      "de",
+      "dados",
+      "não",
+      "monta"
+    ],
+    "advice": "Faça uma imagem do disco primeiro. Procure ajuda de recuperação antes de reparar o sistema de arquivos."
+  },
+  "pc_bitlocker": {
+    "title": "Tela de recuperação do BitLocker",
+    "symptoms": [
+      "tela",
+      "de",
+      "recuperação",
+      "do",
+      "bitlocker"
+    ],
+    "advice": "Faça uma imagem do disco primeiro. Procure ajuda de recuperação antes de reparar o sistema de arquivos."
+  },
+  "pc_bsod": {
+    "title": "Tela azul",
+    "symptoms": [
+      "tela azul",
+      "BSOD"
+    ],
+    "advice": "Anote o código de erro sem dados pessoais. Use as ferramentas oficiais de recuperação."
+  },
+  "pc_panic": {
+    "title": "Pânico do kernel",
+    "symptoms": [
+      "pânico",
+      "do",
+      "kernel"
+    ],
+    "advice": "Anote o código de erro sem dados pessoais. Use as ferramentas oficiais de recuperação."
+  },
+  "pc_grub": {
+    "title": "Aparece o modo de resgate do GRUB",
+    "symptoms": [
+      "aparece",
+      "o",
+      "modo",
+      "de",
+      "resgate",
+      "do",
+      "grub"
+    ],
+    "advice": "Anote o código de erro sem dados pessoais. Use as ferramentas oficiais de recuperação."
+  },
+  "pc_recovery": {
+    "title": "Loop de reparo automático",
+    "symptoms": [
+      "loop",
+      "de",
+      "reparo",
+      "automático"
+    ],
+    "advice": "Anote o código de erro sem dados pessoais. Use as ferramentas oficiais de recuperação."
+  },
+  "pc_driver": {
+    "title": "Driver falha após atualização",
+    "symptoms": [
+      "driver",
+      "falha",
+      "após",
+      "atualização"
+    ],
+    "advice": "Anote o código de erro sem dados pessoais. Use as ferramentas oficiais de recuperação."
+  },
+  "android_charge": {
+    "title": "O celular carrega devagar",
+    "symptoms": [
+      "o",
+      "celular",
+      "carrega",
+      "devagar"
+    ],
+    "advice": "Teste um cabo que funcione e um carregador compatível. Verifique o conector a olho."
+  },
+  "android_cable": {
+    "title": "A carga desconecta",
+    "symptoms": [
+      "a",
+      "carga",
+      "desconecta"
+    ],
+    "advice": "Teste um cabo que funcione e um carregador compatível. Verifique o conector a olho."
+  },
+  "android_fast": {
+    "title": "Carga rápida indisponível",
+    "symptoms": [
+      "carga",
+      "rápida",
+      "indisponível"
+    ],
+    "advice": "Teste um cabo que funcione e um carregador compatível. Verifique o conector a olho."
+  },
+  "android_qi": {
+    "title": "Carga sem fio não funciona",
+    "symptoms": [
+      "carga",
+      "sem",
+      "fio",
+      "não",
+      "funciona"
+    ],
+    "advice": "Teste um cabo que funcione e um carregador compatível. Verifique o conector a olho."
+  },
+  "android_otg": {
+    "title": "USB OTG não funciona",
+    "symptoms": [
+      "usb",
+      "otg",
+      "não",
+      "funciona"
+    ],
+    "advice": "Verifique se há suporte a OTG e teste um acessório de baixo consumo direto."
+  },
+  "android_flash": {
+    "title": "O celular não vê o pen drive",
+    "symptoms": [
+      "o",
+      "celular",
+      "não",
+      "vê",
+      "o",
+      "pen",
+      "drive"
+    ],
+    "advice": "Verifique se há suporte a OTG e teste um acessório de baixo consumo direto."
+  },
+  "android_pad": {
+    "title": "O TV box não detecta o controle",
+    "symptoms": [
+      "o",
+      "tv",
+      "box",
+      "não",
+      "detecta",
+      "o",
+      "controle"
+    ],
+    "advice": "Verifique se há suporte a OTG e teste um acessório de baixo consumo direto."
+  },
+  "android_touch": {
+    "title": "Áreas da tela não respondem",
+    "symptoms": [
+      "áreas",
+      "da",
+      "tela",
+      "não",
+      "respondem"
+    ],
+    "advice": "Tire a capinha e compare com uma captura de tela em outra tela."
+  },
+  "android_ghost": {
+    "title": "Toques fantasmas",
+    "symptoms": [
+      "toques",
+      "fantasmas"
+    ],
+    "advice": "Tire a capinha e compare com uma captura de tela em outra tela."
+  },
+  "android_oled": {
+    "title": "Marcas queimadas na tela OLED",
+    "symptoms": [
+      "marcas",
+      "queimadas",
+      "na",
+      "tela",
+      "oled"
+    ],
+    "advice": "Tire a capinha e compare com uma captura de tela em outra tela."
+  },
+  "android_flicker": {
+    "title": "A tela pisca com brilho baixo",
+    "symptoms": [
+      "a",
+      "tela",
+      "pisca",
+      "com",
+      "brilho",
+      "baixo"
+    ],
+    "advice": "Tire a capinha e compare com uma captura de tela em outra tela."
+  },
+  "android_proximity": {
+    "title": "A tela continua apagada após a chamada",
+    "symptoms": [
+      "a",
+      "tela",
+      "continua",
+      "apagada",
+      "após",
+      "a",
+      "chamada"
+    ],
+    "advice": "Tire a capinha e compare com uma captura de tela em outra tela."
+  },
+  "android_wear": {
+    "title": "Bateria do celular desgastada",
+    "symptoms": [
+      "bateria",
+      "do",
+      "celular",
+      "desgastada"
+    ],
+    "advice": "Pare de carregar se estiver quente ou estufada. Peça a uma assistência técnica para revisar a bateria."
+  },
+  "android_swollen": {
+    "title": "A bateria está estufada",
+    "symptoms": [
+      "a",
+      "bateria",
+      "está",
+      "estufada"
+    ],
+    "advice": "Pare de carregar se estiver quente ou estufada. Peça a uma assistência técnica para revisar a bateria."
+  },
+  "android_heat": {
+    "title": "Esquenta ao carregar",
+    "symptoms": [
+      "esquenta",
+      "ao",
+      "carregar"
+    ],
+    "advice": "Pare de carregar se estiver quente ou estufada. Peça a uma assistência técnica para revisar a bateria."
+  },
+  "android_drop": {
+    "title": "Desliga com 30 por cento de bateria",
+    "symptoms": [
+      "desliga",
+      "com",
+      "30",
+      "por",
+      "cento",
+      "de",
+      "bateria"
+    ],
+    "advice": "Pare de carregar se estiver quente ou estufada. Peça a uma assistência técnica para revisar a bateria."
+  },
+  "android_water": {
+    "title": "Aviso de umidade na porta USB",
+    "symptoms": [
+      "aviso",
+      "de",
+      "umidade",
+      "na",
+      "porta",
+      "usb"
+    ],
+    "advice": "Desconecte os acessórios. Peça para revisar o hardware danificado antes de ligar."
+  },
+  "android_broken": {
+    "title": "Tela preta após uma queda",
+    "symptoms": [
+      "tela",
+      "preta",
+      "após",
+      "uma",
+      "queda"
+    ],
+    "advice": "Desconecte os acessórios. Peça para revisar o hardware danificado antes de ligar."
+  },
+  "android_tvheat": {
+    "title": "O TV box desliga quando esquenta",
+    "symptoms": [
+      "o",
+      "tv",
+      "box",
+      "desliga",
+      "quando",
+      "esquenta"
+    ],
+    "advice": "Desconecte os acessórios. Peça para revisar o hardware danificado antes de ligar."
+  },
+  "android_idle": {
+    "title": "O celular descarrega à noite",
+    "symptoms": [
+      "o",
+      "celular",
+      "descarrega",
+      "à",
+      "noite"
+    ],
+    "advice": "Compare o consumo em repouso e o tempo de tela nas configurações de bateria."
+  },
+  "android_screen": {
+    "title": "A tela gasta bateria demais",
+    "symptoms": [
+      "a",
+      "tela",
+      "gasta",
+      "bateria",
+      "demais"
+    ],
+    "advice": "Compare o consumo em repouso e o tempo de tela nas configurações de bateria."
+  },
+  "android_standby": {
+    "title": "A bateria do tablet descarrega em espera",
+    "symptoms": [
+      "a",
+      "bateria",
+      "do",
+      "tablet",
+      "descarrega",
+      "em",
+      "espera"
+    ],
+    "advice": "Compare o consumo em repouso e o tempo de tela nas configurações de bateria."
+  },
+  "android_timeout": {
+    "title": "A tela fica ligada tempo demais",
+    "symptoms": [
+      "a",
+      "tela",
+      "fica",
+      "ligada",
+      "tempo",
+      "demais"
+    ],
+    "advice": "Compare o consumo em repouso e o tempo de tela nas configurações de bateria."
+  },
+  "android_rotation": {
+    "title": "Rotação automática desativada",
+    "symptoms": [
+      "rotação",
+      "automática",
+      "desativada"
+    ],
+    "advice": "Verifique o bloqueio de rotação e compare dois apps."
+  },
+  "android_landscape": {
+    "title": "O tablet fica só em pé",
+    "symptoms": [
+      "o",
+      "tablet",
+      "fica",
+      "só",
+      "em",
+      "pé"
+    ],
+    "advice": "Verifique o bloqueio de rotação e compare dois apps."
+  },
+  "android_sound": {
+    "title": "Sons de toque indesejados",
+    "symptoms": [
+      "sons",
+      "de",
+      "toque",
+      "indesejados"
+    ],
+    "advice": "Revise os sons de toque e a vibração separadamente."
+  },
+  "android_vibration": {
+    "title": "O teclado vibra demais",
+    "symptoms": [
+      "o",
+      "teclado",
+      "vibra",
+      "demais"
+    ],
+    "advice": "Revise os sons de toque e a vibração separadamente."
+  },
+  "android_space": {
+    "title": "Armazenamento interno cheio",
+    "symptoms": [
+      "armazenamento",
+      "interno",
+      "cheio"
+    ],
+    "advice": "Revise o armazenamento dos apps. Limpe só o cache nas configurações do sistema."
+  },
+  "android_cache": {
+    "title": "Cache dos apps crescendo",
+    "symptoms": [
+      "cache",
+      "dos",
+      "apps",
+      "crescendo"
+    ],
+    "advice": "Revise o armazenamento dos apps. Limpe só o cache nas configurações do sistema."
+  },
+  "android_install": {
+    "title": "Não consigo instalar um app",
+    "symptoms": [
+      "não",
+      "consigo",
+      "instalar",
+      "um",
+      "app"
+    ],
+    "advice": "Revise o armazenamento dos apps. Limpe só o cache nas configurações do sistema."
+  },
+  "android_lag": {
+    "title": "A interface do Android está lenta",
+    "symptoms": [
+      "a",
+      "interface",
+      "do",
+      "android",
+      "está",
+      "lenta"
+    ],
+    "advice": "Compare a resposta sem animações e verifique a memória livre."
+  },
+  "android_tvlag": {
+    "title": "O menu do TV box trava",
+    "symptoms": [
+      "o",
+      "menu",
+      "do",
+      "tv",
+      "box",
+      "trava"
+    ],
+    "advice": "Compare a resposta sem animações e verifique a memória livre."
+  },
+  "android_switch": {
+    "title": "Troca de apps lenta",
+    "symptoms": [
+      "troca",
+      "de",
+      "apps",
+      "lenta"
+    ],
+    "advice": "Compare a resposta sem animações e verifique a memória livre."
+  },
+  "android_windows": {
+    "title": "As janelas congelam ao trocar",
+    "symptoms": [
+      "as",
+      "janelas",
+      "congelam",
+      "ao",
+      "trocar"
+    ],
+    "advice": "Compare a resposta sem animações e verifique a memória livre."
+  },
+  "android_wake": {
+    "title": "Um app impede a suspensão profunda",
+    "symptoms": [
+      "um",
+      "app",
+      "impede",
+      "a",
+      "suspensão",
+      "profunda"
+    ],
+    "advice": "Revise as restrições em segundo plano e as permissões de notificação de cada app."
+  },
+  "android_notify": {
+    "title": "Notificações chegam atrasadas",
+    "symptoms": [
+      "notificações",
+      "chegam",
+      "atrasadas"
+    ],
+    "advice": "Revise as restrições em segundo plano e as permissões de notificação de cada app."
+  },
+  "android_alarm": {
+    "title": "O alarme não toca em espera",
+    "symptoms": [
+      "o",
+      "alarme",
+      "não",
+      "toca",
+      "em",
+      "espera"
+    ],
+    "advice": "Revise as restrições em segundo plano e as permissões de notificação de cada app."
+  },
+  "android_sync": {
+    "title": "A sincronização em segundo plano para",
+    "symptoms": [
+      "a",
+      "sincronização",
+      "em",
+      "segundo",
+      "plano",
+      "para"
+    ],
+    "advice": "Revise as restrições em segundo plano e as permissões de notificação de cada app."
+  },
+  "android_wifi": {
+    "title": "O celular perde o Wi-Fi",
+    "symptoms": [
+      "o",
+      "celular",
+      "perde",
+      "o",
+      "wi-fi"
+    ],
+    "advice": "Compare com outra rede confiável e revise as permissões de conexão."
+  },
+  "android_hotspot": {
+    "title": "O roteador móvel sem internet",
+    "symptoms": [
+      "o",
+      "roteador",
+      "móvel",
+      "sem",
+      "internet"
+    ],
+    "advice": "Compare com outra rede confiável e revise as permissões de conexão."
+  },
+  "android_cast": {
+    "title": "Transmissão para a TV falha",
+    "symptoms": [
+      "transmissão",
+      "para",
+      "a",
+      "tv",
+      "falha"
+    ],
+    "advice": "Compare com outra rede confiável e revise as permissões de conexão."
+  },
+  "android_data": {
+    "title": "Dados móveis indisponíveis",
+    "symptoms": [
+      "dados",
+      "móveis",
+      "indisponíveis"
+    ],
+    "advice": "Compare com outra rede confiável e revise as permissões de conexão."
+  },
+  "android_ota": {
+    "title": "Atualização do sistema falha",
+    "symptoms": [
+      "atualização",
+      "do",
+      "sistema",
+      "falha"
+    ],
+    "advice": "Faça uma cópia dos dados acessíveis. Fale com o suporte oficial antes de qualquer reset."
+  },
+  "android_bootloop": {
+    "title": "Android reinicia em loop",
+    "symptoms": [
+      "android",
+      "reinicia",
+      "em",
+      "loop"
+    ],
+    "advice": "Faça uma cópia dos dados acessíveis. Fale com o suporte oficial antes de qualquer reset."
+  },
+  "android_recovery": {
+    "title": "O celular entra no modo de recuperação",
+    "symptoms": [
+      "o",
+      "celular",
+      "entra",
+      "no",
+      "modo",
+      "de",
+      "recuperação"
+    ],
+    "advice": "Faça uma cópia dos dados acessíveis. Fale com o suporte oficial antes de qualquer reset."
+  },
+  "android_system": {
+    "title": "A interface do sistema fecha sempre",
+    "symptoms": [
+      "a",
+      "interface",
+      "do",
+      "sistema",
+      "fecha",
+      "sempre"
+    ],
+    "advice": "Faça uma cópia dos dados acessíveis. Fale com o suporte oficial antes de qualquer reset."
+  },
+  "android_encrypt": {
+    "title": "Armazenamento criptografado inacessível",
+    "symptoms": [
+      "armazenamento",
+      "criptografado",
+      "inacessível"
+    ],
+    "advice": "Faça uma cópia dos dados acessíveis. Fale com o suporte oficial antes de qualquer reset."
+  },
+  "android_tvboot": {
+    "title": "O TV box trava no logo",
+    "symptoms": [
+      "o",
+      "tv",
+      "box",
+      "trava",
+      "no",
+      "logo"
+    ],
+    "advice": "Faça uma cópia dos dados acessíveis. Fale com o suporte oficial antes de qualquer reset."
+  },
+  "wireless_noise": {
+    "title": "Interferência do USB 3 no receptor de 2.4 GHz",
+    "symptoms": [
+      "interferência",
+      "do",
+      "usb",
+      "3",
+      "no",
+      "receptor",
+      "de",
+      "2.4",
+      "ghz"
+    ],
+    "advice": "Afaste o receptor do armazenamento USB 3 com um cabo extensor USB 2."
+  },
+  "wireless_mouse": {
+    "title": "O mouse sem fio pula",
+    "symptoms": [
+      "o",
+      "mouse",
+      "sem",
+      "fio",
+      "pula"
+    ],
+    "advice": "Afaste o receptor do armazenamento USB 3 com um cabo extensor USB 2."
+  },
+  "wireless_keyboard": {
+    "title": "O teclado sem fio perde teclas",
+    "symptoms": [
+      "o",
+      "teclado",
+      "sem",
+      "fio",
+      "perde",
+      "teclas"
+    ],
+    "advice": "Afaste o receptor do armazenamento USB 3 com um cabo extensor USB 2."
+  },
+  "wireless_pad": {
+    "title": "Atraso no controle sem fio",
+    "symptoms": [
+      "atraso",
+      "no",
+      "controle",
+      "sem",
+      "fio"
+    ],
+    "advice": "Afaste o receptor do armazenamento USB 3 com um cabo extensor USB 2."
+  },
+  "wireless_earbud": {
+    "title": "Um fone não toca",
+    "symptoms": [
+      "um",
+      "fone",
+      "não",
+      "toca"
+    ],
+    "advice": "Carregue os dois aparelhos e teste de perto."
+  },
+  "wireless_speaker": {
+    "title": "A caixa de som corta",
+    "symptoms": [
+      "a",
+      "caixa",
+      "de",
+      "som",
+      "corta"
+    ],
+    "advice": "Carregue os dois aparelhos e teste de perto."
+  },
+  "wireless_range": {
+    "title": "Alcance do Bluetooth menor",
+    "symptoms": [
+      "alcance",
+      "do",
+      "bluetooth",
+      "menor"
+    ],
+    "advice": "Carregue os dois aparelhos e teste de perto."
+  },
+  "wireless_adapter": {
+    "title": "O adaptador Wi-Fi USB desaparece",
+    "symptoms": [
+      "o",
+      "adaptador",
+      "wi-fi",
+      "usb",
+      "desaparece"
+    ],
+    "advice": "Teste outra porta e compare o comportamento depois de suspender."
+  },
+  "wireless_dongle": {
+    "title": "O receptor para de funcionar após suspender",
+    "symptoms": [
+      "o",
+      "receptor",
+      "para",
+      "de",
+      "funcionar",
+      "após",
+      "suspender"
+    ],
+    "advice": "Teste outra porta e compare o comportamento depois de suspender."
+  },
+  "wireless_hot": {
+    "title": "O adaptador Wi-Fi esquenta",
+    "symptoms": [
+      "o",
+      "adaptador",
+      "wi-fi",
+      "esquenta"
+    ],
+    "advice": "Teste outra porta e compare o comportamento depois de suspender."
+  },
+  "wireless_antenna": {
+    "title": "Conector da antena danificado",
+    "symptoms": [
+      "conector",
+      "da",
+      "antena",
+      "danificado"
+    ],
+    "advice": "Veja se há danos visíveis. Peça a um técnico para revisar o módulo de rádio."
+  },
+  "wireless_radio": {
+    "title": "Wi-Fi e Bluetooth somem juntos",
+    "symptoms": [
+      "wi-fi",
+      "e",
+      "bluetooth",
+      "somem",
+      "juntos"
+    ],
+    "advice": "Veja se há danos visíveis. Peça a um técnico para revisar o módulo de rádio."
+  },
+  "wireless_hinge": {
+    "title": "O sinal depende do ângulo da tampa",
+    "symptoms": [
+      "o",
+      "sinal",
+      "depende",
+      "do",
+      "ângulo",
+      "da",
+      "tampa"
+    ],
+    "advice": "Veja se há danos visíveis. Peça a um técnico para revisar o módulo de rádio."
+  },
+  "wireless_weak": {
+    "title": "Sinal Wi-Fi fraco",
+    "symptoms": [
+      "sinal",
+      "wi-fi",
+      "fraco"
+    ],
+    "advice": "Compare o sinal perto do ponto de acesso e verifique a banda atual."
+  },
+  "wireless_slow": {
+    "title": "Velocidade do Wi-Fi baixa",
+    "symptoms": [
+      "velocidade",
+      "do",
+      "wi-fi",
+      "baixa"
+    ],
+    "advice": "Compare o sinal perto do ponto de acesso e verifique a banda atual."
+  },
+  "wireless_band": {
+    "title": "A rede de 5 GHz não aparece",
+    "symptoms": [
+      "a",
+      "rede",
+      "de",
+      "5",
+      "ghz",
+      "não",
+      "aparece"
+    ],
+    "advice": "Compare o sinal perto do ponto de acesso e verifique a banda atual."
+  },
+  "wireless_crowd": {
+    "title": "Canal sem fio congestionado",
+    "symptoms": [
+      "canal",
+      "sem",
+      "fio",
+      "congestionado"
+    ],
+    "advice": "Compare o sinal perto do ponto de acesso e verifique a banda atual."
+  },
+  "wireless_output": {
+    "title": "O som sai no aparelho errado",
+    "symptoms": [
+      "o",
+      "som",
+      "sai",
+      "no",
+      "aparelho",
+      "errado"
+    ],
+    "advice": "Verifique a saída selecionada e se outro celular está conectado."
+  },
+  "wireless_multi": {
+    "title": "O headset troca entre celulares",
+    "symptoms": [
+      "o",
+      "headset",
+      "troca",
+      "entre",
+      "celulares"
+    ],
+    "advice": "Verifique a saída selecionada e se outro celular está conectado."
+  },
+  "wireless_volume": {
+    "title": "Volume do Bluetooth muito baixo",
+    "symptoms": [
+      "volume",
+      "do",
+      "bluetooth",
+      "muito",
+      "baixo"
+    ],
+    "advice": "Verifique a saída selecionada e se outro celular está conectado."
+  },
+  "wireless_codec": {
+    "title": "Atraso do codec Bluetooth",
+    "symptoms": [
+      "atraso",
+      "do",
+      "codec",
+      "bluetooth"
+    ],
+    "advice": "Compare os perfis de mídia e de chamada. Verifique o suporte a codec nos dois lados."
+  },
+  "wireless_mic": {
+    "title": "O som piora com o microfone do headset",
+    "symptoms": [
+      "o",
+      "som",
+      "piora",
+      "com",
+      "o",
+      "microfone",
+      "do",
+      "headset"
+    ],
+    "advice": "Compare os perfis de mídia e de chamada. Verifique o suporte a codec nos dois lados."
+  },
+  "wireless_stereo": {
+    "title": "Perfil estéreo ausente",
+    "symptoms": [
+      "perfil",
+      "estéreo",
+      "ausente"
+    ],
+    "advice": "Compare os perfis de mídia e de chamada. Verifique o suporte a codec nos dois lados."
+  },
+  "wireless_pair": {
+    "title": "Falha no pareamento Bluetooth",
+    "symptoms": [
+      "falha",
+      "no",
+      "pareamento",
+      "bluetooth"
+    ],
+    "advice": "Compare os perfis de mídia e de chamada. Verifique o suporte a codec nos dois lados."
+  },
+  "wireless_wake": {
+    "title": "O Wi-Fi cai ao acordar",
+    "symptoms": [
+      "o",
+      "wi-fi",
+      "cai",
+      "ao",
+      "acordar"
+    ],
+    "advice": "Compare a estabilidade da conexão na tomada e na bateria."
+  },
+  "wireless_battery": {
+    "title": "Wi-Fi lento na bateria",
+    "symptoms": [
+      "wi-fi",
+      "lento",
+      "na",
+      "bateria"
+    ],
+    "advice": "Compare a estabilidade da conexão na tomada e na bateria."
+  },
+  "wireless_drop": {
+    "title": "Quedas periódicas de rede",
+    "symptoms": [
+      "quedas",
+      "periódicas",
+      "de",
+      "rede"
+    ],
+    "advice": "Compare a estabilidade da conexão na tomada e na bateria."
+  },
+  "wireless_router": {
+    "title": "O roteador sem internet",
+    "symptoms": [
+      "o",
+      "roteador",
+      "sem",
+      "internet"
+    ],
+    "advice": "Só o dono do roteador deve revisar o status WAN e as configurações sem fio."
+  },
+  "wireless_mesh": {
+    "title": "O roaming mesh desconecta",
+    "symptoms": [
+      "o",
+      "roaming",
+      "mesh",
+      "desconecta"
+    ],
+    "advice": "Só o dono do roteador deve revisar o status WAN e as configurações sem fio."
+  },
+  "wireless_dfs": {
+    "title": "O canal DFS muda de repente",
+    "symptoms": [
+      "o",
+      "canal",
+      "dfs",
+      "muda",
+      "de",
+      "repente"
+    ],
+    "advice": "Só o dono do roteador deve revisar o status WAN e as configurações sem fio."
+  },
+  "wireless_wpa": {
+    "title": "Falha de compatibilidade com WPA3",
+    "symptoms": [
+      "falha",
+      "de",
+      "compatibilidade",
+      "com",
+      "wpa3"
+    ],
+    "advice": "Só o dono do roteador deve revisar o status WAN e as configurações sem fio."
+  },
+  "wireless_guest": {
+    "title": "A rede de convidados isola a impressora",
+    "symptoms": [
+      "a",
+      "rede",
+      "de",
+      "convidados",
+      "isola",
+      "a",
+      "impressora"
+    ],
+    "advice": "Só o dono do roteador deve revisar o status WAN e as configurações sem fio."
+  },
+  "peripheral_hub": {
+    "title": "O hub USB não é detectado",
+    "symptoms": [
+      "o",
+      "hub",
+      "usb",
+      "não",
+      "é",
+      "detectado"
+    ],
+    "advice": "Teste uma conexão direta e outro cabo de dados que funcione."
+  },
+  "peripheral_usb": {
+    "title": "Dispositivo USB não reconhecido",
+    "symptoms": [
+      "dispositivo",
+      "usb",
+      "não",
+      "reconhecido"
+    ],
+    "advice": "Teste uma conexão direta e outro cabo de dados que funcione."
+  },
+  "peripheral_camera": {
+    "title": "A webcam não é detectada",
+    "symptoms": [
+      "a",
+      "webcam",
+      "não",
+      "é",
+      "detectada"
+    ],
+    "advice": "Teste uma conexão direta e outro cabo de dados que funcione."
+  },
+  "peripheral_keyboard": {
+    "title": "O teclado com fio não responde",
+    "symptoms": [
+      "o",
+      "teclado",
+      "com",
+      "fio",
+      "não",
+      "responde"
+    ],
+    "advice": "Teste uma conexão direta e outro cabo de dados que funcione."
+  },
+  "peripheral_mouse": {
+    "title": "O mouse com fio para de mexer",
+    "symptoms": [
+      "o",
+      "mouse",
+      "com",
+      "fio",
+      "para",
+      "de",
+      "mexer"
+    ],
+    "advice": "Teste uma conexão direta e outro cabo de dados que funcione."
+  },
+  "peripheral_monitor": {
+    "title": "O monitor sem sinal",
+    "symptoms": [
+      "o",
+      "monitor",
+      "sem",
+      "sinal"
+    ],
+    "advice": "Verifique a entrada do monitor e teste outro cabo de vídeo."
+  },
+  "peripheral_hdmi": {
+    "title": "O HDMI pisca",
+    "symptoms": [
+      "o",
+      "hdmi",
+      "pisca"
+    ],
+    "advice": "Verifique a entrada do monitor e teste outro cabo de vídeo."
+  },
+  "peripheral_second": {
+    "title": "Falta a segunda tela",
+    "symptoms": [
+      "falta",
+      "a",
+      "segunda",
+      "tela"
+    ],
+    "advice": "Verifique a entrada do monitor e teste outro cabo de vídeo."
+  },
+  "peripheral_power": {
+    "title": "Falta energia no USB",
+    "symptoms": [
+      "falta",
+      "energia",
+      "no",
+      "usb"
+    ],
+    "advice": "Teste um hub com alimentação e distribua os aparelhos entre controladoras."
+  },
+  "peripheral_slow": {
+    "title": "O drive USB 3 funciona em velocidade USB 2",
+    "symptoms": [
+      "o",
+      "drive",
+      "usb",
+      "3",
+      "funciona",
+      "em",
+      "velocidade",
+      "usb",
+      "2"
+    ],
+    "advice": "Teste um hub com alimentação e distribua os aparelhos entre controladoras."
+  },
+  "peripheral_drops": {
+    "title": "O disco externo desconecta",
+    "symptoms": [
+      "o",
+      "disco",
+      "externo",
+      "desconecta"
+    ],
+    "advice": "Teste um hub com alimentação e distribua os aparelhos entre controladoras."
+  },
+  "peripheral_bandwidth": {
+    "title": "As webcams disputam banda",
+    "symptoms": [
+      "as",
+      "webcams",
+      "disputam",
+      "banda"
+    ],
+    "advice": "Teste um hub com alimentação e distribua os aparelhos entre controladoras."
+  },
+  "peripheral_hum": {
+    "title": "As caixas de som zumbem",
+    "symptoms": [
+      "as",
+      "caixas",
+      "de",
+      "som",
+      "zumbem"
+    ],
+    "advice": "Teste outra entrada de áudio e separe os cabos de áudio dos cabos de energia."
+  },
+  "peripheral_jack": {
+    "title": "A entrada de fone estala",
+    "symptoms": [
+      "a",
+      "entrada",
+      "de",
+      "fone",
+      "estala"
+    ],
+    "advice": "Teste outra entrada de áudio e separe os cabos de áudio dos cabos de energia."
+  },
+  "peripheral_mic": {
+    "title": "O microfone tem ruído de fundo",
+    "symptoms": [
+      "o",
+      "microfone",
+      "tem",
+      "ruído",
+      "de",
+      "fundo"
+    ],
+    "advice": "Teste outra entrada de áudio e separe os cabos de áudio dos cabos de energia."
+  },
+  "peripheral_click": {
+    "title": "O disco externo faz cliques",
+    "symptoms": [
+      "o",
+      "disco",
+      "externo",
+      "faz",
+      "cliques"
+    ],
+    "advice": "Pare de usar o aparelho. Procure recuperação de dados se os arquivos forem importantes."
+  },
+  "peripheral_zero": {
+    "title": "O pen drive mostra capacidade zero",
+    "symptoms": [
+      "o",
+      "pen",
+      "drive",
+      "mostra",
+      "capacidade",
+      "zero"
+    ],
+    "advice": "Pare de usar o aparelho. Procure recuperação de dados se os arquivos forem importantes."
+  },
+  "peripheral_heat": {
+    "title": "A caixa USB superaquece",
+    "symptoms": [
+      "a",
+      "caixa",
+      "usb",
+      "superaquece"
+    ],
+    "advice": "Pare de usar o aparelho. Procure recuperação de dados se os arquivos forem importantes."
+  },
+  "peripheral_sound": {
+    "title": "Sem som nas caixas",
+    "symptoms": [
+      "sem",
+      "som",
+      "nas",
+      "caixas"
+    ],
+    "advice": "Verifique a entrada, a saída padrão e o estado do serviço de áudio."
+  },
+  "peripheral_record": {
+    "title": "O microfone grava silêncio",
+    "symptoms": [
+      "o",
+      "microfone",
+      "grava",
+      "silêncio"
+    ],
+    "advice": "Verifique a entrada, a saída padrão e o estado do serviço de áudio."
+  },
+  "peripheral_headphones": {
+    "title": "O fone não aparece nas saídas",
+    "symptoms": [
+      "o",
+      "fone",
+      "não",
+      "aparece",
+      "nas",
+      "saídas"
+    ],
+    "advice": "Verifique a entrada, a saída padrão e o estado do serviço de áudio."
+  },
+  "peripheral_hdmiaudio": {
+    "title": "Sem áudio no HDMI",
+    "symptoms": [
+      "sem",
+      "áudio",
+      "no",
+      "hdmi"
+    ],
+    "advice": "Verifique a entrada, a saída padrão e o estado do serviço de áudio."
+  },
+  "peripheral_accel": {
+    "title": "Aceleração irregular do ponteiro",
+    "symptoms": [
+      "aceleração",
+      "irregular",
+      "do",
+      "ponteiro"
+    ],
+    "advice": "Verifique a aceleração do ponteiro e as configurações do touchpad."
+  },
+  "peripheral_touchpad": {
+    "title": "Touchpad desativado",
+    "symptoms": [
+      "touchpad",
+      "desativado"
+    ],
+    "advice": "Verifique a aceleração do ponteiro e as configurações do touchpad."
+  },
+  "peripheral_pointer": {
+    "title": "O cursor pula pela tela",
+    "symptoms": [
+      "o",
+      "cursor",
+      "pula",
+      "pela",
+      "tela"
+    ],
+    "advice": "Verifique a aceleração do ponteiro e as configurações do touchpad."
+  },
+  "peripheral_offline": {
+    "title": "Impressora offline",
+    "symptoms": [
+      "impressora",
+      "offline"
+    ],
+    "advice": "Verifique o estado da impressora, o cabo e a fila de impressão antes de continuar."
+  },
+  "peripheral_queue": {
+    "title": "A fila de impressão travou",
+    "symptoms": [
+      "a",
+      "fila",
+      "de",
+      "impressão",
+      "travou"
+    ],
+    "advice": "Verifique o estado da impressora, o cabo e a fila de impressão antes de continuar."
+  },
+  "peripheral_spooler": {
+    "title": "O serviço de impressão parou",
+    "symptoms": [
+      "o",
+      "serviço",
+      "de",
+      "impressão",
+      "parou"
+    ],
+    "advice": "Verifique o estado da impressora, o cabo e a fila de impressão antes de continuar."
+  },
+  "peripheral_network": {
+    "title": "Falta a impressora de rede",
+    "symptoms": [
+      "falta",
+      "a",
+      "impressora",
+      "de",
+      "rede"
+    ],
+    "advice": "Verifique o estado da impressora, o cabo e a fila de impressão antes de continuar."
+  },
+  "peripheral_sleep": {
+    "title": "O monitor sem sinal após suspender",
+    "symptoms": [
+      "o",
+      "monitor",
+      "sem",
+      "sinal",
+      "após",
+      "suspender"
+    ],
+    "advice": "Compare taxa de atualização, resolução e estado de energia com as especificações do monitor."
+  },
+  "peripheral_refresh": {
+    "title": "Taxa de atualização alta indisponível",
+    "symptoms": [
+      "taxa",
+      "de",
+      "atualização",
+      "alta",
+      "indisponível"
+    ],
+    "advice": "Compare taxa de atualização, resolução e estado de energia com as especificações do monitor."
+  },
+  "peripheral_resolution": {
+    "title": "Resolução da tela errada",
+    "symptoms": [
+      "resolução",
+      "da",
+      "tela",
+      "errada"
+    ],
+    "advice": "Compare taxa de atualização, resolução e estado de energia com as especificações do monitor."
+  },
+  "peripheral_hdr": {
+    "title": "Cores HDR lavadas",
+    "symptoms": [
+      "cores",
+      "hdr",
+      "lavadas"
+    ],
+    "advice": "Compare taxa de atualização, resolução e estado de energia com as especificações do monitor."
+  },
+  "peripheral_code43": {
+    "title": "Erro USB código 43",
+    "symptoms": [
+      "erro",
+      "usb",
+      "código",
+      "43"
+    ],
+    "advice": "Use só pacotes oficiais. Crie um ponto de restauração do Windows antes de instalar drivers."
+  },
+  "peripheral_scanner": {
+    "title": "Driver do scanner incompatível",
+    "symptoms": [
+      "driver",
+      "do",
+      "scanner",
+      "incompatível"
+    ],
+    "advice": "Use só pacotes oficiais. Crie um ponto de restauração do Windows antes de instalar drivers."
+  },
+  "peripheral_capture": {
+    "title": "Driver da placa de captura falhou",
+    "symptoms": [
+      "driver",
+      "da",
+      "placa",
+      "de",
+      "captura",
+      "falhou"
+    ],
+    "advice": "Use só pacotes oficiais. Crie um ponto de restauração do Windows antes de instalar drivers."
+  },
+  "peripheral_controller": {
+    "title": "A controladora USB falha após atualização",
+    "symptoms": [
+      "a",
+      "controladora",
+      "usb",
+      "falha",
+      "após",
+      "atualização"
+    ],
+    "advice": "Use só pacotes oficiais. Crie um ponto de restauração do Windows antes de instalar drivers."
+  },
+  "pc_boot_logo_hang": {
+    "title": "Trava no logotipo ao ligar",
+    "symptoms": [
+      "trava",
+      "travado",
+      "logotipo",
+      "inicialização",
+      "ligar",
+      "tela",
+      "preta"
+    ],
+    "advice": "Normalmente o firmware não passou a tela para a placa de vídeo. Atualize a BIOS, ajuste Initial Display Output para o slot da placa de vídeo, desative o vídeo integrado se nenhuma tela estiver nele e teste DisplayPort. Depois de atualizar a BIOS, desative o Secure Boot para o SteamOS."
+  }
+}
