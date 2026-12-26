@@ -19,4 +19,5 @@
     <string name="file_notify_failed_machine">ההעברה אל %1$s נכשלה</string>
     <string name="file_error_verify">העותק ב־%1$s לא תאם, הקובץ המקורי נשמר</string>
     <string name="file_error_phone_space">אין מספיק מקום פנוי בטלפון לעותק הזמני</string>
+    <string name="file_error_target_folder">התיקייה %1$s לא נמצאה ב־%2$s</string>
 </resources>

@@ -19,4 +19,5 @@
     <string name="file_notify_failed_machine">Übertragung nach %1$s fehlgeschlagen</string>
     <string name="file_error_verify">Die Kopie auf %1$s stimmte nicht überein, das Original bleibt</string>
     <string name="file_error_phone_space">Zu wenig freier Speicher auf dem Telefon für die Zwischenkopie</string>
+    <string name="file_error_target_folder">Ordner %1$s wurde auf %2$s nicht gefunden</string>
 </resources>

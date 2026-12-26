@@ -19,4 +19,5 @@
     <string name="file_notify_failed_machine">تعذّر النقل إلى %1$s</string>
     <string name="file_error_verify">النسخة على %1$s لم تتطابق، وبقي الملف الأصلي</string>
     <string name="file_error_phone_space">لا توجد مساحة كافية على الهاتف للنسخة المؤقتة</string>
+    <string name="file_error_target_folder">لم يُعثر على المجلد %1$s على %2$s</string>
 </resources>

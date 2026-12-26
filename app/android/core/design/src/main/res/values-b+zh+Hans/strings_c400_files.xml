@@ -19,4 +19,5 @@
     <string name="file_notify_failed_machine">无法传输到 %1$s</string>
     <string name="file_error_verify">%1$s 上的副本不一致，已保留原文件</string>
     <string name="file_error_phone_space">手机可用空间不足，无法存放临时副本</string>
+    <string name="file_error_target_folder">在 %2$s 上找不到文件夹 %1$s</string>
 </resources>

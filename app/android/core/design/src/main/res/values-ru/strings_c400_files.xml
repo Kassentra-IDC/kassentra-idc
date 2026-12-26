@@ -19,4 +19,5 @@
     <string name="file_notify_failed_machine">Не удалось перенести на %1$s</string>
     <string name="file_error_verify">Копия на %1$s не совпала, исходный файл оставлен</string>
     <string name="file_error_phone_space">На телефоне мало места для временной копии</string>
+    <string name="file_error_target_folder">Папка %1$s не найдена на %2$s</string>
 </resources>

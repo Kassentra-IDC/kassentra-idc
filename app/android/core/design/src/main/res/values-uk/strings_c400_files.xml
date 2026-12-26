@@ -19,4 +19,5 @@
     <string name="file_notify_failed_machine">Не вдалося перенести на %1$s</string>
     <string name="file_error_verify">Копія на %1$s не збіглася, вихідний файл залишено</string>
     <string name="file_error_phone_space">На телефоні замало місця для тимчасової копії</string>
+    <string name="file_error_target_folder">Теку %1$s не знайдено на %2$s</string>
 </resources>

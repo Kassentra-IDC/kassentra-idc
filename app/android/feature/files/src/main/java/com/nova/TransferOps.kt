@@ -109,6 +109,9 @@ object TransferOps {
                                       destDir: String, move: Boolean): TransferOutcome {
         require(from != to)
         val dir = destDir.trim().ifBlank { RemoteFs.home(c, to) }.trimEnd('/').ifEmpty { "/" }
+        // A wrong folder is named as such, not as a missing file.
+        val isDir = try { RemoteFs.info(c, to, dir).dir } catch (e: CancellationException) { throw e } catch (_: Throwable) { false }
+        if (!isDir) throw RemoteError(str(R.string.file_error_target_folder, dir, toName))
         val failed = mutableListOf<String>()
         for (f in files) {
             rep.throwIfCancelled()

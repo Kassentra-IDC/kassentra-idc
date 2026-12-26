@@ -19,4 +19,5 @@
     <string name="file_notify_failed_machine">Não foi possível transferir para %1$s</string>
     <string name="file_error_verify">A cópia em %1$s não conferiu; o original foi mantido</string>
     <string name="file_error_phone_space">Pouco espaço livre no telefone para a cópia temporária</string>
+    <string name="file_error_target_folder">A pasta %1$s não foi encontrada em %2$s</string>
 </resources>

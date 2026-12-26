@@ -14,10 +14,11 @@
 - Small fixes on the service pages (no machine names left in page titles).
 - When a computer refused the app's key, the app said «No connection (LAN and Tailscale)». It now says that the key was not accepted, so it is clear what to fix.
 - A copied file keeps the permissions of the original: a private file stays private on the target.
+- A wrong target folder is named before any transfer («Folder … was not found on …»), instead of an unclear «no such file».
 - New SSH keys of the app carry the label `kassentra-idc@android` (an old internal name was used before).
 
 **Checked**
-- Server: 110 tests. App: unit tests, signed release build, live check on a phone: rename, removal window, moving files between two computers (SHA-256 of every file compared, originals removed only after the check, an existing file on the target kept).
+- Server: 110 tests. App: unit tests, signed release build, live check on a phone: rename, removal window, moving files between two computers (SHA-256 of every file compared, originals removed only after the check, an existing file on the target kept, permissions kept, a wrong folder reported).
 - Security review of the changes: renaming only with the owner's app key and only for the owner's own computers; file moves never delete before a verified copy; no overwrite on the target. Live probes against both servers.
 
 ## 0.1.0 — first public release
