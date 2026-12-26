@@ -12,7 +12,7 @@ Only the latest release on this repository's [Releases](https://github.com/Kasse
 
 ## Official source
 
-Download Kassentra IDC only from **github.com/Kassentra-IDC/kassentra-idc**. Every release file comes with its SHA-256. The author is not responsible for forks, copies or builds from other sources: their code may have been changed.
+Download Kassentra IDC only from **github.com/Kassentra-IDC/kassentra-idc**. Every release file is signed; how to check it: README, «Check your download». The author is not responsible for forks, copies or builds from other sources: their code may have been changed.
 
 How the protection works: [docs/guide/en/security.md](docs/guide/en/security.md).
 
@@ -26,6 +26,6 @@ How the protection works: [docs/guide/en/security.md](docs/guide/en/security.md)
 
 Исправления безопасности получает только последний выпуск со страницы [Releases](https://github.com/Kassentra-IDC/kassentra-idc/releases).
 
-Скачивайте Kassentra IDC только с **github.com/Kassentra-IDC/kassentra-idc**. Для каждого файла выпуска опубликована SHA-256. Автор не отвечает за форки, копии и сборки из других источников: их код может быть изменён.
+Скачивайте Kassentra IDC только с **github.com/Kassentra-IDC/kassentra-idc**. Каждый файл выпуска подписан; как проверить — README, «Как проверить скачанный файл». Автор не отвечает за форки, копии и сборки из других источников: их код может быть изменён.
 
 Как устроена защита: [docs/guide/ru/security.md](docs/guide/ru/security.md).

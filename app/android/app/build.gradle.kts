@@ -7,7 +7,7 @@ android {
     namespace = "com.nova.app"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.nova.terminal"; minSdk = 29; targetSdk = 35
+        applicationId = "com.kassentra.idc"; minSdk = 29; targetSdk = 35
         // Build number = commits on the branch, so every installed build can be told apart (About screen).
         versionCode = git("rev-list", "--count", "HEAD").toIntOrNull() ?: 1
         versionName = "0.1.0"
@@ -18,6 +18,24 @@ android {
         val reportsUrl = (project.findProperty("reportsUrl") as String?) ?: ""
         buildConfigField("String", "REPORTS_URL", "\"" + reportsUrl.replace("\\", "\\\\").replace("\"", "\\\"") + "\"")
     }
+    // C398: release signing from files outside the repository: -PreleaseKeystore=<.jks> -PreleaseKeystorePass=<file with the password>.
+    val releaseKeystore = project.findProperty("releaseKeystore") as String?
+    signingConfigs {
+        if (releaseKeystore != null) create("release") {
+            storeFile = file(releaseKeystore)
+            storePassword = file(project.property("releaseKeystorePass") as String).readText().trim()
+            keyAlias = "kassentra-idc"; keyPassword = storePassword
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = false
+            if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
+        }
+    }
+    // C398: the backup rules list only two included files; the explicit excludes of secrets are kept on purpose
+    // (defence in depth, checked by BackupRulesTest), which lint reports as excludes outside the included paths.
+    lint { disable += "FullBackupContent" }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }

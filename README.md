@@ -138,6 +138,18 @@ In short: with Remote Desktop Commander you start paying once your AI really get
 
 Step by step: **[Install guide](docs/guide/en/install.md)**.
 
+## Check your download
+
+Every release file has a signature (`.sig`) made with the project's release key. To check a file, download it, its `.sig` and [`allowed_signers`](allowed_signers) from this repository, then run (Linux, macOS, Windows 10+ with OpenSSH):
+
+```sh
+ssh-keygen -Y verify -f allowed_signers -I kassentra-idc -n file -s FILE.sig < FILE
+```
+
+`Good "file" signature for kassentra-idc` means the file is genuine. Anything else: do not install it.
+
+The Android app is signed with the certificate `AC:09:AD:F7:15:85:2E:B6:51:31:81:5A:1A:5F:4B:CE:AD:8A:74:67:86:3E:10:0A:2A:5F:8D:E8:DF:6D:3E:F2` (SHA-256).
+
 ## Support the project
 
 Kassentra IDC is free and made by one person in his free time. If it saves you time or money and you want it to keep growing, you can support the author. Any amount helps and is truly appreciated.
@@ -153,7 +165,7 @@ Always check the network before you send: coins sent on the wrong network are lo
 
 ## Official source
 
-The only official home of Kassentra IDC is **github.com/Kassentra-IDC/kassentra-idc**. Download the program only from this repository's [Releases](https://github.com/Kassentra-IDC/kassentra-idc/releases) page. Every release file comes with its SHA-256, so you can check it before installing.
+The only official home of Kassentra IDC is **github.com/Kassentra-IDC/kassentra-idc**. Download the program only from this repository's [Releases](https://github.com/Kassentra-IDC/kassentra-idc/releases) page. Every release file is signed: see [Check your download](#check-your-download).
 
 The code here is open and checked. It has no malicious functions and does not collect personal data. Your computers connect only to the server you set up yourself. Error reports go to the developer only after your explicit consent and contain no personal data.
 
