@@ -22,7 +22,7 @@ From top to bottom:
 2. **Confirmations** — a dangerous AI action waits for your «Allow» or «Deny». You can require a fingerprint (Settings → Security).
 3. **AI requests** — an AI asks for access or more time. You see which AI, which computer and for how long.
 4. **Open access** — duration (1 h, 8 h, 12 h or custom 5 min – 12 h) and «With the phone» (the AI can also work with this phone over ADB).
-5. **Machines** — for each computer: «Open access for …», «Read only», and with open access «Extend» and «Close access». The ⋮ menu: «What the AI did», «Limits for the computer» (with «Files for the AI»: workspace or home folder), «Access on a schedule…», «Remove computer».
+5. **Machines** — for each computer: «Open access for …», «Read only», and with open access «Extend» and «Close access». The ⋮ menu: «What the AI did», «Limits for the computer» (with «Files for the AI»: workspace or home folder), «Access on a schedule…», «Rename» (the name changes on every server at once, the SSH profile takes it too), «Remove computer» (asks in a separate window).
 6. **All computers** — without AI, over SSH: check all, update the service everywhere (with a percentage; it keeps running when the app is in the background; a «Services updated» notification at the end), find a file on all.
 7. **What to confirm** — which AI actions need your consent.
 8. **Servers** — change the name and address (the app checks a new address first), add a second server, disconnect.
@@ -54,6 +54,7 @@ Tabs for the chosen computer:
 - **Status** — processor, memory, graphics card, disks, temperatures every 2 seconds; «Watch screen».
 - **Tasks** — AI tasks, tmux sessions, the busiest processes.
 - **Files** — the computer's folders, upload and download, a text editor. The app does not delete a folder with contents — only in the terminal.
+- **Files between computers** — «Files» → ⋯ → «Select files», tick the files and tap «Copy to…» or «Move to…», pick the computer and the folder (empty — the home folder). Both computers need an SSH profile. The files go through the phone; nothing on the target is replaced, a file with the same name gets a new one. On a move the original is deleted only after the copy is read back and matches by SHA-256. Folders are not moved yet.
 - **Profiles** — SSH addresses, sign-in key and computer key. The ⋮ menu: «Edit», «Test connection», «Delete».
 - **Repair** — the diagnostics and repair helper: quick check (summary, areas with issues first), new case, case history. The helper reads first and changes something only after you agree.
 - **Network** — home network analysis and diagnostics (below).

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_rename_computer">重命名</string>
+    <string name="idc_rename_computer_title">重命名“%1$s”</string>
+    <string name="idc_rename_computer_field">名称</string>
+    <string name="idc_rename_computer_note">字母、数字、空格以及 . _ ( ) -，最多 40 个字符。名称会在所有服务器上更改，此电脑的 SSH 配置也会使用新名称。</string>
+</resources>

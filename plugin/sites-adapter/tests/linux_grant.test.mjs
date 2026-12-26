@@ -808,7 +808,13 @@ test("owner journal: actions with escaped summaries and results, owner-only, 7-d
  assert.equal((await f.req("/owner",undefined,"other")).status,403);
  f.sqlite.prepare("INSERT INTO stage1b_linux_journal(id,owner,device,epoch,created,op,summary,state,result) VALUES(?,?,?,?,?,?,?,?,?)").run(crypto.randomUUID(),f.owner,A,until,Date.now()-8*86400000,"rdc_run","old","done","код 0");
  assert.equal(f.sqlite.prepare("SELECT count(*) AS n FROM stage1b_linux_journal").get().n,2);
+ await new DeviceQueue(f.db,undefined,undefined,"linux-read",until).sweep(true);
+ assert.equal(f.sqlite.prepare("SELECT count(*) AS n FROM stage1b_linux_journal").get().n,1);
+ // C399: the journal cleanup runs at most once per 10 minutes unless forced (D1 free tier reads).
+ f.sqlite.prepare("INSERT INTO stage1b_linux_journal(id,owner,device,epoch,created,op,summary,state,result) VALUES(?,?,?,?,?,?,?,?,?)").run(crypto.randomUUID(),f.owner,A,until,Date.now()-8*86400000,"rdc_run","old","done","x");
  await new DeviceQueue(f.db,undefined,undefined,"linux-read",until).sweep();
+ assert.equal(f.sqlite.prepare("SELECT count(*) AS n FROM stage1b_linux_journal").get().n,2,"cleanup throttled");
+ await new DeviceQueue(f.db,undefined,undefined,"linux-read",until).sweep(true);
  assert.equal(f.sqlite.prepare("SELECT count(*) AS n FROM stage1b_linux_journal").get().n,1);
 });
 

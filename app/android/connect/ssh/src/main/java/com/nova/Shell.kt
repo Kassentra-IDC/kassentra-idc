@@ -70,7 +70,7 @@ class ShellChannel private constructor(
                         ErrorCapture.caught(reportKind, ShellError(str(R.string.term_error_host_key_blocked)))
                         throw ShellError(str(R.string.term_error_host_key_blocked))
                     }
-                    last = e
+                    if (last?.let { SshHub.isAuthFailure(it) } != true) last = e
                 }
             }
             val failure = last ?: IllegalStateException("no route")

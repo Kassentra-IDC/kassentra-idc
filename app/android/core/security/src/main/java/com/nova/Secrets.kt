@@ -45,7 +45,7 @@ object AppKey {
     private fun ByteArrayOutputStream.u32(v: Int) { write(v ushr 24); write(v ushr 16); write(v ushr 8); write(v) }
     private fun ByteArrayOutputStream.str(b: ByteArray) { u32(b.size); write(b) }
     private fun blob(build: ByteArrayOutputStream.() -> Unit) = ByteArrayOutputStream().apply(build).toByteArray()
-    const val COMMENT = "nova-terminal-pro@android"
+    const val COMMENT = "kassentra-idc@android"
 
     /** New Ed25519 key: OpenSSH private PEM and the public line. */
     fun newEd25519(comment: String = COMMENT): Pair<String, String> {

@@ -10,7 +10,7 @@
 Claude, ChatGPT и другие ИИ работают на ваших компьютерах с Linux, SteamOS и Windows и на телефоне с Android<br>
 только через **ваш собственный сервер** и только пока **вы** держите доступ открытым.
 
-[![Version](https://img.shields.io/badge/version-0.1.0-22d3ee?style=flat-square)](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.1.1-22d3ee?style=flat-square)](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)
 ![Platforms](https://img.shields.io/badge/Windows%2011%20%C2%B7%20Linux%20%C2%B7%20SteamOS%20%C2%B7%20Android-0b1220?style=flat-square)
 ![AI](https://img.shields.io/badge/Claude%20%C2%B7%20ChatGPT%20%C2%B7%20any%20MCP%20client-0b1220?style=flat-square)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-34d399?style=flat-square)](LICENSE-ADDENDUM.md)
@@ -81,7 +81,7 @@ Kassentra IDC — это отдельные части, которые обща�
 
 ## Приложение на телефоне
 
-Пульт для всего: таймер доступа и «Стоп», подтверждения, серверы и машины, состояние каждого компьютера в реальном времени.
+Пульт для всего: таймер доступа и «Стоп», подтверждения, серверы и машины, состояние каждого компьютера в реальном времени. С версии 0.1.1 оно ещё и переносит файлы с одного компьютера на другой: отметили, выбрали куда, готово.
 
 <p align="center">
   <img src="assets/screenshots/app-home-en.webp" width="32%" alt="Главная: таймер доступа">
@@ -108,7 +108,7 @@ Remote Desktop Commander — хороший инструмент, с него э
 | | Kassentra IDC | Remote Desktop Commander |
 |---|:---:|:---:|
 | Цена удалённого доступа | **бесплатно** | бесплатно до 10 000 вызовов в месяц, дальше Pro за $20 в месяц |
-| Лимит | на своём сервере нет; на бесплатном Cloudflare 100 000 запросов в сутки | 10 000 вызовов инструментов в месяц на Free |
+| Лимит | на своём сервере нет; на бесплатном Cloudflare 100 000 запросов и 5 млн чтений базы в сутки | 10 000 вызовов инструментов в месяц на Free |
 | Где работает сервер | на вашем компьютере или в вашем Cloudflare | сервис разработчика |
 | Экран, мышь и клавиатура | ✅ | — |
 | Телефон Android по ADB | ✅ | — |

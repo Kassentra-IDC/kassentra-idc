@@ -242,6 +242,11 @@ object RemoteFs {
     }
 
     /** Rename inside the same folder; refuses to replace an existing name. */
+    /** C400: permission bits (rwx for owner, group, others) of a file this app just created; other bits stay as they are. */
+    suspend fun chmod(context: Context, deviceId: String, path: String, perms: Int) = with(context, deviceId) { c ->
+        c.sftp.chmod(path, perms and 0x1ff)
+    }
+
     suspend fun rename(context: Context, deviceId: String, from: String, to: String) = with(context, deviceId) { c ->
         if (runCatching { c.sftp.lstat(to) }.isSuccess) throw RemoteError(str(R.string.file_error_name_exists))
         c.sftp.rename(from, to)

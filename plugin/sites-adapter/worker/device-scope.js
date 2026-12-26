@@ -174,6 +174,7 @@ export async function commandHash(command){
   return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(command))),x=>x.toString(16).padStart(2,"0")).join("");
 }
 const LEASE=8000, RETAIN=300000, LIVE=8, CAP=512, JOURNAL_DAYS=7, JOURNAL_CAP=2000;
+const HOUSEKEEP_MS=600000, HOUSEKEPT=new WeakMap();
 // Short, human summary of a queued action for the owner's journal.
 // Whitelist only: action kind plus safe fields (file path, app name, size/count, mode).
 // Never include command arguments, stdin/data, typed text, file content, search pattern,
@@ -414,10 +415,14 @@ export class DeviceQueue extends Sql {
     }
     return super.stmt(sql,...args);
   }
-  async sweep(){
+  async sweep(force=false){
     const now=this.clock();
     await this.stmt("DELETE FROM stage1b_device_jobs WHERE purge<=?",now).run();
-    if(this.linux){
+    // C399: orphan blobs and the journal are only storage cleanup. Running them on every
+    // poll used up the D1 free tier (5M rows read a day), so once per 10 minutes is enough.
+    const last=HOUSEKEPT.get(this.db);
+    if(this.linux&&(force||!(last!==undefined&&now>=last&&now-last<HOUSEKEEP_MS))){
+      HOUSEKEPT.set(this.db,now);
       await this.db.prepare("DELETE FROM stage1b_linux_blobs WHERE job NOT IN (SELECT id FROM stage1b_linux_jobs)").bind().run();
       try{
         await this.db.prepare("DELETE FROM stage1b_linux_journal WHERE created<?").bind(now-JOURNAL_DAYS*86400000).run();

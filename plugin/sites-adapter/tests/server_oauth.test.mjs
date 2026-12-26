@@ -520,6 +520,13 @@ test("C256 owner-only pairing wakes poll, limits guesses, rejects stale and comp
   const after=await snapshot();
   assert.equal(after.pending_devices.length,0);
   assert.equal(after.devices[0].label,results[0].ok?"Office":"Other");
+  // C400: rename from the app: owner key only, own devices only, same label rules as pairing.
+  const ren=(id,body,key="owner")=>req("/app/v1/devices/"+id+"/label",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify(body)});
+  for(const key of ["ai","other"])assert.ok([401,403].includes((await ren(device_id,{label:"X"},key)).status));
+  for(const bad of [{label:"<b>"},{label:""},{label:"a".repeat(41)},{label:"Ok",extra:1},{name:"Ok"},{label:5}])assert.equal((await ren(device_id,bad)).status,400);
+  assert.equal((await ren(device_id.replace("ab","ac"),{label:"X"})).status,404);
+  assert.equal((await ren(device_id,{label:" Home PC "})).status,200);
+  assert.equal((await snapshot()).devices[0].label,"Home PC");
   // C267: removal needs the owner's app, ends the shift and retires the key for good.
   const one="/app/v1/devices/"+device_id,del=(path,key)=>req(path,{headers:{Authorization:"Bearer "+key},method:"DELETE"});
   assert.equal((await send(one+"/shift",{minutes:60})).status,200);

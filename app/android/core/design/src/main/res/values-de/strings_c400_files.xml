@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_action_select">Dateien auswählen</string>
+    <string name="file_action_select_done">Auswahl beenden</string>
+    <string name="file_selected_count">Ausgewählt: %1$d</string>
+    <string name="file_action_copy_to">Kopieren nach…</string>
+    <string name="file_action_move_to">Verschieben nach…</string>
+    <string name="file_machine_copy_title">Dateien kopieren: %1$d</string>
+    <string name="file_machine_move_title">Dateien verschieben: %1$d</string>
+    <string name="file_machine_none">Kein anderer Computer mit SSH-Profil. Fügen Sie einen unter Maschinen → Profile hinzu.</string>
+    <string name="file_machine_folder">Ordner auf %1$s</string>
+    <string name="file_machine_folder_hint">Leer: der Home-Ordner</string>
+    <string name="file_machine_copy_note">Die Dateien laufen über dieses Telefon. Auf dem Ziel wird nichts ersetzt: eine Datei mit gleichem Namen bekommt einen neuen. Ordner werden noch nicht kopiert.</string>
+    <string name="file_machine_move_note">Die Dateien laufen über dieses Telefon. Ein Original wird erst gelöscht, wenn seine Kopie auf dem Ziel zurückgelesen wurde und übereinstimmt. Auf dem Ziel wird nichts ersetzt. Ordner werden noch nicht verschoben.</string>
+    <string name="file_action_start_copy">Kopieren</string>
+    <string name="file_action_start_move">Verschieben</string>
+    <string name="file_notify_copied_machine">Nach %1$s kopiert: %2$d</string>
+    <string name="file_notify_moved_machine">Nach %1$s verschoben: %2$d</string>
+    <string name="file_notify_failed_machine">Übertragung nach %1$s fehlgeschlagen</string>
+    <string name="file_error_verify">Die Kopie auf %1$s stimmte nicht überein, das Original bleibt</string>
+    <string name="file_error_phone_space">Zu wenig freier Speicher auf dem Telefon für die Zwischenkopie</string>
+</resources>

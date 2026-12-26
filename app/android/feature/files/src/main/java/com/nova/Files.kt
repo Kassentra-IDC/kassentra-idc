@@ -92,6 +92,10 @@ private fun MachineFiles(deviceId: String, modifier: Modifier, onOpen: (String) 
     var hidden by rememberSaveable { mutableStateOf(false) }
     var reload by remember { mutableIntStateOf(0) }
     var picked by remember(path) { mutableStateOf<String?>(null) }
+    // C400: several files are picked with checkboxes and copied or moved to another computer.
+    var selecting by remember(deviceId) { mutableStateOf(false) }
+    var chosen by remember(deviceId, path) { mutableStateOf(setOf<String>()) }
+    var sendMove by remember { mutableStateOf<Boolean?>(null) }
     var newFolder by remember { mutableStateOf<String?>(null) }
     var props by remember { mutableStateOf<PropsTarget?>(null) }
     var scanLabel by remember { mutableStateOf<String?>(null) }
@@ -217,6 +221,8 @@ private fun MachineFiles(deviceId: String, modifier: Modifier, onOpen: (String) 
             }
             Action(tr(R.string.file_action_download_folder), Modifier.fillMaxWidth(),
                 enabled = !busy && path.isNotEmpty() && scanLabel == null && transferRunning == null) { tools = false; startFolderScan() }
+            Action(if (selecting) tr(R.string.file_action_select_done) else tr(R.string.file_action_select), Modifier.fillMaxWidth(),
+                selected = selecting, enabled = path.isNotEmpty()) { tools = false; selecting = !selecting; chosen = emptySet(); picked = null }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Action(tr(R.string.common_action_refresh), Modifier.weight(1f)) { tools = false; reload++ }
                 Action(if (hidden) tr(R.string.file_action_hide_system) else tr(R.string.file_action_show_hidden), Modifier.weight(1f), selected = hidden) { hidden = !hidden }
@@ -252,6 +258,24 @@ private fun MachineFiles(deviceId: String, modifier: Modifier, onOpen: (String) 
         props?.let { target -> FilePropsDialog(target) { props = null } }
         err?.let { Panel { Txt(it, 14, p.bad) } }
         note?.let { Caption(if (busy) "$it" else it, if (busy) p.info else p.ok) }
+        if (selecting) Panel {
+            Caption(tr(R.string.file_selected_count, chosen.size))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Action(tr(R.string.file_action_copy_to), Modifier.weight(1f), enabled = chosen.isNotEmpty() && transferRunning == null) { sendMove = false }
+                Action(tr(R.string.file_action_move_to), Modifier.weight(1f), enabled = chosen.isNotEmpty() && transferRunning == null) { sendMove = true }
+            }
+            Action(tr(R.string.common_action_cancel), Modifier.fillMaxWidth()) { selecting = false; chosen = emptySet() }
+        }
+        sendMove?.let { move ->
+            MachineTargetDialog(deviceId, move, chosen.size, initial = { id -> nav.getString("path:$id", "") ?: "" },
+                onCancel = { sendMove = null }) { to, toName, dir ->
+                sendMove = null
+                val files = entries.orEmpty().filter { it.path in chosen }
+                err = null; note = null
+                startTransfer(TransferOps.requestMachineCopy(c, deviceId, files, to, toName, dir, move))
+                selecting = false; chosen = emptySet()
+            }
+        }
 
         val list = entries
         if (list == null) Caption(tr(R.string.common_state_loading)) else {
@@ -267,9 +291,14 @@ private fun MachineFiles(deviceId: String, modifier: Modifier, onOpen: (String) 
             shown.take(500).forEachIndexed { i, f ->
                 if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
                 Row(Modifier.fillMaxWidth().combinedClickable(role = Role.Button,
-                        onClick = { if (f.dir) path = f.path else picked = if (picked == f.path) null else f.path },
+                        onClick = {
+                            if (f.dir) path = f.path
+                            else if (selecting) chosen = if (f.path in chosen) chosen - f.path else chosen + f.path
+                            else picked = if (picked == f.path) null else f.path
+                        },
                         onLongClick = { props = PropsTarget.Remote(deviceId, f.path, f.name) })
                     .padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (selecting && !f.dir && !f.link) { CheckMark(f.path in chosen); Spacer(Modifier.width(10.dp)) }
                     Box(Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(if (f.dir) p.accentSoft else p.raised), contentAlignment = Alignment.Center) {
                         Icon(if (f.dir) Glyph.Folder else Glyph.Code, if (f.dir) p.accent else p.muted, 18.dp)
                     }
@@ -281,7 +310,7 @@ private fun MachineFiles(deviceId: String, modifier: Modifier, onOpen: (String) 
                     }
                     if (f.dir) Icon(Glyph.Chevron, p.muted, 16.dp)
                 }
-                if (picked == f.path) FileActions(f, busy,
+                if (picked == f.path && !selecting) FileActions(f, busy,
                     open = { onOpen(f.path) },
                     download = { downloadFrom = f; saveTo.launch(f.name) },
                     phoneName = FilesBridge.phoneName(),
@@ -369,5 +398,42 @@ private fun IconTap(icon: Glyph, label: String, enabled: Boolean = true, selecte
         .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = label, onClick = onClick)
         .semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         Icon(icon, if (!enabled) p.muted.copy(alpha = .5f) else if (selected) p.accent else p.ink, 20.dp)
+    }
+}
+
+@Composable
+private fun CheckMark(on: Boolean) {
+    val p = LocalPalette.current
+    val shape = RoundedCornerShape(6.dp)
+    Box(Modifier.size(22.dp).clip(shape).background(if (on) p.accent else p.surface).border(2.dp, if (on) p.accent else p.muted, shape),
+        contentAlignment = Alignment.Center) { if (on) Txt("✓", 14, p.surface, bold = true) }
+}
+
+/** C400: where the picked files go: another computer with an SSH profile, and a folder there. */
+@Composable
+private fun MachineTargetDialog(from: String, move: Boolean, count: Int, initial: (String) -> String, onCancel: () -> Unit,
+                                onStart: (String, String, String) -> Unit) {
+    val c = LocalContext.current
+    val p = LocalPalette.current
+    val machines by remember { NovaData.devices(c) }.collectAsState(initial = emptyList())
+    val others = machines.filter { it.id != from && (it.lanHost.isNotBlank() || it.tailscaleHost.isNotBlank()) }
+    var to by remember { mutableStateOf<Device?>(null) }
+    var dir by remember { mutableStateOf("") }
+    AppDialog(onDismissRequest = onCancel) {
+        val shape = RoundedCornerShape(22.dp)
+        Column(Modifier.fillMaxWidth().clip(shape).background(p.surface).border(1.dp, p.line, shape).padding(16.dp)
+            .verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Txt(tr(if (move) R.string.file_machine_move_title else R.string.file_machine_copy_title, count), 18, display = true, bold = true)
+            if (others.isEmpty()) Caption(tr(R.string.file_machine_none))
+            others.forEach { d -> Action(d.name, Modifier.fillMaxWidth(), selected = to?.id == d.id) { to = d; dir = initial(d.id) } }
+            to?.let { d ->
+                Field(dir, { dir = it.take(500) }, tr(R.string.file_machine_folder, d.name), singleLine = true,
+                    hint = tr(R.string.file_machine_folder_hint), ltr = true)
+            }
+            Caption(tr(if (move) R.string.file_machine_move_note else R.string.file_machine_copy_note))
+            Action(tr(if (move) R.string.file_action_start_move else R.string.file_action_start_copy), Modifier.fillMaxWidth(),
+                kind = Kind.Primary, enabled = to != null) { to?.let { onStart(it.id, it.name, dir) } }
+            Action(tr(R.string.common_action_cancel), Modifier.fillMaxWidth()) { onCancel() }
+        }
     }
 }

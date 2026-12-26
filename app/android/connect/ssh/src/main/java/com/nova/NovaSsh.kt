@@ -279,7 +279,7 @@ object SshHub {
                 when (decision) {
                     HostDecision.Unknown -> { conn.value = Conn.NeedsTrust(dev.name, "$label · $host", pin, type); return }
                     HostDecision.Mismatch -> { conn.value = Conn.HostChanged(dev.name, dev.hostPin.orEmpty(), pin, type); return }
-                    else -> last = e
+                    else -> if (last?.let { isAuthFailure(it) } != true) last = e
                 }
             } finally {
                 runCatching { client.disconnect() }
@@ -453,6 +453,10 @@ if (Get-Command nvidia-smi -ErrorAction SilentlyContinue) { nvidia-smi --query-g
     /** True when the server refused the key of the app: the screen then shows the public key to add. */
     internal fun appKeyRejected(e: Throwable): Boolean =
         generateSequence(e) { it.cause }.any { it.javaClass.simpleName == "UserAuthException" }
+
+    /** C400: the computer answered but refused the key. Kept over a later network error of another route, so the
+     *  owner reads "key not accepted" instead of "no connection" when LAN worked and only Tailscale was down. */
+    internal fun isAuthFailure(e: Throwable) = generateSequence(e) { it.cause }.any { it.javaClass.simpleName == "UserAuthException" }
 
     internal fun reason(e: Throwable): String {
         if (e !is ShellError && e !is RemoteError) ErrorCapture.caught(ReportKind.Connection, e)

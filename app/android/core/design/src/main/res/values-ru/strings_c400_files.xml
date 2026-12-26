@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_action_select">Выбрать файлы</string>
+    <string name="file_action_select_done">Закончить выбор</string>
+    <string name="file_selected_count">Выбрано: %1$d</string>
+    <string name="file_action_copy_to">Копировать на…</string>
+    <string name="file_action_move_to">Переместить на…</string>
+    <string name="file_machine_copy_title">Копировать файлы: %1$d</string>
+    <string name="file_machine_move_title">Переместить файлы: %1$d</string>
+    <string name="file_machine_none">Нет другого компьютера с профилем SSH. Добавьте его в «Машины» → «Профили».</string>
+    <string name="file_machine_folder">Папка на %1$s</string>
+    <string name="file_machine_folder_hint">Пусто: домашняя папка</string>
+    <string name="file_machine_copy_note">Файлы идут через этот телефон. На другом компьютере ничего не заменяется: файл с тем же именем получит новое имя. Папки пока не копируются.</string>
+    <string name="file_machine_move_note">Файлы идут через этот телефон. Исходный файл удаляется, только когда копия на другом компьютере прочитана обратно и совпала. Там ничего не заменяется. Папки пока не переносятся.</string>
+    <string name="file_action_start_copy">Копировать</string>
+    <string name="file_action_start_move">Переместить</string>
+    <string name="file_notify_copied_machine">Скопировано на %1$s: %2$d</string>
+    <string name="file_notify_moved_machine">Перемещено на %1$s: %2$d</string>
+    <string name="file_notify_failed_machine">Не удалось перенести на %1$s</string>
+    <string name="file_error_verify">Копия на %1$s не совпала, исходный файл оставлен</string>
+    <string name="file_error_phone_space">На телефоне мало места для временной копии</string>
+</resources>

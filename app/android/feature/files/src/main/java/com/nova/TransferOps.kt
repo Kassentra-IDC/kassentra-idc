@@ -88,6 +88,66 @@ object TransferOps {
         }
     }
 
+    /**
+     * C400: files of one computer to another, through the phone (SSH on both sides). Each file goes to a temporary
+     * copy on the phone, then to the target folder under a free name (nothing is replaced there). For a move the copy
+     * on the target is read back and compared by SHA-256; only a matching copy lets the original be deleted.
+     */
+    fun requestMachineCopy(c: Context, from: String, files: List<RFile>, to: String, toName: String, destDir: String, move: Boolean): TransferRequest {
+        val app = c.applicationContext
+        val list = files.filter { !it.dir && !it.link && it.name != "." && it.name != ".." }
+        return TransferRequest(TransferHub.newId(), if (move) TransferKind.MoveToMachine else TransferKind.CopyToMachine, toName,
+            list.sumOf { it.size.coerceAtLeast(0) }, list.size) { rep -> copyToMachine(app, rep, from, list, to, toName, destDir, move) }
+    }
+
+    private class Sink : java.io.OutputStream() {
+        override fun write(b: Int) {}
+        override fun write(b: ByteArray, off: Int, len: Int) {}
+    }
+
+    private suspend fun copyToMachine(c: Context, rep: TransferReporter, from: String, files: List<RFile>, to: String, toName: String,
+                                      destDir: String, move: Boolean): TransferOutcome {
+        require(from != to)
+        val dir = destDir.trim().ifBlank { RemoteFs.home(c, to) }.trimEnd('/').ifEmpty { "/" }
+        val failed = mutableListOf<String>()
+        for (f in files) {
+            rep.throwIfCancelled()
+            rep.startFile(f.name)
+            val tmp = withContext(Dispatchers.IO) { File.createTempFile("idc-copy", ".part", c.cacheDir) }
+            try {
+                if (c.cacheDir.usableSpace < f.size.coerceAtLeast(0) + 64L * 1024 * 1024) throw RemoteError(str(R.string.file_error_phone_space))
+                val md = java.security.MessageDigest.getInstance("SHA-256")
+                withContext(Dispatchers.IO) { tmp.outputStream() }.use { out ->
+                    java.security.DigestOutputStream(out, md).use { d -> RemoteFs.download(c, from, f.path, d) }
+                }
+                val want = md.digest()
+                val target = withContext(Dispatchers.IO) { tmp.inputStream() }.use { input ->
+                    RemoteFs.upload(c, to, dir, f.name, input) { n -> rep.chunk(n) }
+                }
+                // The copy is as private as the original (a 600 file must not become readable by others on the target).
+                if (f.perms > 0) runCatching { RemoteFs.chmod(c, to, target, f.perms) }
+                if (move) {
+                    val back = java.security.MessageDigest.getInstance("SHA-256")
+                    java.security.DigestOutputStream(Sink(), back).use { RemoteFs.download(c, to, target, it) }
+                    if (!back.digest().contentEquals(want)) throw RemoteError(str(R.string.file_error_verify, toName))
+                    // Only the checked copy lets the original go.
+                    RemoteFs.delete(c, from, f)
+                }
+                rep.endFile()
+            } catch (ce: CancellationException) {
+                rep.abortFile()
+                throw ce
+            } catch (e: Throwable) {
+                rep.abortFile()
+                failed += str(R.string.file_reason_failed, f.name, transferError(e))
+            } finally {
+                withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) { tmp.delete() }
+            }
+        }
+        return TransferOutcome(if (move) TransferKind.MoveToMachine else TransferKind.CopyToMachine, toName, rep.filesDone, files.size,
+            failed = failed, savedTo = dir, open = TransferOpen.MachineFolder(to, dir))
+    }
+
     private suspend fun downloadFile(c: Context, rep: TransferReporter, deviceId: String, remotePath: String, name: String, dest: PhoneDest): TransferOutcome {
         rep.startFile(name)
         try {

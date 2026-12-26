@@ -27,7 +27,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
-enum class TransferKind { DownloadFile, DownloadFolder, SendFile, SendFiles, SendFolder }
+enum class TransferKind { DownloadFile, DownloadFolder, SendFile, SendFiles, SendFolder, CopyToMachine, MoveToMachine }
 enum class FilesOpenKind { Machine, PhoneDisk, PhoneSaf }
 
 /** Where the app should go when the owner taps a finished transfer or a folder notification. */
@@ -308,12 +308,14 @@ private object TransferNotify {
             TransferKind.DownloadFolder -> str(R.string.file_notify_failed_download_folder, req.name)
             TransferKind.SendFile, TransferKind.SendFiles -> str(R.string.file_notify_failed_send_file, req.name)
             TransferKind.SendFolder -> str(R.string.file_notify_failed_send_folder, req.name)
+            TransferKind.CopyToMachine, TransferKind.MoveToMachine -> str(R.string.file_notify_failed_machine, req.name)
         }
         if (o.failed.isNotEmpty() && o.doneFiles == 0) return when (req.kind) {
             TransferKind.DownloadFile -> str(R.string.file_notify_failed_download_file, req.name)
             TransferKind.DownloadFolder -> str(R.string.file_notify_failed_download_folder, req.name)
             TransferKind.SendFile, TransferKind.SendFiles -> str(R.string.file_notify_failed_send_file, req.name)
             TransferKind.SendFolder -> str(R.string.file_notify_failed_send_folder, req.name)
+            TransferKind.CopyToMachine, TransferKind.MoveToMachine -> str(R.string.file_notify_failed_machine, req.name)
         }
         val count = strPlural(R.plurals.file_files_count, o.doneFiles, o.doneFiles)
         return when (req.kind) {
@@ -322,6 +324,8 @@ private object TransferNotify {
             TransferKind.SendFile -> str(R.string.file_notify_sent_file, req.name)
             TransferKind.SendFiles -> str(R.string.file_notify_sent_files, o.doneFiles)
             TransferKind.SendFolder -> str(R.string.file_notify_sent_folder, req.name, count)
+            TransferKind.CopyToMachine -> str(R.string.file_notify_copied_machine, req.name, o.doneFiles)
+            TransferKind.MoveToMachine -> str(R.string.file_notify_moved_machine, req.name, o.doneFiles)
         }
     }
 

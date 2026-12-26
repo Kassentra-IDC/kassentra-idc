@@ -744,6 +744,15 @@ async function appApi(request,env,path,owner){
     await resume(env,owner);
     return json({until,scope});
   }
+  // C400: the owner renames one of their computers from the app (same rules as the owner page).
+  m=path.match(/^\/app\/v1\/devices\/([0-9a-f-]{36})\/label$/);
+  if(m&&request.method==="POST"){
+    const d=devices.find(x=>x.device===m[1]);if(!d)return json({error:"not_found"},404);
+    const b=await jsonBody(request),label=typeof b?.label==="string"?b.label.trim():null;
+    if(!b||Object.keys(b).join(",")!=="label"||!label||!LABEL.test(label))return json({error:"invalid_arguments"},400);
+    await env.DB.prepare("INSERT OR REPLACE INTO stage1b_device_labels(device,owner,label) VALUES(?,?,?)").bind(d.device,ownerHash,label).run();
+    return json({device_id:d.device,label});
+  }
   // The owner removes a computer: its shift ends and its key never works again (history blocks reuse).
   m=path.match(/^\/app\/v1\/devices\/([0-9a-f-]{36})$/);
   if(m&&request.method==="DELETE"){

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_rename_computer">Перейменувати</string>
+    <string name="idc_rename_computer_title">Перейменувати «%1$s»</string>
+    <string name="idc_rename_computer_field">Назва</string>
+    <string name="idc_rename_computer_note">Літери, цифри, пробіли та . _ ( ) -, до 40 знаків. Назва зміниться на всіх серверах, профіль SSH цього комп’ютера отримає її теж.</string>
+</resources>

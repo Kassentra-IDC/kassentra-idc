@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_rename_computer">Renomear</string>
+    <string name="idc_rename_computer_title">Renomear “%1$s”</string>
+    <string name="idc_rename_computer_field">Nome</string>
+    <string name="idc_rename_computer_note">Letras, números, espaços e . _ ( ) -, até 40 caracteres. O nome muda em todos os servidores; o perfil SSH deste computador também o recebe.</string>
+</resources>

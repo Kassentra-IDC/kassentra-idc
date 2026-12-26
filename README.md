@@ -10,7 +10,7 @@
 Claude, ChatGPT and other AI assistants work on your Linux, SteamOS and Windows computers and your Android phone,<br>
 only through **your own server** and only while **you** keep access open.
 
-[![Version](https://img.shields.io/badge/version-0.1.0-22d3ee?style=flat-square)](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.1.1-22d3ee?style=flat-square)](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)
 ![Platforms](https://img.shields.io/badge/Windows%2011%20%C2%B7%20Linux%20%C2%B7%20SteamOS%20%C2%B7%20Android-0b1220?style=flat-square)
 ![AI](https://img.shields.io/badge/Claude%20%C2%B7%20ChatGPT%20%C2%B7%20any%20MCP%20client-0b1220?style=flat-square)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-34d399?style=flat-square)](LICENSE-ADDENDUM.md)
@@ -79,7 +79,7 @@ A new ability is a new tool on the server and the service: every AI client sees 
 
 ## The phone app
 
-Your remote for everything: the access timer and «Stop», approvals, servers and machines, live health of every computer.
+Your remote for everything: the access timer and «Stop», approvals, servers and machines, live health of every computer. Since 0.1.1 it also moves files from one computer to another: tick them, pick the target, done.
 
 <p align="center">
   <img src="assets/screenshots/app-home-en.webp" width="32%" alt="Home: access timer">
@@ -107,7 +107,7 @@ Remote Desktop Commander is a good tool and the reason this project started. Bot
 | | Kassentra IDC | Remote Desktop Commander |
 |---|:---:|:---:|
 | Price of remote access | **free** | free up to 10,000 tool calls a month, then Pro at $20/month |
-| Limit | none on your own server; 100,000 requests a day on free Cloudflare | 10,000 tool calls a month on Free |
+| Limit | none on your own server; on free Cloudflare 100,000 requests and 5 million database reads a day | 10,000 tool calls a month on Free |
 | Where the server runs | your computer or your Cloudflare account | the developer's service |
 | Screen, mouse and keyboard | ✅ | — |
 | Android phone over ADB | ✅ | — |

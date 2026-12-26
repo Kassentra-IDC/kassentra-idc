@@ -265,6 +265,9 @@ object Idc {
     suspend fun extension(l: IdcLink, id: String, allow: Boolean) = withContext(Dispatchers.IO) {
         call(l.origin, "/app/v1/extensions/$id", "POST", l.token, JSONObject().put("decision", if (allow) "allow" else "deny")); Unit
     }
+    suspend fun renameDevice(l: IdcLink, device: String, label: String) = withContext(Dispatchers.IO) {
+        call(l.origin, "/app/v1/devices/$device/label", "POST", l.token, JSONObject().put("label", label)); Unit
+    }
     suspend fun removeDevice(l: IdcLink, device: String) = withContext(Dispatchers.IO) {
         call(l.origin, "/app/v1/devices/$device", "DELETE", l.token, null); Unit
     }
@@ -284,6 +287,25 @@ object Idc {
  * When the servers have taken the computer away, the SSH profile of the same machine goes with it: the profile is
  * found by its name (like the ordinary removal of a profile does) and only that one is touched.
  */
+/** Same rule as the server: letters, digits, spaces and . _ ( ) -, up to 40 characters. */
+val COMPUTER_NAME = Regex("^[\\p{L}\\p{N} ._()-]{1,40}$")
+
+/**
+ * C400: renames a computer on every connected server. A server without this computer is fine; an unreachable one is
+ * reported after the others. The SSH profile of the machine (found by the old name) takes the new name too, so the
+ * card and the profile stay one machine.
+ */
+suspend fun renameComputer(c: Context, device: String, old: String, label: String) {
+    var failed: Throwable? = null
+    Idc.links(c).forEach { l ->
+        try { Idc.renameDevice(l, device, label) }
+        catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (e: Exception) { if (!(e is IdcError && e.code == 404)) failed = e }
+    }
+    failed?.let { throw it }
+    sshProfileFor(old, NovaData.devices(c).first())?.let { NovaData.saveDevice(c, it.id, label) }
+}
+
 suspend fun removeComputer(c: Context, device: String, label: String? = null) {
     var failed: Throwable? = null
     Idc.links(c).forEach { l ->
@@ -1030,13 +1052,31 @@ private fun Radar(tone: Color, size: androidx.compose.ui.unit.Dp, active: Boolea
 /** Removal in two steps: the first tap only explains what happens. */
 @Composable
 private fun RemoveComputer(d: IdcDevice, busy: Boolean, show: Boolean, close: () -> Unit, remove: () -> Unit) {
-    val p = LocalPalette.current
+    // C400: a window, so the question is always in sight (inside the card it could open below the screen edge).
     if (!show) return
-    Txt(tr(R.string.idc_remove_computer_question, d.label), 16, p.bad, bold = true)
-    Caption(tr(R.string.idc_remove_computer_note))
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Action(tr(R.string.common_action_cancel), Modifier.weight(1f), enabled = !busy) { close() }
-        Action(tr(R.string.common_action_remove), Modifier.weight(1f), kind = Kind.Danger, enabled = !busy) { close(); remove() }
+    ConfirmDialog(tr(R.string.idc_remove_computer_question, d.label), listOf(tr(R.string.idc_remove_computer_note)), listOf(
+        DialogAction(tr(R.string.common_action_remove), Kind.Danger) { if (!busy) { close(); remove() } },
+        DialogAction(tr(R.string.common_action_cancel)) { close() }), close)
+}
+
+/** C400: a new name for the computer, on every server at once. */
+@Composable
+private fun RenameComputer(d: IdcDevice, busy: Boolean, show: Boolean, close: () -> Unit, rename: (String) -> Unit) {
+    if (!show) return
+    val p = LocalPalette.current
+    var name by remember(d.id) { mutableStateOf(d.label) }
+    val clean = name.trim()
+    val ok = COMPUTER_NAME.matches(clean) && clean != d.label
+    AppDialog(onDismissRequest = close) {
+        val shape = RoundedCornerShape(22.dp)
+        Column(Modifier.fillMaxWidth().clip(shape).background(p.surface).border(1.dp, p.line, shape).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Txt(tr(R.string.idc_rename_computer_title, d.label), 18, display = true, bold = true)
+            Field(name, { name = it.take(40) }, tr(R.string.idc_rename_computer_field), singleLine = true)
+            Caption(tr(R.string.idc_rename_computer_note))
+            Action(tr(R.string.common_action_save), Modifier.fillMaxWidth(), kind = Kind.Primary, enabled = ok && !busy) { close(); rename(clean) }
+            Action(tr(R.string.common_action_cancel), Modifier.fillMaxWidth()) { close() }
+        }
     }
 }
 
@@ -1045,7 +1085,8 @@ private fun ShiftPanel(l: IdcLink, d: IdcDevice, busy: Boolean, effective: Int, 
                        act: (suspend () -> Unit) -> Unit, names: Map<String, String> = emptyMap(), removable: Boolean = true,
                        extra: @Composable (show: Boolean, close: () -> Unit) -> Unit = { _, _ -> }) {
     val p = LocalPalette.current
-    var menu by remember(d.id) { mutableStateOf("") }  // C354: "", "journal", "rules", "schedule", "remove"
+    var menu by remember(d.id) { mutableStateOf("") }  // C354: "", "journal", "rules", "schedule", "rename" (C400), "remove"
+    val ctx = LocalContext.current
     Panel(highlight = d.shiftUntil != null) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -1075,6 +1116,7 @@ private fun ShiftPanel(l: IdcLink, d: IdcDevice, busy: Boolean, effective: Int, 
         AiJournal(l, d, menu == "journal") { menu = "" }
         MachineRules(d, names, busy, menu == "rules", { menu = "" }) { r -> act { Idc.saveRules(l, d.id, r) } }
         ScheduleButton(l, d, menu == "schedule") { menu = "" }
+        RenameComputer(d, busy, menu == "rename", { menu = "" }) { name -> act { renameComputer(ctx, d.id, d.label, name) } }
         extra(menu == "remove") { menu = "" }
     }
 }
@@ -1093,7 +1135,7 @@ private fun MachineMenu(name: String, removable: Boolean, pick: (String) -> Unit
             Column(Modifier.width(250.dp).clip(RoundedCornerShape(16.dp)).background(p.raised)
                 .border(1.dp, p.line, RoundedCornerShape(16.dp)).padding(6.dp)) {
                 listOf("journal" to R.string.idc_journal_show, "rules" to R.string.idc_rules_open, "schedule" to R.string.idc_schedule_open,
-                    "remove" to R.string.idc_remove_computer).filter { removable || it.first != "remove" }.forEach { (id, res) ->
+                    "rename" to R.string.idc_rename_computer, "remove" to R.string.idc_remove_computer).filter { removable || it.first != "remove" }.forEach { (id, res) ->
                     if (id == "remove") Box(Modifier.fillMaxWidth().padding(vertical = 4.dp).height(1.dp).background(p.line))
                     Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
                         .clickable(role = Role.Button) { open = false; pick(id) }.padding(horizontal = 12.dp),
