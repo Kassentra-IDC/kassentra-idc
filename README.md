@@ -23,15 +23,18 @@ only through **your own server** and only while **you** keep access open.
 
 ## Why Kassentra IDC
 
-You want an AI to fix the build, tidy a folder, check why the laptop is slow, or install an app on your phone. But you do not want it on your machines all the time, and you do not want your files going through someone else's cloud.
+**Built for coding first.** You talk to Claude or ChatGPT in the browser or on your phone, and the AI does the work on your real computer: opens the project, runs the build and the tests, reads the errors, fixes the code, commits. You can start Claude Code or Codex on the machine and watch them work. You don't need to sit at the desk: you can be on the sofa, at work or on the road.
 
-Kassentra IDC solves both:
+Other tasks come for free: find out why the laptop is slow, clean up a folder, update packages, install an app on your phone, check what happens on the home server.
 
-- 🔐 **Access is a shift, not a key.** The AI asks, you tap «Allow» on your phone and pick the computer and the time. When the time runs out, access closes by itself. «Stop all» closes it everywhere at once.
-- 🏠 **Your server, your data.** Run the server on your own computer, or on a free Cloudflare account. No middleman, no subscription.
-- ✋ **Dangerous steps wait for you.** Deleting files, installing software, power and disk commands: you decide which ones need your «yes». Linux and Windows commands are both recognized.
-- 📱 **One phone app for everything.** Requests, approvals, access timers, an SSH terminal, files, network scan and a log of what the AI did.
-- 🧩 **Works with any AI.** Claude, ChatGPT and any client that supports remote MCP. One address, standard OAuth sign-in.
+The question is how to let an AI onto your machines without giving away the keys. Kassentra IDC answers it:
+
+- 🔐 **Access is a shift, not a key.** The AI asks, you tap «Allow» on your phone and choose the computer and the time: 15 minutes, an hour, a whole working day. When the time runs out, access closes by itself. «Stop all» closes it everywhere at once and stops what the AI started.
+- 🏠 **Your server, your data, no subscription.** The server runs on your own computer (no limits at all) or on a free Cloudflare account. Cloudflare's free plan gives 100,000 requests a day. Nobody sits in the middle, and nothing to pay.
+- ✋ **Dangerous steps wait for you.** Deleting files, installing software, shutdown, disk commands: you decide which ones need your «yes». Linux and Windows commands are both recognized, in any spelling.
+- 👀 **You see everything.** Every action of the AI goes to a log: what, where, when and with what result. A read-only mode and per-machine rules are one tap away.
+- 📱 **One phone app for everything.** Requests and approvals, access timers, an SSH terminal, files, a network scan, machine health and repair, in 10 languages.
+- 🧩 **Works with any AI.** Claude, ChatGPT and any client that supports remote MCP. One address, standard OAuth sign-in, no keys to copy.
 
 ## What the AI can do
 
@@ -39,14 +42,15 @@ Kassentra IDC gives the AI 58 tools. They work only on the machine you opened, a
 
 | | |
 |---|---|
-| 💻 **Terminal** | commands, long jobs in the background, interactive sessions |
-| 📂 **Files** | read, write, edit by lines, search, backups and one-step restore |
-| 🖥️ **Screen** | screenshots, mouse and keyboard, windows, accessibility tree |
-| 📱 **Android phone** | ADB over USB or Wi-Fi: install, launch, screenshots, screen recording, logs |
-| 🤖 **AI agents** | start Claude Code, Codex and other CLI agents on the machine and watch them |
+| 💻 **Terminal** | commands and scripts, long builds in the background, interactive sessions with input, process control |
+| 📂 **Files** | read, write, edit by lines with a check that nothing changed in between, search by name and content, automatic backups and one-step restore |
+| 🧑‍💻 **Coding** | git, builds, tests and package managers through the terminal; Android builds; start Claude Code, Codex and other CLI agents and read their output |
+| 🖥️ **Screen** | screenshots, mouse and keyboard, windows, the accessibility tree of apps: the AI can check a UI it just built |
+| 📱 **Android phone** | ADB over USB or Wi-Fi: install and launch apps, screenshots, screen recording, logs, files |
 | 📄 **Documents** | PDF, Word and Excel as text, images and PDF pages as pictures |
+| 🩺 **Health** | CPU, memory, disks, temperature, services that failed: one call instead of ten commands |
 
-Limits are yours to set per machine: read-only mode, workspace-only files, blocked command categories.
+Limits are yours to set per machine: read-only mode, files only in the work folder or the whole home folder, blocked command categories.
 
 ## How it works
 
@@ -61,6 +65,17 @@ flowchart LR
 ```
 
 The service on each computer connects **out** to your server. No open ports on your computers, no remote desktop to expose.
+
+## Built from modules
+
+Kassentra IDC is a set of separate parts that talk through one open protocol (MCP):
+
+- **Server**: sign-in, access shifts, rules and the log. Local or Cloudflare, same code.
+- **Computer service**: one small program per machine (Rust), Windows, Linux and SteamOS.
+- **Phone app**: your remote and the place where you approve.
+- **Modules on top**: ADB for phones, CLI agents, documents, the repair helper, the network scan.
+
+A new ability is a new tool on the server and the service: every AI client sees it at once, with no update of Claude, ChatGPT or the app. This is how the project grows: more devices, more tools, more ways to keep control, without rebuilding what already works.
 
 ## The setup wizard
 
@@ -77,19 +92,24 @@ A new computer joins only after you compare a short code on the screen with the 
 
 ## Kassentra IDC and Remote Desktop Commander
 
-Remote Desktop Commander is a good tool and the reason this project started. Both give the AI a terminal, processes, files and search. Kassentra IDC adds what the AI could not reach before:
+Remote Desktop Commander is a good tool and the reason this project started. Both let an AI from the browser or the phone work with a terminal, processes and files on your computer. Here is what changes with Kassentra IDC:
 
-| The AI can… | Kassentra IDC | Remote Desktop Commander |
+| | Kassentra IDC | Remote Desktop Commander |
 |---|:---:|:---:|
-| run commands, manage processes, edit and search files | ✅ | ✅ |
-| see the screen and use mouse and keyboard | ✅ | — |
-| work with an Android phone over ADB | ✅ | — |
-| start and watch CLI AI agents (Claude Code, Codex…) | ✅ | — |
-| keep backups and restore a file in one step | ✅ | — |
+| Price of remote access | **free** | free up to 10,000 tool calls a month, then Pro at $20/month |
+| Limit | none on your own server; 100,000 requests a day on free Cloudflare | 10,000 tool calls a month on Free |
+| Where the server runs | your computer or your Cloudflare account | the developer's service |
+| Screen, mouse and keyboard | ✅ | — |
+| Android phone over ADB | ✅ | — |
+| Start and watch CLI AI agents | ✅ | — |
+| Backups and one-step restore | ✅ | — |
+| Terminal, processes, files, search | ✅ | ✅ |
 
-<sub>Compared with the public tool list of Remote Desktop Commander's remote MCP, December 2026. If something here is out of date, open an issue and we will fix it.</sub>
+<sub>Remote Desktop Commander: public pricing page and remote MCP tool list, December 2026. Its local MCP server is free and has no limit, but works only with desktop AI apps on the same computer. If something here is out of date, open an issue and we will fix it.</sub>
 
-And on top of the tools, Kassentra IDC is built around your control: access that ends by itself, approval on your phone, per-machine rules, «Stop all», and a server that belongs to you.
+On top of that, Kassentra IDC is built around your control: access that ends by itself, approval on your phone, per-machine rules, «Stop all» and a log of every action.
+
+In short: with Remote Desktop Commander you start paying once your AI really gets to work. With Kassentra IDC you don't pay, and the keys stay with you.
 
 ## Tested, not just written
 
