@@ -1,0 +1,50 @@
+# One-time setup of labels and starter issues, run by hand:
+# Actions -> "Community setup" -> Run workflow. Safe to run again: existing ones are skipped.
+name: Community setup
+on:
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Labels
+        run: |
+          gh label create "good first issue" --color 7057ff --description "Small, clear task for a first contribution" --force
+          gh label create "help wanted" --color 008672 --description "Extra hands welcome" --force
+          gh label create "translation" --color fbca04 --description "Texts and translations" --force
+          gh label create "documentation" --color 0075ca --description "Guide and README" --force
+          gh label create "bug" --color d73a4a --description "Something does not work" --force
+          gh label create "enhancement" --color a2eeef --description "New feature or improvement" --force
+      - name: Starter issues
+        run: |
+          issue() {
+            if gh issue list --state all --search "in:title \"$1\"" --json title -q '.[].title' | grep -Fxq "$1"; then
+              echo "exists: $1"
+            else
+              gh issue create --title "$1" --label "$2" --body "$3"
+            fi
+          }
+          issue "Check the app texts in your language" "good first issue,translation,help wanted" "The phone app speaks 10 languages: English, Russian, Ukrainian, German, Spanish, French, Portuguese (Brazil), Hebrew, Arabic and Chinese (Simplified). Some translations may sound stiff or wrong.
+
+          **What to do:** pick your language, read the texts and fix what sounds unnatural.
+
+          - Files: \`app/android/core/design/src/main/res/values-<lang>/\` (English is in \`values/\`)
+          - Keep placeholders like \`%1\$s\` and \`%d\` as they are.
+          - One pull request per language is perfect.
+
+          No Android knowledge needed."
+          issue "Translate the user guide into another language" "good first issue,documentation,translation" "The guide exists in English and Russian: \`docs/guide/en/\` and \`docs/guide/ru/\`.
+
+          **What to do:** copy \`docs/guide/en/\` to \`docs/guide/<lang>/\` (for example \`de\`, \`es\`, \`uk\`) and translate it. Start with \`install.md\`, a partial translation is welcome.
+
+          Keep commands, file names and menu names as in the app in that language."
+          issue "Add a troubleshooting page to the guide" "good first issue,documentation" "New users hit the same few problems during setup. A short page with \"symptom -> what to do\" would save them time.
+
+          **What to do:** create \`docs/guide/en/troubleshooting.md\` with the problems you met or saw in Issues and Discussions (machine does not appear, pairing code expired, Windows asks for administrator, AI client does not see the tools) and link it from \`docs/guide/README.md\`.
+
+          Write it from your own experience, short and plain."

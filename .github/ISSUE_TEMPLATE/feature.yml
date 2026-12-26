@@ -1,0 +1,22 @@
+name: Idea
+description: Suggest a feature or an improvement
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in English or Russian. Not sure yet? Start a thread in [Discussions](https://github.com/Kassentra-IDC/kassentra-idc/discussions) first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do
+      description: The task, not the solution. For example "move a folder from one PC to another from my phone".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else
