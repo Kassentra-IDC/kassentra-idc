@@ -141,6 +141,19 @@ Remote Desktop Commander — хороший инструмент, с него э
 Подробно по шагам: **[Установка](docs/guide/ru/install.md)**.
 
 
+## Поддержать проект
+
+Kassentra IDC бесплатный, его делает один человек в свободное время. Если программа экономит вам время или деньги и вы хотите, чтобы она развивалась дальше, можно поддержать автора. Любая сумма помогает, и за неё правда спасибо.
+
+| Сеть | Монеты | Адрес |
+|---|---|---|
+| **Tron** | USDT (TRC-20) · TRX | `TQyzgvuudWgpaBSTs1wQWbvh4dPbNtZUCf` |
+| **Ethereum · BNB Chain** | ETH · USDT · USDC (ERC-20) · BNB · USDT (BEP-20); also Polygon, Arbitrum, Base | `0xf7e5957980616df925a4336734Dc4e4486F90586` |
+| **Bitcoin** | BTC | `bc1qpg54wpr4mu6udmd74gsmapsqte0zcapnwkuu8x` |
+| **TON** | TON · USDT (TON) | `UQDl67XEu2zIG0YuMZGaYdDwQsVG8kKUGh3WQDZCHg7TDVup` |
+
+Перед отправкой проверьте сеть: монеты, отправленные не в той сети, пропадут. Те же адреса есть в приложении: «Ещё» → «Поддержать разработку».
+
 ## Официальный источник
 
 Официальный источник Kassentra IDC — только **github.com/Kassentra-IDC/kassentra-idc**. Скачивайте программу только со страницы [Releases](https://github.com/Kassentra-IDC/kassentra-idc/releases) этого репозитория. Для каждого файла выпуска опубликована SHA-256: её можно проверить перед установкой.

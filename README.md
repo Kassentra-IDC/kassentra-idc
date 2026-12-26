@@ -138,6 +138,19 @@ In short: with Remote Desktop Commander you start paying once your AI really get
 
 Step by step: **[Install guide](docs/guide/en/install.md)**.
 
+## Support the project
+
+Kassentra IDC is free and made by one person in his free time. If it saves you time or money and you want it to keep growing, you can support the author. Any amount helps and is truly appreciated.
+
+| Network | Coins | Address |
+|---|---|---|
+| **Tron** | USDT (TRC-20) · TRX | `TQyzgvuudWgpaBSTs1wQWbvh4dPbNtZUCf` |
+| **Ethereum · BNB Chain** | ETH · USDT · USDC (ERC-20) · BNB · USDT (BEP-20); also Polygon, Arbitrum, Base | `0xf7e5957980616df925a4336734Dc4e4486F90586` |
+| **Bitcoin** | BTC | `bc1qpg54wpr4mu6udmd74gsmapsqte0zcapnwkuu8x` |
+| **TON** | TON · USDT (TON) | `UQDl67XEu2zIG0YuMZGaYdDwQsVG8kKUGh3WQDZCHg7TDVup` |
+
+Always check the network before you send: coins sent on the wrong network are lost. The same addresses are in the app: «More» → «Support the project».
+
 ## Official source
 
 The only official home of Kassentra IDC is **github.com/Kassentra-IDC/kassentra-idc**. Download the program only from this repository's [Releases](https://github.com/Kassentra-IDC/kassentra-idc/releases) page. Every release file comes with its SHA-256, so you can check it before installing.
