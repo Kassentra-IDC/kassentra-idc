@@ -1,0 +1,27 @@
+# Posts a comment as github-actions, so the maintainer's account stays out of sight.
+# Run by hand or through the API: Actions -> "Reply" -> issue number and text.
+name: Reply
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Issue or pull request number"
+        required: true
+      body:
+        description: "Comment text (Markdown)"
+        required: true
+permissions:
+  issues: write
+  pull-requests: write
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE: ${{ inputs.issue }}
+      BODY: ${{ inputs.body }}
+    steps:
+      - run: |
+          case "$ISSUE" in ''|*[!0-9]*) echo "bad issue number"; exit 1;; esac
+          gh issue comment "$ISSUE" --body "$BODY"
