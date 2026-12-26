@@ -10,6 +10,10 @@ on:
       body:
         description: "Comment text (Markdown)"
         required: true
+      edit:
+        description: "To change an earlier comment of github-actions: its id (empty for a new comment)"
+        required: false
+        default: ""
 permissions:
   issues: write
   pull-requests: write
@@ -21,7 +25,13 @@ jobs:
       GH_REPO: ${{ github.repository }}
       ISSUE: ${{ inputs.issue }}
       BODY: ${{ inputs.body }}
+      EDIT: ${{ inputs.edit }}
     steps:
       - run: |
           case "$ISSUE" in ''|*[!0-9]*) echo "bad issue number"; exit 1;; esac
-          gh issue comment "$ISSUE" --body "$BODY"
+          if [ -n "$EDIT" ]; then
+            case "$EDIT" in *[!0-9]*) echo "bad comment id"; exit 1;; esac
+            gh api -X PATCH "repos/$GH_REPO/issues/comments/$EDIT" -f body="$BODY" > /dev/null
+          else
+            gh issue comment "$ISSUE" --body "$BODY"
+          fi
