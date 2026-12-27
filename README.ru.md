@@ -14,6 +14,7 @@ Claude, ChatGPT и другие ИИ работают на ваших компь
 ![Platforms](https://img.shields.io/badge/Windows%2011%20%C2%B7%20Linux%20%C2%B7%20SteamOS%20%C2%B7%20Android-0b1220?style=flat-square)
 ![AI](https://img.shields.io/badge/Claude%20%C2%B7%20ChatGPT%20%C2%B7%20any%20MCP%20client-0b1220?style=flat-square)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-34d399?style=flat-square)](LICENSE-ADDENDUM.md)
+[![Kassentra IDC MCP server](https://glama.ai/mcp/servers/Kassentra-IDC/kassentra-idc/badges/score.svg)](https://glama.ai/mcp/servers/Kassentra-IDC/kassentra-idc)
 
 **[Скачать](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)** · **[Установка](docs/guide/ru/install.md)** · **[Руководство](docs/guide/ru/guide.md)** · **[Безопасность](docs/guide/ru/security.md)** · **[English](README.md)**
 
@@ -130,6 +131,10 @@ Remote Desktop Commander — хороший инструмент, с него э
 - Полный аудит безопасности и пентест перед выпуском: поддельные ключи, чужие сайты, приложения-двойники при входе, огромные запросы, трюки с путями. Все атаки отбиты.
 - Установка и удаление вживую на Windows 11 (под обычным пользователем и с несколькими пользователями на одном ПК), Debian и SteamOS.
 
+
+## Посмотреть на Glama
+
+Kassentra IDC есть в [каталоге MCP-серверов Glama](https://glama.ai/mcp/servers/Kassentra-IDC/kassentra-idc). Там можно посмотреть инструменты сервера, его оценку качества и попробовать его онлайн в [MCP Inspector](https://glama.ai/mcp/inspector), ещё до установки.
 
 ## Как начать
 

@@ -14,6 +14,7 @@ only through **your own server** and only while **you** keep access open.
 ![Platforms](https://img.shields.io/badge/Windows%2011%20%C2%B7%20Linux%20%C2%B7%20SteamOS%20%C2%B7%20Android-0b1220?style=flat-square)
 ![AI](https://img.shields.io/badge/Claude%20%C2%B7%20ChatGPT%20%C2%B7%20any%20MCP%20client-0b1220?style=flat-square)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-34d399?style=flat-square)](LICENSE-ADDENDUM.md)
+[![Kassentra IDC MCP server](https://glama.ai/mcp/servers/Kassentra-IDC/kassentra-idc/badges/score.svg)](https://glama.ai/mcp/servers/Kassentra-IDC/kassentra-idc)
 
 **[Download](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)** · **[Install guide](docs/guide/en/install.md)** · **[App guide](docs/guide/en/guide.md)** · **[Security](docs/guide/en/security.md)** · **[Русский](README.ru.md)**
 
@@ -128,6 +129,10 @@ In short: with Remote Desktop Commander you start paying once your AI really get
 - Android unit tests on every build
 - A full security audit and penetration test before release: forged tokens, foreign origins, look-alike sign-in apps, oversized requests, path tricks. Every attack was refused.
 - Installed and removed for real on Windows 11 (as a standard user, several users on one PC), Debian and SteamOS.
+
+## Try it on Glama
+
+Kassentra IDC is listed in the [Glama MCP directory](https://glama.ai/mcp/servers/Kassentra-IDC/kassentra-idc). There you can browse the server's tools, check its quality score and try it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before you install anything.
 
 ## Get started
 
