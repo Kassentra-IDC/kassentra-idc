@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+**Improved**
+- The agent's 15 MCP tools now have clear English descriptions: what each tool does, when to use it, what every parameter means, defaults and limits. Claude, ChatGPT and other MCP clients pick the right tool more reliably. No change in behavior, permissions or the Android app.
+
 ## 0.1.3
 
 **Improved**

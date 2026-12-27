@@ -93,7 +93,7 @@ impl Tool for SystemInfoTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_system_info",
-            description: "Сведения о машине агента: ОС, архитектура, имя хоста, число ядер, память, время работы, версия агента, профиль и разрешённые корни.",
+            description: "Describe the agent's machine: OS, architecture, host name, CPU cores, memory, uptime, agent version, access profile and allowed roots. Call it first to learn what this agent can reach. Read-only.",
             input_schema: object_schema(json!({}), &[]),
         }
     }
@@ -219,8 +219,8 @@ impl Tool for ListProcessesTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_list_processes",
-            description: "Список процессов машины, отсортированный по памяти. Собственный процесс агента присутствует всегда.",
-            input_schema: object_schema(json!({ "limit": {"type": "integer"} }), &[]),
+            description: "List running processes on the agent's machine, biggest memory users first. The agent's own process is always included. Read-only.",
+            input_schema: object_schema(json!({ "limit": {"type": "integer", "description": "Max processes to return. Default 50, max 500."} }), &[]),
         }
     }
 
@@ -272,8 +272,7 @@ impl Tool for ListDevicesTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_list_devices",
-            description:
-                "Список устройств, доступных этому агенту. На этапе 1a — одно локальное устройство.",
+            description: "List the devices this agent serves. A local agent reports one device: this machine. Read-only.",
             input_schema: object_schema(json!({}), &[]),
         }
     }

@@ -1,6 +1,6 @@
 {
   "name": "kassentra-idc",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Self-hosted MCP server: AI assistants work on your Linux, SteamOS, Windows computers and Android phone only while you allow it.",
   "license": "PolyForm-Noncommercial-1.0.0",

@@ -458,16 +458,16 @@ impl Tool for ReadFileTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_read_file",
-            description: "Читает файл внутри разрешённых корней. Текст — по строкам с offset/limit; двоичные данные — в base64 по offset_bytes/max_bytes.",
+            description: "Read a file inside the allowed roots. Text mode returns lines by offset and limit (up to 10,000 lines per call); base64 mode returns raw bytes for binary files. If you don't know the path yet, use idc_list_dir or idc_search first. Read-only.",
             input_schema: object_schema(
                 json!({
-                    "path": {"type": "string"},
-                    "encoding": {"type": "string"},
-                    "offset": {"type": "integer"},
-                    "limit": {"type": "integer"},
-                    "offset_bytes": {"type": "integer"},
-                    "max_bytes": {"type": "integer"},
-                    "with_hash": {"type": "boolean"}
+                    "path": {"type": "string", "description": "File path, absolute or relative to an allowed root."},
+                    "encoding": {"type": "string", "description": "text (default) or base64 for binary files."},
+                    "offset": {"type": "integer", "description": "First line to return, 1-based, in text mode. Default 1."},
+                    "limit": {"type": "integer", "description": "Max lines to return in text mode. Default 1000, max 10000."},
+                    "offset_bytes": {"type": "integer", "description": "Byte offset to start from in base64 mode. Default 0."},
+                    "max_bytes": {"type": "integer", "description": "Max bytes to return in base64 mode. Capped by the agent's read limit."},
+                    "with_hash": {"type": "boolean", "description": "Also return the sha256 of the file. Default false."}
                 }),
                 &["path"],
             ),
@@ -517,13 +517,13 @@ impl Tool for WriteFileTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_write_file",
-            description: "Записывает файл атомарно: временный файл в том же каталоге и переименование. expected_sha256 проверяет содержимое до замены.",
+            description: "Create or overwrite a file inside the allowed roots. The write is atomic (temp file in the same folder, then rename), so nobody sees a half-written file. Pass expected_sha256 to refuse the write if the file changed since you read it. To change a few lines, idc_edit_file is safer. Changes files, so the agent's policy may deny it (denied in the restricted profile).",
             input_schema: object_schema(
                 json!({
-                    "path": {"type": "string"},
-                    "content": {"type": "string"},
-                    "create_dirs": {"type": "boolean"},
-                    "expected_sha256": {"type": "string"}
+                    "path": {"type": "string", "description": "Target file path inside an allowed root."},
+                    "content": {"type": "string", "description": "The full new content of the file, UTF-8 text."},
+                    "create_dirs": {"type": "boolean", "description": "Create missing parent folders. Default false."},
+                    "expected_sha256": {"type": "string", "description": "Write only if the current file has this sha256 (get it from idc_read_file or idc_file_info with with_hash)."}
                 }),
                 &["path", "content"],
             ),
@@ -579,13 +579,13 @@ impl Tool for EditFileTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_edit_file",
-            description: "Заменяет old_string на new_string. Число вхождений должно совпадать с expected_replacements (по умолчанию 1), иначе файл не меняется.",
+            description: "Replace exact text in a file. old_string must occur exactly expected_replacements times (default 1), otherwise nothing is changed and you get an error, so include enough surrounding text to make it unique. Works on files up to 8 MB. Changes files, so the agent's policy may deny it (denied in the restricted profile).",
             input_schema: object_schema(
                 json!({
-                    "path": {"type": "string"},
-                    "old_string": {"type": "string"},
-                    "new_string": {"type": "string"},
-                    "expected_replacements": {"type": "integer"},
+                    "path": {"type": "string", "description": "File path inside an allowed root."},
+                    "old_string": {"type": "string", "description": "Exact text to find, including spaces, indentation and line breaks."},
+                    "new_string": {"type": "string", "description": "Replacement text. An empty string deletes old_string."},
+                    "expected_replacements": {"type": "integer", "description": "How many occurrences must be found and replaced. Default 1."},
                     "expected_sha256": {"type": "string"}
                 }),
                 &["path", "old_string", "new_string"],
@@ -737,12 +737,12 @@ impl Tool for ListDirTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_list_dir",
-            description: "Список каталога до заданной глубины без следования по симлинкам.",
+            description: "List a folder inside the allowed roots, optionally several levels deep. Returns names, types and sizes; symlinks are shown but not followed. A good first step to explore an unknown folder. Read-only.",
             input_schema: object_schema(
                 json!({
-                    "path": {"type": "string"},
-                    "depth": {"type": "integer"},
-                    "max_entries": {"type": "integer"}
+                    "path": {"type": "string", "description": "Folder path inside an allowed root."},
+                    "depth": {"type": "integer", "description": "How many levels to go down, up to 10."},
+                    "max_entries": {"type": "integer", "description": "Stop after this many entries. Default 1000."}
                 }),
                 &["path"],
             ),
@@ -914,16 +914,16 @@ impl Tool for SearchTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_search",
-            description: "Ищет по содержимому (регулярное выражение) или по именам файлов внутри корней. Ограничен по времени, объёму сканирования и числу результатов.",
+            description: "Search files inside the allowed roots by content (regular expression) or by file name. Limited by time, bytes scanned and number of results, so it is safe on big folders. Read-only.",
             input_schema: object_schema(
                 json!({
-                    "path": {"type": "string"},
-                    "pattern": {"type": "string"},
-                    "mode": {"type": "string"},
-                    "max_results": {"type": "integer"},
-                    "max_file_bytes": {"type": "integer"},
-                    "max_scan_bytes": {"type": "integer"},
-                    "timeout_ms": {"type": "integer"}
+                    "path": {"type": "string", "description": "Folder or file to search in, inside an allowed root."},
+                    "pattern": {"type": "string", "description": "Regular expression to match file contents or file names."},
+                    "mode": {"type": "string", "description": "content (default) to search inside files, or filename to match names."},
+                    "max_results": {"type": "integer", "description": "Max matches to return. Default 200."},
+                    "max_file_bytes": {"type": "integer", "description": "Skip files bigger than this many bytes."},
+                    "max_scan_bytes": {"type": "integer", "description": "Stop after scanning this many bytes in total."},
+                    "timeout_ms": {"type": "integer", "description": "Stop the search after this many milliseconds."}
                 }),
                 &["path", "pattern"],
             ),
@@ -1106,12 +1106,12 @@ impl Tool for MoveTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_move",
-            description: "Переименовывает файл внутри одного корня. По умолчанию не затирает существующий получатель.",
+            description: "Rename or move a file within one allowed root. Refuses to replace an existing target unless overwrite is true. Changes files, so the agent's policy may deny it (denied in the restricted profile).",
             input_schema: object_schema(
                 json!({
-                    "from": {"type": "string"},
-                    "to": {"type": "string"},
-                    "overwrite": {"type": "boolean"}
+                    "from": {"type": "string", "description": "Current path of the file."},
+                    "to": {"type": "string", "description": "New path, inside the same root."},
+                    "overwrite": {"type": "boolean", "description": "Replace the target if it already exists. Default false."}
                 }),
                 &["from", "to"],
             ),
@@ -1170,11 +1170,11 @@ impl Tool for FileInfoTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_file_info",
-            description: "Сведения о файле или каталоге: размер, тип, время изменения, признак «только чтение», при запросе — sha256.",
+            description: "Get facts about a file or folder without reading it: size, type, modification time, read-only flag and, on request, sha256. Use it to check that a file exists or has changed. Read-only.",
             input_schema: object_schema(
                 json!({
-                    "path": {"type": "string"},
-                    "with_hash": {"type": "boolean"}
+                    "path": {"type": "string", "description": "File or folder path inside an allowed root."},
+                    "with_hash": {"type": "boolean", "description": "Also compute sha256 (files up to 2 GB). Default false."}
                 }),
                 &["path"],
             ),

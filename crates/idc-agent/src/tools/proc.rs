@@ -659,14 +659,14 @@ impl Tool for RunTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_run",
-            description: "Запускает команду в оболочке от имени пользователя агента. По умолчанию ждёт завершения до timeout_ms; background=true возвращает управление сразу.",
+            description: "Run a shell command on the agent's machine as the agent's user. Waits up to timeout_ms (default 30 s, max 10 min) and returns the exit code, stdout and stderr. With background=true it returns a session_id right away; then use idc_process_output, idc_process_input and idc_kill. Every call is written to the audit log, and the agent's policy may deny it (denied in the restricted profile).",
             input_schema: object_schema(
                 json!({
-                    "command": {"type": "string"},
-                    "cwd": {"type": "string"},
-                    "shell": {"type": "string"},
-                    "timeout_ms": {"type": "integer"},
-                    "background": {"type": "boolean"}
+                    "command": {"type": "string", "description": "The command line to run."},
+                    "cwd": {"type": "string", "description": "Working folder, must be inside an allowed root."},
+                    "shell": {"type": "string", "description": "Shell program to use instead of the default (sh on Linux and macOS, cmd on Windows)."},
+                    "timeout_ms": {"type": "integer", "description": "How long to wait, in milliseconds. Default 30000, max 600000."},
+                    "background": {"type": "boolean", "description": "Start the command and return a session_id at once. Default false."}
                 }),
                 &["command"],
             ),
@@ -845,13 +845,13 @@ impl Tool for OutputTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_process_output",
-            description: "Читает вывод сессии по смещению. Данные берутся из кольцевого буфера, а если они уже вытеснены — из spool-файла.",
+            description: "Read the output of a command started with idc_run background=true. Read from a byte offset to get only new output; older output is kept in a spool file, so nothing is lost while the session lives. Read-only.",
             input_schema: object_schema(
                 json!({
-                    "session_id": {"type": "string"},
-                    "stream": {"type": "string"},
-                    "offset": {"type": "integer"},
-                    "max_bytes": {"type": "integer"}
+                    "session_id": {"type": "string", "description": "Session id returned by idc_run."},
+                    "stream": {"type": "string", "description": "stdout (default) or stderr."},
+                    "offset": {"type": "integer", "description": "Byte offset to read from. Default 0."},
+                    "max_bytes": {"type": "integer", "description": "Max bytes to return. Default 65536, max 1048576."}
                 }),
                 &["session_id"],
             ),
@@ -904,12 +904,12 @@ impl Tool for InputTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_process_input",
-            description: "Отправляет данные в стандартный ввод запущенной сессии.",
+            description: "Send text to the standard input of a running background session, for example to answer a prompt. Adds a newline by default.",
             input_schema: object_schema(
                 json!({
-                    "session_id": {"type": "string"},
-                    "data": {"type": "string"},
-                    "add_newline": {"type": "boolean"}
+                    "session_id": {"type": "string", "description": "Session id returned by idc_run."},
+                    "data": {"type": "string", "description": "Text to send to the process."},
+                    "add_newline": {"type": "boolean", "description": "Add a newline after the text. Default true."}
                 }),
                 &["session_id", "data"],
             ),
@@ -947,12 +947,11 @@ impl Tool for KillTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_kill",
-            description:
-                "Останавливает всю группу процессов сессии: сначала мягко, затем принудительно.",
+            description: "Stop a background session and its whole process group: first gently, then by force after grace_ms. Use it when a command hangs or is no longer needed.",
             input_schema: object_schema(
                 json!({
-                    "session_id": {"type": "string"},
-                    "grace_ms": {"type": "integer"}
+                    "session_id": {"type": "string", "description": "Session id returned by idc_run."},
+                    "grace_ms": {"type": "integer", "description": "How long to wait before the forced stop, in milliseconds. Default 5000."}
                 }),
                 &["session_id"],
             ),
@@ -985,8 +984,7 @@ impl Tool for ListSessionsTool {
     fn spec(&self) -> ToolSpec {
         ToolSpec {
             name: "idc_list_sessions",
-            description:
-                "Список сессий владельца. Команда показывается в очищенном виде, без секретов.",
+            description: "List your command sessions started with idc_run, with their state. Commands are shown cleaned up, without secrets. Use it to find a lost session_id. Read-only.",
             input_schema: object_schema(json!({}), &[]),
         }
     }
