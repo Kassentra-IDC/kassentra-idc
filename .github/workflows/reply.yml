@@ -14,6 +14,10 @@ on:
         description: "To change an earlier comment of github-actions: its id (empty for a new comment)"
         required: false
         default: ""
+      close:
+        description: "Also close the issue or pull request: yes or empty"
+        required: false
+        default: ""
 permissions:
   issues: write
   pull-requests: write
@@ -26,6 +30,7 @@ jobs:
       ISSUE: ${{ inputs.issue }}
       BODY: ${{ inputs.body }}
       EDIT: ${{ inputs.edit }}
+      CLOSE: ${{ inputs.close }}
     steps:
       - run: |
           case "$ISSUE" in ''|*[!0-9]*) echo "bad issue number"; exit 1;; esac
@@ -34,4 +39,7 @@ jobs:
             gh api -X PATCH "repos/$GH_REPO/issues/comments/$EDIT" -f body="$BODY" > /dev/null
           else
             gh issue comment "$ISSUE" --body "$BODY"
+          fi
+          if [ "$CLOSE" = "yes" ]; then
+            gh api -X PATCH "repos/$GH_REPO/issues/$ISSUE" -f state=closed > /dev/null
           fi
