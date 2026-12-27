@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- C402: notification levels and sounds -->
+    <string name="notif_levels_section">Як надходять сповіщення</string>
+    <string name="notif_level_urgent">Термінові</string>
+    <string name="notif_level_urgent_note">Підтвердження, запити доступу та нові комп’ютери. Спливають поверх інших застосунків.</string>
+    <string name="notif_urgent_always">Окремо не вимикаються: без них ШІ марно чекає відповіді.</string>
+    <string name="notif_level_important">Важливі</string>
+    <string name="notif_level_important_note">Збої комп’ютерів, оновлення служб, звіти.</string>
+    <string name="notif_level_quiet">Тихі</string>
+    <string name="notif_level_quiet_note">Підсумки після завершення доступу. Без звуку.</string>
+    <string name="notif_sound">Звук</string>
+    <string name="notif_vibrate">Вібрація</string>
+    <string name="notif_sound_none">Без звуку</string>
+    <string name="notif_sound_phone">Звук телефона…</string>
+    <string name="notif_sound_signal">Сигнал</string>
+    <string name="notif_sound_voskhod">Схід сонця</string>
+    <string name="notif_sound_marimba">Маримба</string>
+    <string name="notif_sound_steklo">Скло</string>
+    <string name="notif_sound_puzyr">Бульбашка</string>
+    <string name="notif_sound_kosmos">Космос</string>
+    <string name="notif_test">Пробне сповіщення</string>
+    <string name="notif_test_note">Через 5 секунд надійде термінове сповіщення. Відкрийте інший застосунок і подивіться, чи спливе воно.</string>
+    <string name="notif_test_title">Перевірка сповіщень</string>
+    <string name="notif_test_text">Якщо це видно поверх іншого застосунку, усе налаштовано.</string>
+    <string name="notif_system">Налаштування Android</string>
+    <string name="notif_autostart">Автозапуск</string>
+    <string name="notif_fix">Виправити</string>
+    <string name="notif_warn_off">Сповіщення цього застосунку вимкнено в Android.</string>
+    <string name="notif_warn_urgent">Термінові сповіщення знижено в Android, і вони не спливають.</string>
+    <string name="notif_warn_battery">Android може присипляти застосунок у фоні, і запити надходитимуть із запізненням.</string>
+    <string name="notif_warn_xiaomi">На Xiaomi, Redmi і POCO увімкніть для Kassentra IDC «Спливаючі сповіщення» та «Автозапуск».</string>
+    <string name="notif_repeat">Повторювати термінові</string>
+    <string name="notif_repeat_note">Якщо немає відповіді, нагадати ще раз через 30 і 60 секунд.</string>
+    <string name="notif_all">Сповіщення</string>
+    <string name="notif_all_note">Якщо вимкнути, застосунок мовчить повністю. Запити ШІ видно лише в застосунку, і ШІ чекає, доки запит не сплине.</string>
+</resources>

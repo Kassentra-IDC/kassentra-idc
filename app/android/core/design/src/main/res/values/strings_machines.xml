@@ -164,7 +164,7 @@
     <string name="mach_smart_media_errors">media errors %1$d</string>
     <string name="mach_master_home_title">Something wrong with a device?</string>
     <string name="mach_master_subtitle">The helper finds and fixes trouble with computers, phones, headphones, mice, printers and Wi-Fi. It changes nothing without your consent.</string>
-    <string name="mach_master_action_check">Check</string>
+    <string name="mach_master_action_check">Quick check</string>
     <string name="mach_master_action_open">Open the assistant</string>
     <string name="mach_master_last_case">Last case</string>
     <string name="mach_master_server">Assistant server</string>

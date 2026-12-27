@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- C402: notification levels and sounds -->
+    <string name="notif_levels_section">Как приходят уведомления</string>
+    <string name="notif_level_urgent">Срочные</string>
+    <string name="notif_level_urgent_note">Подтверждения, запросы доступа и новые компьютеры. Всплывают поверх других приложений.</string>
+    <string name="notif_urgent_always">Отдельно не выключаются: без них ИИ ждёт ответа впустую.</string>
+    <string name="notif_level_important">Важные</string>
+    <string name="notif_level_important_note">Сбои компьютеров, обновления служб, отчёты.</string>
+    <string name="notif_level_quiet">Тихие</string>
+    <string name="notif_level_quiet_note">Сводки после окончания доступа. Без звука.</string>
+    <string name="notif_sound">Звук</string>
+    <string name="notif_vibrate">Вибрация</string>
+    <string name="notif_sound_none">Без звука</string>
+    <string name="notif_sound_phone">Звук телефона…</string>
+    <string name="notif_sound_signal">Сигнал</string>
+    <string name="notif_sound_voskhod">Восход</string>
+    <string name="notif_sound_marimba">Маримба</string>
+    <string name="notif_sound_steklo">Стекло</string>
+    <string name="notif_sound_puzyr">Пузырь</string>
+    <string name="notif_sound_kosmos">Космос</string>
+    <string name="notif_test">Пробное уведомление</string>
+    <string name="notif_test_note">Через 5 секунд придёт срочное уведомление. Откройте другое приложение и посмотрите, всплывёт ли оно.</string>
+    <string name="notif_test_title">Проверка уведомлений</string>
+    <string name="notif_test_text">Если это видно поверх другого приложения, всё настроено.</string>
+    <string name="notif_system">Настройки Android</string>
+    <string name="notif_autostart">Автозапуск</string>
+    <string name="notif_fix">Исправить</string>
+    <string name="notif_warn_off">Уведомления этого приложения выключены в Android.</string>
+    <string name="notif_warn_urgent">Срочные уведомления понижены в Android и не всплывают.</string>
+    <string name="notif_warn_battery">Android может усыплять приложение в фоне, и запросы будут приходить с опозданием.</string>
+    <string name="notif_warn_xiaomi">На Xiaomi, Redmi и POCO включите для Kassentra IDC «Всплывающие уведомления» и «Автозапуск».</string>
+    <string name="notif_repeat">Повторять срочные</string>
+    <string name="notif_repeat_note">Если нет ответа, напомнить ещё раз через 30 и 60 секунд.</string>
+    <string name="notif_all">Уведомления</string>
+    <string name="notif_all_note">Если выключить, приложение молчит полностью. Запросы ИИ видны только внутри приложения, и ИИ ждёт, пока запрос не истечёт.</string>
+</resources>

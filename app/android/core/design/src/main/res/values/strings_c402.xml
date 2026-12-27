@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- C402: notification levels and sounds -->
+    <string name="notif_levels_section">How notifications arrive</string>
+    <string name="notif_level_urgent">Urgent</string>
+    <string name="notif_level_urgent_note">Confirmations, access requests and new computers. They pop up over other apps.</string>
+    <string name="notif_urgent_always">They can\'t be turned off separately: without them an AI waits for an answer in vain.</string>
+    <string name="notif_level_important">Important</string>
+    <string name="notif_level_important_note">Computer problems, service updates, reports.</string>
+    <string name="notif_level_quiet">Quiet</string>
+    <string name="notif_level_quiet_note">Summaries after an access ends. No sound.</string>
+    <string name="notif_sound">Sound</string>
+    <string name="notif_vibrate">Vibration</string>
+    <string name="notif_sound_none">No sound</string>
+    <string name="notif_sound_phone">Phone sound…</string>
+    <string name="notif_sound_signal">Signal</string>
+    <string name="notif_sound_voskhod">Sunrise</string>
+    <string name="notif_sound_marimba">Marimba</string>
+    <string name="notif_sound_steklo">Glass</string>
+    <string name="notif_sound_puzyr">Bubble</string>
+    <string name="notif_sound_kosmos">Space</string>
+    <string name="notif_test">Test notification</string>
+    <string name="notif_test_note">An urgent notification arrives in 5 seconds. Switch to another app to see it pop up.</string>
+    <string name="notif_test_title">Notification test</string>
+    <string name="notif_test_text">If you see this over another app, everything is set up.</string>
+    <string name="notif_system">Android settings</string>
+    <string name="notif_autostart">Autostart</string>
+    <string name="notif_fix">Fix</string>
+    <string name="notif_warn_off">Notifications for this app are turned off in Android.</string>
+    <string name="notif_warn_urgent">Urgent notifications are lowered in Android and don\'t pop up.</string>
+    <string name="notif_warn_battery">Android may put the app to sleep in the background, and requests will arrive late.</string>
+    <string name="notif_warn_xiaomi">On Xiaomi, Redmi and POCO, turn on “Floating notifications” and “Autostart” for Kassentra IDC.</string>
+    <string name="notif_repeat">Repeat urgent ones</string>
+    <string name="notif_repeat_note">If there is no answer, ring again after 30 and 60 seconds.</string>
+    <string name="notif_all">Notifications</string>
+    <string name="notif_all_note">When off, the app makes no notifications at all. AI requests are visible only inside the app, and an AI waits until the request expires.</string>
+</resources>

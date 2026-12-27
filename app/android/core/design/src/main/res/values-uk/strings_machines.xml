@@ -164,7 +164,7 @@
     <string name="mach_smart_media_errors">помилок носія: %1$d</string>
     <string name="mach_master_home_title">Щось не так із пристроєм?</string>
     <string name="mach_master_subtitle">Помічник шукає й усуває несправності комп’ютерів, телефонів, навушників, мишей, принтерів і Wi-Fi. Без вашої згоди він нічого не змінює.</string>
-    <string name="mach_master_action_check">Перевірити</string>
+    <string name="mach_master_action_check">Швидка перевірка</string>
     <string name="mach_master_action_open">Відкрити помічника</string>
     <string name="mach_master_last_case">Остання справа</string>
     <string name="mach_master_server">Сервер помічника</string>

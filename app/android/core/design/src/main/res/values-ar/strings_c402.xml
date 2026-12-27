@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- C402: notification levels and sounds -->
+    <string name="notif_levels_section">كيف تصل الإشعارات</string>
+    <string name="notif_level_urgent">عاجلة</string>
+    <string name="notif_level_urgent_note">التأكيدات وطلبات الوصول والحواسيب الجديدة. تظهر فوق التطبيقات الأخرى.</string>
+    <string name="notif_urgent_always">لا يمكن إيقافها وحدها: من دونها ينتظر الذكاء الاصطناعي ردًّا بلا جدوى.</string>
+    <string name="notif_level_important">مهمة</string>
+    <string name="notif_level_important_note">أعطال الحواسيب وتحديثات الخدمات والتقارير.</string>
+    <string name="notif_level_quiet">هادئة</string>
+    <string name="notif_level_quiet_note">ملخصات عند انتهاء الوصول. بلا صوت.</string>
+    <string name="notif_sound">الصوت</string>
+    <string name="notif_vibrate">الاهتزاز</string>
+    <string name="notif_sound_none">بلا صوت</string>
+    <string name="notif_sound_phone">صوت الهاتف…</string>
+    <string name="notif_sound_signal">إشارة</string>
+    <string name="notif_sound_voskhod">شروق</string>
+    <string name="notif_sound_marimba">ماريمبا</string>
+    <string name="notif_sound_steklo">زجاج</string>
+    <string name="notif_sound_puzyr">فقاعة</string>
+    <string name="notif_sound_kosmos">فضاء</string>
+    <string name="notif_test">إشعار تجريبي</string>
+    <string name="notif_test_note">سيصل إشعار عاجل بعد 5 ثوانٍ. انتقل إلى تطبيق آخر لترى إن كان سيظهر.</string>
+    <string name="notif_test_title">تجربة الإشعارات</string>
+    <string name="notif_test_text">إذا ظهر هذا فوق تطبيق آخر، فكل شيء مضبوط.</string>
+    <string name="notif_system">إعدادات Android</string>
+    <string name="notif_autostart">التشغيل التلقائي</string>
+    <string name="notif_fix">إصلاح</string>
+    <string name="notif_warn_off">إشعارات هذا التطبيق متوقفة في Android.</string>
+    <string name="notif_warn_urgent">خُفّضت الإشعارات العاجلة في Android فلا تظهر.</string>
+    <string name="notif_warn_battery">قد يضع Android التطبيق في وضع السكون في الخلفية، فتتأخر الطلبات.</string>
+    <string name="notif_warn_xiaomi">على هواتف شاومي وريدمي وبوكو، فعّل «الإشعارات العائمة» و«التشغيل التلقائي» لهذا التطبيق.</string>
+    <string name="notif_repeat">تكرار العاجلة</string>
+    <string name="notif_repeat_note">إن لم يصل رد، يُعاد التنبيه بعد 30 و60 ثانية.</string>
+    <string name="notif_all">الإشعارات</string>
+    <string name="notif_all_note">عند إيقافها لا يعرض التطبيق أي إشعار. تظهر طلبات الذكاء الاصطناعي داخل التطبيق فقط، وينتظر الذكاء الاصطناعي حتى تنتهي صلاحية الطلب.</string>
+</resources>

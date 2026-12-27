@@ -3,12 +3,12 @@
     <string name="set_section_theme">المظهر</string>
     <string name="set_theme_name_kassentra">داكن</string>
     <string name="set_theme_name_pearl">فاتح</string>
-    <string name="set_theme_name_graphite">مثل الهاتف</string>
-    <string name="set_theme_note_kassentra">جرافيت وسماوي</string>
+    <string name="set_theme_name_graphite">حسب الهاتف</string>
+    <string name="set_theme_note_kassentra">رمادي داكن وأزرق سماوي</string>
     <string name="set_theme_note_light">أبيض دافئ وفيروزي</string>
-    <string name="set_theme_note_graphite">يتبدل مع الوضع الداكن للهاتف</string>
+    <string name="set_theme_note_graphite">يتغيّر تلقائيًا عند تفعيل المظهر الداكن على الهاتف أو إيقافه</string>
 
-    <string name="set_home_caption">ما الذي يظهر أولًا بعد كتلة «وصول AI»</string>
+    <string name="set_home_caption">ما الذي يظهر أولًا بعد قسم «وصول الذكاء الاصطناعي»؟</string>
     <string name="set_segment_machine">الحاسوب</string>
     <string name="set_segment_tasks">المهام</string>
 
@@ -16,12 +16,12 @@
     <string name="set_size_small">صغير</string>
     <string name="set_size_normal">عادي</string>
     <string name="set_size_large">كبير</string>
-    <string name="set_size_huge">ضخم</string>
+    <string name="set_size_huge">كبير جدًا</string>
 
     <string name="set_section_terminal_text">نص الطرفية</string>
 
     <string name="set_section_language">اللغة</string>
-    <string name="set_language_system">حسب إعداد الهاتف</string>
+    <string name="set_language_system">لغة النظام</string>
     <string name="set_language_en">English</string>
     <string name="set_language_ru">Русский</string>
     <string name="set_language_uk">Українська</string>

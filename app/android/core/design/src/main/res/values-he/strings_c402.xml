@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- C402: notification levels and sounds -->
+    <string name="notif_levels_section">איך מגיעות ההתראות</string>
+    <string name="notif_level_urgent">דחופות</string>
+    <string name="notif_level_urgent_note">אישורים, בקשות גישה ומחשבים חדשים. קופצות מעל אפליקציות אחרות.</string>
+    <string name="notif_urgent_always">אי אפשר לכבות אותן בנפרד: בלעדיהן סוכן ה־AI מחכה לתשובה לשווא.</string>
+    <string name="notif_level_important">חשובות</string>
+    <string name="notif_level_important_note">תקלות במחשבים, עדכוני שירותים, דוחות.</string>
+    <string name="notif_level_quiet">שקטות</string>
+    <string name="notif_level_quiet_note">סיכומים בסוף הגישה. בלי צליל.</string>
+    <string name="notif_sound">צליל</string>
+    <string name="notif_vibrate">רטט</string>
+    <string name="notif_sound_none">ללא צליל</string>
+    <string name="notif_sound_phone">צליל של הטלפון…</string>
+    <string name="notif_sound_signal">אות</string>
+    <string name="notif_sound_voskhod">זריחה</string>
+    <string name="notif_sound_marimba">מרימבה</string>
+    <string name="notif_sound_steklo">זכוכית</string>
+    <string name="notif_sound_puzyr">בועה</string>
+    <string name="notif_sound_kosmos">חלל</string>
+    <string name="notif_test">התראת ניסיון</string>
+    <string name="notif_test_note">בעוד 5 שניות תגיע התראה דחופה. כדאי לעבור לאפליקציה אחרת ולראות אם היא קופצת.</string>
+    <string name="notif_test_title">בדיקת התראות</string>
+    <string name="notif_test_text">אם רואים את זה מעל אפליקציה אחרת, הכול מוגדר.</string>
+    <string name="notif_system">הגדרות Android</string>
+    <string name="notif_autostart">הפעלה אוטומטית</string>
+    <string name="notif_fix">תיקון</string>
+    <string name="notif_warn_off">ההתראות של האפליקציה כבויות ב־Android.</string>
+    <string name="notif_warn_urgent">ההתראות הדחופות הונמכו ב־Android ולא קופצות.</string>
+    <string name="notif_warn_battery">מערכת Android עלולה להרדים את האפליקציה ברקע, והבקשות יגיעו באיחור.</string>
+    <string name="notif_warn_xiaomi">במכשירי Xiaomi,‏ Redmi ו־POCO יש להפעיל עבור Kassentra IDC את „התראות צפות” ו„הפעלה אוטומטית”.</string>
+    <string name="notif_repeat">חזרה על דחופות</string>
+    <string name="notif_repeat_note">אם אין מענה, להזכיר שוב אחרי 30 ו־60 שניות.</string>
+    <string name="notif_all">התראות</string>
+    <string name="notif_all_note">כשהן כבויות, האפליקציה לא שולחת שום התראה. בקשות של סוכני AI נראות רק בתוך האפליקציה, והסוכן מחכה עד שהבקשה פגה.</string>
+</resources>

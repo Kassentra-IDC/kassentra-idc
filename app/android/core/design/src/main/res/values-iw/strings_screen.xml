@@ -7,15 +7,15 @@
     <string name="screen_resume">המשך</string>
     <string name="screen_close">סגירה</string>
     <string name="screen_retry">ניסיון חוזר</string>
-    <string name="screen_fps">%1$s פריימים לשנייה</string>
-    <string name="screen_waiting">בהמתנה לפריים הראשון…</string>
+    <string name="screen_fps">%1$s תמונות לשנייה</string>
+    <string name="screen_waiting">בהמתנה לתמונה הראשונה…</string>
     <string name="screen_paused">מושהה</string>
-    <string name="screen_hint">צפייה בלבד. צביטה להגדלה, הקשה כפולה לאיפוס.</string>
-    <string name="screen_err_no_desktop">אין שולחן עבודה פעיל במחשב: אף משתמש לא מחובר לסשן גרפי.</string>
-    <string name="screen_err_no_tool">אין במחשב תוכנה לצילום מסך (spectacle, grim, gnome-screenshot או import).</string>
-    <string name="screen_err_no_ffmpeg">לדחיסת הפריימים נדרשת התוכנה ffmpeg במחשב.</string>
-    <string name="screen_err_capture">לא ניתן לצלם את המסך. ייתכן שהמערכת חוסמת צילומי מסך.</string>
-    <string name="screen_err_windows">אין משתמש שמחובר ל-Windows במחשב הזה, ולכן אין מסך להצגה. יש להתחבר למערכת ולנסות שוב.</string>
-    <string name="screen_err_os">המערכת הזו עדיין לא נתמכת.</string>
+    <string name="screen_hint">לצפייה בלבד. להגדלה יש להרחיק שתי אצבעות זו מזו על המסך. לאיפוס יש להקיש פעמיים.</string>
+    <string name="screen_err_no_desktop">אין שולחן עבודה זמין במחשב כי אף משתמש לא התחבר לסביבה הגרפית.</string>
+    <string name="screen_err_no_tool">במחשב לא מותקנת תוכנה לצילום מסך (spectacle, grim, gnome-screenshot או import).</string>
+    <string name="screen_err_no_ffmpeg">כדי לדחוס את התמונות, יש להתקין במחשב את התוכנה ffmpeg.</string>
+    <string name="screen_err_capture">צילום המסך נכשל. ייתכן שהמערכת חוסמת צילומי מסך.</string>
+    <string name="screen_err_windows">אין תצוגה כי אף משתמש לא מחובר למערכת Windows במחשב הזה. יש להיכנס למערכת Windows ולנסות שוב.</string>
+    <string name="screen_err_os">מערכת ההפעלה הזו עדיין לא נתמכת.</string>
     <string name="screen_err_connect">אין חיבור למחשב: %1$s</string>
 </resources>

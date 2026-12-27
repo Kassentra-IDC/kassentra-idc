@@ -2,22 +2,22 @@
 <resources>
     <string name="file_action_select">تحديد ملفات</string>
     <string name="file_action_select_done">إنهاء التحديد</string>
-    <string name="file_selected_count">المحدد: %1$d</string>
+    <string name="file_selected_count">المحدّد: %1$d</string>
     <string name="file_action_copy_to">نسخ إلى…</string>
     <string name="file_action_move_to">نقل إلى…</string>
-    <string name="file_machine_copy_title">نسخ الملفات: %1$d</string>
-    <string name="file_machine_move_title">نقل الملفات: %1$d</string>
-    <string name="file_machine_none">لا يوجد حاسوب آخر له ملف SSH. أضِف واحدًا من «الأجهزة» ← «الملفات الشخصية».</string>
-    <string name="file_machine_folder">مجلد على %1$s</string>
-    <string name="file_machine_folder_hint">فارغ: المجلد الرئيسي</string>
-    <string name="file_machine_copy_note">تمر الملفات عبر هذا الهاتف. لا يُستبدل شيء على الوجهة: الملف ذو الاسم نفسه يأخذ اسمًا جديدًا. المجلدات لا تُنسخ بعد.</string>
-    <string name="file_machine_move_note">تمر الملفات عبر هذا الهاتف. لا يُحذف أي ملف أصلي إلا بعد قراءة نسخته على الوجهة والتأكد من تطابقها. لا يُستبدل شيء على الوجهة. المجلدات لا تُنقل بعد.</string>
+    <string name="file_machine_copy_title">عدد الملفات المطلوب نسخها: %1$d</string>
+    <string name="file_machine_move_title">عدد الملفات المطلوب نقلها: %1$d</string>
+    <string name="file_machine_none">لا يوجد حاسوب آخر له ملف تعريف SSH. يمكنك إضافة ملف تعريف من «الحواسيب» ثم «ملفات التعريف».</string>
+    <string name="file_machine_folder">المجلد على %1$s</string>
+    <string name="file_machine_folder_hint">اتركه فارغًا لاستخدام المجلد الرئيسي</string>
+    <string name="file_machine_copy_note">تمرّ الملفات عبر هذا الهاتف. لن يُستبدل أي ملف على الحاسوب الآخر. إذا كان الاسم مستخدمًا، فستُحفظ النسخة باسم جديد. نسخ المجلدات غير متاح حاليًا.</string>
+    <string name="file_machine_move_note">تمرّ الملفات عبر هذا الهاتف. لا يُحذف الملف الأصلي إلا بعد إعادة قراءة النسخة على الحاسوب الآخر والتأكد من تطابقهما. لن يُستبدل أي ملف هناك. نقل المجلدات غير متاح حاليًا.</string>
     <string name="file_action_start_copy">نسخ</string>
     <string name="file_action_start_move">نقل</string>
-    <string name="file_notify_copied_machine">نُسخ إلى %1$s: %2$d</string>
-    <string name="file_notify_moved_machine">نُقل إلى %1$s: %2$d</string>
+    <string name="file_notify_copied_machine">عدد الملفات المنسوخة إلى %1$s: %2$d</string>
+    <string name="file_notify_moved_machine">عدد الملفات المنقولة إلى %1$s: %2$d</string>
     <string name="file_notify_failed_machine">تعذّر النقل إلى %1$s</string>
-    <string name="file_error_verify">النسخة على %1$s لم تتطابق، وبقي الملف الأصلي</string>
-    <string name="file_error_phone_space">لا توجد مساحة كافية على الهاتف للنسخة المؤقتة</string>
-    <string name="file_error_target_folder">لم يُعثر على المجلد %1$s على %2$s</string>
+    <string name="file_error_verify">النسخة على %1$s لا تطابق الأصل، لذا تم الاحتفاظ بالملف الأصلي</string>
+    <string name="file_error_phone_space">لا توجد مساحة كافية على الهاتف لحفظ نسخة مؤقتة</string>
+    <string name="file_error_target_folder">لم يتم العثور على المجلد %1$s على %2$s</string>
 </resources>

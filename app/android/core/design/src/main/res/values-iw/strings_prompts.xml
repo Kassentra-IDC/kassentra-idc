@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ספריית הפרומפטים: המסך -->
-    <string name="prompt_lib_caption">משימות מוכנות לסוכני AI (Claude, Codex, MiniMax ואחרים). אפשר למלא את השדות, להוסיף מצב לפי הצורך, להעתיק או להעביר לסוכן.</string>
+    <!-- ספריית ההנחיות: מסך -->
+    <string name="prompt_lib_caption">משימות מוכנות לסוכני AI כמו Claude, Codex ו־MiniMax. לאחר מילוי השדות אפשר להוסיף מצב עבודה ואז להעתיק את הטקסט או להעביר אותו לסוכן.</string>
     <string name="prompt_language_ru">רוסית</string>
     <string name="prompt_language_en">אנגלית</string>
     <string name="prompt_field_search">חיפוש</string>
-    <string name="prompt_hint_search">חיפוש: צ׳אט, שגיאה, גיבוי…</string>
+    <string name="prompt_hint_search">חיפוש לפי נושא: צ׳אט, שגיאה, גיבוי…</string>
     <string name="prompt_cat_all">הכול</string>
     <string name="prompt_cat_mine">שלי</string>
     <string name="prompt_cat_project">פרויקט וצ׳אטים</string>
@@ -14,23 +14,23 @@
     <string name="prompt_cat_docs">מסמכים</string>
     <string name="prompt_cat_machine">מחשב</string>
     <string name="prompt_cat_git">Git</string>
-    <string name="prompt_cat_everyday">יום-יום</string>
-    <string name="prompt_cat_modes">מצבים</string>
-    <string name="prompt_action_new_prompt">פרומפט חדש</string>
-    <string name="prompt_empty_mine">עדיין אין פרומפטים אישיים. אפשר ליצור פרומפט חדש או לבחור ״לשלי — התאמה אישית״ בפרומפט מוכן ולערוך אותו.</string>
-    <string name="prompt_empty_none">לא נמצא דבר.</string>
+    <string name="prompt_cat_everyday">יום־יום</string>
+    <string name="prompt_cat_modes">מצבי עבודה</string>
+    <string name="prompt_action_new_prompt">הנחיה חדשה</string>
+    <string name="prompt_empty_mine">עדיין אין לך הנחיות אישיות. אפשר ליצור הנחיה חדשה או ללחוץ על ״שמירה״ ליד הנחיה מוכנה כדי להוסיף עותק לכרטיסייה ״שלי״ ולערוך אותו.</string>
+    <string name="prompt_empty_none">לא נמצאו תוצאות.</string>
 
-    <!-- ספריית הפרומפטים: כרטיס עם פרומפט -->
-    <string name="prompt_badge_mode">מצב</string>
+    <!-- ספריית ההנחיות: כרטיס הנחיה -->
+    <string name="prompt_badge_mode">מצב עבודה</string>
     <string name="prompt_prepend">הוספה בתחילת הטקסט:</string>
-    <string name="prompt_fields_empty">%1$d שדות לא מולאו — הם יישארו בטקסט בצורה {{…}}.</string>
+    <string name="prompt_fields_empty">מספר השדות שלא מולאו: %1$d. הם יישארו בטקסט בצורה {{…}}.</string>
     <string name="prompt_action_to_agent">העברה לסוכן</string>
-    <string name="prompt_action_to_mine">הוספה לשלי</string>
+    <string name="prompt_action_to_mine">שמירה</string>
 
-    <!-- ספריית הפרומפטים: העורך של הפרומפט האישי -->
-    <string name="prompt_editor_title">פרומפט אישי</string>
-    <string name="prompt_field_title">כותרת</string>
+    <!-- ספריית ההנחיות: עריכת הנחיה אישית -->
+    <string name="prompt_editor_title">הנחיה אישית</string>
+    <string name="prompt_field_title">שם</string>
     <string name="prompt_field_desc">תיאור קצר</string>
-    <string name="prompt_field_body">טקסט הפרומפט</string>
-    <string name="prompt_fields_hint">יש לכתוב שדות למילוי בצורה {{שם השדה}} — האפליקציה תבקש למלא אותם לפני ההעתקה.</string>
+    <string name="prompt_field_body">תוכן ההנחיה</string>
+    <string name="prompt_fields_hint">כדי להוסיף שדה למילוי, יש לכתוב אותו כך: {{שם השדה}}. לפני ההעתקה האפליקציה תבקש למלא את השדות.</string>
 </resources>

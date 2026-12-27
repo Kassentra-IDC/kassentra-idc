@@ -3,12 +3,12 @@
     <string name="set_section_theme">ערכת נושא</string>
     <string name="set_theme_name_kassentra">כהה</string>
     <string name="set_theme_name_pearl">בהירה</string>
-    <string name="set_theme_name_graphite">כמו בטלפון</string>
-    <string name="set_theme_note_kassentra">גרפיט ותכלת</string>
+    <string name="set_theme_name_graphite">לפי הגדרות הטלפון</string>
+    <string name="set_theme_note_kassentra">אפור גרפיט ותכלת</string>
     <string name="set_theme_note_light">לבן חם וטורקיז</string>
-    <string name="set_theme_note_graphite">משתנה בהתאם למצב הכהה בטלפון</string>
+    <string name="set_theme_note_graphite">ערכת הנושא משתנה לפי מצב התצוגה הכהה בטלפון</string>
 
-    <string name="set_home_caption">מה יוצג ראשון אחרי אזור ״גישה ל-AI״</string>
+    <string name="set_home_caption">מה יוצג ראשון אחרי ״גישה ל־AI״</string>
     <string name="set_segment_machine">מחשב</string>
     <string name="set_segment_tasks">משימות</string>
 
@@ -18,7 +18,7 @@
     <string name="set_size_large">גדול</string>
     <string name="set_size_huge">גדול מאוד</string>
 
-    <string name="set_section_terminal_text">טקסט המסוף</string>
+    <string name="set_section_terminal_text">טקסט במסוף</string>
 
     <string name="set_section_language">שפה</string>
     <string name="set_language_system">לפי הגדרות המערכת</string>

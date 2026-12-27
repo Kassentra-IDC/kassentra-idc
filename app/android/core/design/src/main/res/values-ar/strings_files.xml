@@ -1,145 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- التبويبات والأقسام -->
+    <!-- علامات التبويب والأقسام -->
     <string name="file_tab_machine">الحاسوب</string>
     <string name="file_tab_phone">هذا الهاتف</string>
-    <string name="file_section_folders">مجلدات منفصلة</string>
+    <string name="file_section_folders">مجلدات محدّدة</string>
 
     <!-- الإجراءات -->
-    <string name="file_action_up">للأعلى</string>
-    <string name="file_action_home">الرئيسية</string>
+    <string name="file_action_up">لأعلى</string>
+    <string name="file_action_home">الرئيسي</string>
     <string name="file_action_new_folder">مجلد جديد</string>
     <string name="file_action_create">إنشاء</string>
     <string name="file_action_download">تنزيل</string>
     <string name="file_action_folder">مجلد</string>
-    <string name="file_action_upload_here">رفع إلى هنا</string>
+    <string name="file_action_upload_here">إرسال إلى هنا</string>
     <string name="file_action_hide_system">إخفاء ملفات النظام</string>
-    <string name="file_action_show_hidden">إظهار المخفي</string>
+    <string name="file_action_show_hidden">عرض المخفي</string>
     <string name="file_action_more">المزيد</string>
     <string name="file_action_to_top">إلى الأعلى</string>
-    <string name="file_action_show_hidden_folders">إظهار المخفي</string>
-    <string name="file_action_to_phone_folder">إلى مجلد «%1$s» على الهاتف</string>
+    <string name="file_action_show_hidden_folders">عرض المخفي</string>
+    <string name="file_action_to_phone_folder">إلى المجلد «%1$s» على الهاتف</string>
     <string name="file_action_to_machine">إلى الحاسوب…</string>
     <string name="file_action_send_here">إرسال إلى هنا</string>
-    <string name="file_action_choose_folder">اختر مجلدًا على الهاتف</string>
+    <string name="file_action_choose_folder">اختيار مجلد على الهاتف</string>
     <string name="file_action_another_folder">مجلد آخر</string>
-    <string name="file_action_open_phone_access">فتح الوصول إلى ذاكرة الهاتف</string>
-    <string name="file_action_remove_access">إزالة الوصول إلى «%1$s»</string>
-    <string name="file_action_really_remove_access">تأكيد إزالة الوصول إلى «%1$s»</string>
+    <string name="file_action_open_phone_access">السماح بالوصول إلى مساحة تخزين الهاتف</string>
+    <string name="file_action_remove_access">إلغاء الوصول إلى «%1$s»</string>
+    <string name="file_action_really_remove_access">تأكيد إلغاء الوصول إلى «%1$s»</string>
     <string name="file_action_share_text">مشاركة النص</string>
-    <string name="file_action_discard">تجاهل التغييرات</string>
+    <string name="file_action_discard">إلغاء التعديلات</string>
     <string name="file_action_saving">جارٍ الحفظ…</string>
 
     <!-- حقول الإدخال -->
     <string name="file_field_new_folder_name">اسم المجلد الجديد</string>
     <string name="file_field_new_name">الاسم الجديد</string>
 
-    <!-- ما تفعله الشاشة -->
+    <!-- الإجراء الجاري على الشاشة -->
     <string name="file_note_creating_folder">جارٍ إنشاء المجلد…</string>
     <string name="file_note_folder_created">تم إنشاء المجلد: %1$s</string>
-    <string name="file_note_renaming">جارٍ إعادة التسمية…</string>
-    <string name="file_note_renamed_to">تمت إعادة التسمية إلى %1$s</string>
+    <string name="file_note_renaming">جارٍ تغيير الاسم…</string>
+    <string name="file_note_renamed_to">تم تغيير الاسم إلى %1$s</string>
     <string name="file_note_deleting">جارٍ الحذف…</string>
     <string name="file_note_deleted">تم الحذف: %1$s</string>
 
     <!-- الهاتف -->
-    <string name="file_phone_storage">ذاكرة الهاتف</string>
+    <string name="file_phone_storage">مساحة تخزين الهاتف</string>
     <string name="file_phone_root">الهاتف</string>
-    <string name="file_phone_storage_caption">امنح الوصول مرة واحدة لتظهر هنا جميع مجلدات الهاتف: Download وDCIM وDocuments وغيرها. يمكن فتح الملفات وإعادة تسميتها وحذفها ونقلها بين الهاتف والحاسوب.</string>
-    <string name="file_phone_access_hint">ستفتح إعدادات Android: فعّل «الوصول إلى جميع الملفات» لتطبيق Kassentra IDC ثم ارجع إلى التطبيق. يمكنك إيقافه هناك في أي وقت.</string>
-    <string name="file_phone_folders_title">الملفات على هذا الهاتف</string>
-    <string name="file_phone_folders_caption">اختر مجلدًا يسمح للتطبيق باستخدامه — مثل Documents أو DCIM أو Pictures أو مجلد خاص بك. يحفظ Android اختيارك، ولا يرى التطبيق بقية ملفات الهاتف. لا يسمح Android بمنح جذر الذاكرة كله أو مجلد Download كله. اختر مجلدًا داخلهما.</string>
-    <string name="file_remove_access_note">لا تُحذف الملفات. يتوقف التطبيق ببساطة عن رؤية هذا المجلد.</string>
-    <string name="file_to_machine_note">«إلى الحاسوب…» يفتح منتقي مجلدات على الحاسوب. لا يُستبدل أبدًا ملف يحمل الاسم نفسه.</string>
+    <string name="file_phone_storage_caption">بمجرد السماح بالوصول مرة واحدة، ستظهر هنا كل مجلدات الهاتف، بما فيها Download وDCIM وDocuments. يمكنك فتح الملفات وتغيير أسمائها وحذفها ونقلها بين الهاتف والحاسوب.</string>
+    <string name="file_phone_access_hint">ستفتح إعدادات Android. فعّل خيار «الوصول إلى كل الملفات» لتطبيق Kassentra IDC ثم عُد إلى التطبيق. يمكنك إلغاء الإذن من الإعدادات نفسها في أي وقت.</string>
+    <string name="file_phone_folders_title">ملفات هذا الهاتف</string>
+    <string name="file_phone_folders_caption">اختر مجلدًا للتطبيق، مثل Documents أو DCIM أو Pictures أو أي مجلد خاص بك. سيحفظ نظام Android اختيارك ولن تظهر للتطبيق بقية ملفات الهاتف. لا يسمح نظام Android بمنح الوصول إلى جذر مساحة التخزين أو مجلد Download بالكامل. اختر مجلدًا فرعيًا.</string>
+    <string name="file_remove_access_note">لن تُحذف أي ملفات. سيختفي هذا المجلد من التطبيق فقط.</string>
+    <string name="file_to_machine_note">يتيح لك خيار «إلى الحاسوب…» اختيار مجلد على الحاسوب. لن يُستبدل أي ملف يحمل الاسم نفسه.</string>
 
-    <!-- اختيار المجلد على الآلة -->
-    <string name="file_dialog_where_to_machine">أين يُرسل على الحاسوب</string>
+    <!-- اختيار مجلد على الحاسوب -->
+    <string name="file_dialog_where_to_machine">وجهة الإرسال على الحاسوب</string>
     <string name="file_dialog_file">الملف: %1$s</string>
-    <string name="file_dialog_no_folders">لا توجد مجلدات بالداخل. يمكنك الإرسال إلى هنا.</string>
-    <string name="file_dialog_will_be_saved">سيُحفظ باسم %1$s. إذا كان هناك ملف بهذا الاسم، يُضاف إلى اسم النسخة «(2)».</string>
+    <string name="file_dialog_no_folders">لا توجد مجلدات فرعية. يمكنك الإرسال إلى هنا.</string>
+    <string name="file_dialog_will_be_saved">سيُحفظ الملف باسم %1$s. إذا كان الاسم مستخدمًا، فستُضاف «(2)» إلى اسم النسخة.</string>
 
     <!-- الحالات -->
     <string name="file_folder_empty">المجلد فارغ.</string>
-    <string name="file_list_truncated">يُعرض أول 500 — افتح الباقي في الطرفية.</string>
-    <string name="file_list_truncated_short">يُعرض أول 500.</string>
-    <string name="file_too_big_for_editor">أكبر من 5 MB. لن يُفتح في المحرر، لكن يمكنك تنزيله.</string>
-    <string name="file_card_open_hint">النصوص والأكواد تُفتح في المحرر (UTF-8).</string>
+    <string name="file_list_truncated">تظهر أول 500 نتيجة. لعرض البقية، استخدم الطرفية.</string>
+    <string name="file_list_truncated_short">تظهر أول 500 نتيجة.</string>
+    <string name="file_too_big_for_editor">الحجم أكبر من 5 ميغابايت. لا يمكن فتح الملف في المحرر، لكن يمكنك تنزيله.</string>
+    <string name="file_card_open_hint">تُفتح النصوص والشيفرات في المحرر بترميز UTF-8.</string>
 
-    <!-- سطر التفاصيل تحت الملف -->
+    <!-- سطر المعلومات أسفل الملف -->
     <string name="file_kind_folder">مجلد</string>
     <string name="file_kind_text">نص</string>
-    <string name="file_kind_config">تهيئة</string>
+    <string name="file_kind_config">إعدادات</string>
     <string name="file_kind_log">سجل</string>
     <string name="file_meta_pair">%1$s · %2$s</string>
     <string name="file_size_only">%1$s</string>
-    <string name="file_items_hidden">عناصر مخفية: %1$d</string>
+    <string name="file_items_hidden">المخفي: %1$d</string>
 
     <!-- الأخطاء -->
-    <string name="file_error_no_such_file">لا يوجد ملف أو مجلد بهذا الاسم</string>
-    <string name="file_error_permission_denied">لا توجد صلاحية</string>
-    <string name="file_error_machine_refused">رفض الحاسوب تنفيذ العملية</string>
+    <string name="file_error_no_such_file">الملف أو المجلد غير موجود</string>
+    <string name="file_error_permission_denied">الوصول مرفوض</string>
+    <string name="file_error_machine_refused">رفض الحاسوب العملية</string>
     <string name="file_error_is_folder">هذا مجلد</string>
-    <string name="file_error_too_big">حجم الملف %1$s، وهو أكبر من أن يفتحه المحرر. نزّله بدلًا من ذلك.</string>
-    <string name="file_error_not_text">هذا ملف ثنائي، والمحرر يفتح النصوص بترميز UTF-8. نزّله لترى ما بداخله.</string>
-    <string name="file_error_not_utf8">الملف ليس بترميز UTF-8</string>
-    <string name="file_error_name_exists">هذا الاسم مستخدم بالفعل</string>
-    <string name="file_error_folder_not_empty">المجلد ليس فارغًا. يمكن حذف المجلدات الفارغة فقط</string>
+    <string name="file_error_too_big">حجم الملف %1$s، وهو أكبر مما يدعمه المحرر. يمكنك تنزيله.</string>
+    <string name="file_error_not_text">هذا ملف ثنائي. لا يفتح المحرر إلا نصوصًا بترميز UTF-8. يمكنك تنزيل الملف لعرض محتواه.</string>
+    <string name="file_error_not_utf8">ترميز الملف ليس UTF-8</string>
+    <string name="file_error_name_exists">الاسم مستخدم بالفعل</string>
+    <string name="file_error_folder_not_empty">المجلد غير فارغ. لا يمكن حذف سوى المجلدات الفارغة.</string>
     <string name="file_error_save_failed">تعذّر الحفظ</string>
-    <string name="file_error_create_folder">تعذّر إنشاء «%1$s». ربما الاسم مستخدم بالفعل.</string>
+    <string name="file_error_create_folder">تعذّر إنشاء المجلد «%1$s». قد يكون الاسم مستخدمًا بالفعل.</string>
     <string name="file_error_create_on_phone">لم يسمح الهاتف بإنشاء «%1$s»</string>
-    <string name="file_error_rename_failed">تعذّرت إعادة التسمية</string>
-    <string name="file_error_rename_taken">تعذّرت إعادة التسمية. ربما الاسم مستخدم بالفعل.</string>
+    <string name="file_error_rename_failed">تعذّر تغيير الاسم</string>
+    <string name="file_error_rename_taken">تعذّر تغيير الاسم. قد يكون الاسم مستخدمًا بالفعل.</string>
     <string name="file_error_delete_failed">تعذّر الحذف</string>
-    <string name="file_error_no_app">لا يوجد تطبيق يمكنه فتح هذا النوع من الملفات.</string>
-    <string name="file_error_no_folder_access">لم يمنح الهاتف الوصول إلى هذا المجلد.</string>
-    <string name="file_error_folder_access">لا يوجد وصول إلى المجلد: %1$s</string>
+    <string name="file_error_no_app">لا يوجد تطبيق لفتح هذا النوع من الملفات.</string>
+    <string name="file_error_no_folder_access">لم يسمح الهاتف بالوصول إلى هذا المجلد.</string>
+    <string name="file_error_folder_access">تعذّر الوصول إلى المجلد: %1$s</string>
 
     <!-- المحرر -->
     <string name="file_editor_not_open">لا يوجد ملف مفتوح</string>
-    <string name="file_editor_hint">افتح ملفًا نصيًا في «الآلات → الملفات». سيظهر هنا للتعديل.</string>
+    <string name="file_editor_hint">افتح ملفًا نصيًا من «الحواسيب» ثم «الملفات». سيظهر هنا لتعديله.</string>
     <string name="file_editor_saved">تم الحفظ على الحاسوب</string>
     <string name="file_editor_changed_title">تغيّر الملف على الحاسوب</string>
-    <string name="file_editor_changed_body">عُدّل بعد فتحه (برنامج آخر أو AI). لم يُكتب تعديلك.</string>
+    <string name="file_editor_changed_body">عدّل برنامج آخر أو الذكاء الاصطناعي الملف بعد فتحه. لم تُحفظ تعديلاتك.</string>
     <string name="file_editor_load_from_machine">تحميل من الحاسوب</string>
-    <string name="file_editor_overwrite_mine">الكتابة فوق الملف بنسختي</string>
+    <string name="file_editor_overwrite_mine">استبدال الملف بنسختي</string>
     <string name="file_editor_meta">UTF-8 · %1$s</string>
-    <string name="file_editor_meta_dirty">UTF-8 · %1$s · تغييرات غير محفوظة</string>
-    <string name="file_editor_open_any">يُفتح أي ملف نصي وأي كود بترميز UTF-8: txt وmd وjson وxml وyaml وkt وpy وjs وsh، وكذلك ملفات التهيئة والسجلات والملفات بلا امتداد. الملف الثنائي يُعرف من محتواه لا من اسمه.</string>
-    <string name="file_editor_search">البحث في الملف</string>
+    <string name="file_editor_meta_dirty">بترميز UTF-8 · %1$s · تعديلات غير محفوظة</string>
+    <string name="file_editor_open_any">يفتح المحرر أي نص أو شيفرة بترميز UTF-8، بما في ذلك ملفات txt وmd وjson وxml وyaml وkt وpy وjs وsh وملفات الإعدادات والسجلات والملفات بلا امتداد. يتعرّف على الملفات الثنائية من محتواها بصرف النظر عن أسمائها.</string>
+    <string name="file_editor_search">بحث في الملف</string>
     <string name="file_editor_search_prev">السابق</string>
     <string name="file_editor_search_next">التالي</string>
     <string name="file_editor_search_counter">%1$d / %2$d</string>
-    <string name="file_editor_unsaved_title">لديك تغييرات غير محفوظة</string>
-    <string name="file_editor_unsaved_body">عُدّل الملف، لكن التغييرات لم تصل إلى الحاسوب بعد.</string>
+    <string name="file_editor_unsaved_title">هناك تعديلات غير محفوظة</string>
+    <string name="file_editor_unsaved_body">تغيّر الملف ولم تُحفظ التعديلات على الحاسوب بعد.</string>
     <string name="file_editor_unsaved_discard">عدم الحفظ</string>
     <string name="file_editor_unsaved_stay">البقاء</string>
 
-    <!-- الأحجام: الوحدة تختارها اللغة -->
-    <string name="file_size_b">%1$d B</string>
-    <string name="file_size_kb">%1$s KB</string>
-    <string name="file_size_mb">%1$s MB</string>
-    <string name="file_size_gb">%1$s GB</string>
-    <string name="file_size_tb">%1$s TB</string>
+    <!-- الأحجام: تُحدَّد الوحدة حسب اللغة -->
+    <string name="file_size_b">%1$d بايت</string>
+    <string name="file_size_kb">%1$s كيلوبايت</string>
+    <string name="file_size_mb">%1$s ميغابايت</string>
+    <string name="file_size_gb">%1$s غيغابايت</string>
+    <string name="file_size_tb">%1$s تيرابايت</string>
 
     <!-- العدادات -->
     <plurals name="file_items_count">
-        <item quantity="zero">لا توجد عناصر (%1$d)</item>
-        <item quantity="one">%1$d عنصر</item>
+        <item quantity="zero">لا عناصر (%1$d)</item>
+        <item quantity="one">عنصر واحد (%1$d)</item>
         <item quantity="two">عنصران (%1$d)</item>
         <item quantity="few">%1$d عناصر</item>
         <item quantity="many">%1$d عنصرًا</item>
         <item quantity="other">%1$d عنصر</item>
     </plurals>
     <plurals name="file_editor_lines">
-        <item quantity="zero">لا توجد أسطر (%1$d)</item>
-        <item quantity="one">%1$d سطر</item>
+        <item quantity="zero">لا أسطر (%1$d)</item>
+        <item quantity="one">سطر واحد (%1$d)</item>
         <item quantity="two">سطران (%1$d)</item>
         <item quantity="few">%1$d أسطر</item>
         <item quantity="many">%1$d سطرًا</item>
         <item quantity="other">%1$d سطر</item>
     </plurals>
 
-    <!-- Notifications, whole folders and properties -->
+    <!-- الإشعارات والمجلدات الكاملة والخصائص -->
     <string name="file_notify_channel">نقل الملفات</string>
     <string name="file_notify_downloading">جارٍ التنزيل: %1$s</string>
     <string name="file_notify_sending">جارٍ الإرسال: %1$s</string>
@@ -148,39 +148,39 @@
     <string name="file_notify_downloaded_file">تم تنزيل الملف: %1$s</string>
     <string name="file_notify_downloaded_folder">تم تنزيل المجلد: %1$s، %2$s</string>
     <string name="file_notify_sent_file">تم إرسال الملف إلى الحاسوب: %1$s</string>
-    <string name="file_notify_sent_files">تم إرسال الملفات إلى الحاسوب: %1$d</string>
+    <string name="file_notify_sent_files">عدد الملفات المُرسلة إلى الحاسوب: %1$d</string>
     <string name="file_notify_sent_folder">تم إرسال المجلد إلى الحاسوب: %1$s، %2$s</string>
     <string name="file_notify_failed_download_file">تعذّر تنزيل الملف: %1$s</string>
     <string name="file_notify_failed_download_folder">تعذّر تنزيل المجلد: %1$s</string>
     <string name="file_notify_failed_send_file">تعذّر إرسال الملف: %1$s</string>
     <string name="file_notify_failed_send_folder">تعذّر إرسال المجلد: %1$s</string>
-    <string name="file_notify_canceled">أُلغي النقل: %1$s</string>
-    <string name="file_notify_failed_list">لم تُنقل: %1$s</string>
-    <string name="file_notify_skipped_list">روابط تم تخطيها: %1$s</string>
-    <string name="file_notify_saved_to">حُفظ في: %1$s</string>
+    <string name="file_notify_canceled">تم إلغاء النقل: %1$s</string>
+    <string name="file_notify_failed_list">لم يُنقل: %1$s</string>
+    <string name="file_notify_skipped_list">الروابط التي تم تخطّيها: %1$s</string>
+    <string name="file_notify_saved_to">تم الحفظ: %1$s</string>
     <string name="file_notify_on_computer">على الحاسوب: %1$s</string>
     <string name="file_action_download_folder">تنزيل هذا المجلد</string>
     <string name="file_action_send_folder">إرسال هذا المجلد إلى الحاسوب…</string>
     <string name="file_action_properties">الخصائص</string>
     <string name="file_action_close">إغلاق</string>
     <string name="file_action_send">إرسال</string>
-    <string name="file_folder_scanning">جارٍ عدّ المجلد…</string>
+    <string name="file_folder_scanning">جارٍ حساب حجم المجلد…</string>
     <string name="file_folder_scan_summary">الملفات: %1$d · المجلدات: %2$d · الحجم: %3$s</string>
-    <string name="file_folder_scan_summary_limited">الملفات: على الأقل %1$d · المجلدات: %2$d · الحجم: على الأقل %3$s</string>
-    <string name="file_folder_links">سيتم تخطي الروابط: %1$d</string>
-    <string name="file_folder_large">هذا المجلد كبير: أكثر من 1 GB أو أكثر من 5000 ملف. قد يستغرق النقل وقتًا. هل تريد المتابعة؟</string>
-    <string name="file_folder_deep_note">سيتم تخطي المجلدات الأعمق من %1$d مستوى.</string>
-    <string name="file_folder_scan_limit">المجلد ضخم جدًا: توقف العدّ عند %1$d عنصرًا. سيسير النقل بالحدود نفسها.</string>
-    <string name="file_folder_conflict">إذا وُجد مجلد أو ملف بالاسم نفسه، تحصل النسخة على «(2)» في اسمها.</string>
+    <string name="file_folder_scan_summary_limited">الملفات: %1$d على الأقل · المجلدات: %2$d · الحجم: %3$s على الأقل</string>
+    <string name="file_folder_links">عدد الروابط التي سيتم تخطّيها: %1$d</string>
+    <string name="file_folder_large">المجلد كبير. يتجاوز حجمه 1 غيغابايت أو يحتوي على أكثر من 5000 ملف. قد يستغرق النقل بعض الوقت. هل تريد المتابعة؟</string>
+    <string name="file_folder_deep_note">سيتم تخطّي المجلدات التي يتجاوز عمقها %1$d من المستويات.</string>
+    <string name="file_folder_scan_limit">المجلد كبير جدًا. توقّف العدّ عند العنصر رقم %1$d. ستُطبّق الحدود نفسها أثناء النقل.</string>
+    <string name="file_folder_conflict">إذا وُجد مجلد أو ملف بالاسم نفسه، فستُضاف «(2)» إلى اسم النسخة.</string>
     <string name="file_folder_download_title">هل تريد تنزيل المجلد؟</string>
     <string name="file_folder_send_title">هل تريد إرسال المجلد إلى الحاسوب؟</string>
-    <string name="file_transfer_busy">هناك عملية نقل جارية بالفعل. انتظر انتهاءها أو ألغِها من الإشعار.</string>
-    <string name="file_transfer_canceled">أُلغي النقل.</string>
+    <string name="file_transfer_busy">هناك عملية نقل جارية. يمكنك انتظار اكتمالها أو إلغاؤها من الإشعار.</string>
+    <string name="file_transfer_canceled">تم إلغاء النقل.</string>
     <string name="file_result_title">نتيجة النقل</string>
-    <string name="file_result_counts">نُقلت: %1$d من %2$d ملفًا.</string>
-    <string name="file_result_failed">لم تُنقل (%1$d):</string>
-    <string name="file_result_skipped">روابط تم تخطيها (%1$d):</string>
-    <string name="file_reason_too_deep">%1$s (عميق جدًا)</string>
+    <string name="file_result_counts">عدد الملفات المنقولة: %1$d من %2$d.</string>
+    <string name="file_result_failed">لم يتم نقل ما يلي (%1$d):</string>
+    <string name="file_result_skipped">تم تخطّي الروابط التالية (%1$d):</string>
+    <string name="file_reason_too_deep">%1$s (يتجاوز العمق المسموح به)</string>
     <string name="file_reason_failed">%1$s: %2$s</string>
     <string name="file_props_title">الخصائص</string>
     <string name="file_props_name">الاسم</string>
@@ -188,39 +188,39 @@
     <string name="file_props_type">النوع</string>
     <string name="file_props_kind_file">ملف</string>
     <string name="file_props_kind_link">رابط رمزي</string>
-    <string name="file_props_kind_other">آخر</string>
+    <string name="file_props_kind_other">أخرى</string>
     <string name="file_props_size">الحجم</string>
     <string name="file_props_modified">آخر تعديل</string>
     <string name="file_props_accessed">آخر فتح</string>
-    <string name="file_props_permissions">الصلاحيات</string>
+    <string name="file_props_permissions">الأذونات</string>
     <string name="file_props_owner">المالك</string>
     <string name="file_props_group">المجموعة</string>
     <string name="file_props_link_target">يشير إلى</string>
     <string name="file_props_hidden">مخفي</string>
     <string name="file_props_hidden_yes">يبدأ بنقطة (مخفي)</string>
     <string name="file_props_hidden_no">اسم عادي (ظاهر)</string>
-    <string name="file_props_counting">جارٍ العدّ…</string>
-    <string name="file_props_stop_count">إيقاف العدّ</string>
-    <string name="file_props_count_stopped">توقف العدّ.</string>
-    <string name="file_props_count_limited">توقف العدّ عند الحد.</string>
+    <string name="file_props_counting">جارٍ الحساب…</string>
+    <string name="file_props_stop_count">إيقاف الحساب</string>
+    <string name="file_props_count_stopped">توقّف الحساب.</string>
+    <string name="file_props_count_limited">توقّف الحساب عند بلوغ الحد الأقصى.</string>
     <string name="file_props_folder_value">%1$s · الملفات: %2$d · المجلدات: %3$d</string>
     <string name="file_props_not_available">غير متاح</string>
     <string name="file_props_error">تعذّرت قراءة الخصائص: %1$s</string>
     <plurals name="file_files_count">
-        <item quantity="zero">لا توجد ملفات (%1$d)</item>
-        <item quantity="one">%1$d ملف</item>
+        <item quantity="zero">لا ملفات (%1$d)</item>
+        <item quantity="one">ملف واحد (%1$d)</item>
         <item quantity="two">ملفان (%1$d)</item>
         <item quantity="few">%1$d ملفات</item>
         <item quantity="many">%1$d ملفًا</item>
         <item quantity="other">%1$d ملف</item>
     </plurals>
-    <string name="file_search_hint">البحث بالاسم</string>
-    <string name="file_search_deep">البحث في المجلدات الفرعية</string>
+    <string name="file_search_hint">بحث بالاسم</string>
+    <string name="file_search_deep">بحث في المجلدات الفرعية</string>
     <string name="file_search_clear">مسح البحث</string>
-    <string name="file_search_running">جارٍ البحث… المجلدات المفحوصة: %1$d</string>
-    <string name="file_search_found">تم العثور على: %1$d</string>
-    <string name="file_search_found_limited">تُعرض أول %1$d نتيجة. اكتب الاسم بدقة أكبر.</string>
-    <string name="file_search_none">لم يُعثر على شيء في هذا المجلد ومجلداته الفرعية.</string>
-    <string name="file_search_failed">مجلدات تعذّر فتحها: %1$d</string>
-    <string name="file_search_here_none">لا توجد نتائج في هذا المجلد. جرّب البحث في المجلدات الفرعية.</string>
+    <string name="file_search_running">جارٍ البحث… عدد المجلدات التي تم فحصها: %1$d</string>
+    <string name="file_search_found">عدد النتائج: %1$d</string>
+    <string name="file_search_found_limited">عدد النتائج الأولى المعروضة: %1$d. حدّد الاسم بدقة أكبر.</string>
+    <string name="file_search_none">لا توجد نتائج في هذا المجلد أو مجلداته الفرعية.</string>
+    <string name="file_search_failed">عدد المجلدات التي تعذّر فتحها: %1$d</string>
+    <string name="file_search_here_none">لا توجد نتائج مطابقة في هذا المجلد. جرّب البحث في المجلدات الفرعية.</string>
 </resources>

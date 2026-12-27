@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="idc_rename_computer">إعادة التسمية</string>
+    <string name="idc_rename_computer">إعادة تسمية الحاسوب</string>
     <string name="idc_rename_computer_title">إعادة تسمية «%1$s»</string>
     <string name="idc_rename_computer_field">الاسم</string>
-    <string name="idc_rename_computer_note">حروف وأرقام ومسافات و . _ ( ) -، حتى 40 حرفًا. يتغير الاسم على كل الخوادم، ويأخذه ملف SSH لهذا الحاسوب أيضًا.</string>
+    <string name="idc_rename_computer_note">حتى 40 حرفًا، بما فيها الحروف والأرقام والمسافات والرموز ‎. _ ( ) -‎. سيتغيّر الاسم على كل الخوادم وفي ملف تعريف SSH لهذا الحاسوب.</string>
 </resources>

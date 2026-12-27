@@ -1,65 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- مهام AI: اللوحة ونموذج المهمة الجديدة -->
-    <string name="task_section_title">مهام AI</string>
+    <!-- مهام الذكاء الاصطناعي: لوحة المهام ونموذج إنشاء مهمة -->
+    <string name="task_section_title">مهام الذكاء الاصطناعي</string>
     <string name="task_action_new_task">مهمة جديدة</string>
-    <string name="task_panel_caption">يستلم الوكيل المهمة ويعمل على الحاسوب بنفسه. وفي النسخة المنفصلة لا تصل تغييراته إلى كودك حتى تراجعها.</string>
+    <string name="task_panel_caption">يتلقّى الوكيل المهمة وينفّذها بنفسه على الحاسوب. إذا عمل في نسخة منفصلة، فلن تصل تعديلاته إلى شفرتك قبل مراجعتها.</string>
     <string name="task_none">لا توجد مهام بعد.</string>
     <string name="task_agent_dry_run">تشغيل تجريبي</string>
-    <string name="task_agent_claude_caption">Claude Code يعدّل الملفات دون سؤال. الأوامر التي يُسمح له بتنفيذها تحددها إعدادات Claude Code لديك. يستهلك حصة اشتراكك.</string>
-    <string name="task_agent_codex_caption">Codex يعدّل الملفات وينفّذ الأوامر داخل المجلد دون اتصال بالشبكة. يستهلك حصة اشتراكك.</string>
-    <string name="task_agent_minimax_caption">MiniMax Code يعدّل الملفات وينفّذ الأوامر في المجلد ويقرر بنفسه ما هو آمن. يستهلك حصة حسابك في MiniMax.</string>
-    <string name="task_guard_caption">الحماية: لا يجوز للوكيل استخدام صلاحيات المشرف، ولا إعادة تشغيل الحاسوب، ولا التعامل مع الأقراص، ولا تثبيت البرامج، ولا تنفيذ git push، ولا حذف الملفات خارج مجلد المهمة. ستُرفض مثل هذه الأوامر.</string>
+    <string name="task_agent_claude_caption">يعدّل Claude Code الملفات دون طلب تأكيد. تحدّد إعدادات Claude Code الأوامر التي يمكنه تنفيذها. ويُحتسب استخدامه من حصة اشتراكك.</string>
+    <string name="task_agent_codex_caption">يعدّل Codex الملفات وينفّذ الأوامر داخل المجلد دون الوصول إلى الشبكة. ويُحتسب استخدامه من حصة اشتراكك.</string>
+    <string name="task_agent_minimax_caption">يعدّل MiniMax Code الملفات وينفّذ الأوامر داخل المجلد ويقرّر بنفسه ما هو آمن. ويُحتسب استخدامه من حصة حسابك في MiniMax.</string>
+    <string name="task_guard_caption">لحمايتك، يُمنع الوكيل من استخدام صلاحيات المشرف أو إعادة تشغيل الحاسوب أو التعامل مع الأقراص أو تثبيت البرامج أو تنفيذ git push أو حذف ملفات خارج مجلد المهمة. سيُرفض تنفيذ أيّ من هذه الأوامر.</string>
     <string name="task_field_folder">المجلد على الحاسوب</string>
-    <string name="task_hint_folder">مجلد المشروع — مثل ~/project</string>
-    <string name="task_field_task">المهمة</string>
-    <string name="task_hint_task">ما المطلوب — بإيجاز ودقة</string>
+    <string name="task_hint_folder">مجلد المشروع، مثل ~/project</string>
+    <string name="task_field_task">المطلوب</string>
+    <string name="task_hint_task">وصف موجز ودقيق للمطلوب</string>
     <string name="task_action_separate_copy">في نسخة منفصلة</string>
-    <string name="task_action_in_folder">مباشرة في المجلد</string>
-    <string name="task_copy_warning">تذهب التغييرات مباشرة إلى مجلد العمل.</string>
-    <string name="task_folder_missing">لا يوجد مثل هذا المجلد على الحاسوب</string>
-    <string name="task_folder_missing_question">هل تريد إنشاءه وتشغيل المهمة فيه مباشرة؟ النسخة المنفصلة متاحة فقط في مشروع git، أما المجلد الجديد فليس كذلك.</string>
+    <string name="task_action_in_folder">في المجلد</string>
+    <string name="task_copy_warning">ستُطبَّق التعديلات فورًا في مجلد العمل.</string>
+    <string name="task_folder_missing">هذا المجلد غير موجود على الحاسوب</string>
+    <string name="task_folder_missing_question">هل تريد إنشاء المجلد وتشغيل المهمة فيه مباشرةً؟ لا يمكن استخدام نسخة منفصلة إلا ضمن مشروع git، والمجلد الجديد لا ينتمي إلى أي مشروع.</string>
     <string name="task_action_not_create">عدم الإنشاء</string>
     <string name="task_action_create_and_run">إنشاء وتشغيل</string>
     <string name="task_action_start">تشغيل</string>
-    <string name="task_action_starting">جارٍ التشغيل…</string>
+    <string name="task_action_starting">جارٍ البدء…</string>
 
-    <!-- مهام AI: بطاقة المهمة -->
-    <string name="task_state_running">قيد التشغيل</string>
+    <!-- مهام الذكاء الاصطناعي: بطاقة المهمة -->
+    <string name="task_state_running">قيد التنفيذ</string>
     <string name="task_state_done">مكتملة</string>
     <string name="task_state_stopped">متوقفة</string>
-    <string name="task_state_not_started">لم تبدأ</string>
-    <string name="task_state_error_code">خطأ (رمز %1$s)</string>
+    <string name="task_state_not_started">تعذّر بدء المهمة</string>
+    <string name="task_state_error_code">خطأ (الرمز %1$s)</string>
     <string name="task_card_title">%1$s · %2$s</string>
     <string name="task_card_copy">نسخة · %1$s</string>
     <string name="task_meta_pair">%1$s · %2$s</string>
     <plurals name="task_changes">
-        <item quantity="zero">لم تتغيّر أي ملفات (%1$d) — %2$s</item>
-        <item quantity="one">تغيّر ملف واحد (%1$d) — %2$s</item>
-        <item quantity="two">تغيّر ملفان (%1$d) — %2$s</item>
-        <item quantity="few">تغيّرت %1$d ملفات — %2$s</item>
-        <item quantity="many">تغيّر %1$d ملفًا — %2$s</item>
-        <item quantity="other">تغيّر %1$d ملف — %2$s</item>
+        <item quantity="zero">لم يُعدّل أي ملف (%1$d) — %2$s</item>
+        <item quantity="one">عُدّل ملف واحد (%1$d) — %2$s</item>
+        <item quantity="two">عُدّل ملفان (%1$d) — %2$s</item>
+        <item quantity="few">عُدّلت %1$d ملفات — %2$s</item>
+        <item quantity="many">عُدّل %1$d ملفًا — %2$s</item>
+        <item quantity="other">عُدّل %1$d ملف — %2$s</item>
     </plurals>
     <string name="task_action_log">السجل</string>
     <string name="task_action_hide_log">إخفاء السجل</string>
-    <string name="task_action_changes">التغييرات</string>
-    <string name="task_action_hide_changes">إخفاء التغييرات</string>
+    <string name="task_action_changes">التعديلات</string>
+    <string name="task_action_hide_changes">إخفاء التعديلات</string>
     <string name="task_action_stop">إيقاف</string>
     <string name="task_action_really_stop">تأكيد الإيقاف</string>
     <string name="task_action_delete_task">حذف المهمة</string>
     <string name="task_action_really_delete_task">تأكيد الحذف</string>
-    <string name="task_action_really_delete_task_copy">تأكيد الحذف مع النسخة</string>
+    <string name="task_action_really_delete_task_copy">تأكيد حذف المهمة ونسختها</string>
     <string name="task_empty">فارغ.</string>
 
-    <!-- مهام AI: أخطاء الآلة البعيدة -->
+    <!-- مهام الذكاء الاصطناعي: أخطاء الحاسوب البعيد -->
     <string name="task_error_start">تعذّر تشغيل المهمة</string>
     <string name="task_error_mkdir">تعذّر إنشاء المجلد</string>
-    <string name="task_error_discard">تعذّر حذف المهمة</string>
+    <string name="task_error_discard">تعذّر الحذف</string>
     <string name="task_error_agent">وكيل غير معروف: %1$s</string>
 
-    <!-- كلمات سجل الوكيل نفسه: السكربتات تعمل على الآلة -->
+    <!-- عبارات في سجل الوكيل نفسه: تُنفَّذ البرامج النصية على الحاسوب -->
     <string name="task_log_done">تم</string>
     <string name="task_log_error">خطأ</string>
-    <string name="task_log_result">== %1$s · %2$d من الجولات</string>
+    <string name="task_log_result">== %1$s · عدد الجولات %2$d</string>
 </resources>

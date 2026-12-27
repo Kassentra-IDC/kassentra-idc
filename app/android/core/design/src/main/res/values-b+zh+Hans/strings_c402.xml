@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- C402: notification levels and sounds -->
+    <string name="notif_levels_section">通知方式</string>
+    <string name="notif_level_urgent">紧急</string>
+    <string name="notif_level_urgent_note">确认、访问请求和新电脑。会在其他应用上方弹出。</string>
+    <string name="notif_urgent_always">无法单独关闭：没有它们，AI 会白白等待回复。</string>
+    <string name="notif_level_important">重要</string>
+    <string name="notif_level_important_note">电脑故障、服务更新、报告。</string>
+    <string name="notif_level_quiet">静默</string>
+    <string name="notif_level_quiet_note">访问结束后的汇总。无声音。</string>
+    <string name="notif_sound">声音</string>
+    <string name="notif_vibrate">振动</string>
+    <string name="notif_sound_none">无声音</string>
+    <string name="notif_sound_phone">手机铃声…</string>
+    <string name="notif_sound_signal">信号</string>
+    <string name="notif_sound_voskhod">日出</string>
+    <string name="notif_sound_marimba">马林巴</string>
+    <string name="notif_sound_steklo">玻璃</string>
+    <string name="notif_sound_puzyr">气泡</string>
+    <string name="notif_sound_kosmos">太空</string>
+    <string name="notif_test">发送测试通知</string>
+    <string name="notif_test_note">5 秒后会收到一条紧急通知。切换到其他应用，看看它是否弹出。</string>
+    <string name="notif_test_title">通知测试</string>
+    <string name="notif_test_text">如果在其他应用上方看到这条通知，说明一切已设置好。</string>
+    <string name="notif_system">Android 设置</string>
+    <string name="notif_autostart">自启动</string>
+    <string name="notif_fix">修复</string>
+    <string name="notif_warn_off">此应用的通知已在 Android 中关闭。</string>
+    <string name="notif_warn_urgent">紧急通知在 Android 中被降级，不会弹出。</string>
+    <string name="notif_warn_battery">Android 可能会让应用在后台休眠，请求会延迟送达。</string>
+    <string name="notif_warn_xiaomi">在小米、Redmi 和 POCO 上，请为 Kassentra IDC 开启“悬浮通知”和“自启动”。</string>
+    <string name="notif_repeat">重复紧急通知</string>
+    <string name="notif_repeat_note">如果没有回应，30 秒和 60 秒后再次提醒。</string>
+    <string name="notif_all">通知</string>
+    <string name="notif_all_note">关闭后，应用不会发出任何通知。AI 请求只在应用内可见，AI 会一直等到请求过期。</string>
+</resources>

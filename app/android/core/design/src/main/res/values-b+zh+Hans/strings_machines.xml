@@ -158,7 +158,7 @@
     <string name="mach_smart_media_errors">介质错误：%1$d</string>
     <string name="mach_master_home_title">设备有什么不对？</string>
     <string name="mach_master_subtitle">助手会查找并排除电脑、手机、耳机、鼠标、打印机和 Wi-Fi 的故障。未经你同意，它不会做任何更改。</string>
-    <string name="mach_master_action_check">检查</string>
+    <string name="mach_master_action_check">快速检查</string>
     <string name="mach_master_action_open">打开助手</string>
     <string name="mach_master_last_case">最近案例</string>
     <string name="mach_master_server">助手服务器</string>

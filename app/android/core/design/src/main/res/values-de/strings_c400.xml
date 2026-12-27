@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="idc_rename_computer">Umbenennen</string>
+    <string name="idc_rename_computer">PC umbenennen</string>
     <string name="idc_rename_computer_title">„%1$s“ umbenennen</string>
     <string name="idc_rename_computer_field">Name</string>
     <string name="idc_rename_computer_note">Buchstaben, Ziffern, Leerzeichen und . _ ( ) -, bis zu 40 Zeichen. Der Name ändert sich auf allen Servern, das SSH-Profil dieses Computers übernimmt ihn ebenfalls.</string>

@@ -72,13 +72,14 @@ object IdcWatch {
 private object IdcNotify {
     const val ONGOING = 7001
     private const val WATCH = "idc_watch"
-    private const val REQUESTS = "idc_requests"
+    private fun urgent(c: Context): String? = NotifyLevels.channel(c, NotifyLevels.Level.Urgent)
+    private fun important(c: Context): String? = NotifyLevels.channel(c, NotifyLevels.Level.Important)
     private fun nm(c: Context) = c.getSystemService(NotificationManager::class.java)
     private val shown = java.util.concurrent.ConcurrentHashMap<String, Int>()
 
     fun channels(c: Context) {
         nm(c).createNotificationChannel(NotificationChannel(WATCH, str(R.string.idc_channel_watching), NotificationManager.IMPORTANCE_MIN))
-        nm(c).createNotificationChannel(NotificationChannel(REQUESTS, str(R.string.idc_channel_requests), NotificationManager.IMPORTANCE_HIGH))
+        NotifyLevels.ensure(c)
     }
     private fun open(c: Context): PendingIntent = PendingIntent.getActivity(c, 1,
         Intent(c, MainActivity::class.java).putExtra("open", "idc").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
@@ -90,7 +91,8 @@ private object IdcNotify {
     fun authorReports(c: Context, count: Int) {
         channels(c)
         val text = str(R.string.report_author_notification_text, count)
-        nm(c).notify(7400, Notification.Builder(c, REQUESTS).setSmallIcon(android.R.drawable.ic_dialog_info)
+        val ch = important(c) ?: return
+        nm(c).notify(7400, Notification.Builder(c, ch).setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle(str(R.string.report_author_notification_title)).setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setVisibility(Notification.VISIBILITY_PRIVATE).setContentIntent(openReports(c))
@@ -99,7 +101,8 @@ private object IdcNotify {
 
     fun servicesUpdated(c: Context, title: String, text: String) {
         channels(c)
-        nm(c).notify(7500, Notification.Builder(c, REQUESTS).setSmallIcon(android.R.drawable.ic_dialog_info)
+        val ch = important(c) ?: return
+        nm(c).notify(7500, Notification.Builder(c, ch).setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle(title).setContentText(text).setContentIntent(open(c)).setAutoCancel(true).build())
     }
 
@@ -124,7 +127,7 @@ private object IdcNotify {
         val title = strPlural(R.plurals.idc_notif_new_computers, pending.size, pending.size)
         val alert = shouldNotifyPairing(pending, previous)
         if (alert || nm(c).activeNotifications.any { it.tag == tag }) {
-            nm(c).notify(tag, 1, Notification.Builder(c, REQUESTS).setSmallIcon(android.R.drawable.ic_dialog_alert)
+            nm(c).notify(tag, 1, Notification.Builder(c, urgent(c) ?: return).setSmallIcon(android.R.drawable.ic_dialog_alert)
                 .setContentTitle(title).setContentText(origin).setOnlyAlertOnce(!alert)
                 .setVisibility(Notification.VISIBILITY_PRIVATE).setContentIntent(open(c))
                 .setTimeoutAfter((pending.maxOf { it.expires } - now).coerceAtLeast(1L))
@@ -138,13 +141,15 @@ private object IdcNotify {
         val id = 7100 + (r.id.hashCode() and 0xffff)
         val text = if (r.phone) str(R.string.idc_notif_requests_access_phone, r.client, r.device, r.hours)
             else str(R.string.idc_notif_requests_access, r.client, r.device, r.hours)
-        val public = Notification.Builder(c, REQUESTS).setSmallIcon(android.R.drawable.ic_dialog_alert)
+        val public = Notification.Builder(c, urgent(c) ?: return).setSmallIcon(android.R.drawable.ic_dialog_alert)
             .setContentTitle(str(R.string.idc_notif_request_title)).build()
-        nm(c).notify(id, Notification.Builder(c, REQUESTS).setSmallIcon(android.R.drawable.ic_dialog_alert)
+        val n = Notification.Builder(c, urgent(c) ?: return).setSmallIcon(android.R.drawable.ic_dialog_alert)
             .setContentTitle(str(R.string.idc_notif_request_title)).setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setVisibility(Notification.VISIBILITY_PRIVATE).setPublicVersion(public)
-            .setContentIntent(open(c)).setAutoCancel(true).build())
+            .setContentIntent(open(c)).setAutoCancel(true).build()
+        nm(c).notify(id, n)
+        NotifyLevels.remind(c, id, n, System.currentTimeMillis() + 120_000L)
         shown["$origin|${r.id}"] = id
     }
     /** A3: a risky AI action; Allow/Deny right from the notification (the owner has 2 minutes). */
@@ -155,9 +160,9 @@ private object IdcNotify {
         fun act(allow: Boolean) = PendingIntent.getBroadcast(c, id * 2 + if (allow) 1 else 0,
             Intent(c, IdcActionReceiver::class.java).putExtra("origin", origin).putExtra("id", x.id).putExtra("allow", allow).putExtra("nid", id),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        val public = Notification.Builder(c, REQUESTS).setSmallIcon(android.R.drawable.ic_dialog_alert)
+        val public = Notification.Builder(c, urgent(c) ?: return).setSmallIcon(android.R.drawable.ic_dialog_alert)
             .setContentTitle(str(R.string.idc_notif_confirm_public_title)).build()
-        nm(c).notify(id, Notification.Builder(c, REQUESTS).setSmallIcon(android.R.drawable.ic_dialog_alert)
+        val n = Notification.Builder(c, urgent(c) ?: return).setSmallIcon(android.R.drawable.ic_dialog_alert)
             .setContentTitle(str(R.string.idc_notif_confirm_title)).setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setVisibility(Notification.VISIBILITY_PRIVATE).setPublicVersion(public)
@@ -165,7 +170,9 @@ private object IdcNotify {
             .addAction(Notification.Action.Builder(null, str(R.string.common_action_deny), act(false)).build())
             // With the fingerprint check on, "Allow" happens in the app (the check needs the screen).
             .apply { if (!BiometricGate.enabled(c)) addAction(Notification.Action.Builder(null, str(R.string.common_action_allow), act(true)).unlocked().build()) }
-            .setContentIntent(open(c)).setAutoCancel(true).build())
+            .setContentIntent(open(c)).setAutoCancel(true).build()
+        nm(c).notify(id, n)
+        NotifyLevels.remind(c, id, n, x.expires)
         shown["$origin|${x.id}"] = id
     }
     fun extension(c: Context, origin: String, key: String, text: String, left: Long, device: IdcDevice? = null) {
@@ -180,7 +187,7 @@ private object IdcNotify {
             return PendingIntent.getBroadcast(c, id, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         }
         val title = if (device == null) str(R.string.idc_notif_extension_title) else str(R.string.idc_notif_shift_ending_title)
-        val notification = Notification.Builder(c, REQUESTS).setSmallIcon(android.R.drawable.ic_lock_lock)
+        val notification = Notification.Builder(c, urgent(c) ?: return).setSmallIcon(android.R.drawable.ic_lock_lock)
             .setContentTitle(title).setContentText(text).setStyle(Notification.BigTextStyle().bigText(text))
             .setVisibility(Notification.VISIBILITY_SECRET).setContentIntent(open(c)).setAutoCancel(true)
             .setTimeoutAfter(left.coerceAtLeast(1L)).setOnlyAlertOnce(true)

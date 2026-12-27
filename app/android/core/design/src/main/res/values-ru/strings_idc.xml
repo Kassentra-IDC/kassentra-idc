@@ -138,7 +138,7 @@
     <string name="idc_hero_access_requested">ИИ просит доступ к вашим компьютерам</string>
     <string name="idc_hero_shift_until">Доступ до %1$s</string>
     <string name="idc_hero_no_access">У ИИ сейчас нет доступа</string>
-    <string name="idc_hero_review">Проверить</string>
+    <string name="idc_hero_review">Открыть запрос</string>
     <string name="idc_hero_open_access">Открыть доступ ИИ</string>
     <string name="idc_hero_stopping">Стоп…</string>
 

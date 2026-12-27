@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.1.2
+
+**Added**
+- Notification levels in «Settings» → «Notifications»: «Urgent» (confirmations, access requests, new computers) pop up over any app with sound and vibration, «Important» (computer problems, updates, reports) arrive as normal notifications, «Quiet» (summaries after an access) make no sound.
+- Six notification sounds made for the app (Signal, Sunrise, Marimba, Glass, Bubble, Space). Each level can use any of them, any sound of the phone, or no sound; vibration can be turned off per level.
+- «Repeat urgent ones»: a request with no answer rings again after 30 and 60 seconds. It can be turned off.
+- A readiness check: if Android turned the app's notifications off, lowered urgent ones or puts the app to sleep in the background, the settings say so and offer a «Fix» button. On Xiaomi, Redmi and POCO there are buttons for «Floating notifications» and «Autostart».
+- New Hebrew and Arabic translations of the whole app and its help, made with native-speaker review (1861 strings each, terminology made consistent).
+
+**Improved**
+- One «Notifications» switch instead of two. It also runs the background watch that brings AI requests, so they can't be silently missed because a second switch was off.
+- Clearer buttons: «Open request» on «Home» when an action waits for approval (was «Check»), «Quick check» in the troubleshooting helper, «Rename PC» in the computer menu.
+- The language list shows every language in its own name, so anyone can find theirs.
+
+**Found and fixed**
+- An approval request could expire unnoticed: with the separate requests switch off the app did not watch for requests at all, and on some phones Android kept notifications from popping up. Both are now shown and fixed in one place.
+- In Hebrew and Arabic, lines that start with a Latin name (Kassentra IDC, sshj, Android) were laid out left to right; they now read and align right to left. Code, paths and commands stay left to right.
+- In Hebrew and Arabic the «About» rows ran into each other («Apache 2.0sshj»), the © sign stood on the wrong side, and the logo read «IDC Kassentra».
+- Cut-off labels in Hebrew and Arabic (the custom access time, the «AI access» tab).
+
+**Checked**
+- App: unit tests and a signed release build. Live check on a phone: notifications pop up over other apps, sounds and vibration per level, repeats, the main switch, all main screens in Hebrew and Arabic.
+- Review of the changes: no new permissions or libraries, no server changes; approvals keep the same rules (the server still checks expiry and one-time use, «Allow» stays hidden when the fingerprint check is on); repeats stop as soon as a request is answered or expires.
+
 ## 0.1.1
 
 **Added**

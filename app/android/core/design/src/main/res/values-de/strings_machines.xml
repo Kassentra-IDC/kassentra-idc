@@ -160,7 +160,7 @@
     <string name="mach_smart_media_errors">Fehler am Datenträger: %1$d</string>
     <string name="mach_master_home_title">Stimmt etwas mit dem Gerät nicht?</string>
     <string name="mach_master_subtitle">Der Helfer findet und behebt Störungen bei Computern, Telefonen, Kopfhörern, Mäusen, Druckern und WLAN. Ohne Ihre Zustimmung ändert er nichts.</string>
-    <string name="mach_master_action_check">Prüfen</string>
+    <string name="mach_master_action_check">Schnellprüfung</string>
     <string name="mach_master_action_open">Assistenten öffnen</string>
     <string name="mach_master_last_case">Letzter Fall</string>
     <string name="mach_master_server">Assistent-Server</string>

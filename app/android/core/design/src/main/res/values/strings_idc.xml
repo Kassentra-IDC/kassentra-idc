@@ -138,7 +138,7 @@
     <string name="idc_hero_access_requested">An AI asks for access to your computers</string>
     <string name="idc_hero_shift_until">Shift until %1$s</string>
     <string name="idc_hero_no_access">No AI has access right now</string>
-    <string name="idc_hero_review">Review</string>
+    <string name="idc_hero_review">Open request</string>
     <string name="idc_hero_open_access">Open AI access</string>
     <string name="idc_hero_stopping">Stop…</string>
 

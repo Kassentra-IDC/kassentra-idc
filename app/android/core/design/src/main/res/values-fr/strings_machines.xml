@@ -162,7 +162,7 @@
     <string name="mach_smart_media_errors">erreurs du support : %1$d</string>
     <string name="mach_master_home_title">Un problème avec l’appareil ?</string>
     <string name="mach_master_subtitle">L’assistant trouve et règle les pannes des ordinateurs, téléphones, casques, souris, imprimantes et du Wi-Fi. Sans votre accord, il ne modifie rien.</string>
-    <string name="mach_master_action_check">Vérifier</string>
+    <string name="mach_master_action_check">Vérification rapide</string>
     <string name="mach_master_action_open">Ouvrir l’assistant</string>
     <string name="mach_master_last_case">Dernier dossier</string>
     <string name="mach_master_server">Serveur de l’assistant</string>

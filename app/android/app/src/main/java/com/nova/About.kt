@@ -59,7 +59,7 @@ fun About() {
     Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Txt("Developed by Dr.Creos", 16, p.accent, display = true, bold = true)
-        Caption("© 2026")
+        Ltr { Caption("© 2026") }
     }
     if (showKey) AuthorKeyDialog { showKey = false }
 }
@@ -71,6 +71,7 @@ private fun Fact(label: String, value: String, onLongClick: (() -> Unit)? = null
         if (onLongClick != null) Modifier.combinedClickable(onClick = {}, onLongClick = onLongClick) else Modifier
     ), verticalAlignment = Alignment.CenterVertically) {
         Txt(label, 14, LocalPalette.current.muted, modifier = Modifier.weight(1f))
+        Spacer(Modifier.width(12.dp))
         Ltr { Txt(value, 14, bold = true) }
     }
 }

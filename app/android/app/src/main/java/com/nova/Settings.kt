@@ -87,12 +87,7 @@ fun Settings(theme: Theme, uiScale: Float, setScale: (Float) -> Unit, lang: Stri
     // ---- Notifications
     Section(tr(R.string.set_group_notifications))
     Panel {
-        var watch by remember { mutableStateOf(IdcWatch.enabled(context)) }
-        val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) { watch = true; IdcWatch.set(context, true) } }
-        SwitchRow(tr(R.string.idc_notify_watch), tr(R.string.set_watch_note), watch) {
-            if (!watch && Build.VERSION.SDK_INT >= 33) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
-            else { watch = !watch; IdcWatch.set(context, watch) }
-        }
+        NotifyLevelsBlock()
         var alerts by remember { mutableStateOf(MachineAlertCheck.enabled(context)) }
         SwitchRow(tr(R.string.idc_alert_setting), tr(R.string.idc_alert_setting_note), alerts) { alerts = !alerts; MachineAlertCheck.set(context, alerts) }
         var quiet by remember { mutableStateOf(AppPrefs.quietOn(context)) }
@@ -110,7 +105,6 @@ fun Settings(theme: Theme, uiScale: Float, setScale: (Float) -> Unit, lang: Stri
                 }
             }
         }
-
     }
     // ---- Data
     Section(tr(R.string.set_group_data))

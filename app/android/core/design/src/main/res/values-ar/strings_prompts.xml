@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- مكتبة البرومبتات: الشاشة -->
-    <string name="prompt_lib_caption">مهام جاهزة لوكلاء AI (Claude وCodex وMiniMax وغيرهم). املأ الحقول، وأضف وضعًا إن أردت، ثم انسخ النص أو سلّمه إلى وكيل.</string>
+    <!-- شاشة مكتبة الموجّهات -->
+    <string name="prompt_lib_caption">مهام جاهزة لوكلاء الذكاء الاصطناعي مثل Claude وCodex وMiniMax. بعد ملء الحقول، يمكنك إضافة وضع إذا أردت، ثم نسخ النص أو إرساله إلى الوكيل.</string>
     <string name="prompt_language_ru">الروسية</string>
     <string name="prompt_language_en">الإنجليزية</string>
     <string name="prompt_field_search">بحث</string>
-    <string name="prompt_hint_search">بحث: محادثة، خطأ، نسخة احتياطية…</string>
+    <string name="prompt_hint_search">بحث عن محادثة أو خطأ أو نسخة احتياطية…</string>
     <string name="prompt_cat_all">الكل</string>
-    <string name="prompt_cat_mine">برومبتاتي</string>
+    <string name="prompt_cat_mine">خاصتي</string>
     <string name="prompt_cat_project">المشروع والمحادثات</string>
     <string name="prompt_cat_dev">التطوير</string>
     <string name="prompt_cat_quality">الجودة</string>
     <string name="prompt_cat_docs">المستندات</string>
     <string name="prompt_cat_machine">الحاسوب</string>
     <string name="prompt_cat_git">Git</string>
-    <string name="prompt_cat_everyday">يوميات</string>
+    <string name="prompt_cat_everyday">مهام يومية</string>
     <string name="prompt_cat_modes">الأوضاع</string>
-    <string name="prompt_action_new_prompt">برومبت جديد</string>
-    <string name="prompt_empty_mine">لا توجد برومبتات خاصة بك بعد. أنشئ واحدًا، أو اضغط «إلى برومبتاتي» على برومبت جاهز لتكييفه.</string>
+    <string name="prompt_action_new_prompt">موجّه جديد</string>
+    <string name="prompt_empty_mine">ليس لديك موجّهات خاصة بعد. يمكنك إنشاء موجّه أو الضغط على «إضافة» بجانب موجّه جاهز لتخصيصه.</string>
     <string name="prompt_empty_none">لا توجد نتائج.</string>
 
-    <!-- مكتبة البرومبتات: بطاقة البرومبت -->
+    <!-- مكتبة الموجّهات: بطاقة الموجّه -->
     <string name="prompt_badge_mode">وضع</string>
-    <string name="prompt_prepend">يُضاف في البداية:</string>
-    <string name="prompt_fields_empty">حقول فارغة: %1$d. تبقى في النص بصيغة {{…}}.</string>
-    <string name="prompt_action_to_agent">إلى وكيل</string>
-    <string name="prompt_action_to_mine">إلى برومبتاتي</string>
+    <string name="prompt_prepend">إضافة في البداية:</string>
+    <string name="prompt_fields_empty">عدد الحقول الفارغة: %1$d. ستبقى في النص على شكل {{…}}.</string>
+    <string name="prompt_action_to_agent">إرسال للوكيل</string>
+    <string name="prompt_action_to_mine">إضافة</string>
 
-    <!-- مكتبة البرومبتات: محرر برومبتك -->
-    <string name="prompt_editor_title">برومبتك</string>
-    <string name="prompt_field_title">العنوان</string>
-    <string name="prompt_field_desc">وصف مختصر</string>
-    <string name="prompt_field_body">نص البرومبت</string>
-    <string name="prompt_fields_hint">اكتب أسماء الحقول المراد تعبئتها بهذه الصيغة: {{اسم الحقل}}. يسألك التطبيق عنها قبل النسخ.</string>
+    <!-- مكتبة الموجّهات: محرّر الموجّهات الخاصة -->
+    <string name="prompt_editor_title">موجّه خاص</string>
+    <string name="prompt_field_title">الاسم</string>
+    <string name="prompt_field_desc">وصف موجز</string>
+    <string name="prompt_field_body">نص الموجّه</string>
+    <string name="prompt_fields_hint">حدّد الحقول المطلوب ملؤها بهذه الصيغة: {{اسم الحقل}}. سيطلب التطبيق تعبئتها قبل النسخ.</string>
 </resources>

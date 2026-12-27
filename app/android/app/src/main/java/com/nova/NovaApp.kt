@@ -249,7 +249,8 @@ fun NovaDemo(shared: ImportPreview?, visible: Boolean) {
                 Box(Modifier.weight(1f)) {
                     when {
                         screen in nested -> BackBar(tr(screen.titleRes), back)
-                        screen == Screen.Home -> Row(verticalAlignment = Alignment.CenterVertically) {
+                        screen == Screen.Home -> Ltr { Row(verticalAlignment = Alignment.CenterVertically) {
+                            // The brand reads "Kassentra IDC" in every language, so it stays left to right.
                             // The mark is white + cyan: on the light theme it sits on a small navy tile.
                             Box(if (colors.dark) Modifier else Modifier.clip(RoundedCornerShape(9.dp))
                                 .background(androidx.compose.ui.graphics.Color(0xff0b1726)).padding(horizontal = 6.dp, vertical = 5.dp)) {
@@ -257,7 +258,7 @@ fun NovaDemo(shared: ImportPreview?, visible: Boolean) {
                             }
                             Spacer(Modifier.width(10.dp)); Txt("Kassentra", 21, display = true, bold = true)
                             Spacer(Modifier.width(6.dp)); Txt("IDC", 21, colors.accent, display = true, bold = true)
-                        }
+                        } }
                         else -> Heading(tr(screen.titleRes), size = 26)
                     }
                 }

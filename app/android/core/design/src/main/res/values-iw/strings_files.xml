@@ -1,180 +1,180 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- לשוניות ומקטעים -->
+    <!-- כרטיסיות וקטעים -->
     <string name="file_tab_machine">מחשב</string>
     <string name="file_tab_phone">הטלפון הזה</string>
-    <string name="file_section_folders">תיקיות נפרדות</string>
+    <string name="file_section_folders">תיקיות נבחרות</string>
 
     <!-- פעולות -->
-    <string name="file_action_up">תיקיית אב</string>
-    <string name="file_action_home">בית</string>
+    <string name="file_action_up">תיקיית האב</string>
+    <string name="file_action_home">תיקיית הבית</string>
     <string name="file_action_new_folder">תיקייה חדשה</string>
     <string name="file_action_create">יצירה</string>
     <string name="file_action_download">הורדה</string>
     <string name="file_action_folder">תיקייה</string>
     <string name="file_action_upload_here">העלאה לכאן</string>
-    <string name="file_action_hide_system">הסתרת קבצי מערכת</string>
-    <string name="file_action_show_hidden">הצגת מוסתרים</string>
+    <string name="file_action_hide_system">הסתרת קובצי מערכת</string>
+    <string name="file_action_show_hidden">הצגת פריטים מוסתרים</string>
     <string name="file_action_more">עוד</string>
     <string name="file_action_to_top">לראש הרשימה</string>
-    <string name="file_action_show_hidden_folders">הצגת מוסתרים</string>
-    <string name="file_action_to_phone_folder">לתיקיית ״%1$s״ בטלפון</string>
+    <string name="file_action_show_hidden_folders">הצגת פריטים מוסתרים</string>
+    <string name="file_action_to_phone_folder">לתיקייה ״%1$s״ בטלפון</string>
     <string name="file_action_to_machine">למחשב…</string>
     <string name="file_action_send_here">שליחה לכאן</string>
     <string name="file_action_choose_folder">בחירת תיקייה בטלפון</string>
     <string name="file_action_another_folder">תיקייה אחרת</string>
-    <string name="file_action_open_phone_access">מתן גישה לאחסון הטלפון</string>
-    <string name="file_action_remove_access">הסרת הגישה ל-״%1$s״</string>
-    <string name="file_action_really_remove_access">אישור הסרת הגישה ל-״%1$s״</string>
-    <string name="file_action_share_text">שיתוף הטקסט</string>
+    <string name="file_action_open_phone_access">מתן גישה לאחסון בטלפון</string>
+    <string name="file_action_remove_access">ביטול הגישה אל ״%1$s״</string>
+    <string name="file_action_really_remove_access">אישור ביטול הגישה אל ״%1$s״</string>
+    <string name="file_action_share_text">שיתוף טקסט</string>
     <string name="file_action_discard">ביטול השינויים</string>
-    <string name="file_action_saving">שומר…</string>
+    <string name="file_action_saving">בשמירה…</string>
 
     <!-- שדות קלט -->
     <string name="file_field_new_folder_name">שם התיקייה החדשה</string>
     <string name="file_field_new_name">שם חדש</string>
 
-    <!-- מה המסך עושה -->
-    <string name="file_note_creating_folder">יצירת תיקייה…</string>
+    <!-- חיווי הפעולה במסך -->
+    <string name="file_note_creating_folder">התיקייה נוצרת…</string>
     <string name="file_note_folder_created">התיקייה נוצרה: %1$s</string>
-    <string name="file_note_renaming">שינוי שם…</string>
-    <string name="file_note_renamed_to">השם שונה ל־%1$s</string>
-    <string name="file_note_deleting">מחיקה…</string>
+    <string name="file_note_renaming">השם משתנה…</string>
+    <string name="file_note_renamed_to">השם החדש: %1$s</string>
+    <string name="file_note_deleting">המחיקה מתבצעת…</string>
     <string name="file_note_deleted">נמחק: %1$s</string>
 
-    <!-- הטלפון -->
-    <string name="file_phone_storage">אחסון הטלפון</string>
+    <!-- טלפון -->
+    <string name="file_phone_storage">אחסון בטלפון</string>
     <string name="file_phone_root">טלפון</string>
-    <string name="file_phone_storage_caption">מספיק לאשר גישה פעם אחת כדי שכל תיקיות הטלפון יופיעו כאן: Download, DCIM, Documents ואחרות. אפשר לפתוח קבצים, לשנות את שמם, למחוק אותם ולהעביר אותם בין הטלפון למחשב.</string>
-    <string name="file_phone_access_hint">ייפתחו הגדרות Android. הפעילו את ״גישה לכל הקבצים״ עבור Kassentra IDC וחזרו לאפליקציה. אפשר לבטל את ההרשאה באותו מקום בכל עת.</string>
+    <string name="file_phone_storage_caption">מספיק לאשר גישה פעם אחת כדי לראות כאן את כל התיקיות בטלפון, כולל Download, DCIM ו־Documents. אפשר לפתוח קבצים, לשנות את שמם, למחוק אותם ולהעביר אותם בין הטלפון למחשב.</string>
+    <string name="file_phone_access_hint">הגדרות Android ייפתחו. יש להפעיל את האפשרות ״גישה לכל הקבצים״ עבור Kassentra IDC ולחזור לאפליקציה. אפשר לבטל את הגישה באותו מקום בכל עת.</string>
     <string name="file_phone_folders_title">קבצים בטלפון הזה</string>
-    <string name="file_phone_folders_caption">בחרו תיקייה שאליה תורשה האפליקציה לגשת, למשל Documents, DCIM, Pictures או תיקייה משלכם. Android יזכור את הבחירה. לאפליקציה לא תהיה גישה לשאר הקבצים בטלפון. Android לא מאפשר לתת גישה לשורש האחסון או לתיקיית Download בשלמותה — בחרו תיקייה בתוכה.</string>
-    <string name="file_remove_access_note">הקבצים לא יימחקו — לאפליקציה פשוט לא תהיה עוד גישה לתיקייה הזו.</string>
-    <string name="file_to_machine_note">לחיצה על ״למחשב…״ תפתח חלון לבחירת תיקייה במחשב. קובץ באותו שם לא יוחלף.</string>
+    <string name="file_phone_folders_caption">יש לבחור תיקייה לשימוש האפליקציה, למשל Documents, DCIM, Pictures או תיקייה משלך. הבחירה תישמר במערכת Android ולאפליקציה לא תהיה גישה לשאר הקבצים בטלפון. מערכת Android לא מאפשרת לתת גישה לתיקיית השורש של האחסון או לתיקייה Download כולה. יש לבחור תיקיית משנה.</string>
+    <string name="file_remove_access_note">הקבצים לא יימחקו. רק הגישה של האפליקציה לתיקייה הזו תבוטל.</string>
+    <string name="file_to_machine_note">לחיצה על ״למחשב…״ תפתח חלון לבחירת תיקייה במחשב. קובץ קיים באותו שם לא יוחלף.</string>
 
-    <!-- בחירת תיקייה במכונה -->
-    <string name="file_dialog_where_to_machine">בחירת יעד במחשב</string>
+    <!-- בחירת תיקייה במחשב -->
+    <string name="file_dialog_where_to_machine">לאיזו תיקייה במחשב לשלוח?</string>
     <string name="file_dialog_file">קובץ: %1$s</string>
-    <string name="file_dialog_no_folders">אין כאן תיקיות — אפשר לשלוח לכאן.</string>
-    <string name="file_dialog_will_be_saved">הקובץ יישמר בשם %1$s. אם כבר קיים קובץ בשם הזה, יתווסף לשם העותק ״(2)״.</string>
+    <string name="file_dialog_no_folders">אין כאן תיקיות משנה. אפשר לשלוח לכאן.</string>
+    <string name="file_dialog_will_be_saved">הקובץ יישמר בשם %1$s. אם כבר יש קובץ בשם הזה, לשם העותק יתווסף ״(2)״.</string>
 
     <!-- מצבים -->
     <string name="file_folder_empty">התיקייה ריקה.</string>
-    <string name="file_list_truncated">מוצגים 500 הפריטים הראשונים — את השאר אפשר לפתוח במסוף.</string>
+    <string name="file_list_truncated">מוצגים 500 הפריטים הראשונים. אפשר לפתוח את השאר במסוף.</string>
     <string name="file_list_truncated_short">מוצגים 500 הפריטים הראשונים.</string>
-    <string name="file_too_big_for_editor">הקובץ גדול מ-5 מגהבייט, ולכן לא ניתן לפתוח אותו בעורך. אפשר להוריד אותו.</string>
-    <string name="file_card_open_hint">טקסט וקוד נפתחים בעורך (UTF-8).</string>
+    <string name="file_too_big_for_editor">גודל הקובץ עולה על 5 MB. אי אפשר לפתוח אותו בעורך, אבל אפשר להוריד אותו.</string>
+    <string name="file_card_open_hint">קובצי טקסט וקוד נפתחים בעורך בקידוד UTF-8.</string>
 
-    <!-- שורת פרטים מתחת לקובץ -->
+    <!-- שורת פרטים מתחת לשם הקובץ -->
     <string name="file_kind_folder">תיקייה</string>
     <string name="file_kind_text">טקסט</string>
-    <string name="file_kind_config">תצורה</string>
+    <string name="file_kind_config">הגדרות</string>
     <string name="file_kind_log">יומן</string>
     <string name="file_meta_pair">%1$s · %2$s</string>
     <string name="file_size_only">%1$s</string>
-    <string name="file_items_hidden">%1$d פריטים מוסתרים</string>
+    <string name="file_items_hidden">פריטים מוסתרים: %1$d</string>
 
     <!-- שגיאות -->
     <string name="file_error_no_such_file">הקובץ או התיקייה לא נמצאו</string>
-    <string name="file_error_permission_denied">אין הרשאה</string>
+    <string name="file_error_permission_denied">אין גישה</string>
     <string name="file_error_machine_refused">המחשב דחה את הפעולה</string>
     <string name="file_error_is_folder">זו תיקייה</string>
-    <string name="file_error_too_big">גודל הקובץ הוא %1$s, והוא גדול מדי לפתיחה בעורך. אפשר להוריד אותו במקום זאת.</string>
-    <string name="file_error_not_text">זהו קובץ בינארי. העורך פותח קובצי טקסט בקידוד UTF-8. כדי לעיין בתוכן הקובץ, הורידו אותו.</string>
-    <string name="file_error_not_utf8">הקובץ אינו מקודד ב-UTF-8</string>
-    <string name="file_error_name_exists">השם הזה כבר קיים</string>
-    <string name="file_error_folder_not_empty">התיקייה אינה ריקה — אפשר למחוק רק תיקיות ריקות</string>
-    <string name="file_error_save_failed">לא ניתן לשמור</string>
-    <string name="file_error_create_folder">לא ניתן ליצור את התיקייה ״%1$s״. ייתכן שהשם כבר תפוס.</string>
+    <string name="file_error_too_big">גודל הקובץ הוא %1$s. הוא גדול מדי לפתיחה בעורך. אפשר להוריד אותו.</string>
+    <string name="file_error_not_text">זהו קובץ בינארי. העורך פותח טקסט בקידוד UTF-8 בלבד. כדי לראות את תוכן הקובץ, יש להוריד אותו.</string>
+    <string name="file_error_not_utf8">הקובץ אינו בקידוד UTF-8</string>
+    <string name="file_error_name_exists">השם כבר בשימוש</string>
+    <string name="file_error_folder_not_empty">התיקייה לא ריקה. אפשר למחוק רק תיקיות ריקות.</string>
+    <string name="file_error_save_failed">השמירה נכשלה</string>
+    <string name="file_error_create_folder">לא ניתן ליצור את התיקייה ״%1$s״. ייתכן שהשם כבר בשימוש.</string>
     <string name="file_error_create_on_phone">הטלפון לא אפשר ליצור את ״%1$s״</string>
-    <string name="file_error_rename_failed">לא ניתן לשנות את השם</string>
-    <string name="file_error_rename_taken">לא ניתן לשנות את השם. ייתכן שהשם כבר תפוס.</string>
-    <string name="file_error_delete_failed">לא ניתן למחוק</string>
-    <string name="file_error_no_app">אין אפליקציה שיכולה לפתוח קבצים מסוג זה.</string>
-    <string name="file_error_no_folder_access">לא התקבלה מהטלפון הרשאת גישה לתיקייה הזו.</string>
+    <string name="file_error_rename_failed">שינוי השם נכשל</string>
+    <string name="file_error_rename_taken">שינוי השם נכשל. ייתכן שהשם כבר בשימוש.</string>
+    <string name="file_error_delete_failed">המחיקה נכשלה</string>
+    <string name="file_error_no_app">אין אפליקציה שיכולה לפתוח קבצים מהסוג הזה.</string>
+    <string name="file_error_no_folder_access">הטלפון לא אפשר גישה לתיקייה הזו.</string>
     <string name="file_error_folder_access">אין גישה לתיקייה: %1$s</string>
 
-    <!-- העורך -->
+    <!-- עורך -->
     <string name="file_editor_not_open">אין קובץ פתוח</string>
-    <string name="file_editor_hint">פתחו קובץ טקסט ב״מחשבים ← קבצים״ כדי לערוך אותו כאן.</string>
+    <string name="file_editor_hint">כדי לערוך כאן קובץ טקסט, יש לפתוח אותו דרך ״מחשבים״ ← ״קבצים״.</string>
     <string name="file_editor_saved">נשמר במחשב</string>
-    <string name="file_editor_changed_title">הקובץ השתנה במחשב</string>
-    <string name="file_editor_changed_body">הקובץ השתנה לאחר פתיחתו (על ידי תוכנה אחרת או AI). השינויים שלכם לא נשמרו.</string>
+    <string name="file_editor_changed_title">הקובץ במחשב השתנה</string>
+    <string name="file_editor_changed_body">מאז פתיחת הקובץ, תוכנה אחרת או סוכן AI שינו אותו. השינויים שלך לא נשמרו.</string>
     <string name="file_editor_load_from_machine">טעינה מהמחשב</string>
     <string name="file_editor_overwrite_mine">החלפה בגרסה שלי</string>
     <string name="file_editor_meta">UTF-8 · %1$s</string>
-    <string name="file_editor_meta_dirty">UTF-8 · %1$s · שינויים שלא נשמרו</string>
-    <string name="file_editor_open_any">העורך פותח כל קובץ טקסט או קוד בקידוד UTF-8: txt, md, json, xml, yaml, kt, py, js, sh, קובצי תצורה, יומנים וקבצים ללא סיומת. קובץ בינארי מזוהה לפי תוכנו, ולא לפי שמו.</string>
+    <string name="file_editor_meta_dirty">UTF-8 · %1$s · יש שינויים שלא נשמרו</string>
+    <string name="file_editor_open_any">אפשר לפתוח כל קובץ טקסט או קוד בקידוד UTF-8, כולל txt, md, json, xml, yaml, kt, py, js, sh, קובצי הגדרות, יומנים וקבצים ללא סיומת. קבצים בינאריים מזוהים לפי התוכן שלהם ולא לפי שמם.</string>
     <string name="file_editor_search">חיפוש בקובץ</string>
     <string name="file_editor_search_prev">הקודם</string>
     <string name="file_editor_search_next">הבא</string>
     <string name="file_editor_search_counter">%1$d / %2$d</string>
-    <string name="file_editor_unsaved_title">שינויים שלא נשמרו</string>
-    <string name="file_editor_unsaved_body">הקובץ השתנה, אבל השינויים עדיין לא נשמרו במחשב.</string>
+    <string name="file_editor_unsaved_title">יש שינויים שלא נשמרו</string>
+    <string name="file_editor_unsaved_body">הקובץ נערך, אבל השינויים עדיין לא נשמרו במחשב.</string>
     <string name="file_editor_unsaved_discard">לא לשמור</string>
     <string name="file_editor_unsaved_stay">להישאר</string>
 
-    <!-- גדלים: את היחידה בוחרת השפה -->
-    <string name="file_size_b">%1$d בתים</string>
-    <string name="file_size_kb">%1$s קילובייט</string>
-    <string name="file_size_mb">%1$s מגהבייט</string>
-    <string name="file_size_gb">%1$s גיגהבייט</string>
-    <string name="file_size_tb">%1$s טרהבייט</string>
+    <!-- גדלים: יחידת המידה נקבעת לפי השפה -->
+    <string name="file_size_b">%1$d B</string>
+    <string name="file_size_kb">%1$s KB</string>
+    <string name="file_size_mb">%1$s MB</string>
+    <string name="file_size_gb">%1$s GB</string>
+    <string name="file_size_tb">%1$s TB</string>
 
     <!-- מונים -->
     <plurals name="file_items_count">
-        <item quantity="one">%1$d פריט</item>
+        <item quantity="one">פריט %1$d</item>
         <item quantity="two">%1$d פריטים</item>
         <item quantity="other">%1$d פריטים</item>
     </plurals>
     <plurals name="file_editor_lines">
-        <item quantity="one">%1$d שורה</item>
+        <item quantity="one">שורה %1$d</item>
         <item quantity="two">%1$d שורות</item>
         <item quantity="other">%1$d שורות</item>
     </plurals>
 
-    <!-- Notifications, whole folders and properties -->
+    <!-- התראות, תיקיות שלמות ומאפיינים -->
     <string name="file_notify_channel">העברת קבצים</string>
     <string name="file_notify_downloading">בהורדה: %1$s</string>
-    <string name="file_notify_sending">בשליחה: %1$s</string>
+    <string name="file_notify_sending">בהעלאה: %1$s</string>
     <string name="file_notify_progress">%1$s מתוך %2$s · קבצים: %3$d מתוך %4$d</string>
     <string name="file_notify_progress_unknown">%1$s · קבצים: %2$d מתוך %3$d</string>
     <string name="file_notify_downloaded_file">הקובץ הורד: %1$s</string>
     <string name="file_notify_downloaded_folder">התיקייה הורדה: %1$s, %2$s</string>
-    <string name="file_notify_sent_file">הקובץ נשלח למחשב: %1$s</string>
-    <string name="file_notify_sent_files">קבצים שנשלחו למחשב: %1$d</string>
-    <string name="file_notify_sent_folder">התיקייה נשלחה למחשב: %1$s, %2$s</string>
-    <string name="file_notify_failed_download_file">לא ניתן להוריד את הקובץ: %1$s</string>
-    <string name="file_notify_failed_download_folder">לא ניתן להוריד את התיקייה: %1$s</string>
-    <string name="file_notify_failed_send_file">לא ניתן לשלוח את הקובץ: %1$s</string>
-    <string name="file_notify_failed_send_folder">לא ניתן לשלוח את התיקייה: %1$s</string>
+    <string name="file_notify_sent_file">הקובץ הועלה למחשב: %1$s</string>
+    <string name="file_notify_sent_files">מספר הקבצים שהועלו למחשב: %1$d</string>
+    <string name="file_notify_sent_folder">התיקייה הועלתה למחשב: %1$s, %2$s</string>
+    <string name="file_notify_failed_download_file">הורדת הקובץ נכשלה: %1$s</string>
+    <string name="file_notify_failed_download_folder">הורדת התיקייה נכשלה: %1$s</string>
+    <string name="file_notify_failed_send_file">העלאת הקובץ נכשלה: %1$s</string>
+    <string name="file_notify_failed_send_folder">העלאת התיקייה נכשלה: %1$s</string>
     <string name="file_notify_canceled">ההעברה בוטלה: %1$s</string>
     <string name="file_notify_failed_list">לא הועברו: %1$s</string>
-    <string name="file_notify_skipped_list">קישורים שדולגו: %1$s</string>
-    <string name="file_notify_saved_to">מיקום השמירה: %1$s</string>
+    <string name="file_notify_skipped_list">קישורים שלא הועברו: %1$s</string>
+    <string name="file_notify_saved_to">נשמר: %1$s</string>
     <string name="file_notify_on_computer">במחשב: %1$s</string>
     <string name="file_action_download_folder">הורדת התיקייה</string>
-    <string name="file_action_send_folder">שליחת התיקייה למחשב…</string>
+    <string name="file_action_send_folder">העלאת התיקייה למחשב…</string>
     <string name="file_action_properties">מאפיינים</string>
     <string name="file_action_close">סגירה</string>
     <string name="file_action_send">שליחה</string>
-    <string name="file_folder_scanning">ספירת תוכן התיקייה…</string>
+    <string name="file_folder_scanning">חישוב גודל התיקייה…</string>
     <string name="file_folder_scan_summary">קבצים: %1$d · תיקיות: %2$d · גודל: %3$s</string>
     <string name="file_folder_scan_summary_limited">קבצים: לפחות %1$d · תיקיות: %2$d · גודל: לפחות %3$s</string>
-    <string name="file_folder_links">קישורים ידולגו: %1$d</string>
-    <string name="file_folder_large">התיקייה גדולה: יותר מ-1 GB או יותר מ-5000 קבצים. ההעברה עשויה להימשך זמן מה. להמשיך?</string>
-    <string name="file_folder_deep_note">תיקיות בעומק של יותר מ־%1$d רמות ידולגו.</string>
-    <string name="file_folder_scan_limit">התיקייה גדולה מאוד: הספירה הופסקה לאחר %1$d פריטים. אותן מגבלות יחולו גם על ההעברה.</string>
-    <string name="file_folder_conflict">אם כבר קיים קובץ או תיקייה בשם הזה, יתווסף לשם העותק ״(2)״.</string>
+    <string name="file_folder_links">קישורים שלא יועברו: %1$d</string>
+    <string name="file_folder_large">זו תיקייה גדולה. היא תופסת יותר מ־1 GB או מכילה יותר מ־5000 קבצים. ההעברה עשויה להימשך זמן מה. להמשיך?</string>
+    <string name="file_folder_deep_note">ההעברה תדלג על תיקיות בעומק של יותר מ־%1$d רמות.</string>
+    <string name="file_folder_scan_limit">התיקייה גדולה מאוד. הספירה נעצרה אחרי %1$d פריטים. אותן מגבלות יחולו גם על ההעברה.</string>
+    <string name="file_folder_conflict">אם כבר יש תיקייה או קובץ באותו שם, לשם העותק יתווסף ״(2)״.</string>
     <string name="file_folder_download_title">להוריד את התיקייה?</string>
-    <string name="file_folder_send_title">לשלוח את התיקייה למחשב?</string>
-    <string name="file_transfer_busy">כבר מתבצעת העברה. יש להמתין לסיומה או לבטל אותה מההתראה.</string>
+    <string name="file_folder_send_title">להעלות את התיקייה למחשב?</string>
+    <string name="file_transfer_busy">כבר מתבצעת העברה. אפשר להמתין לסיומה או לבטל אותה דרך ההתראה.</string>
     <string name="file_transfer_canceled">ההעברה בוטלה.</string>
     <string name="file_result_title">תוצאות ההעברה</string>
-    <string name="file_result_counts">הועברו: %1$d מתוך %2$d קבצים.</string>
+    <string name="file_result_counts">הועברו %1$d מתוך %2$d קבצים.</string>
     <string name="file_result_failed">לא הועברו (%1$d):</string>
-    <string name="file_result_skipped">קישורים שדולגו (%1$d):</string>
-    <string name="file_reason_too_deep">%1$s (עומק גדול מדי)</string>
+    <string name="file_result_skipped">קישורים שלא הועברו (%1$d):</string>
+    <string name="file_reason_too_deep">%1$s (עמוק מדי בהיררכיית התיקיות)</string>
     <string name="file_reason_failed">%1$s: %2$s</string>
     <string name="file_props_title">מאפיינים</string>
     <string name="file_props_name">שם</string>
@@ -185,33 +185,33 @@
     <string name="file_props_kind_other">אחר</string>
     <string name="file_props_size">גודל</string>
     <string name="file_props_modified">שינוי אחרון</string>
-    <string name="file_props_accessed">גישה אחרונה</string>
+    <string name="file_props_accessed">פתיחה אחרונה</string>
     <string name="file_props_permissions">הרשאות</string>
     <string name="file_props_owner">בעלים</string>
     <string name="file_props_group">קבוצה</string>
-    <string name="file_props_link_target">מצביע אל</string>
+    <string name="file_props_link_target">יעד הקישור</string>
     <string name="file_props_hidden">מוסתר</string>
-    <string name="file_props_hidden_yes">מתחיל בנקודה (מוסתר)</string>
+    <string name="file_props_hidden_yes">השם מתחיל בנקודה (מוסתר)</string>
     <string name="file_props_hidden_no">שם רגיל (גלוי)</string>
-    <string name="file_props_counting">מתבצעת ספירה…</string>
+    <string name="file_props_counting">הספירה מתבצעת…</string>
     <string name="file_props_stop_count">עצירת הספירה</string>
-    <string name="file_props_count_stopped">הספירה הופסקה.</string>
-    <string name="file_props_count_limited">הספירה הופסקה לאחר שהגיעה למגבלה.</string>
+    <string name="file_props_count_stopped">הספירה נעצרה.</string>
+    <string name="file_props_count_limited">הספירה נעצרה כי הגיעה למגבלה.</string>
     <string name="file_props_folder_value">%1$s · קבצים: %2$d · תיקיות: %3$d</string>
     <string name="file_props_not_available">לא זמין</string>
     <string name="file_props_error">לא ניתן לקרוא את המאפיינים: %1$s</string>
     <plurals name="file_files_count">
-        <item quantity="one">%1$d קובץ</item>
+        <item quantity="one">קובץ %1$d</item>
         <item quantity="two">%1$d קבצים</item>
         <item quantity="other">%1$d קבצים</item>
     </plurals>
     <string name="file_search_hint">חיפוש לפי שם</string>
     <string name="file_search_deep">חיפוש בתיקיות משנה</string>
-    <string name="file_search_clear">ניקוי החיפוש</string>
-    <string name="file_search_running">מתבצע חיפוש… תיקיות שנבדקו: %1$d</string>
+    <string name="file_search_clear">איפוס החיפוש</string>
+    <string name="file_search_running">החיפוש מתבצע… מספר התיקיות שנבדקו: %1$d</string>
     <string name="file_search_found">נמצאו: %1$d</string>
-    <string name="file_search_found_limited">מוצגות %1$d התוצאות הראשונות. כדאי להזין שם מדויק יותר.</string>
-    <string name="file_search_none">לא נמצא דבר בתיקייה זו ובתיקיות המשנה שלה.</string>
-    <string name="file_search_failed">תיקיות שלא ניתן היה לפתוח: %1$d</string>
-    <string name="file_search_here_none">לא נמצאו התאמות בתיקייה הזו. אפשר לחפש גם בתיקיות המשנה.</string>
+    <string name="file_search_found_limited">מוצגות %1$d התוצאות הראשונות. כדאי לדייק את שם הקובץ.</string>
+    <string name="file_search_none">לא נמצאו תוצאות בתיקייה הזו או בתיקיות המשנה שלה.</string>
+    <string name="file_search_failed">מספר התיקיות שלא ניתן לפתוח: %1$d</string>
+    <string name="file_search_here_none">אין התאמות בתיקייה הזו. כדאי לנסות לחפש גם בתיקיות המשנה.</string>
 </resources>

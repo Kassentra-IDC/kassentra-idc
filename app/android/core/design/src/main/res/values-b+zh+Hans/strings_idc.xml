@@ -132,7 +132,7 @@
     <string name="idc_hero_access_requested">有 AI 请求访问你的电脑</string>
     <string name="idc_hero_shift_until">班次到 %1$s</string>
     <string name="idc_hero_no_access">目前没有 AI 拥有访问权限</string>
-    <string name="idc_hero_review">查看</string>
+    <string name="idc_hero_review">查看请求</string>
     <string name="idc_hero_open_access">打开 AI 访问</string>
     <string name="idc_hero_stopping">正在停止…</string>
 

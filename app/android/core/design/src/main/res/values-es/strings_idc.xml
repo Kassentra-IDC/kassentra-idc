@@ -136,7 +136,7 @@
     <string name="idc_hero_access_requested">Una IA pide acceso a sus equipos</string>
     <string name="idc_hero_shift_until">Turno hasta %1$s</string>
     <string name="idc_hero_no_access">Ahora mismo ninguna IA tiene acceso</string>
-    <string name="idc_hero_review">Revisar</string>
+    <string name="idc_hero_review">Abrir solicitud</string>
     <string name="idc_hero_open_access">Abrir acceso de IA</string>
     <string name="idc_hero_stopping">Deteniendo…</string>
 

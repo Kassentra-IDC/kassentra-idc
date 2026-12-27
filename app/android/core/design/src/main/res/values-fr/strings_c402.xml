@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- C402: notification levels and sounds -->
+    <string name="notif_levels_section">Comment arrivent les notifications</string>
+    <string name="notif_level_urgent">Urgentes</string>
+    <string name="notif_level_urgent_note">Confirmations, demandes d\'accès et nouveaux ordinateurs. Elles s\'affichent par-dessus les autres applis.</string>
+    <string name="notif_urgent_always">Impossible de les désactiver séparément : sans elles, une IA attend une réponse en vain.</string>
+    <string name="notif_level_important">Importantes</string>
+    <string name="notif_level_important_note">Pannes d\'ordinateurs, mises à jour des services, rapports.</string>
+    <string name="notif_level_quiet">Discrètes</string>
+    <string name="notif_level_quiet_note">Bilans à la fin d\'un accès. Sans son.</string>
+    <string name="notif_sound">Son</string>
+    <string name="notif_vibrate">Vibreur</string>
+    <string name="notif_sound_none">Aucun son</string>
+    <string name="notif_sound_phone">Son du téléphone…</string>
+    <string name="notif_sound_signal">Signal</string>
+    <string name="notif_sound_voskhod">Lever du soleil</string>
+    <string name="notif_sound_marimba">Marimba</string>
+    <string name="notif_sound_steklo">Verre</string>
+    <string name="notif_sound_puzyr">Bulle</string>
+    <string name="notif_sound_kosmos">Cosmos</string>
+    <string name="notif_test">Notification de test</string>
+    <string name="notif_test_note">Une notification urgente arrive dans 5 secondes. Passez à une autre appli pour voir si elle s\'affiche.</string>
+    <string name="notif_test_title">Test des notifications</string>
+    <string name="notif_test_text">Si vous voyez ceci par-dessus une autre appli, tout est prêt.</string>
+    <string name="notif_system">Réglages Android</string>
+    <string name="notif_autostart">Démarrage auto</string>
+    <string name="notif_fix">Corriger</string>
+    <string name="notif_warn_off">Les notifications de cette appli sont désactivées dans Android.</string>
+    <string name="notif_warn_urgent">Les notifications urgentes sont abaissées dans Android et ne s\'affichent pas.</string>
+    <string name="notif_warn_battery">Android peut mettre l\'appli en veille en arrière-plan, et les demandes arriveront en retard.</string>
+    <string name="notif_warn_xiaomi">Sur Xiaomi, Redmi et POCO, activez « Notifications flottantes » et « Démarrage auto » pour Kassentra IDC.</string>
+    <string name="notif_repeat">Répéter les urgentes</string>
+    <string name="notif_repeat_note">Sans réponse, rappeler après 30 et 60 secondes.</string>
+    <string name="notif_all">Notifications</string>
+    <string name="notif_all_note">Désactivées, l\'appli n\'affiche plus aucune notification. Les demandes de l\'IA ne sont visibles que dans l\'appli, et l\'IA attend leur expiration.</string>
+</resources>

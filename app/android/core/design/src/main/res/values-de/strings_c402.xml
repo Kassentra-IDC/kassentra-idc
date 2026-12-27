@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- C402: notification levels and sounds -->
+    <string name="notif_levels_section">Wie Benachrichtigungen ankommen</string>
+    <string name="notif_level_urgent">Dringend</string>
+    <string name="notif_level_urgent_note">Bestätigungen, Zugriffsanfragen und neue Computer. Erscheinen über anderen Apps.</string>
+    <string name="notif_urgent_always">Sie lassen sich nicht einzeln ausschalten: Ohne sie wartet eine KI vergeblich auf Antwort.</string>
+    <string name="notif_level_important">Wichtig</string>
+    <string name="notif_level_important_note">Computerprobleme, Dienst-Updates, Berichte.</string>
+    <string name="notif_level_quiet">Leise</string>
+    <string name="notif_level_quiet_note">Zusammenfassungen nach Ende eines Zugriffs. Ohne Ton.</string>
+    <string name="notif_sound">Ton</string>
+    <string name="notif_vibrate">Vibration</string>
+    <string name="notif_sound_none">Kein Ton</string>
+    <string name="notif_sound_phone">Ton des Telefons…</string>
+    <string name="notif_sound_signal">Signal</string>
+    <string name="notif_sound_voskhod">Sonnenaufgang</string>
+    <string name="notif_sound_marimba">Marimba</string>
+    <string name="notif_sound_steklo">Glas</string>
+    <string name="notif_sound_puzyr">Blase</string>
+    <string name="notif_sound_kosmos">Kosmos</string>
+    <string name="notif_test">Testbenachrichtigung</string>
+    <string name="notif_test_note">In 5 Sekunden kommt eine dringende Benachrichtigung. Wechseln Sie zu einer anderen App und prüfen Sie, ob sie erscheint.</string>
+    <string name="notif_test_title">Benachrichtigungstest</string>
+    <string name="notif_test_text">Wenn Sie das über einer anderen App sehen, ist alles eingerichtet.</string>
+    <string name="notif_system">Android-Einstellungen</string>
+    <string name="notif_autostart">Autostart</string>
+    <string name="notif_fix">Beheben</string>
+    <string name="notif_warn_off">Benachrichtigungen dieser App sind in Android ausgeschaltet.</string>
+    <string name="notif_warn_urgent">Dringende Benachrichtigungen sind in Android herabgestuft und erscheinen nicht.</string>
+    <string name="notif_warn_battery">Android kann die App im Hintergrund schlafen legen, dann kommen Anfragen verspätet an.</string>
+    <string name="notif_warn_xiaomi">Bei Xiaomi, Redmi und POCO für Kassentra IDC „Schwebende Benachrichtigungen“ und „Autostart“ einschalten.</string>
+    <string name="notif_repeat">Dringende wiederholen</string>
+    <string name="notif_repeat_note">Ohne Antwort nach 30 und 60 Sekunden erneut erinnern.</string>
+    <string name="notif_all">Benachrichtigungen</string>
+    <string name="notif_all_note">Ausgeschaltet zeigt die App gar keine Benachrichtigungen. KI-Anfragen sind nur in der App sichtbar, und die KI wartet, bis die Anfrage abläuft.</string>
+</resources>

@@ -136,7 +136,7 @@
     <string name="idc_hero_access_requested">Une IA demande l\'accès à vos ordinateurs</string>
     <string name="idc_hero_shift_until">Créneau jusqu\'à %1$s</string>
     <string name="idc_hero_no_access">Aucune IA n\'a d\'accès pour le moment</string>
-    <string name="idc_hero_review">Vérifier</string>
+    <string name="idc_hero_review">Ouvrir la demande</string>
     <string name="idc_hero_open_access">Ouvrir l\'accès IA</string>
     <string name="idc_hero_stopping">Arrêt…</string>
 

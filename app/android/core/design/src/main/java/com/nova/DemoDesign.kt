@@ -247,7 +247,13 @@ fun Txt(
         color = color, fontSize = size.sp, lineHeight = (size + if (display) 4 else 6).sp,
         fontWeight = if (display) (if (bold) FontWeight.Bold else FontWeight.SemiBold) else if (bold) FontWeight.SemiBold else FontWeight.Normal,
         fontFamily = when { mono -> MonoFamily; display -> DisplayFamily; else -> SansFamily },
-        textDirection = if (mono) androidx.compose.ui.text.style.TextDirection.Ltr else androidx.compose.ui.text.style.TextDirection.Content,
+        // C402: in Hebrew and Arabic a line that starts with a Latin name (Kassentra IDC, sshj) must still read
+        // and align right to left; mono text (paths, commands, keys) stays left to right.
+        textDirection = when {
+            mono -> androidx.compose.ui.text.style.TextDirection.Ltr
+            LocalLayoutDirection.current == LayoutDirection.Rtl -> androidx.compose.ui.text.style.TextDirection.Rtl
+            else -> androidx.compose.ui.text.style.TextDirection.Content
+        },
     ))
 }
 

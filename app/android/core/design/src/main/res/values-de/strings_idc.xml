@@ -134,7 +134,7 @@
     <string name="idc_hero_access_requested">Eine KI bittet um Zugriff auf Ihre Computer</string>
     <string name="idc_hero_shift_until">Schicht bis %1$s</string>
     <string name="idc_hero_no_access">Gerade hat keine KI Zugriff</string>
-    <string name="idc_hero_review">Prüfen</string>
+    <string name="idc_hero_review">Anfrage öffnen</string>
     <string name="idc_hero_open_access">KI-Zugriff öffnen</string>
     <string name="idc_hero_stopping">Stoppen…</string>
 

@@ -138,7 +138,7 @@
     <string name="idc_hero_access_requested">ШІ просить доступ до ваших комп\'ютерів</string>
     <string name="idc_hero_shift_until">Зміна до %1$s</string>
     <string name="idc_hero_no_access">У ШІ зараз немає доступу</string>
-    <string name="idc_hero_review">Переглянути</string>
+    <string name="idc_hero_review">Відкрити запит</string>
     <string name="idc_hero_open_access">Відкрити доступ ШІ</string>
     <string name="idc_hero_stopping">Зупиняємо…</string>
 

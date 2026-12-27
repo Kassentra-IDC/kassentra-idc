@@ -162,7 +162,7 @@
     <string name="mach_smart_media_errors">erros de mídia %1$d</string>
     <string name="mach_master_home_title">Algo errado com o dispositivo?</string>
     <string name="mach_master_subtitle">O assistente encontra e resolve falhas de computadores, telefones, fones, mouses, impressoras e Wi-Fi. Sem a sua permissão, não muda nada.</string>
-    <string name="mach_master_action_check">Verificar</string>
+    <string name="mach_master_action_check">Verificação rápida</string>
     <string name="mach_master_action_open">Abrir assistente</string>
     <string name="mach_master_last_case">Último caso</string>
     <string name="mach_master_server">Servidor do assistente</string>

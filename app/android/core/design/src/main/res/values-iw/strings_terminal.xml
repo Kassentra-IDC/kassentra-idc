@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- מסך המסוף -->
-    <string name="term_state_connecting">מתחבר…</string>
+    <string name="term_state_connecting">מתבצע חיבור…</string>
     <string name="term_state_unavailable">לא זמינים</string>
-    <string name="term_action_hide_metrics">הסתרת המדדים</string>
-    <string name="term_action_show_metrics">הצגת המדדים</string>
-    <string name="term_action_reconnect">התחברות מחדש</string>
+    <string name="term_action_hide_metrics">הסתרת מדדים</string>
+    <string name="term_action_show_metrics">הצגת מדדים</string>
+    <string name="term_action_reconnect">חיבור מחדש</string>
     <string name="term_action_scroll_bottom">⤓ למטה</string>
     <string name="term_action_clear">ניקוי</string>
-    <string name="term_action_really_clear">אישור ניקוי</string>
+    <string name="term_action_really_clear">אישור הניקוי</string>
     <string name="term_action_history">היסטוריה</string>
     <string name="term_section_metrics">מדדים</string>
-    <string name="term_metric_temp">TEMP</string>
-    <string name="term_notice_not_connected">אין חיבור — יש לבחור ״התחברות מחדש״</string>
-    <string name="term_notice_no_multiline_paste">אי אפשר להדביק כאן כמה שורות בבת אחת — התוכנה אינה תומכת בהדבקה בטוחה</string>
+    <string name="term_metric_temp">טמפ׳</string>
+    <string name="term_notice_not_connected">אין חיבור. יש ללחוץ על ״חיבור מחדש״.</string>
+    <string name="term_notice_no_multiline_paste">אי אפשר להדביק כאן כמה שורות בבת אחת כי התוכנה לא תומכת בהדבקה בטוחה</string>
     <string name="term_notice_template_saved">★ התבנית נשמרה: %1$s</string>
     <string name="term_notice_template_removed">התבנית נמחקה: %1$s</string>
-    <string name="term_notice_copied_chars">הועתקו %1$d תווים</string>
-    <string name="term_notice_clipboard_empty">לוח ההעתקה ריק</string>
-    <string name="term_session_line">סשן %1$s · %2$s</string>
-    <string name="term_session_control">שליטה: הקלט נשלח לסוכן</string>
-    <string name="term_session_view">צפייה בלבד</string>
+    <string name="term_notice_copied_chars">מספר התווים שהועתקו: %1$d</string>
+    <string name="term_notice_clipboard_empty">לוח העריכה ריק</string>
+    <string name="term_session_line">הפעלה %1$s · %2$s</string>
+    <string name="term_session_control">שליטה: הקלט מועבר לסוכן</string>
+    <string name="term_session_view">צפייה</string>
 
     <!-- תבניות והיסטוריה -->
     <string name="term_title_templates">תבניות</string>
-    <string name="term_templates_hint">הקשה מכניסה את הפקודה לשורת הקלט בלי להריץ אותה. לחיצה ממושכת מוחקת את התבנית. ★ — תבנית חדשה</string>
-    <string name="term_templates_empty">★ — תבנית חדשה</string>
+    <string name="term_templates_hint">לחיצה מוסיפה את הפקודה לשורה בלי להריץ אותה. לחיצה ארוכה מוחקת אותה. ★ ליצירת תבנית חדשה</string>
+    <string name="term_templates_empty">★ תבנית חדשה</string>
     <string name="term_title_history">היסטוריית פקודות</string>
-    <string name="term_history_hint">פקודות שנשלחו מתבניות או מההיסטוריה</string>
+    <string name="term_history_hint">פקודות שנשלחו מהתבניות או מההיסטוריה</string>
     <string name="term_history_empty">ההיסטוריה ריקה</string>
 
-    <!-- קיצורי tmux -->
+    <!-- קיצורי דרך של tmux -->
     <string name="term_tmux_detach">ניתוק</string>
     <string name="term_tmux_new_window">חלון חדש</string>
     <string name="term_tmux_next_window">החלון הבא</string>
@@ -41,68 +41,68 @@
     <string name="term_tmux_copy_mode">מצב העתקה</string>
 
     <!-- סוכני AI -->
-    <string name="term_home_agents_title">סוכני AI שפועלים כעת</string>
-    <string name="term_home_agents_no_view">הסוכן הופעל ללא חיבור לסשן פעיל: הוא מופיע ברשימה, אך אי אפשר לפתוח אותו.</string>
+    <string name="term_home_agents_title">סוכני AI פעילים כעת</string>
+    <string name="term_home_agents_no_view">הסוכן פועל בלי חיבור למסוף. הוא מופיע ברשימה, אבל אי אפשר לפתוח אותו.</string>
     <string name="term_shell">מעטפת</string>
     <string name="term_agents_loading">סוכנים…</string>
     <string name="term_agents_count">סוכנים (%1$d)</string>
-    <string name="term_agents_empty">אין סשנים של tmux ואין סוכנים פעילים.</string>
+    <string name="term_agents_empty">אין הפעלות tmux או סוכנים פעילים.</string>
     <string name="term_agents_list_error">לא ניתן לקבל את הרשימה: %1$s</string>
-    <string name="term_agents_help">״צפייה״ — קריאה בלבד. ״שליטה״ — הקלט נשלח לסוכן. ליציאה מהסשן: Ctrl+B, ואז D (הסוכן ימשיך לעבוד).</string>
-    <string name="term_sessions_title">סשנים במחשב</string>
-    <string name="term_searching">מתבצע חיפוש…</string>
+    <string name="term_agents_help">במצב ״צפייה״ אפשר רק לקרוא. במצב ״שליטה״ הקלט מועבר לסוכן. כדי להתנתק בלי לעצור את הסוכן, יש ללחוץ על Ctrl+B ואז על D.</string>
+    <string name="term_sessions_title">הפעלות במחשב</string>
+    <string name="term_searching">חיפוש…</string>
     <string name="term_action_view">צפייה</string>
     <string name="term_action_control">שליטה</string>
     <string name="term_agent_line">%1$s · %2$s</string>
-    <string name="term_agent_status_line">%1$s · פעיל %2$s</string>
-    <string name="term_agent_none">הסוכן לא הופעל</string>
-    <string name="term_agent_outside_tmux">רץ מחוץ ל-tmux</string>
-    <string name="term_agent_working">עובד</string>
+    <string name="term_agent_status_line">%1$s · פעיל כבר %2$s</string>
+    <string name="term_agent_none">הסוכן לא פעיל</string>
+    <string name="term_agent_outside_tmux">פועל מחוץ לסביבת tmux</string>
+    <string name="term_agent_working">פעיל</string>
     <string name="term_agent_waiting">ממתין לקלט</string>
     <string name="term_agent_stopped">נעצר</string>
-    <string name="term_agent_not_in_tmux">הסוכן הופעל מחוץ ל-tmux — אי אפשר להתחבר לסשן בזמן אמת.</string>
-    <string name="term_uptime_days">%1$d ימים %2$d שעות</string>
-    <string name="term_uptime_hours">%1$d שעות %2$d דקות</string>
-    <string name="term_uptime_minutes">%1$d דקות</string>
+    <string name="term_agent_not_in_tmux">הסוכן הופעל מחוץ לסביבת tmux ולכן אי אפשר להתחבר אליו בזמן אמת.</string>
+    <string name="term_uptime_days">%1$d ימ׳ %2$d שע׳</string>
+    <string name="term_uptime_hours">%1$d שע׳ %2$d דק׳</string>
+    <string name="term_uptime_minutes">%1$d דק׳</string>
 
-    <!-- מצבי הפעלה -->
-    <string name="term_session_ended">הסשן הסתיים</string>
-    <string name="term_connection_lost">החיבור נותק</string>
-    <string name="term_error_connect_failed">החיבור נכשל</string>
+    <!-- מצבי ההפעלה -->
+    <string name="term_session_ended">ההפעלה הסתיימה</string>
+    <string name="term_connection_lost">החיבור נקטע</string>
+    <string name="term_error_connect_failed">שגיאת חיבור</string>
 
     <!-- שגיאות SSH -->
     <string name="term_error_device_not_found">המחשב לא נמצא</string>
-    <string name="term_error_no_address_or_user">לא הוגדרו כתובת או שם משתמש</string>
-    <string name="term_error_key_not_confirmed">מפתח המחשב עדיין לא אושר. יש לפתוח את מסך הבית ולהשוות את טביעת האצבע.</string>
-    <string name="term_error_key_rejected">מפתח המחשב נדחה. החיבור בוטל.</string>
+    <string name="term_error_no_address_or_user">חסרה כתובת או שחסר שם משתמש</string>
+    <string name="term_error_key_not_confirmed">מפתח המחשב עדיין לא אושר. יש לפתוח את ״דף הבית״ ולבדוק את טביעת האצבע של המפתח.</string>
+    <string name="term_error_key_rejected">מפתח המחשב לא התקבל. החיבור בוטל.</string>
     <string name="term_error_host_key_changed">מפתח המחשב השתנה. החיבור נחסם.</string>
     <string name="term_error_host_key_blocked">מפתח המחשב השתנה. החיבור נחסם.</string>
     <string name="term_error_key_not_accepted">המחשב לא קיבל את מפתח האפליקציה</string>
-    <string name="term_error_no_connection">אין חיבור למחשב (LAN ו-Tailscale)</string>
+    <string name="term_error_no_connection">אין חיבור למחשב דרך LAN או Tailscale</string>
     <string name="term_error_connection_closed">החיבור נסגר</string>
     <string name="term_error_ssh">שגיאת SSH: %1$s</string>
 
-    <!-- הערות חיבור -->
+    <!-- הודעות חיבור -->
     <string name="term_note_network_changed">הרשת השתנתה</string>
     <string name="term_note_network_back">החיבור לרשת חזר</string>
-    <string name="term_note_back_on_lan">החיבור חזר ל-LAN</string>
-    <string name="term_note_reconnected">%1$s · החיבור חודש בתוך %2$.1f שנ׳</string>
+    <string name="term_note_back_on_lan">החיבור חזר לרשת LAN</string>
+    <string name="term_note_reconnected">%1$s · החיבור חודש תוך %2$.1f שנ׳</string>
 
-    <!-- בדיקת נתיב -->
-    <string name="term_probe_ok">✓ %1$s %2$s · %3$d מילישניות · %4$s</string>
+    <!-- בדיקת נתיב החיבור -->
+    <string name="term_probe_ok">✓ %1$s %2$s · %3$d ms · %4$s</string>
     <string name="term_probe_needs_trust">⚠ %1$s %2$s: מפתח המחשב עדיין לא אושר (%3$s). יש לבחור את המחשב ולאשר את המפתח</string>
     <string name="term_probe_host_changed">✗ %1$s %2$s: מפתח המחשב השתנה. החיבור נחסם</string>
     <string name="term_probe_failed">✗ %1$s %2$s: %3$s</string>
-    <string name="term_probe_no_route">אין חיבור בכתובת הזאת</string>
-    <string name="term_probe_no_address">✗ לא הוגדרה כתובת</string>
+    <string name="term_probe_no_route">אין חיבור בכתובת הזו</string>
+    <string name="term_probe_no_address">✗ לא הוגדרה אף כתובת</string>
 
     <!-- SMART -->
     <string name="term_smart_unparsed">לא ניתן לפענח את התשובה של smartctl</string>
-    <string name="term_smart_no_access">אין גישה: יש להריץ smart-setup.sh (sudo)</string>
-    <string name="term_smart_unsupported">SMART אינו נתמך במחשב הזה או במתאם USB</string>
+    <string name="term_smart_no_access">אין גישה. יש להריץ את smart-setup.sh עם הרשאות sudo.</string>
+    <string name="term_smart_unsupported">המחשב או גשר ה־USB לא תומכים בטכנולוגיית SMART</string>
     <string name="term_metrics_cpu_ram">CPU %1$d%%  RAM %2$d%%</string>
     <string name="term_metrics_cpu_ram_temp">CPU %1$d%%  RAM %2$d%%  %3$d°C</string>
-    <string name="term_connection_restored">החיבור חודש, נפתח סשן חדש</string>
-    <string name="term_session_windows">חלונות הסשן (צפייה בלבד):</string>
-    <string name="term_agent_no_output">הסוכן רושם את הפלט ביומן. יש לפתוח את חלון התקדמות העבודה, אם הוא קיים בסשן.</string>
+    <string name="term_connection_restored">החיבור חודש ונפתחה הפעלה חדשה</string>
+    <string name="term_session_windows">חלונות ההפעלה (לצפייה בלבד):</string>
+    <string name="term_agent_no_output">הסוכן כותב את הפלט ליומן. אם יש בהפעלה חלון למעקב אחר ההתקדמות, אפשר לפתוח אותו.</string>
 </resources>

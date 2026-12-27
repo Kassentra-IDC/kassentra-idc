@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="idc_rename_computer">שינוי שם</string>
-    <string name="idc_rename_computer_title">שינוי השם של „%1$s”</string>
+    <string name="idc_rename_computer">שינוי שם המחשב</string>
+    <string name="idc_rename_computer_title">שינוי השם של ״%1$s״</string>
     <string name="idc_rename_computer_field">שם</string>
-    <string name="idc_rename_computer_note">אותיות, ספרות, רווחים ו־. _ ( ) -, עד 40 תווים. השם ישתנה בכל השרתים, וגם פרופיל ה־SSH של המחשב יקבל אותו.</string>
+    <string name="idc_rename_computer_note">עד 40 תווים. אפשר להשתמש באותיות, בספרות, ברווחים ובסימנים ‎. _ ( ) -‎. השם ישתנה בכל השרתים וגם בפרופיל SSH של המחשב הזה.</string>
 </resources>
