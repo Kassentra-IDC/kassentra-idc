@@ -12,10 +12,10 @@
     <string name="common_nav_settings">إعدادات</string>
     <string name="common_nav_ai_access">وصول AI</string>
     <string name="common_nav_ssh_keys">مفاتيح SSH</string>
-    <string name="common_nav_machines">آلات</string>
+    <string name="common_nav_machines">الأجهزة</string>
     <string name="common_nav_help">مساعدة</string>
     <string name="common_nav_about">عن التطبيق</string>
-    <string name="common_nav_prompts">برومبتات</string>
+    <string name="common_nav_prompts">أوامر جاهزة</string>
     <string name="common_nav_passwords">كلمات المرور</string>
 
     <!-- إجراءات مشتركة -->
@@ -29,7 +29,7 @@
     <string name="common_action_select">تحديد</string>
     <string name="common_action_connect">اتصال</string>
     <string name="common_action_allow">السماح</string>
-    <string name="common_action_deny">الرفض</string>
+    <string name="common_action_deny">منع</string>
     <string name="common_action_reject">رفض</string>
     <string name="common_action_extend">تمديد</string>
     <string name="common_action_resume">استئناف</string>
@@ -51,7 +51,7 @@
     <string name="common_state_error">خطأ</string>
     <string name="common_state_no_machine_data">لا توجد بيانات عن الحاسوب</string>
 
-    <!-- تبويبات الآلة -->
+    <!-- تبويبات الجهاز -->
     <string name="common_tab_status">الحالة</string>
     <string name="common_tab_tasks">المهام</string>
     <string name="common_tab_files">الملفات</string>
@@ -70,7 +70,7 @@
     <string name="common_row_help_subtitle">كيف يعمل التطبيق وما تفعله إذا تعطّل شيء</string>
     <string name="common_row_about_title">عن التطبيق</string>
     <string name="common_row_about_subtitle">الإصدار والبناء والمؤلف</string>
-    <string name="common_row_prompts_title">برومبتات للوكلاء</string>
+    <string name="common_row_prompts_title">أوامر جاهزة للوكلاء</string>
     <string name="common_row_prompts_subtitle">مهام جاهزة: انسخها أو سلّمها إلى وكيل</string>
     <string name="common_row_files_title">الملفات</string>
     <string name="common_row_files_subtitle">مجلدات وملفات الحاسوب المحدد</string>
@@ -94,10 +94,10 @@
     <string name="common_about_build_date">تاريخ البناء</string>
     <string name="common_about_copy_version">نسخ الإصدار</string>
     <string name="common_about_copied">تم النسخ</string>
-    <string name="common_about_version_line">Kassentra IDC %1$s (بناء %2$s, %3$s)</string>
+    <string name="common_about_version_line">Kassentra IDC %1$s (بناء %2$s، %3$s)</string>
     <string name="common_about_project_title">عن المشروع</string>
-    <string name="common_about_project_lead">‏Kassentra IDC لوحة تحكم تمكّن مساعدات AI من العمل على حواسيبك العاملة بـ Linux وSteamOS وWindows 11 وعلى أجهزة Android. يمر كل إجراء من إجراءات AI عبر خادمك الخاص، ولا يُنفَّذ إلا عندما تفتح الوصول بنفسك.</string>
-    <string name="common_about_project_body">أنشأ المشروع شخص واحد من أجل الراحة وإتاحة الوصول والاستخدام المجاني. أولًا لنفسه، ثم لكل من يريد طريقة بسيطة وصادقة لتمكين AI من العمل على حاسوب دون تسليمه مفاتيح كل شيء.</string>
+    <string name="common_about_project_lead">‏Kassentra IDC لوحة تحكم تمكّن مساعدي الذكاء الاصطناعي من العمل على حواسيبك العاملة بـ Linux وSteamOS وWindows 11 وعلى أجهزة Android. يمر كل إجراء من إجراءات الذكاء الاصطناعي عبر خادمك الخاص، ولا يُنفَّذ إلا عندما تفتح الوصول بنفسك.</string>
+    <string name="common_about_project_body">مشروع فردي بُني ليكون عمليًا ومتاحًا ومجانيًا: بدأ لحاجة شخصية، ثم أُتيح لكل من يريد طريقة بسيطة وموثوقة ليسمح للذكاء الاصطناعي بالعمل على حاسوبه دون تسليمه كل الصلاحيات.</string>
     <string name="common_about_project_tail">بلا اشتراكات وبلا إعلانات. تبقى المفاتيح وكلمات المرور والبيانات معك: على هذا الهاتف وعلى حواسيبك.</string>
     <string name="common_about_components_title">مكونات مفتوحة المصدر</string>
     <string name="common_about_exo_font">خط Exo 2</string>
@@ -105,7 +105,7 @@
     <string name="common_nav_master_experience">التشخيص والإصلاح: الخبرة والمهارات</string>
     <string name="common_row_master_subtitle">المهارات والحالات والذاكرة والطراز والحد اليومي</string>
     <string name="common_backup_restore_title">بعد الاستعادة</string>
-    <string name="common_backup_restore_keys">عادت الإعدادات وقائمة الآلات، لكن مفاتيح SSH لا تُنسخ. أعد ربط المفاتيح: افتح «مفاتيح SSH»، أنشئ مفتاحًا أو استورده، ثم اختره في ملف تعريف الآلة.</string>
+    <string name="common_backup_restore_keys">عادت الإعدادات وقائمة الأجهزة، لكن مفاتيح SSH لا تُنسخ. أعد ربط المفاتيح: افتح «مفاتيح SSH»، أنشئ مفتاحًا أو استورده، ثم اختره في ملف تعريف الجهاز.</string>
     <string name="common_backup_restore_servers">خوادم وصول AI من النسخة الاحتياطية تحتاج إلى إعادة ربط: %1$s</string>
     <string name="common_backup_action_keys">ربط مفاتيح SSH</string>
     <string name="common_backup_action_servers">فتح وصول AI</string>
