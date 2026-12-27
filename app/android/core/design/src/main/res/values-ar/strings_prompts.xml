@@ -7,7 +7,7 @@
     <string name="prompt_field_search">بحث</string>
     <string name="prompt_hint_search">بحث عن محادثة أو خطأ أو نسخة احتياطية…</string>
     <string name="prompt_cat_all">الكل</string>
-    <string name="prompt_cat_mine">خاصتي</string>
+    <string name="prompt_cat_mine">موجّهاتي</string>
     <string name="prompt_cat_project">المشروع والمحادثات</string>
     <string name="prompt_cat_dev">التطوير</string>
     <string name="prompt_cat_quality">الجودة</string>
@@ -17,7 +17,7 @@
     <string name="prompt_cat_everyday">مهام يومية</string>
     <string name="prompt_cat_modes">الأوضاع</string>
     <string name="prompt_action_new_prompt">موجّه جديد</string>
-    <string name="prompt_empty_mine">ليس لديك موجّهات خاصة بعد. يمكنك إنشاء موجّه أو الضغط على «إضافة» بجانب موجّه جاهز لتخصيصه.</string>
+    <string name="prompt_empty_mine">ليس لديك موجّهات خاصة بعد. يمكنك إنشاء موجّه أو الضغط على «إلى موجّهاتي» بجانب موجّه جاهز لتخصيصه.</string>
     <string name="prompt_empty_none">لا توجد نتائج.</string>
 
     <!-- مكتبة الموجّهات: بطاقة الموجّه -->
@@ -25,7 +25,7 @@
     <string name="prompt_prepend">إضافة في البداية:</string>
     <string name="prompt_fields_empty">عدد الحقول الفارغة: %1$d. ستبقى في النص على شكل {{…}}.</string>
     <string name="prompt_action_to_agent">إرسال للوكيل</string>
-    <string name="prompt_action_to_mine">إضافة</string>
+    <string name="prompt_action_to_mine">إلى موجّهاتي</string>
 
     <!-- مكتبة الموجّهات: محرّر الموجّهات الخاصة -->
     <string name="prompt_editor_title">موجّه خاص</string>

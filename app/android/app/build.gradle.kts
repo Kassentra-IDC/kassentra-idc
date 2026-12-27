@@ -10,7 +10,7 @@ android {
         applicationId = "com.kassentra.idc"; minSdk = 29; targetSdk = 35
         // Build number = commits on the branch, so every installed build can be told apart (About screen).
         versionCode = git("rev-list", "--count", "HEAD").toIntOrNull() ?: 1
-        versionName = "0.1.2"
+        versionName = "0.1.3"
         // C375: release channel: stable by default; daily and nightly builds pass -Pchannel=daily|nightly.
         buildConfigField("String", "CHANNEL", "\"${(project.findProperty("channel") as String?) ?: "stable"}\"")
         buildConfigField("String", "GIT_HASH", "\"${git("rev-parse", "--short", "HEAD").ifEmpty { "dev" }}\"")

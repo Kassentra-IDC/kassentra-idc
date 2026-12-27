@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+**Improved**
+- Minor Arabic wording fixes in the prompts section: «موجّهاتي» for «My prompts» and «إلى موجّهاتي» for the button that copies a ready prompt there (thanks to @ds1s1s1).
+
 ## 0.1.2
 
 **Added**
