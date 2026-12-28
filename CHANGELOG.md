@@ -1,5 +1,7 @@
 # Changelog
 
+**English** · **[Русский](CHANGELOG.ru.md)**
+
 ## 0.1.5
 
 **Updating:** install the app over the old one, your data stays. For «Phone only» and the phone inside an open access update the server too: get the new code and run `sh scripts/idc-server.sh local` or `sh scripts/idc-server.sh cloudflare` again. The program on the computers has not changed, no need to reinstall it. If you use the app's quick settings tiles, add them again after the update.
