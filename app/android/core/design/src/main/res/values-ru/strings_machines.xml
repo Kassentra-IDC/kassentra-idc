@@ -360,7 +360,7 @@
     <string name="mach_master_exp_system_other">Другое</string>
     <string name="mach_master_value_yes">Да</string>
     <string name="mach_master_area_version">Версия</string>
-    <string name="mach_master_area_boot">Загрузка</string>
+    <string name="mach_master_area_boot">Включение компьютера</string>
     <string name="mach_master_area_drivers">Драйверы</string>
     <string name="mach_master_area_smart">SMART-диск</string>
     <string name="mach_master_area_space">Место на диске</string>
@@ -394,7 +394,7 @@
     <string name="mach_master_fact_kernel_s">Ядро</string>
     <string name="mach_master_fact_initrd_s">Образ initrd</string>
     <string name="mach_master_fact_userspace_s">Пространство пользователя</string>
-    <string name="mach_master_fact_boots">Загрузок</string>
+    <string name="mach_master_fact_boots">Включений в журнале</string>
     <string name="mach_master_fact_errors">Ошибок</string>
     <string name="mach_master_fact_warnings">Предупреждений</string>
     <string name="mach_master_fact_failed">Сбоев</string>

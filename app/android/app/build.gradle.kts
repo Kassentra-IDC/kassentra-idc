@@ -4,13 +4,13 @@ import org.gradle.api.tasks.bundling.Tar
 
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
 android {
-    namespace = "com.nova.app"
+    namespace = "com.kassentra.idc.app"
     compileSdk = 35
     defaultConfig {
         applicationId = "com.kassentra.idc"; minSdk = 29; targetSdk = 35
         // Build number = commits on the branch, so every installed build can be told apart (About screen).
         versionCode = git("rev-list", "--count", "HEAD").toIntOrNull() ?: 1
-        versionName = "0.1.3"
+        versionName = "0.1.5"
         // C375: release channel: stable by default; daily and nightly builds pass -Pchannel=daily|nightly.
         buildConfigField("String", "CHANNEL", "\"${(project.findProperty("channel") as String?) ?: "stable"}\"")
         buildConfigField("String", "GIT_HASH", "\"${git("rev-parse", "--short", "HEAD").ifEmpty { "dev" }}\"")

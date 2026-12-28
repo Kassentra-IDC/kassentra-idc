@@ -48,15 +48,12 @@
     <string name="idc_shift_until_with_phone">גישה עד %1$s · כולל הטלפון</string>
     <string name="idc_no_ai_access">אין גישה ל־AI</string>
     <string name="idc_phone_debugging">ניפוי באגים בטלפון (ADB)</string>
-    <string name="idc_phone_debugging_note">יחול על כל גישה שתינתן, גם עם אישור בקשה של סוכן AI</string>
     <string name="idc_notify_watch">התראות על בקשות של סוכני AI ועל מחשבים חדשים</string>
 
     <!-- הארכת הגישה -->
     <string name="idc_extend_plus_minutes">‎+%1$d דק׳</string>
     <string name="idc_extend_plus_hours">‎+%1$d שע׳</string>
     <string name="idc_extend_button_named">הארכה · %1$s</string>
-    <string name="idc_from_now_until">מעכשיו ועד %1$s</string>
-    <string name="idc_choose_time_after">יש לבחור שעה מאוחרת יותר מ־%1$s</string>
 
     <!-- מחשב חדש מבקש להתחבר -->
     <string name="idc_pairing_title">מחשב חדש מבקש להתחבר</string>
@@ -235,8 +232,6 @@
     <string name="idc_scen_title">כל המחשבים</string>
     <string name="idc_scen_note">פעולה בלחיצה אחת בכל המחשבים שבקטע ״פרופילים״, דרך SSH וללא מעורבות AI. בדיקה וחיפוש זמינים במערכות Linux ו־SteamOS. עדכון השירות זמין גם במערכת Windows.</string>
     <string name="idc_scen_check">בדיקת כל המחשבים</string>
-    <string name="idc_scen_health">%1$s: כוננים %2$s, טמפרטורה %3$s, שירותים שקרסו %4$s</string>
-    <string name="idc_scen_unmounted">הכונן %1$s ‏(%2$d GB) לא מחובר</string>
     <string name="idc_scen_unreachable">%1$s: אין חיבור</string>
     <string name="idc_scen_no_machines">אין מחשבים עם מערכת Linux או SteamOS בקטע ״פרופילים״</string>
     <string name="idc_scen_update">עדכון השירות בכל המחשבים</string>

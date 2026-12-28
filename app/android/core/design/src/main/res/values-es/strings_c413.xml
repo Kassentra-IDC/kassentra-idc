@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_extend_new_end">Nuevo final: %1$s</string>
+    <string name="idc_extend_max">Un turno puede durar como máximo 12 horas desde ahora.</string>
+    <string name="idc_phone_window_title">Teléfono (ADB)</string>
+    <string name="idc_phone_window_off">cerrado para la IA</string>
+    <string name="idc_phone_window_end">abierto hasta el final del turno</string>
+    <string name="idc_phone_window_until">abierto hasta las %1$s</string>
+    <string name="idc_phone_window_add">Añadir el teléfono</string>
+    <string name="idc_phone_window_change">Cambiar</string>
+    <string name="idc_phone_window_to_end">Hasta el final</string>
+    <string name="idc_phone_window_close">Cerrar el teléfono</string>
+    <string name="idc_phone_window_note">Al acabar el tiempo solo se cierra el teléfono; el acceso al equipo sigue. Una grabación de pantalla o de registro ya iniciada termina con el turno.</string>
+    <string name="idc_shift_until_phone_until">turno hasta %1$s · teléfono hasta %2$s</string>
+    <string name="idc_journal_owner_phone">Cambió el acceso al teléfono</string>
+    <string name="jw_phone_on">teléfono abierto hasta el fin del acceso</string>
+    <string name="jw_phone_off">teléfono cerrado</string>
+    <string name="jw_phone_until">teléfono abierto hasta</string>
+    <string name="idc_health_disk">Disco %1$s: %2$d %% ocupado</string>
+    <string name="idc_health_temp">Temperatura: %1$d °C</string>
+    <string name="idc_health_service">Servicio con fallo: %1$s</string>
+    <string name="idc_health_services_ok">Servicios: sin fallos</string>
+    <string name="idc_health_unmounted">El disco %1$s (%2$d GB) no está conectado</string>
+    <string name="idc_health_unreachable">Sin respuesta: el equipo está apagado o no se puede acceder a él</string>
+</resources>

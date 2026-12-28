@@ -360,7 +360,7 @@
     <string name="mach_master_exp_system_other">Other</string>
     <string name="mach_master_value_yes">Yes</string>
     <string name="mach_master_area_version">Version</string>
-    <string name="mach_master_area_boot">Boot</string>
+    <string name="mach_master_area_boot">Startup</string>
     <string name="mach_master_area_drivers">Drivers</string>
     <string name="mach_master_area_smart">SMART</string>
     <string name="mach_master_area_space">Free space</string>
@@ -394,7 +394,7 @@
     <string name="mach_master_fact_kernel_s">Kernel</string>
     <string name="mach_master_fact_initrd_s">Initrd</string>
     <string name="mach_master_fact_userspace_s">Userspace</string>
-    <string name="mach_master_fact_boots">Boots</string>
+    <string name="mach_master_fact_boots">Starts in the log</string>
     <string name="mach_master_fact_errors">Errors</string>
     <string name="mach_master_fact_warnings">Warnings</string>
     <string name="mach_master_fact_failed">Failed</string>

@@ -1,5 +1,5 @@
 // C36 candidate only; private Sites boundary required. Not the C35 entrypoint.
-import {DeviceRegistry,DeviceQueue,deviceDigest,fileArgs,runArgs,sessionArgs,adbArgs,commandHash,batchHash,WORKSPACE_FILES,SESSION_OPS,ADB_OPS,ANDROID_KEYS,BUILD_TASKS,TEXT_MAX,CMD_MAX,IMAGE_OPS,ADB_INFO,READONLY_OPS} from "./device-scope.js";
+import {DeviceRegistry,DeviceQueue,deviceDigest,fileArgs,runArgs,sessionArgs,adbArgs,commandHash,batchHash,WORKSPACE_FILES,SESSION_OPS,ADB_OPS,PHONE_OPS,ANDROID_KEYS,BUILD_TASKS,TEXT_MAX,CMD_MAX,IMAGE_OPS,ADB_INFO,READONLY_OPS} from "./device-scope.js";
 const SERIAL_SCHEMA={type:"string",pattern:"^[A-Za-z0-9._:-]{1,64}$"};
 const SESSION_ID_SCHEMA={type:"string",pattern:"^s-[0-9a-f]{32}$"};
 const SESSION_PROPS={rdc_search:{path:{type:"string",maxLength:512},pattern:{type:"string",minLength:1,maxLength:200},mode:{type:"string",enum:["content","filename"]},max_results:{type:"integer",minimum:1,maximum:200}},rdc_doc_read:{path:{type:"string",maxLength:512},offset_chars:{type:"integer",minimum:0}},rdc_process_output:{session_id:SESSION_ID_SCHEMA,stream:{type:"string",enum:["stdout","stderr"]},offset_bytes:{type:"integer",minimum:0}},rdc_process_input:{session_id:SESSION_ID_SCHEMA,data:{type:"string",maxLength:CMD_MAX},add_newline:{type:"boolean"}},rdc_kill:{session_id:SESSION_ID_SCHEMA},rdc_file_read:{path:{type:"string",maxLength:512},offset_bytes:{type:"integer",minimum:0}},rdc_file_info:{path:{type:"string",maxLength:512}},rdc_write_file:{path:{type:"string",maxLength:512},content:{type:"string",maxLength:8192},append:{type:"boolean"},create_dirs:{type:"boolean"}},rdc_edit_file:{path:{type:"string",maxLength:512},old_string:{type:"string",minLength:1},new_string:{type:"string"},expected_replacements:{type:"integer",minimum:1,maximum:1000}},rdc_move:{from:{type:"string",maxLength:512},to:{type:"string",maxLength:512},overwrite:{type:"boolean"}},rdc_adb_devices:{},rdc_adb_shell:{serial:SERIAL_SCHEMA,command:{type:"string",minLength:1,maxLength:CMD_MAX},background:{type:"boolean"}},rdc_adb_push:{serial:SERIAL_SCHEMA,local:{type:"string",maxLength:512},remote:{type:"string",maxLength:512}},rdc_adb_pull:{serial:SERIAL_SCHEMA,remote:{type:"string",maxLength:512},local:{type:"string",maxLength:512}},rdc_adb_install:{serial:SERIAL_SCHEMA,apk:{type:"string",maxLength:512}},rdc_adb_connect:{address:{type:"string",maxLength:21}},rdc_adb_pair:{address:{type:"string",maxLength:21},code:{type:"string",pattern:"^[0-9]{6}$"}},rdc_adb_screenshot:{serial:SERIAL_SCHEMA},rdc_adb_input:{serial:SERIAL_SCHEMA,action:{type:"string",enum:["tap","swipe","text","key"]},x:{type:"integer",minimum:0,maximum:4096},y:{type:"integer",minimum:0,maximum:4096},x2:{type:"integer",minimum:0,maximum:4096},y2:{type:"integer",minimum:0,maximum:4096},duration_ms:{type:"integer",minimum:50,maximum:5000},text:{type:"string",maxLength:200},key:{type:"string",enum:ANDROID_KEYS}},rdc_adb_logcat:{serial:SERIAL_SCHEMA,level:{type:"string",enum:["V","D","I","W","E"]},package:{type:"string",maxLength:128}},rdc_adb_awake:{serial:SERIAL_SCHEMA,on:{type:"boolean"}},rdc_adb_launch:{serial:SERIAL_SCHEMA,package:{type:"string",maxLength:128}},rdc_android_build:{project:{type:"string",maxLength:512},task:{type:"string",enum:BUILD_TASKS}},rdc_screen_screenshot:{},rdc_system_health:{},rdc_agent_list:{},rdc_window_list:{},rdc_window_activate:{window_id:{type:"string",pattern:"^\\{[0-9a-f-]{36}\\}$"}},rdc_clipboard_get:{},rdc_clipboard_set:{text:{type:"string",maxLength:1000}},rdc_a11y_tree:{app:{type:"string",maxLength:64}},rdc_a11y_act:{app:{type:"string",maxLength:64},path:{type:"string",pattern:"^\\d{1,3}(/\\d{1,3}){0,40}$"},action:{type:"string",enum:["press","focus","set_text"]},name:{type:"string",maxLength:200},text:{type:"string",maxLength:1000}},rdc_agent_start:{agent:{type:"string",enum:["codex","claude","mcode"]},prompt:{type:"string",maxLength:8000},mode:{type:"string",enum:["read","edit"]},resume:{type:"boolean"},workdir:{type:"string",maxLength:512}},rdc_screen_input:{action:{type:"string",enum:["move","click","double_click","right_click","scroll","drag","keys","text"]},x:{type:"integer",minimum:0,maximum:8192},y:{type:"integer",minimum:0,maximum:8192},x2:{type:"integer",minimum:0,maximum:8192},y2:{type:"integer",minimum:0,maximum:8192},amount:{type:"integer",minimum:-20,maximum:20},keys:{type:"string",maxLength:64},text:{type:"string",maxLength:1000}}};
@@ -32,9 +32,129 @@ export const internalName=n=>typeof n==="string"&&n.startsWith("idc_")?"rdc_"+n.
 export const publicName=n=>typeof n==="string"&&n.startsWith("rdc_")?"idc_"+n.slice(4):n;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const names=["rdc_list_devices","rdc_read_test_marker"];
-const toolSpecs=(ops,description,inventory=false)=>ops.map(name=>({name:publicName(name),description:(typeof description==="function"?description(name):description).replace(/\brdc_/g,"idc_"),inputSchema:inventory&&name==="rdc_get_access_status"?{type:"object",properties:{device_id:{type:"string",pattern:UUID.source}},additionalProperties:false}:inventory&&["rdc_list_devices","rdc_list_tasks"].includes(name)?{type:"object",properties:{},additionalProperties:false}:["rdc_get_task_result","rdc_cancel_task"].includes(name)?{type:"object",properties:{job_id:{type:"string",pattern:UUID.source}},required:["job_id"],additionalProperties:false}:{
+// C406: texts for the AI client only. They describe the schema and never change what is accepted.
+const WS_PATH="Path relative to the device workspace, with forward slashes. No leading slash, no \"..\".";
+const SHOT_PX="in pixels of the latest idc_screen_screenshot image.",PHONE_PX="in pixels of the latest idc_adb_screenshot image.";
+const PARAM_DOCS={
+  device_id:"Device to work on: device_id from idc_list_devices.",
+  job_id:"Task ID from a \"Result pending\" message or from idc_list_tasks.",
+  session_id:"Background session ID (s-...) returned by the tool that started it.",
+  serial:"Phone serial from idc_adb_devices.",
+  path:WS_PATH,
+  offset_bytes:"Byte offset to start from: 0 first, then next_offset of the previous answer.",
+  package:"Android package name, for example com.example.app."
+};
+const TOOL_PARAM_DOCS={
+  rdc_get_access_status:{device_id:"Device to check: device_id from idc_list_devices. Omit for the primary device."},
+  rdc_read_file:{path:"One of the approved project documents."},
+  rdc_run:{command:"Shell command or multi-line script, up to 16 KB.",background:"Pass true to start a background session and get session_id at once. Otherwise omit it (false is refused). Cannot be combined with wait_seconds.",wait_seconds:"Wait up to this many seconds, 1-50. A command still running then continues as a background session."},
+  rdc_process_output:{stream:"Which stream to read: stdout or stderr."},
+  rdc_process_input:{data:"Text to write to the session's stdin.",add_newline:"true adds a newline after data, like pressing Enter."},
+  rdc_shell_exec:{session_id:"Session ID of a shell started with idc_run background=true.",command:"One command line, no line breaks.",wait_seconds:"How long to wait for the command to finish, 1-50 seconds."},
+  rdc_batch:{commands:"1-10 shell commands, run in this order.",stop_on_error:"Stop after the first non-zero exit code. Default true."},
+  rdc_search:{path:"Folder or file to search, relative to the workspace. \".\" is the whole workspace.",pattern:"Regular expression, matched against lines (mode=content) or file names (mode=filename).",mode:"content searches inside files, filename searches file names.",max_results:"Stop after this many hits, 1-200."},
+  rdc_doc_read:{path:"PDF, DOCX or XLSX file, relative to the workspace.",offset_chars:"Character offset to start from: 0 first, then next_offset of the previous answer."},
+  rdc_read_lines:{start_line:"First line to read, 1-based. Default 1. Cannot be combined with tail.",count:"How many lines to return, up to 2000. Default 200.",tail:"Return only the last N lines, up to 2000. Use it instead of start_line.",grep:"Keep only lines containing this text. Plain text, case-insensitive, not a regular expression."},
+  rdc_edit_lines:{start_line:"First line to replace, 1-based.",end_line:"Last line to replace, inclusive. start_line-1 inserts before start_line.",new_text:"Text to put in place of these lines. Empty deletes them.",expected_sha256:"sha256 of the file you expect to change. If the file is different now, the edit is refused."},
+  rdc_write_file:{content:"UTF-8 text to write, up to 128 KB per call.",append:"true adds content to the end of the file. Omit it to create or replace the file.",create_dirs:"true creates missing parent folders."},
+  rdc_edit_file:{old_string:"Exact text to find, including spaces, indentation and line breaks.",new_string:"Replacement text. Empty deletes old_string.",expected_replacements:"How many times old_string must occur, usually 1. With any other number nothing is changed."},
+  rdc_move:{from:"Current path, relative to the workspace.",to:"New path, relative to the workspace.",overwrite:"true replaces an existing destination, false refuses."},
+  rdc_backup_list:{path:"Show only backups of this workspace-relative file. Omit for all files."},
+  rdc_restore:{backup_id:"backup_id from a write or edit result, or id from idc_backup_list."},
+  rdc_image_read:{path:"Image (png, jpg, webp, gif, bmp) or PDF, relative to the workspace.",page:"PDF page to show, 1-based. Default 1."},
+  rdc_android_build:{project:"Gradle project folder, relative to the workspace.",task:"Gradle task to run."},
+  rdc_agent_start:{agent:"Which coding agent to start. See idc_agent_list for what is installed.",prompt:"The task for the agent, up to 8000 bytes.",mode:"read (default) only looks, edit may change files. mcode needs edit.",resume:"true continues the agent's most recent session. Not available for mcode.",workdir:"Folder to work in, relative to the workspace. Omit for the workspace itself."},
+  rdc_app_launch:{app:"Executable name or absolute path, without arguments."},
+  rdc_window_activate:{window_id:"Window id from idc_window_list, with the braces."},
+  rdc_clipboard_set:{text:"Text to put on the clipboard."},
+  rdc_a11y_tree:{app:"App name from the list this tool gives without app. Omit to get that list."},
+  rdc_a11y_act:{app:"App name, the same as in idc_a11y_tree.",path:"Element path: p from idc_a11y_tree.",action:"press runs the main action, focus moves the focus, set_text fills an editable field.",name:"Element name you saw (n in idc_a11y_tree). If it has changed, the action is refused.",text:"New text for set_text. Omit it for press and focus."},
+  rdc_screen_input:{action:"What to do. Pass only the parameters this action needs.",x:"Horizontal position "+SHOT_PX+" Start point for drag.",y:"Vertical position "+SHOT_PX+" Start point for drag.",x2:"Horizontal end point of a drag, "+SHOT_PX,y2:"Vertical end point of a drag, "+SHOT_PX,amount:"Scroll steps, -20 to 20, not 0. Positive scrolls up, negative down.",keys:"Key or combination for action keys, for example enter, ctrl+c or alt+tab.",text:"Text to enter for action text, up to 1000 bytes."},
+  rdc_screen_batch:{actions:"1-20 actions, done in this order.",screenshot:"true returns a screenshot after the last action.",ms:"Pause in milliseconds for action wait, 0-2000."},
+  rdc_adb_shell:{command:"Shell command to run on the phone, up to 16 KB.",background:"Pass true to run it as a background session. Otherwise omit it (false is refused)."},
+  rdc_adb_push:{local:"File to send, relative to the device workspace.",remote:"Absolute target path on the phone, for example /sdcard/Download/a.txt."},
+  rdc_adb_pull:{remote:"Absolute path of the file on the phone.",local:"Where to save it, relative to the device workspace."},
+  rdc_adb_install:{apk:"The .apk file, relative to the device workspace."},
+  rdc_adb_connect:{address:"Phone address as ip:port, private LAN IPv4 only, for example 192.168.1.20:5555. Omit to discover phones on the network."},
+  rdc_adb_pair:{address:"ip:port from the phone's pairing screen. This port differs from the one for idc_adb_connect.",code:"6-digit pairing code from the same screen."},
+  rdc_adb_input:{action:"tap, swipe, text or key. Pass only the parameters this action needs.",x:"Horizontal position "+PHONE_PX+" Start point for swipe.",y:"Vertical position "+PHONE_PX+" Start point for swipe.",x2:"Horizontal end point of a swipe, "+PHONE_PX,y2:"Vertical end point of a swipe, "+PHONE_PX,duration_ms:"Swipe duration in milliseconds, 50-5000. Required for swipe.",text:"Text for action text: printable ASCII, up to 200 characters.",key:"Phone key for action key."},
+  rdc_adb_logcat:{level:"Minimum level, from V (everything, default) to E (errors only).",package:"Only logs of this app, by package name. The app must be running."},
+  rdc_adb_awake:{on:"true keeps the screen on, false restores the previous timeout."},
+  rdc_adb_info:{kind:"Which facts to read."},
+  rdc_adb_record:{seconds:"Length of the recording, 1-180 seconds.",local:"Where to save the .mp4, relative to the device workspace."}
+};
+TOOL_PARAM_DOCS.rdc_screen_batch={...TOOL_PARAM_DOCS.rdc_screen_input,...TOOL_PARAM_DOCS.rdc_screen_batch,action:"What to do, or wait for a pause. Pass only the parameters this action needs."};
+const RUN_RESULT="Returns exit_code, output, stderr and truncated.",BACKGROUND_RESULT="Returns session_id, running and the first output.";
+// Field names follow safeOutcome() and the answers built in mcp().
+const RETURNS={
+  rdc_system_info:"Returns os, arch, cpu_count, memory_total_bytes, memory_available_bytes and uptime_secs.",
+  rdc_list_processes:"Returns processes with pid, name and memory_bytes.",
+  rdc_list_devices:"Returns devices with device_id, label when set, recent_contact and last_contact_ms.",
+  rdc_list_tasks:"Returns tasks with job_id, device_id, operation, state, created_ms and expires_ms.",
+  rdc_list_dir:"Returns entries with name and type (file or dir), and truncated.",
+  rdc_read_file:"Returns data (base64), text when valid UTF-8, next_offset and total_bytes.",
+  rdc_get_task_result:"Returns job_id and state, plus result once the state is done.",
+  rdc_cancel_task:"Returns job_id and the state after the call.",
+  rdc_get_access_status:"Returns grant_state, scope, window_until_ms and device_operations. Scope phone-session: only the phone (ADB) is open, no commands or files of the computer.",
+  rdc_run:RUN_RESULT,
+  rdc_process_output:"Returns data, next_offset, running, exit_code, dropped and truncated.",
+  rdc_process_input:"Returns bytes_written.",
+  rdc_kill:"Returns stopped and exit_code.",
+  rdc_file_read:"Returns data (base64), text when valid UTF-8, next_offset and total_bytes.",
+  rdc_file_info:"Returns size, is_dir, is_file, is_symlink, modified_unix and readonly.",
+  rdc_edit_lines:"Returns bytes_written, total_lines, sha256 and backup_id.",
+  rdc_read_lines:"Returns text, start_line, next_line, total_lines and truncated.",
+  rdc_move:"Returns moved=true.",
+  rdc_search:"Returns results with path, line and text, and truncated.",
+  rdc_doc_read:"Returns text, next_offset and total_chars.",
+  rdc_batch:"Returns results, one per command that ran.",
+  rdc_backup_list:"Returns backups with id, path, created_unix and size.",
+  rdc_restore:"Returns restored=true and path.",
+  rdc_image_read:"Returns the image with its width and height.",
+  rdc_android_build:BACKGROUND_RESULT,
+  rdc_agent_start:BACKGROUND_RESULT,
+  rdc_agent_list:RUN_RESULT,
+  rdc_system_health:RUN_RESULT,
+  rdc_window_list:RUN_RESULT,
+  rdc_window_activate:RUN_RESULT,
+  rdc_clipboard_get:"Returns the text in output, with exit_code, stderr and truncated.",
+  rdc_clipboard_set:RUN_RESULT,
+  rdc_a11y_tree:RUN_RESULT,
+  rdc_a11y_act:RUN_RESULT,
+  rdc_screen_screenshot:"Returns the image with its width and height.",
+  rdc_screen_input:RUN_RESULT,
+  rdc_screen_batch:"Returns the final image, or completed (number of actions) without a screenshot.",
+  rdc_adb_devices:"Returns devices with serial, state and model.",
+  rdc_adb_shell:"Returns exit_code, output, stderr and truncated, plus session_id in background.",
+  rdc_adb_push:BACKGROUND_RESULT,
+  rdc_adb_pull:BACKGROUND_RESULT,
+  rdc_adb_install:BACKGROUND_RESULT,
+  rdc_adb_logcat:BACKGROUND_RESULT,
+  rdc_adb_record:BACKGROUND_RESULT,
+  rdc_adb_connect:RUN_RESULT,
+  rdc_adb_pair:RUN_RESULT,
+  rdc_adb_screenshot:"Returns the image with its width and height.",
+  rdc_adb_input:RUN_RESULT,
+  rdc_adb_awake:RUN_RESULT,
+  rdc_adb_launch:RUN_RESULT,
+  rdc_adb_info:RUN_RESULT,
+  rdc_adb_app_stop:RUN_RESULT
+};
+// Copies the schema: SERIAL_SCHEMA and others are shared between tools.
+function describeSchema(name,schema){
+  if(!schema.properties)return schema;
+  return {...schema,properties:Object.fromEntries(Object.entries(schema.properties).map(([k,v])=>{
+    const description=TOOL_PARAM_DOCS[name]?.[k]??PARAM_DOCS[k];
+    return [k,{...v,...(v.items?{items:describeSchema(name,v.items)}:{}),...(description?{description}:{})}];
+  }))};
+}
+function describeTool(tool,inventory){
+  const name=internalName(tool.name),returns=inventory?RETURNS[name]:null;
+  return {...tool,description:returns?tool.description+" "+returns:tool.description,inputSchema:describeSchema(name,tool.inputSchema)};
+}
+const toolSpecs=(ops,description,inventory=false)=>ops.map(name=>describeTool({name:publicName(name),description:(typeof description==="function"?description(name):description).replace(/\brdc_/g,"idc_"),inputSchema:inventory&&name==="rdc_get_access_status"?{type:"object",properties:{device_id:{type:"string",pattern:UUID.source}},additionalProperties:false}:inventory&&["rdc_list_devices","rdc_list_tasks"].includes(name)?{type:"object",properties:{},additionalProperties:false}:["rdc_get_task_result","rdc_cancel_task"].includes(name)?{type:"object",properties:{job_id:{type:"string",pattern:UUID.source}},required:["job_id"],additionalProperties:false}:{
   type:"object",properties:{device_id:{type:"string",pattern:UUID.source},...(name==="rdc_read_file"?{path:{type:"string",enum:WORKSPACE_FILES},offset_bytes:{type:"integer",minimum:0,maximum:2147483647}}:name==="rdc_run"?{command:{type:"string",minLength:1,maxLength:CMD_MAX},background:{type:"boolean"},wait_seconds:{type:"integer",minimum:1,maximum:50}}:SESSION_PROPS[name]??{})},required:name==="rdc_read_file"?["device_id","path","offset_bytes"]:name==="rdc_run"?["device_id","command"]:SESSION_PROPS[name]?["device_id",...Object.keys(SESSION_PROPS[name]).filter(k=>!(OPTIONAL[name]??[]).includes(k))]:["device_id"],additionalProperties:false
-},annotations:{readOnlyHint:!["rdc_cancel_task","rdc_run","rdc_edit_lines","rdc_batch","rdc_shell_exec","rdc_restore","rdc_adb_app_stop","rdc_adb_record","rdc_process_input","rdc_kill","rdc_write_file","rdc_edit_file","rdc_move","rdc_adb_shell","rdc_adb_push","rdc_adb_pull","rdc_adb_install","rdc_adb_connect","rdc_adb_pair","rdc_adb_input","rdc_adb_logcat","rdc_adb_awake","rdc_adb_launch","rdc_android_build","rdc_screen_batch","rdc_app_launch","rdc_screen_input","rdc_agent_start","rdc_window_activate","rdc_clipboard_set","rdc_a11y_act"].includes(name),destructiveHint:["rdc_cancel_task","rdc_run","rdc_edit_lines","rdc_batch","rdc_shell_exec","rdc_restore","rdc_adb_app_stop","rdc_adb_record","rdc_process_input","rdc_kill","rdc_write_file","rdc_edit_file","rdc_move","rdc_adb_shell","rdc_adb_push","rdc_adb_pull","rdc_adb_install"].includes(name),idempotentHint:!["rdc_run","rdc_edit_lines","rdc_batch","rdc_shell_exec","rdc_restore","rdc_adb_record","rdc_process_input","rdc_edit_file","rdc_move","rdc_adb_shell","rdc_adb_install","rdc_adb_pair","rdc_adb_screenshot","rdc_adb_input","rdc_adb_logcat","rdc_android_build","rdc_screen_batch","rdc_app_launch","rdc_screen_input","rdc_screen_screenshot"].includes(name),openWorldHint:false}}));
+},annotations:{readOnlyHint:!["rdc_cancel_task","rdc_run","rdc_edit_lines","rdc_batch","rdc_shell_exec","rdc_restore","rdc_adb_app_stop","rdc_adb_record","rdc_process_input","rdc_kill","rdc_write_file","rdc_edit_file","rdc_move","rdc_adb_shell","rdc_adb_push","rdc_adb_pull","rdc_adb_install","rdc_adb_connect","rdc_adb_pair","rdc_adb_input","rdc_adb_logcat","rdc_adb_awake","rdc_adb_launch","rdc_android_build","rdc_screen_batch","rdc_app_launch","rdc_screen_input","rdc_agent_start","rdc_window_activate","rdc_clipboard_set","rdc_a11y_act"].includes(name),destructiveHint:["rdc_cancel_task","rdc_run","rdc_edit_lines","rdc_batch","rdc_shell_exec","rdc_restore","rdc_adb_app_stop","rdc_adb_record","rdc_process_input","rdc_kill","rdc_write_file","rdc_edit_file","rdc_move","rdc_adb_shell","rdc_adb_push","rdc_adb_pull","rdc_adb_install"].includes(name),idempotentHint:!["rdc_run","rdc_edit_lines","rdc_batch","rdc_shell_exec","rdc_restore","rdc_adb_record","rdc_process_input","rdc_edit_file","rdc_move","rdc_adb_shell","rdc_adb_install","rdc_adb_pair","rdc_adb_screenshot","rdc_adb_input","rdc_adb_logcat","rdc_android_build","rdc_screen_batch","rdc_app_launch","rdc_screen_input","rdc_screen_screenshot"].includes(name),openWorldHint:false}},inventory));
 const validId=v=>typeof v==="string"&&UUID.test(v);
 const object=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
 const json=(v,status=200)=>Response.json(v,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
@@ -273,8 +393,8 @@ async function mcp(request,env,msg,pin){
     const active=await grant.active(pin.id,pin.digest,pin.epoch??pin.until);
     const now=Date.now(),exact=record?.expires===(pin.epoch??pin.until);
     const state=active?.owner===who&&now<pin.until?"active":exact&&record.revoked===1?"revoked":now>=pin.until?"expired":record&&record.revoked===0&&record.expires>now?"previous-active":"pending";
-    const scopes={"system-info":["rdc_system_info"],diagnostics:["rdc_system_info","rdc_list_processes"],"workspace-list":["rdc_list_dir"],"workspace-read":["rdc_list_dir","rdc_read_file","rdc_system_info","rdc_list_processes",...READONLY_OPS],"terminal-status":["rdc_run"],"terminal-command":active?.command_job_id===null?["rdc_run"]:[],"terminal-session":["rdc_run",...SESSION_OPS],"terminal-session-android":["rdc_run",...SESSION_OPS,...ADB_OPS]};
-    const data={device_id:pin.id,generation:registered.generation,grant_state:state,scope:exact?record.scope:null,window_until_ms:pin.until,grant_expires_ms:exact?pin.until:null,device_operations:state==="active"?(scopes[active.scope]??[]).map(publicName):[]};
+    const scopes={"system-info":["rdc_system_info"],diagnostics:["rdc_system_info","rdc_list_processes"],"workspace-list":["rdc_list_dir"],"workspace-read":["rdc_list_dir","rdc_read_file","rdc_system_info","rdc_list_processes",...READONLY_OPS],"terminal-status":["rdc_run"],"terminal-command":active?.command_job_id===null?["rdc_run"]:[],"terminal-session":["rdc_run",...SESSION_OPS],"terminal-session-android":["rdc_run",...SESSION_OPS,...ADB_OPS],"phone-session":PHONE_OPS};
+    const data={device_id:pin.id,generation:registered.generation,grant_state:state,scope:exact?active?.scope??record.scope:null,window_until_ms:pin.until,grant_expires_ms:exact?pin.until:null,device_operations:state==="active"?(scopes[active.scope]??[]).map(publicName):[]};
     return result(id,{content:[{type:"text",text:JSON.stringify(data)}]});
   }
   if(pin&&((await new DeviceRegistry(env.DB).auth(pin.id,pin.digest))?.owner!==who||Date.now()>=pin.until))return err(id,"Device or request denied");

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_open_what_computer">Equipo</string>
+    <string name="idc_open_what_computer_note">Comandos y archivos, sin el teléfono</string>
+    <string name="idc_open_what_both">Equipo y teléfono</string>
+    <string name="idc_open_what_both_note">También la depuración del teléfono (ADB)</string>
+    <string name="idc_open_what_phone">Solo el teléfono</string>
+    <string name="idc_open_what_phone_note">Los comandos y archivos del equipo quedan cerrados. ADB pasa por el equipo, así que debe estar encendido.</string>
+    <string name="idc_open_phone_for">Abrir el teléfono durante %1$s</string>
+    <string name="idc_phone_only_until">solo el teléfono hasta las %1$s</string>
+    <string name="idc_phone_needs_server">Disponible cuando se actualice el servidor.</string>
+    <string name="pass_unreadable">Hay entradas guardadas, pero no se pueden abrir. No se pueden añadir otras para no borrar las antiguas.</string>
+</resources>

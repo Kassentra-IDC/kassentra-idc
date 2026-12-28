@@ -18,8 +18,8 @@ MESSAGES = {
 }
 AREAS = "version boot drivers services disk smart space memory temperature load usb gpu wifi network bluetooth audio updates battery power startup display quarantine screen ports label led".split()
 NAMES = {
-    "ru": "Версия|Загрузка|Драйверы|Службы|Диски|SMART|Место|Память|Температура|Нагрузка|USB|Графика|Wi-Fi|Сеть|Bluetooth|Звук|Обновления|Батарея|Питание|Автозагрузка|Экран|Карантин|Экран|Порты|Наклейка|Индикаторы",
-    "uk": "Версія|Завантаження|Драйвери|Служби|Диски|SMART|Місце|Пам’ять|Температура|Навантаження|USB|Графіка|Wi-Fi|Мережа|Bluetooth|Звук|Оновлення|Батарея|Живлення|Автозапуск|Екран|Карантин|Екран|Порти|Наліпка|Індикатори",
+    "ru": "Версия|Включение|Драйверы|Службы|Диски|SMART|Место|Память|Температура|Нагрузка|USB|Графика|Wi-Fi|Сеть|Bluetooth|Звук|Обновления|Батарея|Питание|Автозагрузка|Экран|Карантин|Экран|Порты|Наклейка|Индикаторы",
+    "uk": "Версія|Увімкнення|Драйвери|Служби|Диски|SMART|Місце|Пам’ять|Температура|Навантаження|USB|Графіка|Wi-Fi|Мережа|Bluetooth|Звук|Оновлення|Батарея|Живлення|Автозапуск|Екран|Карантин|Екран|Порти|Наліпка|Індикатори",
     "de": "Version|Systemstart|Treiber|Dienste|Laufwerke|SMART|Speicherplatz|RAM|Temperatur|Auslastung|USB|Grafik|WLAN|Netzwerk|Bluetooth|Ton|Updates|Akku|Energie|Autostart|Anzeige|Quarantäne|Bildschirm|Anschlüsse|Etikett|LED",
     "fr": "Version|Démarrage|Pilotes|Services|Disques|SMART|Espace|Mémoire|Température|Charge|USB|Graphismes|Wi-Fi|Réseau|Bluetooth|Son|Mises à jour|Batterie|Alimentation|Démarrage|Affichage|Quarantaine|Écran|Ports|Étiquette|Voyants",
     "es": "Versión|Arranque|Controladores|Servicios|Discos|SMART|Espacio|Memoria|Temperatura|Carga|USB|Gráficos|Wi-Fi|Red|Bluetooth|Sonido|Actualizaciones|Batería|Energía|Inicio|Pantalla|Cuarentena|Pantalla|Puertos|Etiqueta|Indicadores",

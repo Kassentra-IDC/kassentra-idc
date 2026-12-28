@@ -48,15 +48,12 @@
     <string name="idc_shift_until_with_phone">доступ до %1$s · с телефоном</string>
     <string name="idc_no_ai_access">ИИ без доступа</string>
     <string name="idc_phone_debugging">Отладка телефона (ADB)</string>
-    <string name="idc_phone_debugging_note">Добавляется к любому доступу, в том числе при разрешении запроса ИИ</string>
     <string name="idc_notify_watch">Уведомлять о запросах ИИ и новых компьютерах</string>
 
     <!-- Продление доступа -->
     <string name="idc_extend_plus_minutes">+%1$d мин</string>
     <string name="idc_extend_plus_hours">+%1$d ч</string>
     <string name="idc_extend_button_named">Продлить · %1$s</string>
-    <string name="idc_from_now_until">Сейчас и до %1$s</string>
-    <string name="idc_choose_time_after">Выберите время позже %1$s</string>
 
     <!-- Новый компьютер хочет подключиться -->
     <string name="idc_pairing_title">Новый компьютер хочет подключиться</string>
@@ -238,8 +235,6 @@
     <string name="idc_scen_title">Все компьютеры</string>
     <string name="idc_scen_note">Одно касание для всех компьютеров из «Профилей», по SSH, без ИИ. Проверка и поиск: Linux и SteamOS; обновление службы: и Windows.</string>
     <string name="idc_scen_check">Проверить все компьютеры</string>
-    <string name="idc_scen_health">%1$s: диски %2$s, температура %3$s, сбой служб %4$s</string>
-    <string name="idc_scen_unmounted">%1$s (%2$d ГБ) не подключён</string>
     <string name="idc_scen_unreachable">%1$s: нет связи</string>
     <string name="idc_scen_no_machines">В «Профилях» нет компьютеров Linux или SteamOS</string>
     <string name="idc_scen_update">Обновить службу везде</string>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_open_what_computer">Комп’ютер</string>
+    <string name="idc_open_what_computer_note">Команди й файли, без телефона</string>
+    <string name="idc_open_what_both">Комп’ютер і телефон</string>
+    <string name="idc_open_what_both_note">Ще й налагодження телефона (ADB)</string>
+    <string name="idc_open_what_phone">Лише телефон</string>
+    <string name="idc_open_what_phone_note">Команди й файли комп’ютера закриті. ADB працює через комп’ютер, тому він має бути увімкнений.</string>
+    <string name="idc_open_phone_for">Відкрити телефон на %1$s</string>
+    <string name="idc_phone_only_until">лише телефон до %1$s</string>
+    <string name="idc_phone_needs_server">Запрацює після оновлення сервера.</string>
+    <string name="pass_unreadable">Збережені записи є, але відкрити їх не вдалося. Нові додати не можна, щоб не стерти старі.</string>
+</resources>

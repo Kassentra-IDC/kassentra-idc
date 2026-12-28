@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mach_master_about_disk">Les disques que la machine voit et leur taille.</string>
+    <string name="mach_master_about_smart">Le bilan de santé du disque lui-même (SMART) : il prévient quand le disque est usé ou en panne.</string>
+    <string name="mach_master_about_space">Le taux de remplissage du disque système.</string>
+    <string name="mach_master_about_memory">La mémoire libre en ce moment.</string>
+    <string name="mach_master_about_temperature">La température du processeur et des autres composants.</string>
+    <string name="mach_master_about_load">Le niveau d’occupation du processeur.</string>
+    <string name="mach_master_about_boot">Le démarrage de la machine : sa durée, et si la session précédente a laissé des erreurs dans le journal.</string>
+    <string name="mach_master_about_updates">Si des mises à jour du système attendent. La vérification n’installe rien.</string>
+    <string name="mach_master_about_network">Si la machine a une connexion réseau qui fonctionne.</string>
+    <string name="mach_master_about_battery">La charge et l’état de la batterie.</string>
+    <string name="mach_master_about_wifi">La puissance du signal Wi-Fi.</string>
+    <string name="mach_master_todo_disk">Copiez d’abord les fichiers importants sur un autre disque, puis vérifiez celui-ci ou remplacez-le.</string>
+    <string name="mach_master_todo_space">Libérez de la place : supprimez les fichiers inutiles ou videz les caches. À 95 %, des programmes peuvent tomber en panne.</string>
+    <string name="mach_master_todo_memory">Fermez les programmes lourds. Si la mémoire manque souvent, cherchez quel programme l’occupe.</string>
+    <string name="mach_master_todo_temperature">Vérifiez que les ventilateurs tournent et que les grilles ne sont pas bouchées par la poussière. Laissez la machine refroidir.</string>
+    <string name="mach_master_todo_load">Cherchez le programme qui charge le processeur. Si la charge ne baisse pas, relancez ce programme.</string>
+    <string name="mach_master_todo_boot">Regardez les dernières erreurs ci-dessous. Si la machine se fige ou redémarre toute seule, lancez une nouvelle réparation et décrivez-le à l’assistant.</string>
+    <string name="mach_master_todo_updates">Installez les mises à jour quand cela vous convient, la sécurité d’abord. Sous Linux, copiez la commande et lancez-la dans le terminal. Sous Windows, ouvrez Windows Update ; sous SteamOS, « Paramètres » → « Système ».</string>
+    <string name="mach_master_todo_network">Vérifiez le câble ou le Wi-Fi et le routeur.</string>
+    <string name="mach_master_todo_battery">Branchez le chargeur. Si la batterie se vide vite, elle est peut-être usée.</string>
+    <string name="mach_master_todo_wifi">Rapprochez la machine ou le routeur, ou utilisez un câble.</string>
+    <string name="mach_master_unknown_smart">Il faut des droits d’administrateur pour lire SMART, l’assistant ne voit donc pas ces données. Cela ne veut pas dire que le disque est défectueux.</string>
+    <string name="mach_master_unknown_battery">Cette machine n’a pas de batterie, ou elle n’indique pas son état. C’est normal pour un ordinateur de bureau.</string>
+    <string name="mach_master_detail_what">Ce qui a été vérifié</string>
+    <string name="mach_master_detail_todo">Que faire</string>
+    <string name="mach_master_detail_security">Sécurité</string>
+    <string name="mach_master_detail_more">Et %1$d de plus</string>
+    <string name="mach_master_detail_errors">Dernières entrées du journal</string>
+    <string name="mach_master_detail_tap">Appuyez sur une section pour voir les détails.</string>
+    <string name="mach_master_fact_journal_access">Accès au journal système</string>
+</resources>

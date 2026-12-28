@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_extend_new_end">Новий кінець: %1$s</string>
+    <string name="idc_extend_max">Зміна може тривати не більше 12 годин від цього моменту.</string>
+    <string name="idc_phone_window_title">Телефон (ADB)</string>
+    <string name="idc_phone_window_off">закрито для ШІ</string>
+    <string name="idc_phone_window_end">відкрито до кінця зміни</string>
+    <string name="idc_phone_window_until">відкрито до %1$s</string>
+    <string name="idc_phone_window_add">Додати телефон</string>
+    <string name="idc_phone_window_change">Змінити</string>
+    <string name="idc_phone_window_to_end">До кінця</string>
+    <string name="idc_phone_window_close">Закрити телефон</string>
+    <string name="idc_phone_window_note">Коли час вийде, закриється лише телефон, доступ до комп’ютера залишиться. Уже запущений запис екрана або журналу зупиниться разом зі зміною.</string>
+    <string name="idc_shift_until_phone_until">зміна до %1$s · телефон до %2$s</string>
+    <string name="idc_journal_owner_phone">Ви змінили доступ до телефона</string>
+    <string name="jw_phone_on">телефон відкрито до кінця доступу</string>
+    <string name="jw_phone_off">телефон закрито</string>
+    <string name="jw_phone_until">телефон відкрито до</string>
+    <string name="idc_health_disk">Диск %1$s: зайнято %2$d%%</string>
+    <string name="idc_health_temp">Температура: %1$d °C</string>
+    <string name="idc_health_service">Збій служби: %1$s</string>
+    <string name="idc_health_services_ok">Служби: збоїв немає</string>
+    <string name="idc_health_unmounted">Диск %1$s (%2$d ГБ) не підключено</string>
+    <string name="idc_health_unreachable">Немає зв’язку: комп’ютер вимкнено або він недоступний</string>
+</resources>

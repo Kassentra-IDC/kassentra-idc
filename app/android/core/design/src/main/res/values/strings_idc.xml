@@ -48,15 +48,12 @@
     <string name="idc_shift_until_with_phone">shift until %1$s · with the phone</string>
     <string name="idc_no_ai_access">No AI access</string>
     <string name="idc_phone_debugging">Phone debugging (ADB)</string>
-    <string name="idc_phone_debugging_note">Added to every shift, including approved AI requests</string>
     <string name="idc_notify_watch">Notify about AI requests and new computers</string>
 
     <!-- Extending a shift -->
     <string name="idc_extend_plus_minutes">+%1$d min</string>
     <string name="idc_extend_plus_hours">+%1$d h</string>
     <string name="idc_extend_button_named">Extend · %1$s</string>
-    <string name="idc_from_now_until">From now until %1$s</string>
-    <string name="idc_choose_time_after">Choose a time after %1$s</string>
 
     <!-- A new computer wants to connect -->
     <string name="idc_pairing_title">A new computer wants to connect</string>
@@ -238,8 +235,6 @@
     <string name="idc_scen_title">All computers</string>
     <string name="idc_scen_note">One tap for every computer in Profiles, over SSH, without AI. Check and search: Linux and SteamOS; the service update: Windows too.</string>
     <string name="idc_scen_check">Check all computers</string>
-    <string name="idc_scen_health">%1$s: disks %2$s, temperature %3$s, failed services %4$s</string>
-    <string name="idc_scen_unmounted">%1$s (%2$d GB) not mounted</string>
     <string name="idc_scen_unreachable">%1$s: not reachable</string>
     <string name="idc_scen_no_machines">No Linux or SteamOS computers in Profiles</string>
     <string name="idc_scen_update">Update the service everywhere</string>

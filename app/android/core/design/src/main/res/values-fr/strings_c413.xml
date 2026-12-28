@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_extend_new_end">Nouvelle fin : %1$s</string>
+    <string name="idc_extend_max">Un créneau dure au plus 12 heures à partir de maintenant.</string>
+    <string name="idc_phone_window_title">Téléphone (ADB)</string>
+    <string name="idc_phone_window_off">fermé pour l’IA</string>
+    <string name="idc_phone_window_end">ouvert jusqu’à la fin du créneau</string>
+    <string name="idc_phone_window_until">ouvert jusqu’à %1$s</string>
+    <string name="idc_phone_window_add">Ajouter le téléphone</string>
+    <string name="idc_phone_window_change">Modifier</string>
+    <string name="idc_phone_window_to_end">Jusqu’à la fin</string>
+    <string name="idc_phone_window_close">Fermer le téléphone</string>
+    <string name="idc_phone_window_note">À la fin du temps, seul le téléphone se ferme, l’accès à l’ordinateur reste. Un enregistrement d’écran ou de journal déjà lancé s’arrête avec le créneau.</string>
+    <string name="idc_shift_until_phone_until">créneau jusqu’à %1$s · téléphone jusqu’à %2$s</string>
+    <string name="idc_journal_owner_phone">Vous avez modifié l’accès au téléphone</string>
+    <string name="jw_phone_on">téléphone ouvert jusqu’à la fin de l’accès</string>
+    <string name="jw_phone_off">téléphone fermé</string>
+    <string name="jw_phone_until">téléphone ouvert jusqu’à</string>
+    <string name="idc_health_disk">Disque %1$s : %2$d %% occupé</string>
+    <string name="idc_health_temp">Température : %1$d °C</string>
+    <string name="idc_health_service">Service en échec : %1$s</string>
+    <string name="idc_health_services_ok">Services : aucun échec</string>
+    <string name="idc_health_unmounted">Le disque %1$s (%2$d Go) n’est pas connecté</string>
+    <string name="idc_health_unreachable">Pas de réponse : l’ordinateur est éteint ou injoignable</string>
+</resources>

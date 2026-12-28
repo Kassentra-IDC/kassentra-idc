@@ -166,7 +166,6 @@
     <string name="idc_server_address_note">هل تغيّر عنوان الخادم؟ أدخل العنوان الجديد للاحتفاظ بالاتصال دون الحاجة إلى إدخال رمز. سيتحقّق التطبيق أولًا من أن الخادم الذي يستجيب على العنوان الجديد هو الخادم نفسه.</string>
     <string name="idc_error_duplicate_origin">هذا العنوان موجود في قائمة الخوادم.</string>
     <string name="idc_extend_all">تمديد الكل (%1$d)</string>
-    <string name="idc_extend_all_note">حتى %1$s · سيُمدَّد الوصول إلى %2$d من أصل %3$d</string>
     <string name="idc_extend_by_machine">حسب الحاسوب ▾</string>
     <string name="idc_extend_by_machine_hide">طيّ ▴</string>
     <string name="idc_group_local">خادم محلي · %1$s</string>

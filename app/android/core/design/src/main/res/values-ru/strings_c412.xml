@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mach_master_about_disk">Какие диски видит компьютер и какого они размера.</string>
+    <string name="mach_master_about_smart">Собственный отчёт диска о здоровье (SMART): он предупреждает, если диск изношен или выходит из строя.</string>
+    <string name="mach_master_about_space">Насколько заполнен системный диск.</string>
+    <string name="mach_master_about_memory">Сколько памяти свободно сейчас.</string>
+    <string name="mach_master_about_temperature">Насколько нагреты процессор и другие части.</string>
+    <string name="mach_master_about_load">Насколько занят процессор.</string>
+    <string name="mach_master_about_boot">Как включается компьютер: сколько времени это занимает и остались ли в журнале ошибки с прошлого раза.</string>
+    <string name="mach_master_about_updates">Ждут ли установки обновления системы. Сама проверка ничего не устанавливает.</string>
+    <string name="mach_master_about_network">Есть ли у компьютера рабочее сетевое подключение.</string>
+    <string name="mach_master_about_battery">Заряд и состояние батареи.</string>
+    <string name="mach_master_about_wifi">Насколько сильный сигнал Wi-Fi.</string>
+    <string name="mach_master_todo_disk">Сначала скопируйте важные файлы на другой диск, потом проверьте этот диск или замените его.</string>
+    <string name="mach_master_todo_space">Освободите место: удалите ненужные файлы или очистите кэш. При 95% программы могут начать сбоить.</string>
+    <string name="mach_master_todo_memory">Закройте тяжёлые программы. Если памяти часто не хватает, найдите, какая программа её занимает.</string>
+    <string name="mach_master_todo_temperature">Проверьте, что вентиляторы крутятся, а решётки не забиты пылью. Дайте компьютеру остыть.</string>
+    <string name="mach_master_todo_load">Найдите программу, которая нагружает процессор. Если нагрузка не падает, перезапустите эту программу.</string>
+    <string name="mach_master_todo_boot">Посмотрите последние ошибки ниже. Если компьютер зависает или сам перезагружается, начните новый ремонт и опишите это помощнику.</string>
+    <string name="mach_master_todo_updates">Установите обновления, когда будет удобно, сначала безопасность. В Linux скопируйте команду и выполните её в терминале. В Windows откройте Центр обновления, в SteamOS — «Настройки» → «Система».</string>
+    <string name="mach_master_todo_network">Проверьте кабель или Wi-Fi и роутер.</string>
+    <string name="mach_master_todo_battery">Подключите зарядку. Если батарея быстро садится, она могла износиться.</string>
+    <string name="mach_master_todo_wifi">Поставьте компьютер или роутер ближе либо подключите кабель.</string>
+    <string name="mach_master_unknown_smart">Чтобы прочитать SMART, нужны права администратора, поэтому помощник не видит этих данных. Это не значит, что диск неисправен.</string>
+    <string name="mach_master_unknown_battery">В этом компьютере нет батареи, или она не сообщает о себе. Для настольного компьютера это нормально.</string>
+    <string name="mach_master_detail_what">Что проверено</string>
+    <string name="mach_master_detail_todo">Что делать</string>
+    <string name="mach_master_detail_security">Безопасность</string>
+    <string name="mach_master_detail_more">И ещё %1$d</string>
+    <string name="mach_master_detail_errors">Последние записи журнала</string>
+    <string name="mach_master_detail_tap">Нажмите на раздел, чтобы увидеть подробности.</string>
+    <string name="mach_master_fact_journal_access">Доступ к системному журналу</string>
+</resources>

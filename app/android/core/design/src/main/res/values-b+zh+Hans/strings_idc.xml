@@ -48,15 +48,12 @@
     <string name="idc_shift_until_with_phone">班次到 %1$s · 含手机</string>
     <string name="idc_no_ai_access">无 AI 访问</string>
     <string name="idc_phone_debugging">手机调试（ADB）</string>
-    <string name="idc_phone_debugging_note">会加入每个班次，包括已批准的 AI 请求</string>
     <string name="idc_notify_watch">通知 AI 请求和新电脑</string>
 
     <!-- 延长班次 -->
     <string name="idc_extend_plus_minutes">+%1$d 分钟</string>
     <string name="idc_extend_plus_hours">+%1$d 小时</string>
     <string name="idc_extend_button_named">延长 · %1$s</string>
-    <string name="idc_from_now_until">从现在起至 %1$s</string>
-    <string name="idc_choose_time_after">选择 %1$s 之后的时间</string>
 
     <!-- 新电脑想连接 -->
     <string name="idc_pairing_title">有一台新电脑想要连接</string>
@@ -229,8 +226,6 @@
     <string name="idc_scen_title">所有电脑</string>
     <string name="idc_scen_note">一键处理“配置”中的所有电脑，通过 SSH，无需 AI。检查和搜索：Linux 和 SteamOS；更新服务：也包括 Windows。</string>
     <string name="idc_scen_check">检查所有电脑</string>
-    <string name="idc_scen_health">%1$s：磁盘 %2$s，温度 %3$s，失败的服务 %4$s</string>
-    <string name="idc_scen_unmounted">%1$s（%2$d GB）未挂载</string>
     <string name="idc_scen_unreachable">%1$s：无法连接</string>
     <string name="idc_scen_no_machines">“配置”中没有 Linux 或 SteamOS 电脑</string>
     <string name="idc_scen_update">在所有电脑上更新服务</string>

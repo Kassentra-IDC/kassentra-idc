@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mach_master_about_disk">设备识别到的磁盘及其大小。</string>
+    <string name="mach_master_about_smart">磁盘自身的健康报告（SMART）：磁盘磨损或即将损坏时会发出警告。</string>
+    <string name="mach_master_about_space">系统磁盘的占用程度。</string>
+    <string name="mach_master_about_memory">当前有多少可用内存。</string>
+    <string name="mach_master_about_temperature">处理器和其他部件的温度。</string>
+    <string name="mach_master_about_load">处理器的繁忙程度。</string>
+    <string name="mach_master_about_boot">设备的启动情况：需要多长时间，以及上一次运行是否在日志中留下错误。</string>
+    <string name="mach_master_about_updates">是否有等待安装的系统更新。检查本身不会安装任何内容。</string>
+    <string name="mach_master_about_network">设备是否有可用的网络连接。</string>
+    <string name="mach_master_about_battery">电池的电量和健康状况。</string>
+    <string name="mach_master_about_wifi">Wi-Fi 信号的强度。</string>
+    <string name="mach_master_todo_disk">先把重要文件复制到另一个磁盘，然后检查或更换这个磁盘。</string>
+    <string name="mach_master_todo_space">腾出空间：删除不需要的文件或清理缓存。占用达到 95% 时，程序可能开始出错。</string>
+    <string name="mach_master_todo_memory">关闭占用大的程序。如果经常内存不足，请找出是哪个程序占用的。</string>
+    <string name="mach_master_todo_temperature">检查风扇是否转动、通风口是否被灰尘堵住，并让设备冷却一会儿。</string>
+    <string name="mach_master_todo_load">找出占用处理器的程序。如果负载不下降，请重启该程序。</string>
+    <string name="mach_master_todo_boot">查看下面的最近错误。如果设备死机或自动重启，请新建一次维修并向助手说明情况。</string>
+    <string name="mach_master_todo_updates">在方便的时候安装更新，先装安全更新。在 Linux 上复制命令并在终端中运行；在 Windows 上打开 Windows 更新；在 SteamOS 上打开“设置”→“系统”。</string>
+    <string name="mach_master_todo_network">检查网线或 Wi-Fi，以及路由器。</string>
+    <string name="mach_master_todo_battery">连接充电器。如果电池耗电很快，可能已经老化。</string>
+    <string name="mach_master_todo_wifi">把设备或路由器移近一些，或者使用网线。</string>
+    <string name="mach_master_unknown_smart">读取 SMART 需要管理员权限，所以助手看不到这些数据。这并不表示磁盘有问题。</string>
+    <string name="mach_master_unknown_battery">这台设备没有电池，或者电池不报告状态。对台式机来说这是正常的。</string>
+    <string name="mach_master_detail_what">检查了什么</string>
+    <string name="mach_master_detail_todo">该怎么做</string>
+    <string name="mach_master_detail_security">安全</string>
+    <string name="mach_master_detail_more">还有 %1$d 项</string>
+    <string name="mach_master_detail_errors">日志中的最近记录</string>
+    <string name="mach_master_detail_tap">点一个项目可查看详情。</string>
+    <string name="mach_master_fact_journal_access">对系统日志的访问</string>
+</resources>

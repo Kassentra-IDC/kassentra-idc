@@ -166,7 +166,6 @@
     <string name="idc_server_address_note">O servidor mudou de endereço? Digite o novo: a conexão continua, sem código. Antes, o app confere se é o mesmo servidor respondendo.</string>
     <string name="idc_error_duplicate_origin">Este endereço já está na lista de servidores.</string>
     <string name="idc_extend_all">Estender todos (%1$d)</string>
-    <string name="idc_extend_all_note">Até %1$s · %2$d de %3$d serão estendidos</string>
     <string name="idc_extend_by_machine">Por máquina ▾</string>
     <string name="idc_extend_by_machine_hide">Ocultar ▴</string>
     <string name="idc_group_local">Servidor local · %1$s</string>

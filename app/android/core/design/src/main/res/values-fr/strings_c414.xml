@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_open_what_computer">Ordinateur</string>
+    <string name="idc_open_what_computer_note">Commandes et fichiers, sans le téléphone</string>
+    <string name="idc_open_what_both">Ordinateur et téléphone</string>
+    <string name="idc_open_what_both_note">Avec le débogage du téléphone (ADB)</string>
+    <string name="idc_open_what_phone">Téléphone seul</string>
+    <string name="idc_open_what_phone_note">Les commandes et fichiers de l’ordinateur restent fermés. ADB passe par l’ordinateur, il doit donc être allumé.</string>
+    <string name="idc_open_phone_for">Ouvrir le téléphone pour %1$s</string>
+    <string name="idc_phone_only_until">téléphone seul jusqu’à %1$s</string>
+    <string name="idc_phone_needs_server">Disponible après la mise à jour du serveur.</string>
+    <string name="pass_unreadable">Des entrées sont enregistrées, mais impossible de les ouvrir. L’ajout est bloqué pour ne pas écraser les anciennes.</string>
+</resources>

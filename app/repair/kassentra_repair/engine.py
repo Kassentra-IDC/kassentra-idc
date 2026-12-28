@@ -183,7 +183,7 @@ class Engine(Store):
         def read(k):
             start = time.monotonic()
             check(k, t)
-            return probe(t, k), elapsed(start)
+            return (probe(t, k, True) if quick else probe(t, k)), elapsed(start)
 
         with ThreadPoolExecutor(8) as pool:
             results = list(pool.map(read, keys))
@@ -198,7 +198,7 @@ class Engine(Store):
         require(type(d) == dict and args)
         group, op, key = (*args, "", "")[:3]
         if args == ["version"]:
-            return dict(version="1.0.2", schema=1)
+            return dict(version="1.0.3", schema=1)
         if args[:2] == ["catalog", "list"]:
             return catalog.listing(args[2:], self.settings()["lang"])
         if args == ["catalog", "search"]:

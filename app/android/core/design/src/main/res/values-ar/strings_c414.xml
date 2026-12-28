@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_open_what_computer">الحاسوب</string>
+    <string name="idc_open_what_computer_note">الأوامر والملفات، من دون الهاتف</string>
+    <string name="idc_open_what_both">الحاسوب والهاتف</string>
+    <string name="idc_open_what_both_note">مع تصحيح أخطاء الهاتف (ADB)</string>
+    <string name="idc_open_what_phone">الهاتف فقط</string>
+    <string name="idc_open_what_phone_note">تبقى أوامر الحاسوب وملفاته مغلقة. يمر ADB عبر الحاسوب، لذلك يجب أن يكون قيد التشغيل.</string>
+    <string name="idc_open_phone_for">إتاحة الهاتف لمدة %1$s</string>
+    <string name="idc_phone_only_until">الهاتف فقط حتى %1$s</string>
+    <string name="idc_phone_needs_server">يتوفر بعد تحديث الخادم.</string>
+    <string name="pass_unreadable">توجد إدخالات محفوظة لكن تعذر فتحها. الإضافة متوقفة حتى لا تُمحى الإدخالات القديمة.</string>
+</resources>

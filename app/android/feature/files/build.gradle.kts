@@ -1,6 +1,6 @@
 plugins { id("com.android.library"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
 android {
-    namespace = "com.nova.feature.files"
+    namespace = "com.kassentra.idc.feature.files"
     compileSdk = 35
     defaultConfig { minSdk = 29 }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

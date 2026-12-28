@@ -166,7 +166,6 @@
     <string name="idc_server_address_note">Server unter neuer Adresse? Tragen Sie sie ein: Die Verbindung bleibt, kein Code nötig. Die App prüft zuerst, dass dort derselbe Server antwortet.</string>
     <string name="idc_error_duplicate_origin">Diese Adresse ist schon in der Serverliste.</string>
     <string name="idc_extend_all">Alle verlängern (%1$d)</string>
-    <string name="idc_extend_all_note">Bis %1$s · %2$d von %3$d werden verlängert</string>
     <string name="idc_extend_by_machine">Pro Gerät ▾</string>
     <string name="idc_extend_by_machine_hide">Einklappen ▴</string>
     <string name="idc_group_local">Lokaler Server · %1$s</string>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_extend_new_end">Neues Ende: %1$s</string>
+    <string name="idc_extend_max">Eine Schicht kann höchstens 12 Stunden ab jetzt dauern.</string>
+    <string name="idc_phone_window_title">Telefon (ADB)</string>
+    <string name="idc_phone_window_off">für die KI geschlossen</string>
+    <string name="idc_phone_window_end">offen bis zum Ende der Schicht</string>
+    <string name="idc_phone_window_until">offen bis %1$s</string>
+    <string name="idc_phone_window_add">Telefon hinzufügen</string>
+    <string name="idc_phone_window_change">Ändern</string>
+    <string name="idc_phone_window_to_end">Bis zum Ende</string>
+    <string name="idc_phone_window_close">Telefon schließen</string>
+    <string name="idc_phone_window_note">Nach Ablauf schließt nur das Telefon, der Zugriff auf den Computer bleibt. Eine laufende Bildschirm- oder Protokollaufnahme endet mit der Schicht.</string>
+    <string name="idc_shift_until_phone_until">Schicht bis %1$s · Telefon bis %2$s</string>
+    <string name="idc_journal_owner_phone">Sie haben den Telefonzugriff geändert</string>
+    <string name="jw_phone_on">Telefon offen bis zum Ende des Zugriffs</string>
+    <string name="jw_phone_off">Telefon geschlossen</string>
+    <string name="jw_phone_until">Telefon offen bis</string>
+    <string name="idc_health_disk">Laufwerk %1$s: %2$d %% belegt</string>
+    <string name="idc_health_temp">Temperatur: %1$d °C</string>
+    <string name="idc_health_service">Dienst fehlgeschlagen: %1$s</string>
+    <string name="idc_health_services_ok">Dienste: keine Ausfälle</string>
+    <string name="idc_health_unmounted">Laufwerk %1$s (%2$d GB) ist nicht verbunden</string>
+    <string name="idc_health_unreachable">Keine Antwort: Der Computer ist aus oder nicht erreichbar</string>
+</resources>

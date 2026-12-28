@@ -166,7 +166,6 @@
     <string name="idc_server_address_note">Server moved to a new address? Enter it: the connection stays, no code needed. The app first checks that the same server answers there.</string>
     <string name="idc_error_duplicate_origin">This address is already in the server list.</string>
     <string name="idc_extend_all">Extend all (%1$d)</string>
-    <string name="idc_extend_all_note">Until %1$s · %2$d of %3$d will be extended</string>
     <string name="idc_extend_by_machine">By machine ▾</string>
     <string name="idc_extend_by_machine_hide">Hide ▴</string>
     <string name="idc_group_local">Local server · %1$s</string>

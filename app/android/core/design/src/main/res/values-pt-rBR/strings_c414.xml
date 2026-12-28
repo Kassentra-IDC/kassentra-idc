@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_open_what_computer">Computador</string>
+    <string name="idc_open_what_computer_note">Comandos e arquivos, sem o celular</string>
+    <string name="idc_open_what_both">Computador e celular</string>
+    <string name="idc_open_what_both_note">Também a depuração do celular (ADB)</string>
+    <string name="idc_open_what_phone">Só o celular</string>
+    <string name="idc_open_what_phone_note">Os comandos e arquivos do computador ficam fechados. O ADB passa pelo computador, então ele precisa estar ligado.</string>
+    <string name="idc_open_phone_for">Abrir o celular por %1$s</string>
+    <string name="idc_phone_only_until">só o celular até %1$s</string>
+    <string name="idc_phone_needs_server">Disponível depois de atualizar o servidor.</string>
+    <string name="pass_unreadable">Há registros salvos, mas não foi possível abri-los. Não dá para adicionar novos, para não apagar os antigos.</string>
+</resources>

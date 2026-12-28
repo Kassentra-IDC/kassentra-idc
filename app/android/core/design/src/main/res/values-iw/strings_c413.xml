@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_extend_new_end">שעת סיום חדשה: %1$s</string>
+    <string name="idc_extend_max">גישה יכולה להימשך לכל היותר 12 שעות מעכשיו.</string>
+    <string name="idc_phone_window_title">טלפון (ADB)</string>
+    <string name="idc_phone_window_off">סגור ל־AI</string>
+    <string name="idc_phone_window_end">פתוח עד סוף הגישה</string>
+    <string name="idc_phone_window_until">פתוח עד %1$s</string>
+    <string name="idc_phone_window_add">הוספת הטלפון</string>
+    <string name="idc_phone_window_change">שינוי</string>
+    <string name="idc_phone_window_to_end">עד הסוף</string>
+    <string name="idc_phone_window_close">סגירת הטלפון</string>
+    <string name="idc_phone_window_note">בתום הזמן נסגר רק הטלפון, והגישה למחשב נשארת. הקלטת מסך או יומן שכבר פועלת תיעצר יחד עם הגישה.</string>
+    <string name="idc_shift_until_phone_until">גישה עד %1$s · טלפון עד %2$s</string>
+    <string name="idc_journal_owner_phone">שינית את הגישה לטלפון</string>
+    <string name="jw_phone_on">הטלפון פתוח עד סוף הגישה</string>
+    <string name="jw_phone_off">הטלפון סגור</string>
+    <string name="jw_phone_until">הטלפון פתוח עד</string>
+    <string name="idc_health_disk">כונן %1$s: %2$d%% תפוס</string>
+    <string name="idc_health_temp">טמפרטורה: %1$d °C</string>
+    <string name="idc_health_service">שירות שקרס: %1$s</string>
+    <string name="idc_health_services_ok">שירותים: אין תקלות</string>
+    <string name="idc_health_unmounted">הכונן %1$s (%2$d GB) לא מחובר</string>
+    <string name="idc_health_unreachable">אין מענה: המחשב כבוי או לא זמין</string>
+</resources>

@@ -4,7 +4,7 @@
 // The owner identity header is NEVER taken from the network: it is stripped from every
 // request and set only after a valid OAuth bearer token or owner session.
 import {issue as formProof,verify as verifyForm} from "../qa/owner-enrollment-entry.js";
-import {extensionTool,ask,pending,decide} from "./extensions.js";
+import {extensionTool,ask,pending,decide,setPhone,phoneEnd,openAsked} from "./extensions.js";
 import {DevicePairing,LABEL,shortCode,pairSource} from "../worker/device-pairing.js";
 import idc from "../qa/linux-read-entry.js";
 import {LinuxGrant} from "../worker/linux-grant.js";
@@ -472,11 +472,15 @@ async function accessPage(request,env,base,rid,s){
     const p=Object.fromEntries(new URLSearchParams((await request.text()).slice(0,512)));
     if(p.decision!=="allow"){await env.DB.prepare("UPDATE idc_access_requests SET state='denied' WHERE id=? AND state='pending'").bind(rid).run();return page(t("access.request_title"),what+`<p>${t("access.denied")}</p>`,null,tr)}
     const until=Date.now()+r.hours*3600_000;
-    const ok=await new LinuxGrant(env.DB).approve(ownerHash,d.device,d.digest,d.generation,until,r.android?"terminal-session-android":"terminal-session");
-    if(!ok)return page(t("access.request_title"),what+`<p>${t("access.shift_busy")}</p><p><a href="/owner">${t("owner_page_link")}</a></p>`,null,tr);
+    const grant=new LinuxGrant(env.DB);
+    const ok=await openAsked(env.DB,grant,s.owner,ownerHash,d,until,!!r.android);
+    // C413: an access is open already and only the phone is missing: Allow adds the phone for the asked hours.
+    const cur=ok||!r.android?null:await grant.current(d.device,d.digest);
+    const added=cur?.scope==="terminal-session"&&cur.deadline>Date.now()?await setPhone(env.DB,s.owner,ownerHash,d.device,{minutes:r.hours*60,shift_id:cur.expires}):null;
+    if(!ok&&!added?.phone_until)return page(t("access.request_title"),what+`<p>${t("access.shift_busy")}</p><p><a href="/owner">${t("owner_page_link")}</a></p>`,null,tr);
     await env.DB.prepare("UPDATE idc_access_requests SET state='approved' WHERE id=? AND state='pending'").bind(rid).run();
     const tz=env.KASSENTRA_OWNER_TZ||"Asia/Jerusalem";
-    const when=esc(new Date(until).toLocaleTimeString(tr.locale,{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:false}));
+    const when=esc(new Date(added?added.phone_until:until).toLocaleTimeString(tr.locale,{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:false}));
     const link=`<a href="/owner">${t("owner_page_link_inline")}</a>`;
     return page(t("access.opened_title"),what+`<p>${t("access.opened_until",{time:when})} ${t("access.close_hint",{link})}</p>`,null,tr);
   }
@@ -589,7 +593,7 @@ async function extensionPage(env,s,tr=translator("en")){
   let html="";
   for(const d of await ownerDevices(env,hash)){
     const cur=await grant.current(d.device,d.digest);
-    if(!cur?.scope.startsWith("terminal-session"))continue;
+    if(!cur?.scope.startsWith("terminal-session")&&cur?.scope!=="phone-session")continue;
     const start=async rid=>{
       const csrf=await formProof(formKeys(env),s.digest,d.device,"extend:"+rid,cur.expires);
       return `<form method="post" action="/owner/extend"><input type="hidden" name="csrf" value="${csrf}">
@@ -670,7 +674,7 @@ async function appApi(request,env,path,owner){
       // A device holds its long poll ~25 s between contacts (measured C175), so "online" for the app means contact within 60 s.
       const last=presence[d.device]?.last_contact_ms??null;
       out.push({device_id:d.device,label:d.label||d.device.slice(0,8),online:Number.isSafeInteger(last)&&now-last>=0&&now-last<=60_000,last_contact:last,
-        shift:cur&&cur.deadline>now?{until:cur.deadline,shift_id:cur.expires,scope:cur.scope,phone:cur.scope==="terminal-session-android",readonly:cur.scope==="workspace-read"}:null,
+        shift:cur&&cur.deadline>now?{until:cur.deadline,shift_id:cur.expires,scope:cur.scope,phone:["terminal-session-android","phone-session"].includes(cur.scope),phone_only:cur.scope==="phone-session",phone_until:phoneEnd(cur,now),readonly:cur.scope==="workspace-read"}:null,
         rules:await deviceRulesOf(env.DB,owner,d.device)});
     }
     const {results}=await env.DB.prepare("SELECT id,client_name,device,hours,android,created,expires FROM idc_access_requests WHERE owner=? AND state='pending' AND expires>? ORDER BY created DESC LIMIT 20").bind(owner,now).all();
@@ -681,7 +685,7 @@ async function appApi(request,env,path,owner){
     const pending_devices=await Promise.all(rows.results.map(async row=>({
       device_id:row.device,short_code:await shortCode(row),expires:row.expires
     })));
-    return json({pending_devices,devices:out,requests:results.map(r=>({id:r.id,client:r.client_name,device_id:r.device,device_label:label(r.device),hours:r.hours,phone:!!r.android,created:r.created,expires:r.expires})),
+    return json({phone_only:true,pending_devices,devices:out,requests:results.map(r=>({id:r.id,client:r.client_name,device_id:r.device,device_label:label(r.device),hours:r.hours,phone:!!r.android,created:r.created,expires:r.expires})),
       confirmations:conf.map(c=>({id:c.id,client:c.client,device_id:c.device,device_label:c.device?label(c.device):"",tool:c.tool,detail:c.detail,categories:JSON.parse(c.categories),created:c.created,expires:c.expires})),
       stopped:rules.stopped,safety:{off:rules.off,custom:rules.custom,categories:[...CATEGORIES.map(c=>({id:c.id,name:c.ru})),{id:"custom",name:"Свои слова"}]},
       pending_hash,now,extensions:(await pending(env.DB,owner,now)).map(r=>({...r,device_label:label(r.device_id)}))});
@@ -690,6 +694,13 @@ async function appApi(request,env,path,owner){
   const extension=path.match(/^\/app\/v1\/extensions\/([A-Za-z0-9_-]{43})$/);
   if((direct||extension)&&request.method==="POST"){
     const result=await decide(env.DB,owner,ownerHash,direct?.[1],await jsonBody(request),extension?.[1]);
+    return json(result,result.error==="invalid_arguments"?400:result.error?409:200);
+  }
+  // C413: add the phone to an open access for a time of its own, or take it away.
+  const phoneOf=path.match(/^\/app\/v1\/devices\/([0-9a-f-]{36})\/phone$/);
+  if(phoneOf&&request.method==="POST"){
+    if(!devices.some(d=>d.device===phoneOf[1]))return json({error:"not_found"},404);
+    const result=await setPhone(env.DB,owner,ownerHash,phoneOf[1],await jsonBody(request));
     return json(result,result.error==="invalid_arguments"?400:result.error?409:200);
   }
   let m=path.match(/^\/app\/v1\/requests\/([A-Za-z0-9_-]{43})$/);
@@ -704,11 +715,13 @@ async function appApi(request,env,path,owner){
     if(r.expires<now||!d)return json({error:"expired"},410);
     if(b.decision==="deny"){await env.DB.prepare("UPDATE idc_access_requests SET state='denied' WHERE id=? AND state='pending'").bind(r.id).run();return json({state:"denied"})}
     const until=now+r.hours*3600_000,scope=(r.android||b.phone===true)?"terminal-session-android":"terminal-session";
-    if(!await grant.approve(ownerHash,d.device,d.digest,d.generation,until,scope)){
+    if(!await openAsked(env.DB,grant,owner,ownerHash,d,until,scope==="terminal-session-android")){
       // C362: the machine already has an open access: the AI has what it asked for, so the request is answered
       // and leaves the list instead of hanging there with an error after every "Allow".
       const cur=await grant.current(d.device,d.digest);
       if(!cur||cur.deadline<=now)return json({error:"shift_busy"},409);
+      // C413: the phone was asked for (or ticked by the owner) and this access has none: add it for the asked hours.
+      if((r.android||b.phone===true)&&cur.scope==="terminal-session")await setPhone(env.DB,owner,ownerHash,d.device,{minutes:r.hours*60,shift_id:cur.expires});
       await env.DB.prepare("UPDATE idc_access_requests SET state='approved' WHERE id=? AND state='pending'").bind(r.id).run();
       return json({state:"approved",until:cur.deadline,already:true});
     }
@@ -738,8 +751,8 @@ async function appApi(request,env,path,owner){
     const minutes=b?.minutes!==undefined?b.minutes:SHIFT_HOURS.includes(b?.hours)?b.hours*60:null;
     // C325: readonly=true opens the read-only access (files and health only) for up to 30 days.
     const readonly=b?.readonly===true;
-    if(!Number.isInteger(minutes)||minutes<5||minutes>(readonly?43200:720)||(b.phone!==undefined&&typeof b.phone!=="boolean")||(b.readonly!==undefined&&typeof b.readonly!=="boolean")||(readonly&&b.phone===true))return json({error:"bad_request"},400);
-    const until=now+minutes*60_000,scope=readonly?"workspace-read":b.phone?"terminal-session-android":"terminal-session";
+    if(!Number.isInteger(minutes)||minutes<5||minutes>(readonly?43200:720)||(b.phone!==undefined&&typeof b.phone!=="boolean")||(b.readonly!==undefined&&typeof b.readonly!=="boolean")||(readonly&&b.phone===true)||(b.phone_only!==undefined&&typeof b.phone_only!=="boolean")||(b.phone_only===true&&(readonly||b.phone===false)))return json({error:"bad_request"},400);
+    const until=now+minutes*60_000,scope=readonly?"workspace-read":b.phone_only===true?"phone-session":b.phone?"terminal-session-android":"terminal-session";
     if(!await grant.approve(ownerHash,d.device,d.digest,d.generation,until,scope))return json({error:"shift_busy"},409);
     await resume(env,owner);
     return json({until,scope});

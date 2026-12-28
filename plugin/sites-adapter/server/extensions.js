@@ -25,7 +25,7 @@ export async function ask(db,owner,hash,client,id,args){
   await db.prepare("DELETE FROM idc_extensions WHERE expires<?").bind(now-86400000).run();
   await db.prepare(`INSERT INTO idc_extensions(id,owner,device,generation,epoch,client,minutes,reason,created,expires)
     SELECT ?,?,device,generation,expires,?,?,?,?,? FROM stage1b_linux_authorized_devices_v3 a
-    WHERE owner=? AND device=? AND scope IN ('terminal-session','terminal-session-android') AND ${running}
+    WHERE owner=? AND device=? AND scope IN ('terminal-session','terminal-session-android','phone-session') AND ${running}
     AND NOT EXISTS(SELECT 1 FROM idc_extensions r WHERE r.device=a.device AND r.generation=a.generation
       AND r.epoch=a.expires AND (r.created>? OR (r.state='pending' AND r.expires>?)))`)
     .bind(id,owner,client,args.minutes,args.reason,now,now+600000,hash,device,owner,now-600000,now).run();
@@ -34,6 +34,35 @@ export async function ask(db,owner,hash,client,id,args){
     ON a.device=r.device AND a.generation=r.generation AND a.expires=r.epoch
     WHERE r.owner=? AND a.owner=? AND r.device=? AND ${running} ORDER BY r.created DESC LIMIT 1`)
     .bind(owner,hash,device,owner).first()??{error:"no_active_shift"};
+}
+
+// C413: the phone (ADB) gets a time of its own inside an open access. minutes: 0 = take it away, "end" = until the access
+// ends (also after an extension), 5..720 = that long from now. The SQL view turns this into the scope every operation checks.
+const PHONE_END=8640000000000000;
+export const phoneEnd=(cur,now=Date.now())=>["terminal-session-android","phone-session"].includes(cur?.scope)&&cur.deadline>now?Math.min(cur.phone_until??cur.deadline,cur.deadline):null;
+export async function setPhone(db,owner,hash,device,body){
+  const minutes=body?.minutes,epoch=body?.shift_id??null;
+  if(minutes!==0&&minutes!=="end"&&!(Number.isInteger(minutes)&&minutes>=5&&minutes<=720)||epoch!==null&&!Number.isSafeInteger(epoch))
+    return {error:"invalid_arguments"};
+  const until=minutes===0?0:minutes==="end"?PHONE_END:Date.now()+minutes*60000;
+  const row=await db.prepare(`UPDATE stage1b_linux_grant_epochs SET phone_until=?
+    WHERE owner=? AND device=? AND revoked=0 AND computer_off=0 AND expires=coalesce(?,expires)
+    AND scope IN ('terminal-session','terminal-session-android') AND ${running}
+    AND (generation,expires) IN (SELECT generation,expires FROM stage1b_linux_authorized_devices_v3 WHERE owner=? AND device=?)
+    RETURNING coalesce(extended_until,expires) AS deadline`).bind(until,hash,device,epoch,owner,hash,device).first();
+  return row?{phone_until:until?Math.min(until,row.deadline):null}:{error:"no_shift"};
+}
+
+// C414: the owner allows an AI request. An access to the phone alone gives way to the asked one (the AI needs the computer),
+// and the phone keeps the time it already had.
+export async function openAsked(db,grant,owner,hash,d,until,phone){
+  const cur=await grant.current(d.device,d.digest),now=Date.now();
+  const only=cur?.scope==="phone-session"&&cur.deadline>now;
+  if(only&&!await grant.revoke(hash,d.device,d.digest,d.generation,cur.expires))return false;
+  if(!await grant.approve(hash,d.device,d.digest,d.generation,until,phone?"terminal-session-android":"terminal-session"))return false;
+  const left=only?Math.floor((cur.deadline-now)/60000):0;
+  if(only&&!phone&&left>=5)await setPhone(db,owner,hash,d.device,{minutes:Math.min(left,720),shift_id:until});
+  return true;
 }
 
 export async function decide(db,owner,hash,device,body,rid=null){

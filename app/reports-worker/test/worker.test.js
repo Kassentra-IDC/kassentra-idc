@@ -301,3 +301,15 @@ test("chunked body stops at overflow and accepts exactly 32 KiB", async () => {
   const json = JSON.stringify(autoPayload());
   assert.equal((await post(env, json.padEnd(32768))).status, 202);
 });
+
+test("own frames: the new package name and the old one are both recognised", async () => {
+  const now = Date.now();
+  const system = "android.os.Handler.dispatchMessage:106";
+  for (const [own, foreign] of [["com.kassentra.idc.Foo.bar:42", "com.kassentra.idcx.Foo.bar:1"], ["com.nova.Foo.bar:42", "com.novax.Foo.bar:1"]]) {
+    const { env } = makeEnv();
+    const entry = { ...autoPayload().entries[0], frames: [system, foreign, own], time: now, first_time: now, last_time: now };
+    assert.equal((await post(env, { ...autoPayload(), entries: [entry] })).status, 202);
+    const list = await (await get(env, "/v1/reports", AUTHOR_KEY)).json();
+    assert.deepEqual(list.groups[0].frames, [own]);
+  }
+});

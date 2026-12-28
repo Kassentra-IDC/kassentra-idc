@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mach_master_about_disk">الأقراص التي يراها الحاسوب وأحجامها.</string>
+    <string name="mach_master_about_smart">تقرير القرص نفسه عن سلامته (SMART): يحذّر عندما يكون القرص متهالكًا أو على وشك التعطل.</string>
+    <string name="mach_master_about_space">مدى امتلاء قرص النظام.</string>
+    <string name="mach_master_about_memory">مقدار الذاكرة المتاحة الآن.</string>
+    <string name="mach_master_about_temperature">مدى سخونة المعالج والأجزاء الأخرى.</string>
+    <string name="mach_master_about_load">مدى انشغال المعالج.</string>
+    <string name="mach_master_about_boot">كيف يبدأ الحاسوب: كم يستغرق ذلك، وهل بقيت في السجل أخطاء من المرة السابقة.</string>
+    <string name="mach_master_about_updates">هل توجد تحديثات للنظام بانتظار التثبيت. الفحص نفسه لا يثبّت شيئًا.</string>
+    <string name="mach_master_about_network">هل لدى الحاسوب اتصال شبكة يعمل.</string>
+    <string name="mach_master_about_battery">شحن البطارية وحالتها.</string>
+    <string name="mach_master_about_wifi">مدى قوة إشارة Wi-Fi.</string>
+    <string name="mach_master_todo_disk">انسخ الملفات المهمة إلى قرص آخر أولًا، ثم افحص هذا القرص أو استبدله.</string>
+    <string name="mach_master_todo_space">وفّر مساحة: احذف الملفات غير اللازمة أو أفرغ ذاكرة التخزين المؤقت. عند 95% قد تبدأ البرامج بالتعطل.</string>
+    <string name="mach_master_todo_memory">أغلق البرامج الثقيلة. إذا كانت الذاكرة تنقص كثيرًا، فابحث عن البرنامج الذي يستهلكها.</string>
+    <string name="mach_master_todo_temperature">تأكّد من أن المراوح تدور وأن فتحات التهوية غير مسدودة بالغبار. اترك الحاسوب يبرد.</string>
+    <string name="mach_master_todo_load">ابحث عن البرنامج الذي يجهد المعالج. إذا لم ينخفض الحمل، فأعد تشغيل ذلك البرنامج.</string>
+    <string name="mach_master_todo_boot">راجع آخر الأخطاء أدناه. إذا كان الحاسوب يتجمّد أو يعيد التشغيل من تلقاء نفسه، فابدأ إصلاحًا جديدًا وصف ذلك للمساعد.</string>
+    <string name="mach_master_todo_updates">ثبّت التحديثات في الوقت المناسب لك، وابدأ بتحديثات الأمان. في Linux انسخ الأمر ونفّذه في الطرفية. في Windows افتح Windows Update، وفي SteamOS افتح «الإعدادات» ← «النظام».</string>
+    <string name="mach_master_todo_network">تحقّق من الكابل أو من Wi-Fi ومن جهاز التوجيه.</string>
+    <string name="mach_master_todo_battery">وصّل الشاحن. إذا كانت البطارية تفرغ بسرعة، فقد تكون متهالكة.</string>
+    <string name="mach_master_todo_wifi">قرّب الحاسوب أو جهاز التوجيه، أو استخدم كابلًا.</string>
+    <string name="mach_master_unknown_smart">تتطلب قراءة SMART صلاحيات المسؤول، لذلك لا يرى المساعد هذه البيانات. هذا لا يعني أن القرص تالف.</string>
+    <string name="mach_master_unknown_battery">لا توجد بطارية في هذا الحاسوب، أو أنها لا تُبلغ عن حالتها. هذا طبيعي في الحاسوب المكتبي.</string>
+    <string name="mach_master_detail_what">ما الذي تم فحصه</string>
+    <string name="mach_master_detail_todo">ما العمل</string>
+    <string name="mach_master_detail_security">الأمان</string>
+    <string name="mach_master_detail_more">و%1$d أخرى</string>
+    <string name="mach_master_detail_errors">آخر الإدخالات في السجل</string>
+    <string name="mach_master_detail_tap">اضغط على قسم لعرض التفاصيل.</string>
+    <string name="mach_master_fact_journal_access">الوصول إلى سجل النظام</string>
+</resources>

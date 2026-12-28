@@ -166,7 +166,6 @@
     <string name="idc_server_address_note">Сервер переїхав на нову адресу? Впишіть її: підключення збережеться, код вводити не треба. Спершу застосунок перевірить, що за новою адресою відповідає той самий сервер.</string>
     <string name="idc_error_duplicate_origin">Ця адреса вже є у списку серверів.</string>
     <string name="idc_extend_all">Продовжити всі (%1$d)</string>
-    <string name="idc_extend_all_note">До %1$s · продовжиться %2$d з %3$d</string>
     <string name="idc_extend_by_machine">За машинами ▾</string>
     <string name="idc_extend_by_machine_hide">Згорнути ▴</string>
     <string name="idc_group_local">Локальний сервер · %1$s</string>

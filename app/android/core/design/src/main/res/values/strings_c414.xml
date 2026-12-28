@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_open_what_computer">Computer</string>
+    <string name="idc_open_what_computer_note">Commands and files, no phone</string>
+    <string name="idc_open_what_both">Computer and phone</string>
+    <string name="idc_open_what_both_note">Phone debugging (ADB) as well</string>
+    <string name="idc_open_what_phone">Phone only</string>
+    <string name="idc_open_what_phone_note">Commands and files of the computer stay closed. ADB goes through the computer, so it has to be on.</string>
+    <string name="idc_open_phone_for">Open the phone for %1$s</string>
+    <string name="idc_phone_only_until">phone only until %1$s</string>
+    <string name="idc_phone_needs_server">Available after the server is updated.</string>
+    <string name="pass_unreadable">There are saved entries, but they can’t be opened. Adding new ones is turned off so the old ones are not overwritten.</string>
+</resources>

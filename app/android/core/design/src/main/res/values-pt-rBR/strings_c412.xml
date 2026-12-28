@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mach_master_about_disk">Os discos que a máquina enxerga e o tamanho deles.</string>
+    <string name="mach_master_about_smart">O relatório de saúde do próprio disco (SMART): ele avisa quando o disco está gasto ou falhando.</string>
+    <string name="mach_master_about_space">Quanto do disco do sistema está ocupado.</string>
+    <string name="mach_master_about_memory">Quanta memória está livre agora.</string>
+    <string name="mach_master_about_temperature">A temperatura do processador e de outras peças.</string>
+    <string name="mach_master_about_load">Quanto o processador está ocupado.</string>
+    <string name="mach_master_about_boot">Como a máquina liga: quanto tempo leva e se a sessão anterior deixou erros no registro.</string>
+    <string name="mach_master_about_updates">Se há atualizações do sistema esperando. A verificação não instala nada.</string>
+    <string name="mach_master_about_network">Se a máquina tem uma conexão de rede funcionando.</string>
+    <string name="mach_master_about_battery">A carga e o estado da bateria.</string>
+    <string name="mach_master_about_wifi">A força do sinal Wi-Fi.</string>
+    <string name="mach_master_todo_disk">Primeiro copie os arquivos importantes para outro disco; depois verifique este ou troque-o.</string>
+    <string name="mach_master_todo_space">Libere espaço: exclua arquivos de que não precisa ou limpe os caches. Com 95% os programas podem começar a falhar.</string>
+    <string name="mach_master_todo_memory">Feche os programas pesados. Se a memória falta com frequência, descubra qual programa a ocupa.</string>
+    <string name="mach_master_todo_temperature">Verifique se as ventoinhas giram e se as grades não estão com poeira. Deixe a máquina esfriar.</string>
+    <string name="mach_master_todo_load">Encontre o programa que carrega o processador. Se a carga não baixar, reinicie esse programa.</string>
+    <string name="mach_master_todo_boot">Veja os últimos erros abaixo. Se a máquina trava ou reinicia sozinha, comece um novo reparo e descreva isso ao assistente.</string>
+    <string name="mach_master_todo_updates">Instale as atualizações quando for conveniente, primeiro as de segurança. No Linux, copie o comando e execute-o no terminal. No Windows, abra o Windows Update; no SteamOS, “Configurações” → “Sistema”.</string>
+    <string name="mach_master_todo_network">Verifique o cabo ou o Wi-Fi e o roteador.</string>
+    <string name="mach_master_todo_battery">Conecte o carregador. Se a bateria acaba rápido, ela pode estar gasta.</string>
+    <string name="mach_master_todo_wifi">Aproxime a máquina ou o roteador, ou use um cabo.</string>
+    <string name="mach_master_unknown_smart">Para ler o SMART é preciso ser administrador, por isso o assistente não vê esses dados. Isso não significa que o disco está com defeito.</string>
+    <string name="mach_master_unknown_battery">Esta máquina não tem bateria, ou ela não informa seu estado. Em um computador de mesa isso é normal.</string>
+    <string name="mach_master_detail_what">O que foi verificado</string>
+    <string name="mach_master_detail_todo">O que fazer</string>
+    <string name="mach_master_detail_security">Segurança</string>
+    <string name="mach_master_detail_more">E mais %1$d</string>
+    <string name="mach_master_detail_errors">Últimas entradas do registro</string>
+    <string name="mach_master_detail_tap">Toque em uma seção para ver os detalhes.</string>
+    <string name="mach_master_fact_journal_access">Acesso ao registro do sistema</string>
+</resources>

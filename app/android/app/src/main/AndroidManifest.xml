@@ -16,8 +16,8 @@
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
-    <application android:name="com.nova.IdcApp" android:requestLegacyExternalStorage="true" android:label="Kassentra IDC" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Idc" android:allowBackup="true" android:backupAgent="com.nova.ProfileBackupAgent" android:fullBackupOnly="true" android:fullBackupContent="@xml/backup_rules" android:dataExtractionRules="@xml/data_extraction_rules">
-        <activity android:name="com.nova.MainActivity" android:exported="true" android:launchMode="singleTop"
+    <application android:name="com.kassentra.idc.IdcApp" android:requestLegacyExternalStorage="true" android:label="Kassentra IDC" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Idc" android:allowBackup="true" android:backupAgent="com.kassentra.idc.ProfileBackupAgent" android:fullBackupOnly="true" android:fullBackupContent="@xml/backup_rules" android:dataExtractionRules="@xml/data_extraction_rules">
+        <activity android:name="com.kassentra.idc.MainActivity" android:exported="true" android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -30,28 +30,28 @@
                 <data android:mimeType="*/*"/>
             </intent-filter>
         </activity>
-        <service android:name="com.nova.IdcWatchService" android:exported="false" android:foregroundServiceType="specialUse">
+        <service android:name="com.kassentra.idc.IdcWatchService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Waits for access requests from AI assistants on the owner's own Kassentra IDC server and notifies the owner to approve or deny them." />
         </service>
         <!-- Copies files and folders between the phone and the computer while the app is minimized. -->
-        <service android:name="com.nova.TransferService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name="com.kassentra.idc.TransferService" android:exported="false" android:foregroundServiceType="dataSync" />
         <!-- Restarts the AI request watch after a reboot or an app update; does nothing unless the owner enabled it. -->
-        <receiver android:name="com.nova.IdcActionReceiver" android:exported="false" />
+        <receiver android:name="com.kassentra.idc.IdcActionReceiver" android:exported="false" />
         <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files"
             android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>
         <!-- C326: quick settings tiles: STOP all AI, one hour of access for the current computer. -->
-        <service android:name="com.nova.StopAiTile" android:exported="true" android:label="@string/idc_tile_stop"
+        <service android:name="com.kassentra.idc.StopAiTile" android:exported="true" android:label="@string/idc_tile_stop"
             android:icon="@drawable/tile_stop" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
         </service>
-        <service android:name="com.nova.AccessHourTile" android:exported="true" android:label="@string/idc_tile_access"
+        <service android:name="com.kassentra.idc.AccessHourTile" android:exported="true" android:label="@string/idc_tile_access"
             android:icon="@drawable/tile_access" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
         </service>
-        <receiver android:name="com.nova.IdcBootReceiver" android:exported="true">
+        <receiver android:name="com.kassentra.idc.IdcBootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mach_master_about_disk">The disks the computer sees and their size.</string>
+    <string name="mach_master_about_smart">The disk\'s own health report (SMART): it warns when the disk is wearing out or failing.</string>
+    <string name="mach_master_about_space">How full the system disk is.</string>
+    <string name="mach_master_about_memory">How much memory is free right now.</string>
+    <string name="mach_master_about_temperature">How hot the processor and other parts are.</string>
+    <string name="mach_master_about_load">How busy the processor is.</string>
+    <string name="mach_master_about_boot">How the computer starts: how long it takes, and whether the previous session left errors in the log.</string>
+    <string name="mach_master_about_updates">Whether system updates are waiting. Nothing is installed by this check.</string>
+    <string name="mach_master_about_network">Whether the computer has a working network connection.</string>
+    <string name="mach_master_about_battery">The battery charge and health.</string>
+    <string name="mach_master_about_wifi">The strength of the Wi-Fi signal.</string>
+    <string name="mach_master_todo_disk">Copy important files to another disk first, then check the disk or replace it.</string>
+    <string name="mach_master_todo_space">Free some space: remove files you do not need or empty the caches. At 95% programs may start to fail.</string>
+    <string name="mach_master_todo_memory">Close heavy programs. If memory is often low, find out which program takes it.</string>
+    <string name="mach_master_todo_temperature">Check that the fans turn and the vents are not blocked with dust. Give the computer a rest.</string>
+    <string name="mach_master_todo_load">Find the program that loads the processor. If the load does not drop, restart that program.</string>
+    <string name="mach_master_todo_boot">Look at the last errors below. If the computer freezes or restarts by itself, start a new repair and describe it to the helper.</string>
+    <string name="mach_master_todo_updates">Install the updates when it suits you, security ones first. On Linux, copy the command and run it in the terminal. On Windows open Windows Update, on SteamOS open Settings → System.</string>
+    <string name="mach_master_todo_network">Check the cable or the Wi-Fi and the router.</string>
+    <string name="mach_master_todo_battery">Connect the charger. If the battery drains fast, it may be worn out.</string>
+    <string name="mach_master_todo_wifi">Move the computer or the router closer, or use a cable.</string>
+    <string name="mach_master_unknown_smart">The helper needs administrator rights to read SMART, so it can\'t see this data. This does not mean the disk is bad.</string>
+    <string name="mach_master_unknown_battery">This computer has no battery, or it does not report its state. That is normal for a desktop.</string>
+    <string name="mach_master_detail_what">What was checked</string>
+    <string name="mach_master_detail_todo">What to do</string>
+    <string name="mach_master_detail_security">Security</string>
+    <string name="mach_master_detail_more">And %1$d more</string>
+    <string name="mach_master_detail_errors">Last entries in the log</string>
+    <string name="mach_master_detail_tap">Tap a section to see the details.</string>
+    <string name="mach_master_fact_journal_access">Access to the system log</string>
+</resources>

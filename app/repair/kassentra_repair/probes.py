@@ -3,7 +3,8 @@
 import re
 import json
 import shlex
-from .runtime import execute, platform, require, Error
+import time
+from .runtime import clean, execute, platform, require, Error
 
 
 def count(key):
@@ -144,6 +145,11 @@ def coldboot(s):
     """
     rows = [tuple(map(int, x.split())) for x in s.splitlines() if x.strip()]
     rows = [r for r in rows if len(r) == 3]
+    # f is -2 when this user may not read the system journal: neither the start nor the end can be judged
+    seen = [r for r in rows if r[1] != -2]
+    if rows and not seen:
+        return {"journal_access": 0}
+    rows = seen
     # f is -1 when the start of that boot is no longer in the journal: nothing can be said about it
     nofb = [b for b, f, e in rows if f == 0]
     unclean = [b for b, f, e in rows if b != 0 and e == 0]
@@ -171,7 +177,7 @@ L = {
     ),
     "boot": ("boot", "systemd-analyze time", boot),
     "history": ("boot", "journalctl --list-boots --no-pager -q", count("boots")),
-    "coldboot": ("boot", "sh -c " + json.dumps('for b in -5 -4 -3 -2 -1 0; do journalctl -q -b "$b" -n 1 --no-pager >/dev/null 2>&1 || continue; k=$(journalctl -q -k -b "$b" --no-pager -o cat 2>/dev/null | head -n 2500); if printf "%s\\n" "$k" | head -n 20 | grep -q "Linux version"; then f=$(printf "%s\\n" "$k" | grep -c -m1 -E "EFI VGA frame buffer|efifb: showing|simpledrm"); else f=-1; fi; e=$(journalctl -q -b "$b" --no-pager -o cat -n 400 2>/dev/null | grep -c -m1 -E "systemd-shutdown|Reached target (Shutdown|System Shutdown|Power-Off|System Power Off|Reboot|System Reboot|Halt)|System is (powering|rebooting)"); echo "$b $f $e"; done'), coldboot),
+    "coldboot": ("boot", "sh -c " + json.dumps('for b in -5 -4 -3 -2 -1 0; do journalctl -q -b "$b" -n 1 --no-pager >/dev/null 2>&1 || continue; k=$(journalctl -q -k -b "$b" --no-pager -o cat 2>/dev/null | head -n 2500); if printf "%s\\n" "$k" | head -n 20 | grep -q "Linux version"; then f=$(printf "%s\\n" "$k" | grep -c -m1 -E "EFI VGA frame buffer|efifb: showing|simpledrm"); elif [ -z "$k" ]; then f=-2; else f=-1; fi; e=$(journalctl -q -b "$b" --no-pager -o cat -n 400 2>/dev/null | grep -c -m1 -E "systemd-shutdown|Reached target (Shutdown|System Shutdown|Power-Off|System Power Off|Reboot|System Reboot|Halt)|System is (powering|rebooting)"); echo "$b $f $e"; done'), coldboot),
     "previous": (
         "boot",
         "journalctl -q -b -1 -p err -n 100 --no-pager",
@@ -315,7 +321,8 @@ W = {
     ),
     "updates": (
         "updates",
-        "$u=(New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher();$u.Online=$false;$u.Search('IsInstalled=0').Updates.Count",
+        "$u=(New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher();$u.Online=$false;$r=$u.Search('IsInstalled=0').Updates;$r.Count;"
+        "$r | Select-Object -First 40 | ForEach-Object {$(if($_.MsrcSeverity){'S'}else{'-'})+'|'+$_.Title}",
         number("updates"),
     ),
     "thermal": (
@@ -455,6 +462,55 @@ PROBES = {
 }
 
 
+# Names and texts for the screen of the quick check only. Facts stay numeric: they may reach the planner, details never do.
+DETAIL_MAX = 40
+LOG_LINES = 5
+# A few error lines in the log of the previous boot are ordinary; many of them are worth a look.
+ERRORS_WARN = 10
+
+
+def update(name, old, new, security):
+    return {"kind": "update", "name": name[:120], "from": old[:60], "to": new[:60], "security": security}
+
+
+def apt_details(s):
+    return [
+        update(m[1], m[4], m[3], "-security" in m[2])
+        for m in re.finditer(r"^([\w.+-]+)/(\S+) (\S+) \S+ \[upgradable from: ([^\]\s]+)\]", s, re.M)
+    ]
+
+
+def pacman_details(s):
+    return [
+        update(m[1], m[2], m[3], False)
+        for m in re.finditer(r"^([\w.+@-]+) (\S+) -> (\S+)", s, re.M)
+    ]
+
+
+def windows_details(s):
+    return [
+        update(re.sub(r"[\x00-\x1f]", "", m[2]).strip(), "", "", m[1] == "S")
+        for m in re.finditer(r"^([S-])\|(.+)$", s, re.M)
+    ]
+
+
+def log_details(s):
+    rows = []
+    for m in re.finditer(r"^(\w{3} +\d+ \d\d:\d\d):\d\d \S+ ([^\s:\[]+)[^:]*: (.+)$", s, re.M):
+        row = (m[1], clean(m[2]), clean(m[3])[:200])
+        # the same message again: keep the last one
+        rows = [r for r in rows if r[1:] != row[1:]] + [row]
+    return [{"kind": "log", "text": f"{when} · {who}: {text}"} for when, who, text in rows[-LOG_LINES:]]
+
+
+DETAILS = {
+    "linux_updates": apt_details,
+    "windows_updates": windows_details,
+    "linux_previous": log_details,
+}
+APT_COMMAND = "sudo apt update && sudo apt upgrade"
+
+
 def severity(d):
     if d.get("timeout") or d.get("invalid_output"):
         return "unknown"
@@ -469,7 +525,8 @@ def severity(d):
     ):
         return "bad"
     if (
-        any(d.get(k) for k in ("failed", "errors", "warnings", "updates", "suspect_hangs"))
+        any(d.get(k) for k in ("failed", "warnings", "updates", "suspect_hangs"))
+        or d.get("errors", 0) >= ERRORS_WARN
         or d.get("links_up") == 0
         or d.get("signal_pct", 100) < 35
         or d.get("charge_pct", 100) < 15
@@ -485,14 +542,30 @@ def severity(d):
     return "ok"
 
 
-def probe(t, k):
+def wireless(t):
+    """Signal from the kernel. Some drivers answer -256 for a moment instead of a level: that is not a signal."""
+    for attempt in range(3):
+        if attempt:
+            time.sleep(0.4)
+        d = fields(rssi=r"^\s*[^:]+:\s+\d+\s+[.\d]+\s+(-?\d+)")(
+            execute(t, ["cat", "/proc/net/wireless"], 2)
+        )
+        if not d or d["rssi"] > -120:
+            return d
+    return {}
+
+
+def probe(t, k, detail=False):
     os, area, cmd, parse = PROBES[k]
     require(platform(t) == os, "wrong_platform")
     facts = {}
+    raw = ""
+    describe = DETAILS.get(k)
     try:
         if os == "linux":
             if k == "linux_updates" and t["kind"] == "steamos":
                 cmd, parse = "pacman -Qu", count("updates")
+                describe = pacman_details
             if k == "linux_smart":
                 devices = execute(t, ["lsblk", "-dn", "-o", "NAME,TYPE"], 2)
                 dev = next(
@@ -527,18 +600,15 @@ def probe(t, k):
             try:
                 facts = parse(execute(t, shlex.split(cmd), 2))
             except Error:
-                facts = fields(rssi=r"^\s*[^:]+:\s+\d+\s+[.\d]+\s+(-?\d+)")(
-                    execute(t, ["cat", "/proc/net/wireless"], 2)
-                )
+                facts = wireless(t)
         else:
-            facts = parse(
-                execute(
-                    t,
-                    cmd if os == "windows" else shlex.split(cmd),
-                    3,
-                    smart_status=k == "linux_smart",
-                )
+            raw = execute(
+                t,
+                cmd if os == "windows" else shlex.split(cmd),
+                3,
+                smart_status=k == "linux_smart",
             )
+            facts = parse(raw)
     except Error as exc:
         if str(exc) == "timeout":
             facts = {"timeout": True}
@@ -554,6 +624,13 @@ def probe(t, k):
     except StopIteration:
         pass
     status = severity(facts)
+    extra = {}
+    if detail and describe:
+        items = describe(raw)[:DETAIL_MAX]
+        if items:
+            extra["details"] = items
+            if describe is apt_details:
+                extra["command"] = APT_COMMAND
     return dict(
         area=area,
         status=status,
@@ -561,4 +638,5 @@ def probe(t, k):
         facts=facts,
         advice_key="repair_" + area + "_" + status,
         skill=k,
+        **extra,
     )

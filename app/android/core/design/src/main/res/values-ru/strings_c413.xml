@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_extend_new_end">Новый конец: %1$s</string>
+    <string name="idc_extend_max">Доступ может длиться не больше 12 часов от текущего момента.</string>
+    <string name="idc_phone_window_title">Телефон (ADB)</string>
+    <string name="idc_phone_window_off">закрыт для ИИ</string>
+    <string name="idc_phone_window_end">открыт до конца доступа</string>
+    <string name="idc_phone_window_until">открыт до %1$s</string>
+    <string name="idc_phone_window_add">Добавить телефон</string>
+    <string name="idc_phone_window_change">Изменить</string>
+    <string name="idc_phone_window_to_end">До конца</string>
+    <string name="idc_phone_window_close">Закрыть телефон</string>
+    <string name="idc_phone_window_note">Когда время выйдет, закроется только телефон, доступ к компьютеру останется. Уже запущенная запись экрана или журнала остановится вместе с доступом.</string>
+    <string name="idc_shift_until_phone_until">доступ до %1$s · телефон до %2$s</string>
+    <string name="idc_journal_owner_phone">Вы изменили доступ к телефону</string>
+    <string name="jw_phone_on">телефон открыт до конца доступа</string>
+    <string name="jw_phone_off">телефон закрыт</string>
+    <string name="jw_phone_until">телефон открыт до</string>
+    <string name="idc_health_disk">Диск %1$s: занято %2$d%%</string>
+    <string name="idc_health_temp">Температура: %1$d °C</string>
+    <string name="idc_health_service">Сбой службы: %1$s</string>
+    <string name="idc_health_services_ok">Службы: сбоев нет</string>
+    <string name="idc_health_unmounted">Диск %1$s (%2$d ГБ) не подключён</string>
+    <string name="idc_health_unreachable">Нет связи: компьютер выключен или недоступен</string>
+</resources>

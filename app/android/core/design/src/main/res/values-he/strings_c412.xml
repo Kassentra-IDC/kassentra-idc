@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mach_master_about_disk">אילו כוננים המחשב מזהה ומה הגודל שלהם.</string>
+    <string name="mach_master_about_smart">דוח התקינות של הכונן עצמו (SMART): הוא מזהיר כשהכונן שחוק או מתקלקל.</string>
+    <string name="mach_master_about_space">עד כמה כונן המערכת מלא.</string>
+    <string name="mach_master_about_memory">כמה זיכרון פנוי כרגע.</string>
+    <string name="mach_master_about_temperature">עד כמה המעבד ורכיבים אחרים חמים.</string>
+    <string name="mach_master_about_load">עד כמה המעבד עמוס.</string>
+    <string name="mach_master_about_boot">איך המחשב נדלק: כמה זמן זה לוקח, והאם נשארו ביומן שגיאות מהפעם הקודמת.</string>
+    <string name="mach_master_about_updates">האם יש עדכוני מערכת שממתינים להתקנה. הבדיקה עצמה לא מתקינה דבר.</string>
+    <string name="mach_master_about_network">האם למחשב יש חיבור רשת פעיל.</string>
+    <string name="mach_master_about_battery">הטעינה והמצב של הסוללה.</string>
+    <string name="mach_master_about_wifi">עד כמה אות ה־Wi-Fi חזק.</string>
+    <string name="mach_master_todo_disk">קודם להעתיק קבצים חשובים לכונן אחר, ואז לבדוק את הכונן הזה או להחליף אותו.</string>
+    <string name="mach_master_todo_space">כדאי לפנות מקום: למחוק קבצים מיותרים או לנקות מטמון. ב־95% תוכנות עלולות להתחיל להיכשל.</string>
+    <string name="mach_master_todo_memory">כדאי לסגור תוכנות כבדות. אם הזיכרון חסר לעיתים קרובות, לבדוק איזו תוכנה תופסת אותו.</string>
+    <string name="mach_master_todo_temperature">לבדוק שהמאווררים מסתובבים ושפתחי האוורור לא חסומים באבק, ולתת למחשב להתקרר.</string>
+    <string name="mach_master_todo_load">למצוא את התוכנה שמעמיסה על המעבד. אם העומס לא יורד, להפעיל אותה מחדש.</string>
+    <string name="mach_master_todo_boot">אפשר לראות למטה את השגיאות האחרונות. אם המחשב נתקע או מופעל מחדש מעצמו, כדאי להתחיל תיקון חדש ולתאר זאת לאשף.</string>
+    <string name="mach_master_todo_updates">להתקין את העדכונים בזמן נוח, קודם את עדכוני האבטחה. ב־Linux מעתיקים את הפקודה ומריצים אותה במסוף. ב־Windows פותחים את Windows Update, וב־SteamOS את ״הגדרות״ ← ״מערכת״.</string>
+    <string name="mach_master_todo_network">לבדוק את הכבל או את ה־Wi-Fi ואת הנתב.</string>
+    <string name="mach_master_todo_battery">לחבר את המטען. אם הסוללה מתרוקנת מהר, ייתכן שהיא שחוקה.</string>
+    <string name="mach_master_todo_wifi">לקרב את המחשב או את הנתב, או להשתמש בכבל.</string>
+    <string name="mach_master_unknown_smart">כדי לקרוא את נתוני SMART נדרשות הרשאות מנהל, ולכן האשף לא רואה אותם. אין זה אומר שהכונן פגום.</string>
+    <string name="mach_master_unknown_battery">במחשב הזה אין סוללה, או שהיא לא מדווחת על מצבה. במחשב שולחני זה תקין.</string>
+    <string name="mach_master_detail_what">מה נבדק</string>
+    <string name="mach_master_detail_todo">מה לעשות</string>
+    <string name="mach_master_detail_security">אבטחה</string>
+    <string name="mach_master_detail_more">ועוד %1$d</string>
+    <string name="mach_master_detail_errors">רשומות אחרונות ביומן</string>
+    <string name="mach_master_detail_tap">לחיצה על סעיף מציגה את הפרטים.</string>
+    <string name="mach_master_fact_journal_access">גישה ליומן המערכת</string>
+</resources>

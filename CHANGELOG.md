@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.1.5
+
+**Updating:** install the app over the old one, your data stays. For «Phone only» and the phone inside an open access update the server too: get the new code and run `sh scripts/idc-server.sh local` or `sh scripts/idc-server.sh cloudflare` again. The program on the computers has not changed, no need to reinstall it. If you use the app's quick settings tiles, add them again after the update.
+
+**Added**
+- «Phone only» access: the AI works with the phone over ADB while commands, files and the screen of the computer stay closed. Opening an access is now a choice of three: computer, computer and phone, phone only.
+- Phone (ADB) inside an open access, on Home and on the computer card: add the phone to an access that is already running, for an hour, four hours or to its end, or close only the phone while the computer stays open. When the phone's time is up only the phone closes. Works with a server of this version; with an older one the app says that the server needs an update.
+- The quick check opens on a tap: every section shows what was checked, what was found and what to do. Updates are listed by name with the old and the new version and a «Security» mark, with a command to copy (the app never runs it). Recent error lines of the log are shown the same way.
+- «Check all computers» is a list now: one line for every disk, the temperature and each failed service, green, yellow, orange, red or grey by what it means.
+
+**Improved**
+- «Files»: the refresh button is a round arrow next to the house, one tap away. «Select files» and «Show hidden» share a row.
+- An AI that asks for the phone while an access is already open gets it after «Allow». Before, the request was answered but the phone stayed closed.
+- The app's code moved to the package com.kassentra.idc. The app, its data and its signature are the same, it installs over 0.1.x.
+
+**Found and fixed**
+- «Extend» counted from the current time, so with 6 hours left «+1 h» could not be pressed. The time is now added to the end of the access, 12 hours from now at most.
+- The quick check raised false alarms on Linux: a Wi-Fi driver that answers -256 dBm for a moment was reported as a bad signal, and without rights to the system log normal starts were counted as «ended without a shutdown». The repair helper is now 1.0.3.
+- «Check all computers» painted a healthy computer red when one thing was wrong, and a computer that is simply off.
+- «Passwords and tokens» showed an empty list when the saved file could not be opened, and a new entry would have replaced it. The app now says so and does not write over the file.
+- On Android 10 to 12 updating the program on a computer from the app never found the new version. It does now.
+
+**Checked**
+- 121 server tests, 140 app tests, 62 tests of the repair helper, Android lint without errors, a signed release build.
+- On a real phone: installed over the earlier version, the background watch came back by itself, an access was extended and the phone got its own hour inside it.
+- The database change was tried on a copy of a live database first, then applied to a home server and to Cloudflare. An open access survived it.
+- «Phone only» is covered by server tests: commands, files, screen and copying are refused, ADB works, closing and extending work.
+- No new permissions in the app and no new libraries.
+
 ## 0.1.4
 
 **Improved**

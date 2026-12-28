@@ -166,7 +166,6 @@
     <string name="idc_server_address_note">כתובת השרת השתנתה? אפשר להזין את הכתובת החדשה בלי לאבד את החיבור ובלי להזין קוד. קודם האפליקציה תוודא שאותו שרת מגיב בכתובת החדשה.</string>
     <string name="idc_error_duplicate_origin">הכתובת כבר מופיעה ברשימת השרתים.</string>
     <string name="idc_extend_all">הארכה לכולם (%1$d)</string>
-    <string name="idc_extend_all_note">עד %1$s · הגישה תוארך ב־%2$d מתוך %3$d</string>
     <string name="idc_extend_by_machine">לפי מחשב ▾</string>
     <string name="idc_extend_by_machine_hide">צמצום ▴</string>
     <string name="idc_group_local">שרת מקומי · %1$s</string>

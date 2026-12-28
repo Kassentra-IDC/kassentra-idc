@@ -48,15 +48,12 @@
     <string name="idc_shift_until_with_phone">créneau jusqu\'à %1$s · avec le téléphone</string>
     <string name="idc_no_ai_access">Aucun accès IA</string>
     <string name="idc_phone_debugging">Débogage du téléphone (ADB)</string>
-    <string name="idc_phone_debugging_note">Ajouté à chaque créneau, y compris lors de l\'approbation d\'une demande IA</string>
     <string name="idc_notify_watch">Prévenir des demandes IA et des nouveaux ordinateurs</string>
 
     <!-- Prolongation d\'un créneau -->
     <string name="idc_extend_plus_minutes">+%1$d min</string>
     <string name="idc_extend_plus_hours">+%1$d h</string>
     <string name="idc_extend_button_named">Prolonger · %1$s</string>
-    <string name="idc_from_now_until">Dès maintenant et jusqu\'à %1$s</string>
-    <string name="idc_choose_time_after">Choisissez une heure après %1$s</string>
 
     <!-- Un nouvel ordinateur veut se connecter -->
     <string name="idc_pairing_title">Un nouvel ordinateur veut se connecter</string>
@@ -235,8 +232,6 @@
     <string name="idc_scen_title">Tous les ordinateurs</string>
     <string name="idc_scen_note">Un toucher pour tous les ordinateurs des Profils, par SSH, sans IA. Vérifier et chercher : Linux et SteamOS ; mettre à jour le service : Windows aussi.</string>
     <string name="idc_scen_check">Vérifier tous les ordinateurs</string>
-    <string name="idc_scen_health">%1$s : disques %2$s, température %3$s, services en échec %4$s</string>
-    <string name="idc_scen_unmounted">%1$s (%2$d Go) non monté</string>
     <string name="idc_scen_unreachable">%1$s : injoignable</string>
     <string name="idc_scen_no_machines">Aucun ordinateur Linux ou SteamOS dans les Profils</string>
     <string name="idc_scen_update">Mettre à jour le service partout</string>

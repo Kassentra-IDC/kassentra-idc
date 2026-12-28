@@ -48,15 +48,12 @@
     <string name="idc_shift_until_with_phone">turno até %1$s · com o celular</string>
     <string name="idc_no_ai_access">Sem acesso de IA</string>
     <string name="idc_phone_debugging">Depuração do celular (ADB)</string>
-    <string name="idc_phone_debugging_note">Incluído em qualquer turno, inclusive nos pedidos de IA aprovados</string>
     <string name="idc_notify_watch">Avisar sobre solicitações de IA e novos computadores</string>
 
     <!-- Estender um turno -->
     <string name="idc_extend_plus_minutes">+%1$d min</string>
     <string name="idc_extend_plus_hours">+%1$d h</string>
     <string name="idc_extend_button_named">Estender · %1$s</string>
-    <string name="idc_from_now_until">De agora até %1$s</string>
-    <string name="idc_choose_time_after">Escolha um horário depois de %1$s</string>
 
     <!-- Um novo computador quer se conectar -->
     <string name="idc_pairing_title">Um novo computador quer se conectar</string>
@@ -235,8 +232,6 @@
     <string name="idc_scen_title">Todos os computadores</string>
     <string name="idc_scen_note">Um toque para todos os computadores dos Perfis, via SSH, sem IA. Verificar e buscar: Linux e SteamOS; atualizar o serviço: Windows também.</string>
     <string name="idc_scen_check">Verificar todos</string>
-    <string name="idc_scen_health">%1$s: discos %2$s, temperatura %3$s, serviços com falha %4$s</string>
-    <string name="idc_scen_unmounted">%1$s (%2$d GB) não montado</string>
     <string name="idc_scen_unreachable">%1$s: sem conexão</string>
     <string name="idc_scen_no_machines">Não há computadores Linux ou SteamOS nos Perfis</string>
     <string name="idc_scen_update">Atualizar o serviço em todos</string>

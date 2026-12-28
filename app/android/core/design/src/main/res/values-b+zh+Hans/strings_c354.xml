@@ -166,7 +166,6 @@
     <string name="idc_server_address_note">服务器换了地址？填入新地址即可：连接保留，无需代码。应用会先确认新地址上是同一台服务器。</string>
     <string name="idc_error_duplicate_origin">此地址已在服务器列表中。</string>
     <string name="idc_extend_all">全部延长（%1$d）</string>
-    <string name="idc_extend_all_note">至 %1$s · 将延长 %3$d 个中的 %2$d 个</string>
     <string name="idc_extend_by_machine">按设备 ▾</string>
     <string name="idc_extend_by_machine_hide">收起 ▴</string>
     <string name="idc_group_local">本地服务器 · %1$s</string>

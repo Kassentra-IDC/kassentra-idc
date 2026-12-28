@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_open_what_computer">מחשב</string>
+    <string name="idc_open_what_computer_note">פקודות וקבצים, בלי הטלפון</string>
+    <string name="idc_open_what_both">מחשב וטלפון</string>
+    <string name="idc_open_what_both_note">גם ניפוי באגים בטלפון (ADB)</string>
+    <string name="idc_open_what_phone">טלפון בלבד</string>
+    <string name="idc_open_what_phone_note">הפקודות והקבצים של המחשב סגורים. ה־ADB עובר דרך המחשב, לכן הוא צריך לפעול.</string>
+    <string name="idc_open_phone_for">מתן גישה לטלפון למשך %1$s</string>
+    <string name="idc_phone_only_until">טלפון בלבד עד %1$s</string>
+    <string name="idc_phone_needs_server">האפשרות תהיה זמינה אחרי עדכון השרת.</string>
+    <string name="pass_unreadable">יש רשומות שמורות, אבל אי אפשר לפתוח אותן. אי אפשר להוסיף רשומות חדשות כדי שהישנות לא יימחקו.</string>
+</resources>

@@ -48,15 +48,12 @@
     <string name="idc_shift_until_with_phone">الوصول متاح حتى %1$s · مع الهاتف</string>
     <string name="idc_no_ai_access">لا يملك الذكاء الاصطناعي إذن الوصول</string>
     <string name="idc_phone_debugging">تصحيح أخطاء الهاتف (ADB)</string>
-    <string name="idc_phone_debugging_note">يُضاف هذا الإذن إلى كل صلاحية وصول، بما في ذلك عند قبول طلب الذكاء الاصطناعي</string>
     <string name="idc_notify_watch">إشعارات طلبات الذكاء الاصطناعي والحواسيب الجديدة</string>
 
     <!-- تمديد الوصول -->
     <string name="idc_extend_plus_minutes">+%1$d د</string>
     <string name="idc_extend_plus_hours">+%1$d س</string>
     <string name="idc_extend_button_named">تمديد · %1$s</string>
-    <string name="idc_from_now_until">من الآن حتى %1$s</string>
-    <string name="idc_choose_time_after">اختر وقتًا بعد %1$s</string>
 
     <!-- حاسوب جديد يطلب الاتصال -->
     <string name="idc_pairing_title">حاسوب جديد يطلب الاتصال</string>
@@ -244,8 +241,6 @@
     <string name="idc_scen_title">كل الحواسيب</string>
     <string name="idc_scen_note">بضغطة واحدة، يمكنك تنفيذ الإجراء على كل الحواسيب في «ملفات التعريف» عبر SSH دون استخدام الذكاء الاصطناعي. يتوفر الفحص والبحث على Linux وSteamOS، وتحديث الخدمة على Windows أيضًا.</string>
     <string name="idc_scen_check">فحص كل الحواسيب</string>
-    <string name="idc_scen_health">%1$s: الأقراص %2$s، الحرارة %3$s، الخدمات المتعطّلة %4$s</string>
-    <string name="idc_scen_unmounted">%1$s (%2$d غيغابايت) غير موصول</string>
     <string name="idc_scen_unreachable">%1$s: لا يوجد اتصال</string>
     <string name="idc_scen_no_machines">لا توجد حواسيب تعمل بنظام Linux أو SteamOS ضمن «ملفات التعريف»</string>
     <string name="idc_scen_update">تحديث الخدمة على الكل</string>

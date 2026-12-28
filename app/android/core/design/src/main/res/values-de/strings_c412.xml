@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mach_master_about_disk">Welche Laufwerke der Rechner sieht und wie groß sie sind.</string>
+    <string name="mach_master_about_smart">Der eigene Zustandsbericht des Laufwerks (SMART): Er warnt, wenn das Laufwerk verschlissen ist oder ausfällt.</string>
+    <string name="mach_master_about_space">Wie voll das Systemlaufwerk ist.</string>
+    <string name="mach_master_about_memory">Wie viel Arbeitsspeicher gerade frei ist.</string>
+    <string name="mach_master_about_temperature">Wie warm der Prozessor und andere Teile sind.</string>
+    <string name="mach_master_about_load">Wie stark der Prozessor ausgelastet ist.</string>
+    <string name="mach_master_about_boot">Wie der Rechner startet: wie lange es dauert und ob vom letzten Mal Fehler im Protokoll stehen.</string>
+    <string name="mach_master_about_updates">Ob Systemupdates warten. Die Prüfung selbst installiert nichts.</string>
+    <string name="mach_master_about_network">Ob der Rechner eine funktionierende Netzwerkverbindung hat.</string>
+    <string name="mach_master_about_battery">Ladung und Zustand des Akkus.</string>
+    <string name="mach_master_about_wifi">Wie stark das WLAN-Signal ist.</string>
+    <string name="mach_master_todo_disk">Kopieren Sie zuerst wichtige Dateien auf ein anderes Laufwerk, dann prüfen oder ersetzen Sie dieses.</string>
+    <string name="mach_master_todo_space">Schaffen Sie Platz: Löschen Sie nicht benötigte Dateien oder leeren Sie die Caches. Ab 95 % können Programme ausfallen.</string>
+    <string name="mach_master_todo_memory">Schließen Sie große Programme. Ist der Speicher oft knapp, suchen Sie das Programm, das ihn belegt.</string>
+    <string name="mach_master_todo_temperature">Prüfen Sie, ob die Lüfter laufen und die Lüftungsschlitze frei von Staub sind. Lassen Sie den Rechner abkühlen.</string>
+    <string name="mach_master_todo_load">Suchen Sie das Programm, das den Prozessor auslastet. Sinkt die Last nicht, starten Sie es neu.</string>
+    <string name="mach_master_todo_boot">Sehen Sie sich die letzten Fehler unten an. Wenn der Rechner einfriert oder von selbst neu startet, beginnen Sie eine neue Reparatur und beschreiben Sie es dem Helfer.</string>
+    <string name="mach_master_todo_updates">Installieren Sie die Updates, wenn es passt, Sicherheit zuerst. Unter Linux kopieren Sie den Befehl und führen ihn im Terminal aus. Unter Windows öffnen Sie Windows Update, unter SteamOS „Einstellungen“ → „System“.</string>
+    <string name="mach_master_todo_network">Prüfen Sie das Kabel oder das WLAN und den Router.</string>
+    <string name="mach_master_todo_battery">Schließen Sie das Ladegerät an. Wenn der Akku schnell leer wird, ist er vielleicht verschlissen.</string>
+    <string name="mach_master_todo_wifi">Stellen Sie den Rechner oder den Router näher auf oder nutzen Sie ein Kabel.</string>
+    <string name="mach_master_unknown_smart">Zum Lesen von SMART sind Administratorrechte nötig, deshalb sieht der Helfer diese Daten nicht. Das heißt nicht, dass das Laufwerk defekt ist.</string>
+    <string name="mach_master_unknown_battery">Dieser Rechner hat keinen Akku, oder er meldet seinen Zustand nicht. Bei einem Desktop ist das normal.</string>
+    <string name="mach_master_detail_what">Was geprüft wurde</string>
+    <string name="mach_master_detail_todo">Was zu tun ist</string>
+    <string name="mach_master_detail_security">Sicherheit</string>
+    <string name="mach_master_detail_more">Und %1$d weitere</string>
+    <string name="mach_master_detail_errors">Letzte Einträge im Protokoll</string>
+    <string name="mach_master_detail_tap">Tippen Sie auf einen Bereich, um Details zu sehen.</string>
+    <string name="mach_master_fact_journal_access">Zugriff auf das Systemprotokoll</string>
+</resources>

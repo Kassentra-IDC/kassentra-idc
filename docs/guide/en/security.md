@@ -19,6 +19,7 @@ The main rule: **the AI never gets anything forever**. It has no permanent keys 
 - Runs as an ordinary user, without root.
 - The owner key is created on your computer (mode 0600) and never printed; only its SHA-256 hash leaves the machine.
 - A phone connects with a one-time code (10 minutes). Connected phones are listed on the owner page and revoked there.
+- An access to the phone alone («Phone only») is checked on the server: commands, files, the screen and earlier sessions of the computer stay closed. The AI cannot copy files between the phone and the computer; the one thing it can still do is install an APK that already lies in the work folder.
 - A new computer is bound only after you compared the eight-character code on the phone.
 
 ## Phone

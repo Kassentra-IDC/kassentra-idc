@@ -1,6 +1,6 @@
 plugins { id("com.android.library") }
 android {
-    namespace = "com.nova.core.terminal"
+    namespace = "com.kassentra.idc.core.terminal"
     compileSdk = 35
     defaultConfig { minSdk = 29 }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

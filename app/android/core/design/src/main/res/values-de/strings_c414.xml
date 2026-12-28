@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_open_what_computer">Computer</string>
+    <string name="idc_open_what_computer_note">Befehle und Dateien, ohne Telefon</string>
+    <string name="idc_open_what_both">Computer und Telefon</string>
+    <string name="idc_open_what_both_note">Auch Telefon-Debugging (ADB)</string>
+    <string name="idc_open_what_phone">Nur Telefon</string>
+    <string name="idc_open_what_phone_note">Befehle und Dateien des Computers bleiben geschlossen. ADB läuft über den Computer, er muss also eingeschaltet sein.</string>
+    <string name="idc_open_phone_for">Telefon für %1$s öffnen</string>
+    <string name="idc_phone_only_until">nur Telefon bis %1$s</string>
+    <string name="idc_phone_needs_server">Verfügbar, sobald der Server aktualisiert ist.</string>
+    <string name="pass_unreadable">Es gibt gespeicherte Einträge, sie lassen sich aber nicht öffnen. Neue sind gesperrt, damit die alten nicht überschrieben werden.</string>
+</resources>

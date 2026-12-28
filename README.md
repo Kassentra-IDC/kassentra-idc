@@ -10,7 +10,7 @@
 Claude, ChatGPT and other AI assistants work on your Linux, SteamOS and Windows computers and your Android phone,<br>
 only through **your own server** and only while **you** keep access open.
 
-[![Version](https://img.shields.io/badge/version-0.1.4-22d3ee?style=flat-square)](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.1.5-22d3ee?style=flat-square)](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)
 ![Platforms](https://img.shields.io/badge/Windows%2011%20%C2%B7%20Linux%20%C2%B7%20SteamOS%20%C2%B7%20Android-0b1220?style=flat-square)
 ![AI](https://img.shields.io/badge/Claude%20%C2%B7%20ChatGPT%20%C2%B7%20any%20MCP%20client-0b1220?style=flat-square)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-34d399?style=flat-square)](LICENSE-ADDENDUM.md)
@@ -47,7 +47,7 @@ Kassentra IDC gives the AI 58 tools. They work only on the machine you opened, a
 | 📂 **Files** | read, write, edit by lines with a check that nothing changed in between, search by name and content, automatic backups and one-step restore |
 | 🧑‍💻 **Coding** | git, builds, tests and package managers through the terminal; Android builds; start Claude Code, Codex and other CLI agents and read their output |
 | 🖥️ **Screen** | screenshots, mouse and keyboard, windows, the accessibility tree of apps: the AI can check a UI it just built |
-| 📱 **Android phone** | ADB over USB or Wi-Fi: install and launch apps, screenshots, screen recording, logs, files |
+| 📱 **Android phone** | ADB over USB or Wi-Fi: install and launch apps, screenshots, screen recording, logs, files. Open the phone together with the computer, for an hour of its own, or the phone alone |
 | 📄 **Documents** | PDF, Word and Excel as text, images and PDF pages as pictures |
 | 🩺 **Health** | CPU, memory, disks, temperature, services that failed: one call instead of ten commands |
 
@@ -125,7 +125,7 @@ In short: with Remote Desktop Commander you start paying once your AI really get
 ## Tested, not just written
 
 - **354** Rust tests for the computer service and the setup wizard
-- **110** server tests: sign-in, access, pairing, limits, rules
+- **121** server tests: sign-in, access, pairing, limits, rules
 - Android unit tests on every build
 - A full security audit and penetration test before release: forged tokens, foreign origins, look-alike sign-in apps, oversized requests, path tricks. Every attack was refused.
 - Installed and removed for real on Windows 11 (as a standard user, several users on one PC), Debian and SteamOS.

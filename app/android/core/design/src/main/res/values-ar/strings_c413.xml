@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_extend_new_end">وقت الانتهاء الجديد: %1$s</string>
+    <string name="idc_extend_max">يمكن أن يستمر الوصول 12 ساعة من الآن على الأكثر.</string>
+    <string name="idc_phone_window_title">الهاتف (ADB)</string>
+    <string name="idc_phone_window_off">مغلق أمام الذكاء الاصطناعي</string>
+    <string name="idc_phone_window_end">متاح حتى نهاية الوصول</string>
+    <string name="idc_phone_window_until">متاح حتى %1$s</string>
+    <string name="idc_phone_window_add">إضافة الهاتف</string>
+    <string name="idc_phone_window_change">تغيير</string>
+    <string name="idc_phone_window_to_end">حتى النهاية</string>
+    <string name="idc_phone_window_close">إغلاق الهاتف</string>
+    <string name="idc_phone_window_note">عند انتهاء الوقت يُغلق الهاتف فقط، ويبقى الوصول إلى الحاسوب. أي تسجيل للشاشة أو السجل بدأ بالفعل يتوقف مع انتهاء الوصول.</string>
+    <string name="idc_shift_until_phone_until">الوصول متاح حتى %1$s · الهاتف حتى %2$s</string>
+    <string name="idc_journal_owner_phone">غيّرت الوصول إلى الهاتف</string>
+    <string name="jw_phone_on">الهاتف متاح حتى نهاية الوصول</string>
+    <string name="jw_phone_off">الهاتف مغلق</string>
+    <string name="jw_phone_until">الهاتف متاح حتى</string>
+    <string name="idc_health_disk">القرص %1$s: ممتلئ بنسبة %2$d%%</string>
+    <string name="idc_health_temp">درجة الحرارة: %1$d °C</string>
+    <string name="idc_health_service">خدمة متعطّلة: %1$s</string>
+    <string name="idc_health_services_ok">الخدمات: لا أعطال</string>
+    <string name="idc_health_unmounted">القرص %1$s ‏(%2$d غ.ب) غير متصل</string>
+    <string name="idc_health_unreachable">لا استجابة: الحاسوب مطفأ أو يتعذّر الوصول إليه</string>
+</resources>

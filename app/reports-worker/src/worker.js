@@ -69,11 +69,14 @@ async function ipHash(env, ip, day) {
   return hmacHex(String(env.IP_HMAC_KEY || ""), day + ":" + ip);
 }
 
+// Our code package, and its name in app versions up to 0.1.3. Same rule as ownFrames() in the app (core/reports).
+const OWN_PACKAGES = ["com.kassentra.idc", "com.nova"];
+
 function ownFrames(frames) {
   return frames.filter((f) => {
     const dot = f.lastIndexOf(".");
     const cls = dot > 0 ? f.substring(0, dot) : "";
-    return cls === "com.nova" || cls.startsWith("com.nova.");
+    return OWN_PACKAGES.some((p) => cls === p || cls.startsWith(p + "."));
   });
 }
 

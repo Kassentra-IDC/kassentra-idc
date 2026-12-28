@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_extend_new_end">New end: %1$s</string>
+    <string name="idc_extend_max">An access can last 12 hours from now at most.</string>
+    <string name="idc_phone_window_title">Phone (ADB)</string>
+    <string name="idc_phone_window_off">closed for the AI</string>
+    <string name="idc_phone_window_end">open until the access ends</string>
+    <string name="idc_phone_window_until">open until %1$s</string>
+    <string name="idc_phone_window_add">Add the phone</string>
+    <string name="idc_phone_window_change">Change</string>
+    <string name="idc_phone_window_to_end">To the end</string>
+    <string name="idc_phone_window_close">Close the phone</string>
+    <string name="idc_phone_window_note">When the time is up only the phone closes, the access to the computer stays. A log or a recording that already runs stops with the access.</string>
+    <string name="idc_shift_until_phone_until">shift until %1$s · phone until %2$s</string>
+    <string name="idc_journal_owner_phone">You changed the phone access</string>
+    <string name="jw_phone_on">phone open until the access ends</string>
+    <string name="jw_phone_off">phone closed</string>
+    <string name="jw_phone_until">phone open until</string>
+    <string name="idc_health_disk">Disk %1$s: %2$d%% full</string>
+    <string name="idc_health_temp">Temperature: %1$d °C</string>
+    <string name="idc_health_service">Service failed: %1$s</string>
+    <string name="idc_health_services_ok">Services: no failures</string>
+    <string name="idc_health_unmounted">Disk %1$s (%2$d GB) is not connected</string>
+    <string name="idc_health_unreachable">No answer: the computer is off or can’t be reached</string>
+</resources>

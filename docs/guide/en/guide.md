@@ -8,9 +8,9 @@ The app speaks 10 languages: English, Russian, Ukrainian, Hebrew, Spanish, Portu
 
 ## Home
 
-- **Access ring** — how much time the open AI access has left and how many computers are online. «Extend all (N)»: +15 min, +1 h, +4 h or your own time. To extend one machine, open «By machine ▾»: machines are grouped by server («Local server» and «Cloud»), each with its own button. «Stop» closes access.
+- **Access ring** — how much time the open AI access has left and how many computers are online. «Extend all (N)»: +15 min, +1 h, +4 h or your own time, added to the end of the access (12 hours from now at most). To extend one machine, open «By machine ▾»: machines are grouped by server («Local server» and «Cloud»), each with its own button. «Stop» closes access.
 - **Requests** — a new computer wants to connect, an AI asks for access or more time.
-- **«Something wrong with a device?»** — a quick check of the chosen computer, summary in one line.
+- **«Something wrong with a device?»** — a quick check of the chosen computer, summary in one line; the details are in «Machines» → «Repair».
 - **AI agents working now** — running Claude, Codex and other agent sessions; «Screen» opens their output.
 - **Computer** — processor, memory, temperature, uptime, tmux sessions.
 
@@ -21,9 +21,9 @@ From top to bottom:
 1. **Server and «Stop all»** — server status and a button that closes access on every computer at once and stops AI tasks.
 2. **Confirmations** — a dangerous AI action waits for your «Allow» or «Deny». You can require a fingerprint (Settings → Security).
 3. **AI requests** — an AI asks for access or more time. You see which AI, which computer and for how long.
-4. **Open access** — duration (1 h, 8 h, 12 h or custom 5 min – 12 h) and «With the phone» (the AI can also work with this phone over ADB).
-5. **Machines** — for each computer: «Open access for …», «Read only», and with open access «Extend» and «Close access». The ⋮ menu: «What the AI did», «Limits for the computer» (with «Files for the AI»: workspace or home folder), «Access on a schedule…», «Rename» (the name changes on every server at once, the SSH profile takes it too), «Remove computer» (asks in a separate window).
-6. **All computers** — without AI, over SSH: check all, update the service everywhere (with a percentage; it keeps running when the app is in the background; a «Services updated» notification at the end), find a file on all.
+4. **Open access** — duration (1 h, 8 h, 12 h or custom 5 min – 12 h) and what to open: «Computer», «Computer and phone» (the AI can also work with the phone over ADB) or «Phone only» (commands and files of the computer stay closed, but it has to be on: ADB goes through it).
+5. **Machines** — for each computer: «Open access for …», «Read only», and with open access «Extend», «Close access» and «Phone (ADB)»: add the phone to an access that is already open for an hour, four hours or to its end, or close only the phone while the computer stays open. The ⋮ menu: «What the AI did», «Limits for the computer» (with «Files for the AI»: workspace or home folder), «Access on a schedule…», «Rename» (the name changes on every server at once, the SSH profile takes it too), «Remove computer» (asks in a separate window).
+6. **All computers** — without AI, over SSH: check all (disks, temperature and failed services, one per line: green is fine, yellow is worth a look, orange will soon be a problem, red is a problem, grey is no answer), update the service everywhere (with a percentage; it keeps running when the app is in the background; a «Services updated» notification at the end), find a file on all.
 7. **What to confirm** — which AI actions need your consent.
 8. **Servers** — change the name and address (the app checks a new address first), add a second server, disconnect.
 
@@ -38,7 +38,7 @@ While access is open, the AI works through your server with these tools:
 - **Commands** — up to 16 KB, multi-line scripts; long commands continue in the background and their output is read in parts.
 - **Files** — reading and output in pages of 128 KB; writing up to 128 KB per call and an «append» mode for files of any size (up to 512 MB); editing, moving, search by name and content, restoring a changed file.
 - **Documents and images** — text of PDF, Word and Excel; viewing images.
-- **Screen and phone** — screenshots and screen control, ADB for the phone (with «With the phone»).
+- **Screen and phone** — screenshots and screen control, ADB for the phone (when the phone is open).
 - **Agents** — running Codex, Claude Code and other agents on the computer.
 
 You decide where the file tools work: «AI access» → ⋮ → «Limits» → «Files for the AI»: workspace (default) or home folder.
@@ -53,10 +53,10 @@ Tabs for the chosen computer:
 
 - **Status** — processor, memory, graphics card, disks, temperatures every 2 seconds; «Watch screen».
 - **Tasks** — AI tasks, tmux sessions, the busiest processes.
-- **Files** — the computer's folders, upload and download, a text editor. The app does not delete a folder with contents — only in the terminal.
+- **Files** — the computer's folders, upload and download, a text editor. The round arrow next to the house refreshes the list. The app does not delete a folder with contents — only in the terminal.
 - **Files between computers** — «Files» → ⋯ → «Select files», tick the files and tap «Copy to…» or «Move to…», pick the computer and the folder (empty — the home folder). Both computers need an SSH profile. The files go through the phone; nothing on the target is replaced, a file with the same name gets a new one. On a move the original is deleted only after the copy is read back and matches by SHA-256. Folders are not moved yet.
 - **Profiles** — SSH addresses, sign-in key and computer key. The ⋮ menu: «Edit», «Test connection», «Delete».
-- **Repair** — the diagnostics and repair helper: quick check (summary, areas with issues first), new case, case history. The helper reads first and changes something only after you agree.
+- **Repair** — the diagnostics and repair helper: quick check (summary, areas with issues first; tap an area to see what was checked, what was found and what to do, for updates the list with versions and a command to copy), new case, case history. The helper reads first and changes something only after you agree.
 - **Network** — home network analysis and diagnostics (below).
 
 ## Network: analysis and diagnostics

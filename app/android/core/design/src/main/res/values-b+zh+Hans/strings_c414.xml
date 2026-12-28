@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idc_open_what_computer">电脑</string>
+    <string name="idc_open_what_computer_note">命令和文件，不含手机</string>
+    <string name="idc_open_what_both">电脑和手机</string>
+    <string name="idc_open_what_both_note">同时开放手机调试（ADB）</string>
+    <string name="idc_open_what_phone">仅手机</string>
+    <string name="idc_open_what_phone_note">电脑的命令和文件保持关闭。ADB 经由电脑连接，因此电脑必须开机。</string>
+    <string name="idc_open_phone_for">开放手机 %1$s</string>
+    <string name="idc_phone_only_until">仅手机，至 %1$s</string>
+    <string name="idc_phone_needs_server">更新服务器后可用。</string>
+    <string name="pass_unreadable">有已保存的条目，但无法打开。为避免覆盖旧条目，暂时不能添加新条目。</string>
+</resources>
