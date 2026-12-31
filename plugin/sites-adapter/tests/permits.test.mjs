@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync,mkdtempSync,rmSync,statSync,writeFileSync,mkdirSync} from "node:fs";
+import {readdirSync,readFileSync,mkdtempSync,rmSync,statSync,writeFileSync,mkdirSync} from "node:fs";
 import {DatabaseSync} from "node:sqlite";
 import entry,{sha256} from "../server/entry.js";
 import {openDatabase} from "../server/node.mjs";
@@ -375,4 +375,18 @@ test("the phone for longer than the access, and an extension after its time",asy
  const end=Date.now()+3600000;
  const e=await send(base+"extend",{minutes:60,shift_id:until,until:end,permit:permit(end)});
  assert.equal(e.status,200,JSON.stringify(e.j));
+});
+
+test("no query has more parts than Cloudflare D1 takes",()=>{
+ // D1: SQLITE_LIMIT_COMPOUND_SELECT is five. SQLite on a computer takes 500, so only this test notices.
+ for(const dir of ["server","worker","qa","drizzle"])for(const file of readdirSync(dir).filter(f=>/\.(js|mjs|sql)$/.test(f))){
+  const text=readFileSync(dir+"/"+file,"utf8"),parts=file.endsWith(".sql")?text.split(";"):text.split(/prepare\(/);
+  for(const q of parts)assert.ok((q.split(/\.bind\(/)[0].match(/\b(UNION|EXCEPT|INTERSECT)\b/g)||[]).length<=4,dir+"/"+file+": "+q.slice(0,80));
+ }
+});
+test("the state changes when a report comes and when it is seen",async t=>{
+ const {send}=await setup(t),h=async()=>(await send("/app/v1/state")).j.pending_hash,a=await h();
+ await send("/device-agent/leftovers",{...dev,epoch:55,ended:56,changes:[{kind:"ssh",path:"a",change:"added"}]});
+ assert.notEqual(await h(),a);
+ await send("/app/v1/leftovers/seen",{device_id:A,epoch:55});assert.equal(await h(),a);
 });

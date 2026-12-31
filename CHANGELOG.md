@@ -4,6 +4,8 @@
 
 ## 0.1.7
 
+**Correction, 31 December:** on Cloudflare the app got «HTTP 500» from a 0.1.7 server. If you use Cloudflare, take the latest code from the `main` branch and run `sh scripts/idc-server.sh cloudflare` again. A server on your own computer is not affected.
+
 **The second security update. It closes what 0.1.6 left open.**
 
 **How to update:** the server first (take the new code and run `sh scripts/idc-server.sh local` or `sh scripts/idc-server.sh cloudflare` again), then the app, then the program on your computers. A computer is protected by the signature once the app and its program are both new; the app shows «Protected by the signature of this phone» on its card.

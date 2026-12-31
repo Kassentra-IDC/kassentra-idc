@@ -678,7 +678,6 @@ async function pendingHash(env,owner,hash){
   const now=Date.now();
   const {results}=await env.DB.prepare(`SELECT 'access:'||id AS event FROM idc_access_requests
     WHERE owner=? AND state='pending' AND expires>?
-    UNION ALL SELECT 'left:'||device||':'||epoch FROM idc_leftovers WHERE owner=? AND seen=0
     UNION ALL SELECT 'pair:'||p.device||':'||p.expires ${unpaired}
     UNION ALL SELECT 'confirm:'||id FROM idc_confirmations WHERE owner=? AND state='pending' AND expires>?
     UNION ALL SELECT 'extend:'||r.id FROM idc_extensions r JOIN stage1b_linux_authorized_devices_v3 a
@@ -686,8 +685,10 @@ async function pendingHash(env,owner,hash){
       WHERE r.owner=? AND r.state='pending' AND r.expires>?
     UNION ALL SELECT 'shift:'||device||':'||expires||':'||deadline||':'||(deadline<=?)
       FROM stage1b_linux_authorized_devices_v3 WHERE owner=? ORDER BY event`)
-    .bind(owner,now,hash,now,owner,now,owner,now,now+600000,hash).all();
-  return sha256(results.map(r=>r.event).join("|"));
+    .bind(owner,now,now,owner,now,owner,now,now+600000,hash).all();
+  // A query of its own: D1 takes at most five parts in one compound SELECT.
+  const left=(await env.DB.prepare("SELECT 'left:'||device||':'||epoch AS event FROM idc_leftovers WHERE owner=? AND seen=0 ORDER BY event").bind(hash).all()).results;
+  return sha256([...results,...left].map(r=>r.event).join("|"));
 }
 const formKeys=env=>({KASSENTRA_OWNER_ENROLL_CSRF_KEY:env.KASSENTRA_LINUX_READ_CSRF_KEY});
 async function extensionPage(env,s,tr=translator("en")){
