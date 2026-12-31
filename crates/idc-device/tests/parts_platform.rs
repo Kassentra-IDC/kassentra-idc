@@ -76,6 +76,7 @@ fn a_private_directory_is_0700() {
     fs::remove_dir_all(&dir).ok();
 }
 
+#[cfg(unix)] // the Windows builder of GitHub is an administrator
 #[test]
 fn the_service_runs_as_an_ordinary_user() {
     // The build of this test is not root: the check must pass.

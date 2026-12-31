@@ -562,13 +562,18 @@ impl Guard {
         let (parent, name) = self.walk_parent(index, dir, rel)?;
         let mut o = OpenOptions::new();
         o.read(true);
-        Self::no_follow_flags(&mut o, false);
+        // На Windows каталог открывается только с флагом каталога; файлу он не мешает.
+        Self::no_follow_flags(&mut o, cfg!(windows));
         let f = parent
             .open_with(&name, &o)
             .map_err(|e| classify(&e, &what, true))?;
         let meta = f
             .metadata()
             .map_err(|e| IdcError::Io(format!("{what}: {e}")))?;
+        #[cfg(windows)]
+        if is_reparse(&meta) {
+            return Err(denied(format!("{what} is a link")));
+        }
         if meta.is_file() && names_of(&f, &meta) > 1 {
             return Err(denied(format!(
                 "{what} has hard links; not allowed in the restricted profile"
@@ -601,6 +606,14 @@ impl Guard {
         let f = parent
             .open_with(&name, &o)
             .map_err(|e| classify(&e, &what, true))?;
+        // На Windows открыта сама ссылка, а чтение каталога ушло бы по ней: проверяем открытый объект.
+        #[cfg(windows)]
+        {
+            let meta = f.metadata().map_err(|e| classify(&e, &what, true))?;
+            if is_reparse(&meta) || !meta.is_dir() {
+                return Err(denied(format!("{what} is a link or not a folder")));
+            }
+        }
         let opened = Dir::from_std_file(f.into_std());
         self.verify_dir(index, &opened, &what)?;
         Ok(opened)

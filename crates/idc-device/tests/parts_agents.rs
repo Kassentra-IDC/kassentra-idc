@@ -147,6 +147,7 @@ fn the_task_text_is_never_in_the_command_line() {
     assert!(!plan.argv.join(" ").contains("prompt"));
 }
 
+#[cfg(unix)] // the PATH of a Linux computer
 #[test]
 fn the_linux_command_line_is_the_python_one() {
     let plan = start_argv("codex", Mode::Read, true, Os::Linux).expect("argv");

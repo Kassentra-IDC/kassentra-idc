@@ -229,6 +229,7 @@ fn the_smart_status_and_the_gpus_are_read() {
     assert!(!limits.iter().any(|limit| limit == "smartctl not installed"));
 }
 
+#[cfg(unix)] // the keys of the Linux snapshot
 #[test]
 fn the_snapshot_of_this_machine_has_the_same_keys() {
     let snapshot = snapshot();

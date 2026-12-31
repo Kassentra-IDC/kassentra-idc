@@ -29,7 +29,13 @@ fn allows_file_inside_root() {
 fn denies_path_outside_root() {
     let root = tempfile::tempdir().unwrap();
     let g = guard(root.path(), false);
-    let err = g.locate("/etc/passwd").unwrap_err();
+    let err = g
+        .locate(if cfg!(windows) {
+            r"C:\Windows\win.ini"
+        } else {
+            "/etc/passwd"
+        })
+        .unwrap_err();
     assert_eq!(err.code(), "path_denied");
 }
 
@@ -219,6 +225,34 @@ fn open_dir_works_and_denies_symlink_escape() {
         let err = g.open_dir(idx, &rel).unwrap_err();
         assert_eq!(err.code(), "path_denied", "allow_symlinks={allow}");
     }
+}
+
+/// A junction is made without administrator rights.
+#[cfg(windows)]
+#[test]
+fn a_junction_is_denied_in_the_restricted_profile() {
+    let root = tempfile::tempdir().unwrap();
+    let outside = tempfile::tempdir().unwrap();
+    std::fs::write(outside.path().join("secret.txt"), "x").unwrap();
+    let link = root.path().join("jn");
+    let made = std::process::Command::new("cmd.exe")
+        .args(["/d", "/c", "mklink", "/J"])
+        .arg(&link)
+        .arg(outside.path())
+        .output()
+        .unwrap();
+    assert!(made.status.success());
+    let g = guard(root.path(), false);
+    let locate = |rel: &str| {
+        g.locate(&format!("{}\\{rel}", root.path().display()))
+            .unwrap()
+    };
+    let (idx, rel) = locate("jn");
+    assert_eq!(g.open_dir(idx, &rel).unwrap_err().code(), "path_denied");
+    assert_eq!(g.metadata(idx, &rel).unwrap_err().code(), "path_denied");
+    let (idx, rel) = locate("jn\\secret.txt");
+    let err = g.open_file(idx, &rel, &open_opts()).unwrap_err();
+    assert_eq!(err.code(), "path_denied");
 }
 
 #[test]

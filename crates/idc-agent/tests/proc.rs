@@ -108,6 +108,7 @@ async fn output_larger_than_buffer_is_readable_from_spool() {
     assert_eq!(last["exit_code"], 0);
 }
 
+#[cfg(unix)] // shell tools of Unix
 #[tokio::test]
 async fn exit_output_is_complete() {
     let dir = tempfile::tempdir().unwrap();
@@ -252,7 +253,8 @@ async fn cancellation_stops_the_process() {
 async fn cwd_outside_roots_is_denied() {
     let dir = tempfile::tempdir().unwrap();
     let c = ctx(dir.path());
-    let err = call("idc_run", json!({"command": "true", "cwd": "/etc"}), &c)
+    let outside = if cfg!(windows) { r"C:\Windows" } else { "/etc" };
+    let err = call("idc_run", json!({"command": "echo x", "cwd": outside}), &c)
         .await
         .unwrap_err();
     assert!(err.starts_with("path_denied:"), "{err}");
@@ -282,7 +284,7 @@ async fn empty_command_is_rejected() {
 async fn stderr_is_separate_stream() {
     let dir = tempfile::tempdir().unwrap();
     let c = ctx(dir.path());
-    let out = call("idc_run", json!({"command": "echo out; echo err 1>&2"}), &c)
+    let out = call("idc_run", json!({"command": if cfg!(windows) { "echo out& echo err 1>&2" } else { "echo out; echo err 1>&2" }}), &c)
         .await
         .unwrap();
     let sid = out["session_id"].as_str().unwrap().to_string();
@@ -388,6 +390,7 @@ async fn running_session_quota_is_enforced() {
 
 /// Суммарная квота spool: вывод сверх квоты отбрасывается, после удаления
 /// сессии занятый объём возвращается.
+#[cfg(unix)] // shell tools of Unix
 #[tokio::test]
 async fn total_spool_quota_is_enforced_and_released() {
     let dir = tempfile::tempdir().unwrap();

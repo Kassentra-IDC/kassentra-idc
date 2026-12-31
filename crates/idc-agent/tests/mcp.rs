@@ -19,6 +19,13 @@ struct TestClient;
 
 impl ClientHandler for TestClient {}
 
+/// A command that runs for half a minute.
+const SLEEP: &str = if cfg!(windows) {
+    "ping -n 31 127.0.0.1 >nul"
+} else {
+    "sleep 30"
+};
+
 fn exe() -> &'static str {
     env!("CARGO_BIN_EXE_idc-agent")
 }
@@ -27,7 +34,7 @@ fn exe() -> &'static str {
 fn readonly_config(root: &Path) -> PathBuf {
     let text = format!(
         r#"profile = "restricted"
-roots = ["{root}"]
+roots = ['{root}']
 policy_default = "deny"
 
 [policy.tools]
@@ -47,7 +54,7 @@ idc_list_sessions = "allow"
 fn shell_config(root: &Path) -> PathBuf {
     let text = format!(
         r#"profile = "trusted"
-roots = ["{root}"]
+roots = ['{root}']
 policy_default = "deny"
 shell_enabled = true
 
@@ -194,7 +201,7 @@ async fn cancellation_stops_a_long_call() {
     let client = TestClient.serve(transport).await.expect("connect");
 
     let params = CallToolRequestParams::new("idc_run")
-        .with_arguments(rmcp::object!({ "command": "sleep 30", "timeout_ms": 60000 }));
+        .with_arguments(rmcp::object!({ "command": SLEEP, "timeout_ms": 60000 }));
     let handle = client
         .peer()
         .send_cancellable_request(
@@ -239,7 +246,7 @@ async fn stop_command_cancels_inflight_request() {
     let client = TestClient.serve(transport).await.expect("connect");
 
     let params = CallToolRequestParams::new("idc_run")
-        .with_arguments(rmcp::object!({ "command": "sleep 30", "timeout_ms": 60000 }));
+        .with_arguments(rmcp::object!({ "command": SLEEP, "timeout_ms": 60000 }));
     let handle = client
         .peer()
         .send_cancellable_request(

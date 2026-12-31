@@ -225,7 +225,12 @@ async fn move_renames_and_can_overwrite() {
 async fn path_outside_roots_is_denied() {
     let dir = tempfile::tempdir().unwrap();
     let c = ctx(dir.path());
-    let err = call("idc_read_file", json!({"path": "/etc/passwd"}), &c)
+    let outside = if cfg!(windows) {
+        r"C:\Windows\win.ini"
+    } else {
+        "/etc/passwd"
+    };
+    let err = call("idc_read_file", json!({"path": outside}), &c)
         .await
         .unwrap_err();
     assert!(err.starts_with("path_denied:"), "{err}");
