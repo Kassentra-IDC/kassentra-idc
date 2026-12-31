@@ -38,6 +38,7 @@
 - Confirmations protect from mistakes, not from an AI that means harm. Stop does not undo what is already done. [What is protected and what is not](docs/guide/en/security.md)
 - On Windows a program started through another program, for example Explorer, can still stay after Stop. Open access to Windows for a short time and only to an AI you trust.
 - «Change only the workspace» does not work for commands on Windows, the program refuses it.
+- In the strict file mode of the local program on Windows, a folder link can lead outside the work folder. Access through the app is not affected. We will fix it in 0.1.7.
 
 ## 0.1.5
 
