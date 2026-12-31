@@ -23,7 +23,11 @@ fn dispatcher(
     let stop = Arc::new(StopFlag::new(dir));
     let ctx = Arc::new(ToolCtx {
         guard: Arc::new(Guard::open(&[dir.to_path_buf()], false).unwrap()),
-        sessions: Arc::new(SessionStore::with_spool_dir(64, 32 * 1024 * 1024, std::env::temp_dir().join("idc-test-spool"))),
+        sessions: Arc::new(SessionStore::with_spool_dir(
+            64,
+            32 * 1024 * 1024,
+            std::env::temp_dir().join("idc-test-spool"),
+        )),
         limits: Limits::default(),
         device_id: "dev".into(),
         client_id: "cli".into(),
@@ -53,7 +57,11 @@ fn dispatcher_with_limits(
     let stop = Arc::new(StopFlag::new(dir));
     let ctx = Arc::new(ToolCtx {
         guard: Arc::new(Guard::open(&[dir.to_path_buf()], false).unwrap()),
-        sessions: Arc::new(SessionStore::with_spool_dir(64, 32 * 1024 * 1024, std::env::temp_dir().join("idc-test-spool"))),
+        sessions: Arc::new(SessionStore::with_spool_dir(
+            64,
+            32 * 1024 * 1024,
+            std::env::temp_dir().join("idc-test-spool"),
+        )),
         limits,
         device_id: "dev".into(),
         client_id: "cli".into(),
@@ -184,7 +192,11 @@ async fn audit_failure_blocks_write_but_allows_read() {
     let bad_audit = dir.path().join("no-such-dir").join("audit.jsonl");
     let ctx = Arc::new(ToolCtx {
         guard: Arc::new(Guard::open(&[dir.path().to_path_buf()], false).unwrap()),
-        sessions: Arc::new(SessionStore::with_spool_dir(64, 32 * 1024 * 1024, std::env::temp_dir().join("idc-test-spool"))),
+        sessions: Arc::new(SessionStore::with_spool_dir(
+            64,
+            32 * 1024 * 1024,
+            std::env::temp_dir().join("idc-test-spool"),
+        )),
         limits: Limits::default(),
         device_id: "dev".into(),
         client_id: "cli".into(),
@@ -450,7 +462,11 @@ async fn result_audit_failure_reports_that_action_was_performed() {
     let stop = Arc::new(StopFlag::new(&state));
     let ctx = Arc::new(ToolCtx {
         guard: Arc::new(Guard::open(&[dir.path().to_path_buf()], false).unwrap()),
-        sessions: Arc::new(SessionStore::with_spool_dir(64, 32 * 1024 * 1024, std::env::temp_dir().join("idc-test-spool"))),
+        sessions: Arc::new(SessionStore::with_spool_dir(
+            64,
+            32 * 1024 * 1024,
+            std::env::temp_dir().join("idc-test-spool"),
+        )),
         limits: Limits::default(),
         device_id: "dev".into(),
         client_id: "cli".into(),
@@ -530,7 +546,11 @@ async fn result_audit_failure_for_read_is_degraded() {
     };
     let ctx = Arc::new(ToolCtx {
         guard: Arc::new(Guard::open(&[dir.path().to_path_buf()], false).unwrap()),
-        sessions: Arc::new(SessionStore::with_spool_dir(64, 32 * 1024 * 1024, std::env::temp_dir().join("idc-test-spool"))),
+        sessions: Arc::new(SessionStore::with_spool_dir(
+            64,
+            32 * 1024 * 1024,
+            std::env::temp_dir().join("idc-test-spool"),
+        )),
         limits: Limits::default(),
         device_id: "dev".into(),
         client_id: "cli".into(),
@@ -609,7 +629,11 @@ async fn response_larger_than_limit_is_rejected() {
     };
     let ctx = Arc::new(ToolCtx {
         guard: Arc::new(Guard::open(&[dir.path().to_path_buf()], false).unwrap()),
-        sessions: Arc::new(SessionStore::with_spool_dir(64, 32 * 1024 * 1024, std::env::temp_dir().join("idc-test-spool"))),
+        sessions: Arc::new(SessionStore::with_spool_dir(
+            64,
+            32 * 1024 * 1024,
+            std::env::temp_dir().join("idc-test-spool"),
+        )),
         limits: Limits {
             response_bytes: 512,
             ..Limits::default()
@@ -770,7 +794,11 @@ async fn performed_action_with_oversized_response_reports_outcome_performed() {
     };
     let ctx = Arc::new(ToolCtx {
         guard: Arc::new(Guard::open(&[dir.path().to_path_buf()], false).unwrap()),
-        sessions: Arc::new(SessionStore::with_spool_dir(64, 32 * 1024 * 1024, std::env::temp_dir().join("idc-test-spool"))),
+        sessions: Arc::new(SessionStore::with_spool_dir(
+            64,
+            32 * 1024 * 1024,
+            std::env::temp_dir().join("idc-test-spool"),
+        )),
         limits: Limits {
             response_bytes: 512,
             ..Limits::default()

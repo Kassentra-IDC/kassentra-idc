@@ -25,14 +25,10 @@ class MainActivity : ComponentActivity() {
         L10n.attach(this)  // notifications and services resolve their text without Compose
         IdcWatch.resume(this)  // the app is started: the service may watch the requests again
         shared = preview(intent)
-        if (intent?.getStringExtra("open") == "idc") IdcNav.open = true
-        if (intent?.getStringExtra("open") == "reports") IdcNav.openReports = true
-        if (intent?.getStringExtra("open") == "diag") IdcNav.openDiag = intent?.getStringExtra("device")
-        FilesOpenExtras.read(intent)?.let { FilesNav.open = it }
+        val openExtra = navigate(intent)
         val transparent = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         enableEdgeToEdge(statusBarStyle = transparent, navigationBarStyle = transparent)
         // Splash only on a cold start by hand: not after rotation/recreation, a notification tap or a share.
-        val openExtra = intent?.getStringExtra("open")
         val splash = savedInstanceState == null && openExtra != "idc" && openExtra != "files" && openExtra != "diag" && shared == null
         if (splash) ErrorReports.setScreen(ReportScreen.Splash)
         setContent {
@@ -43,18 +39,33 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    override fun onStart() { super.onStart(); if (android.os.Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(!AppPrefs.lockOn(this)); AppLock.watchScreen(this); AppLock.onStart(this); appVisible = true; SshHub.start(this); SshHub.syncSamplers(this); IdcWatch.start(this) }
+    override fun onStart() { super.onStart(); if (android.os.Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(!AppPrefs.lockOn(this)); AppLock.watchScreen(this); AppLock.onStart(this); appVisible = true; SshHub.start(this); SshHub.syncSamplers(this); IdcWatch.start(this); AppUpdate.open(applicationContext) }
     override fun onDestroy() { if (isFinishing) TermSessions.closeAll(); super.onDestroy() }
     override fun onStop() { AppLock.onStop(isChangingConfigurations); appVisible = false; SshHub.stop(); SshHub.syncSamplers(this, running = false); super.onStop() }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.getStringExtra("open") == "idc") IdcNav.open = true
-        if (intent.getStringExtra("open") == "reports") IdcNav.openReports = true
-        if (intent.getStringExtra("open") == "diag") IdcNav.openDiag = intent.getStringExtra("device")
-        FilesOpenExtras.read(intent)?.let { FilesNav.open = it }
+        navigate(intent)
         shared = preview(intent)
+    }
+
+    private fun navigate(source: Intent?): String? {
+        if (source == null || !NavigationIdentity.accepts(this, source)) return null
+        val target = source.getStringExtra("open")
+        when (target) {
+            "idc" -> IdcNav.open = true
+            "reports" -> IdcNav.openReports = true
+            "files" -> FilesOpenExtras.read(source)?.let { FilesNav.open = it }
+            "diag" -> IdcNav.openDiag = MachineProblem(
+                source.getStringExtra("device") ?: return null,
+                source.getStringExtra("computer") ?: return null,
+                source.getLongExtra("when", 0L),
+                source.getStringExtra("problem") ?: return null,
+            )
+        }
+        source.removeExtra("internal_navigation")
+        return target
     }
 
     private fun preview(intent: Intent): ImportPreview? = try {

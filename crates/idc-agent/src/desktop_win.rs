@@ -495,6 +495,10 @@ pub type LastInput = (u32, u32);
 /// agent (from the state file) and newer than now - PAUSE_LIMIT_MS. Without the state file
 /// every human input of the last 5 s pauses the agent.
 pub fn owner_is_present_now(now: u32, last_input: u32, own: Option<LastInput>) -> bool {
+    let future = |tick| now.wrapping_sub(tick) >= 0x8000_0000;
+    if future(last_input) || own.is_some_and(|(tick, input)| future(tick) || future(input)) {
+        return true;
+    }
     if now.wrapping_sub(last_input) >= PAUSE_LIMIT_MS {
         return false;
     }
@@ -675,7 +679,7 @@ pub fn point_text(point: Option<(i32, i32)>) -> String {
 /// The window of the last click of the agent: the target of the keyboard.
 /// The keyboard of Windows goes to the window in front, so the agent must know
 /// which window the owner expects to type into.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
 pub struct FocusTarget {
     /// The handle of the top-level window (the root of the window under the cursor).
     pub hwnd: i64,
@@ -694,7 +698,7 @@ pub struct FocusTarget {
 /// The state of the agent: the time of its last input and the window of its last click.
 /// The file is the same for the check of the owner and for the target of the keyboard:
 /// the input of the agent itself must not look like the input of the owner.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, serde::Deserialize, serde::Serialize)]
 pub struct AgentState {
     /// The tick of the last input of the agent.
     pub tick: u32,
@@ -707,76 +711,52 @@ pub struct AgentState {
 /// Read the state of the agent. The old plain format ("tick last_input") is still read:
 /// the state of an older agent stays usable.
 pub fn read_state(dir: &Path) -> Option<AgentState> {
-    let text = std::fs::read_to_string(dir.join(LAST_INPUT_FILE)).ok()?;
-    if let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) {
-        let tick = value
-            .get("tick")
-            .and_then(|item| item.as_u64())
-            .unwrap_or(0) as u32;
-        let last_input = value
-            .get("last_input")
-            .and_then(|item| item.as_u64())
-            .unwrap_or(0) as u32;
-        let target = value.get("target").and_then(read_target);
-        return Some(AgentState {
-            tick,
-            last_input,
-            target,
-        });
-    }
-    let mut parts = text.split_whitespace();
-    let tick = parts.next()?.parse::<u32>().ok()?;
-    let last_input = parts.next()?.parse::<u32>().ok()?;
-    Some(AgentState {
-        tick,
-        last_input,
-        target: None,
-    })
+    load_state(dir).ok().flatten()
 }
 
-/// The window of the last click out of the JSON.
-fn read_target(value: &serde_json::Value) -> Option<FocusTarget> {
-    let hwnd = value.get("hwnd").and_then(|item| item.as_i64())?;
-    Some(FocusTarget {
-        hwnd,
-        pid: value.get("pid").and_then(|item| item.as_u64()).unwrap_or(0) as u32,
-        title: value
-            .get("title")
-            .and_then(|item| item.as_str())
-            .unwrap_or("")
-            .to_string(),
-        x: value.get("x").and_then(|item| item.as_i64()).unwrap_or(0) as i32,
-        y: value.get("y").and_then(|item| item.as_i64()).unwrap_or(0) as i32,
-        tick: value
-            .get("tick")
-            .and_then(|item| item.as_u64())
-            .unwrap_or(0) as u32,
-    })
+fn load_state(dir: &Path) -> std::io::Result<Option<AgentState>> {
+    let text = match std::fs::read_to_string(dir.join(LAST_INPUT_FILE)) {
+        Ok(text) => text,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(e),
+    };
+    let mut parts = text.split_whitespace();
+    if let (Some(tick), Some(last_input), None) = (parts.next(), parts.next(), parts.next()) {
+        if let (Ok(tick), Ok(last_input)) = (tick.parse(), last_input.parse()) {
+            return Ok(Some(AgentState {
+                tick,
+                last_input,
+                target: None,
+            }));
+        }
+    }
+    Ok(Some(serde_json::from_str(&text)?))
+}
+
+#[cfg(any(windows, test))]
+fn owner_at(dir: &Path, now: u32, last_input: u32) -> bool {
+    match load_state(dir) {
+        Err(_) => true,
+        Ok(state) => owner_is_present_now(now, last_input, state.map(|s| (s.tick, s.last_input))),
+    }
 }
 
 /// Write the state of the agent: the time of its last input and the window of its click.
 pub fn write_state(dir: &Path, state: &AgentState) -> std::io::Result<()> {
     std::fs::create_dir_all(dir)?;
     let path = dir.join(LAST_INPUT_FILE);
-    let temporary = dir.join(format!("{LAST_INPUT_FILE}.tmp"));
-    let target = state.target.as_ref().map(|target| {
-        serde_json::json!({
-            "hwnd": target.hwnd,
-            "pid": target.pid,
-            "title": target.title,
-            "x": target.x,
-            "y": target.y,
-            "tick": target.tick,
-        })
-    });
-    let line = serde_json::json!({
-        "tick": state.tick,
-        "last_input": state.last_input,
-        "target": target,
-    });
-    std::fs::write(&temporary, serde_json::to_string(&line).unwrap_or_default())?;
-    let _ = std::fs::remove_file(&path);
-    std::fs::rename(&temporary, &path)
+    let temporary = dir.join(format!("{LAST_INPUT_FILE}.{}.tmp", uuid::Uuid::new_v4()));
+    let mut file = std::fs::File::create_new(&temporary)?;
+    let result = (|| {
+        serde_json::to_writer(&mut file, state)?;
+        file.sync_all()?;
+        drop(file);
+        std::fs::rename(&temporary, path)
+    })();
+    if result.is_err() {
+        let _ = std::fs::remove_file(temporary);
+    }
+    result
 }
 
 /// Read the time of the last input of the agent itself.
@@ -916,8 +896,8 @@ pub use images::{jpeg, png};
 #[cfg(windows)]
 mod win {
     use super::{
-        normalize_absolute, owner_is_present_now, write_last_input, write_state, BaseKey,
-        FocusTarget, InputAction, InputDiag, InputPlan, KeySpec, Modifier, NamedKey, ShotMeta,
+        normalize_absolute, write_last_input, write_state, BaseKey, FocusTarget, InputAction,
+        InputDiag, InputPlan, KeySpec, Modifier, NamedKey, ShotMeta,
     };
     use std::ffi::c_void;
     use std::path::PathBuf;
@@ -1735,8 +1715,7 @@ mod win {
     pub fn owner_is_present() -> Result<bool, String> {
         let info = last_input_info()?;
         let now = unsafe { GetTickCount64() } as u32;
-        let own = super::read_last_input(&super::state_dir());
-        Ok(owner_is_present_now(now, info.dwTime, own))
+        Ok(super::owner_at(&super::state_dir(), now, info.dwTime))
     }
 
     /// Remember the input of the agent itself: it must not look like the owner.
@@ -2837,4 +2816,25 @@ mod native_tests {
         assert_eq!(phone_size(320, 480), (320, 480));
         assert_eq!(phone_size(2000, 1), (720, 1));
     }
+}
+
+#[cfg(test)]
+#[test]
+fn bounded_owner_times() {
+    assert!(owner_is_present_now(10000, 1, Some((10001, 1))));
+    assert!(owner_is_present_now(10000, 1, Some((1, 10001))));
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::write(dir.path().join(LAST_INPUT_FILE), "{}").unwrap();
+    assert!(read_state(dir.path()).is_none());
+    assert!(owner_at(dir.path(), 10000, 1));
+}
+
+#[cfg(test)]
+#[test]
+fn bounded_state_replacement() {
+    let dir = tempfile::tempdir().unwrap();
+    let other = dir.path().join(format!("{LAST_INPUT_FILE}.tmp"));
+    std::fs::write(&other, "other").unwrap();
+    write_last_input(dir.path(), (2, 1)).unwrap();
+    assert_eq!(std::fs::read_to_string(other).unwrap(), "other");
 }

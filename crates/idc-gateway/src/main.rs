@@ -23,8 +23,9 @@ use idc_gateway::wire::{digest, token_file, valid_path};
 use registry::Registry;
 use rmcp::{
     model::{
-        CallToolRequestParams, CallToolResult, ContentBlock, ErrorData, ListToolsResult,
-        PaginatedRequestParams, ServerCapabilities, ServerInfo, Tool, ToolAnnotations,
+        CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, ErrorData,
+        ListToolsResult, PaginatedRequestParams, ServerCapabilities, ServerConfig, Tool,
+        ToolAnnotations,
     },
     service::{Peer, RequestContext},
     transport::{
@@ -111,8 +112,8 @@ fn tool(name: &str, description: &str, schema: Value) -> Tool {
 }
 
 impl ServerHandler for Gateway {
-    fn get_info(&self) -> ServerInfo {
-        let mut info = ServerInfo::new(ServerCapabilities::builder().enable_tools().build());
+    fn get_info(&self) -> ServerConfig {
+        let mut info = ServerConfig::new(ServerCapabilities::builder().enable_tools().build());
         info.server_info.name = "kassentra-gateway-lab".into();
         info.instructions =
             Some("Local laboratory read-only gateway. No shell or mutations.".into());
@@ -144,6 +145,16 @@ impl ServerHandler for Gateway {
     }
 
     async fn call_tool(
+        &self,
+        request: CallToolRequestParams,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResponse, ErrorData> {
+        self.dispatch_tool(request, ctx).await.map(Into::into)
+    }
+}
+
+impl Gateway {
+    async fn dispatch_tool(
         &self,
         request: CallToolRequestParams,
         ctx: RequestContext<RoleServer>,
@@ -386,7 +397,7 @@ async fn main() -> Result<()> {
     if let Some(o) = &oauth {
         config = config
             .with_allowed_hosts(o.allowed_hosts())
-            .with_stateful_mode(false)
+            .with_legacy_session_mode(false)
             .with_json_response(true);
     }
     let service = StreamableHttpService::new(

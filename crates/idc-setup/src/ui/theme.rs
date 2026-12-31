@@ -148,7 +148,12 @@ pub fn install(ctx: &eframe::egui::Context) {
         widget.corner_radius = CornerRadius::same(RADIUS_SM);
     }
     // C394: buttons do not grow on hover or press, so rows (the footer line, the header) never jump.
-    for w in [&mut visuals.widgets.inactive, &mut visuals.widgets.hovered, &mut visuals.widgets.active, &mut visuals.widgets.open] {
+    for w in [
+        &mut visuals.widgets.inactive,
+        &mut visuals.widgets.hovered,
+        &mut visuals.widgets.active,
+        &mut visuals.widgets.open,
+    ] {
         w.expansion = 0.0;
     }
     ctx.set_visuals(visuals);
@@ -341,7 +346,11 @@ fn decimal(value: f64) -> String {
 /// Text without Hebrew, or that fits in one row, is a plain label.
 pub fn label(ui: &mut Ui, text: impl Into<eframe::egui::WidgetText>) -> eframe::egui::Response {
     let text: eframe::egui::WidgetText = text.into();
-    if !text.text().chars().any(|c| ('\u{0590}'..='\u{05FF}').contains(&c)) {
+    if !text
+        .text()
+        .chars()
+        .any(|c| ('\u{0590}'..='\u{05FF}').contains(&c))
+    {
         return ui.label(text);
     }
     let width = ui.available_width();
@@ -370,7 +379,10 @@ pub fn label(ui: &mut Ui, text: impl Into<eframe::egui::WidgetText>) -> eframe::
     for r in g.rows.iter_mut() {
         r.pos.x = (width - r.row.size.x).max(0.0);
     }
-    g.rect = eframe::egui::Rect::from_min_size(eframe::egui::Pos2::ZERO, Vec2::new(width, g.rect.height()));
+    g.rect = eframe::egui::Rect::from_min_size(
+        eframe::egui::Pos2::ZERO,
+        Vec2::new(width, g.rect.height()),
+    );
     g.mesh_bounds = g.rect.expand(4.0);
     let (rect, response) = ui.allocate_exact_size(g.rect.size(), eframe::egui::Sense::hover());
     let color = ui.visuals().text_color();

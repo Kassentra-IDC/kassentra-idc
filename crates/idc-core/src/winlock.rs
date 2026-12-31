@@ -16,11 +16,19 @@ const ERROR_LOCK_VIOLATION: i32 = 33;
 pub fn lock_exclusive(path: &Path) -> io::Result<File> {
     let deadline = Instant::now() + Duration::from_secs(10);
     loop {
-        match OpenOptions::new().read(true).write(true).create(true).share_mode(0).open(path) {
+        match OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .share_mode(0)
+            .open(path)
+        {
             Ok(file) => return Ok(file),
             Err(e)
-                if matches!(e.raw_os_error(), Some(ERROR_SHARING_VIOLATION | ERROR_LOCK_VIOLATION))
-                    && Instant::now() < deadline =>
+                if matches!(
+                    e.raw_os_error(),
+                    Some(ERROR_SHARING_VIOLATION | ERROR_LOCK_VIOLATION)
+                ) && Instant::now() < deadline =>
             {
                 std::thread::sleep(Duration::from_millis(15));
             }

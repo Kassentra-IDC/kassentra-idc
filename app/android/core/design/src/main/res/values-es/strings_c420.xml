@@ -1,0 +1,17 @@
+<resources>
+    <plurals name="c420_chars">
+        <item quantity="one">%1$d carácter</item>
+        <item quantity="many">%1$d caracteres</item>
+        <item quantity="other">%1$d caracteres</item>
+    </plurals>
+    <string name="c420_scroll">Desplázate hasta el final para permitir el comando.</string>
+    <string name="c420_signature">Actualización bloqueada. Falta la firma o no es válida.</string>
+    <string name="idc_cat_agent">Otra IA que puede cambiar archivos</string>
+    <string name="idc_cat_hidden">Comando con el contenido oculto</string>
+    <string name="c421_mode_background">Se ejecuta en segundo plano</string>
+    <string name="c421_mode_wait">Espera hasta %1$s s</string>
+    <string name="c423_stop_one">Detener un solo equipo</string>
+    <string name="c423_stop_one_title">¿Qué equipo detener?</string>
+    <string name="c423_stop_one_note">El acceso se cierra solo en ese equipo y se detiene lo que la IA inició allí. Los demás siguen trabajando. La IA podrá volver a pedir acceso.</string>
+    <string name="c425_to_end">Mostrar hasta el final</string>
+</resources>

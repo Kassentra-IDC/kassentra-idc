@@ -264,7 +264,10 @@ fun Terminal(modifier: Modifier, deviceId: String, name: String, hasMetrics: Boo
                                 if (dels > 0) raw("\u007f".repeat(dels))
                                 val add = new.substring(pre)
                                 if (add.length > 1) insert(add) else type(add)
-                                sink = if (nv.composition == null)
+                                // C419: clearing the field after every key restarted the keyboard, and it jumped from digits back to
+                                // letters. The text stays (only the difference is sent); it is cleared when the spare characters for
+                                // backspace are gone, when it gets long, and on Enter.
+                                sink = if (nv.composition == null && (new.length < SENTINEL.length || new.length > 400))
                                     TextFieldValue(SENTINEL, TextRange(SENTINEL.length)) else nv
                             },
                             modifier = Modifier.size(1.dp).alpha(0f).focusRequester(focus)

@@ -1,0 +1,16 @@
+<resources>
+    <plurals name="c420_chars">
+        <item quantity="one">%1$d character</item>
+        <item quantity="other">%1$d characters</item>
+    </plurals>
+    <string name="c420_scroll">Scroll to the end to allow this command.</string>
+    <string name="c420_signature">Update blocked. The signature is missing or invalid.</string>
+    <string name="idc_cat_agent">Another AI that may change files</string>
+    <string name="idc_cat_hidden">A command hidden from reading</string>
+    <string name="c421_mode_background">Runs in the background</string>
+    <string name="c421_mode_wait">Waits up to %1$s s</string>
+    <string name="c423_stop_one">Stop one computer</string>
+    <string name="c423_stop_one_title">Which computer to stop?</string>
+    <string name="c423_stop_one_note">Access closes only on that computer, and what the AI started there stops. The others keep working. The AI can ask for access again.</string>
+    <string name="c425_to_end">Show to the end</string>
+</resources>

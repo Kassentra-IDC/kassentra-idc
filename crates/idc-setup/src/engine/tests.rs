@@ -423,3 +423,121 @@ fn task_made_by_administrator_is_kept() {
     assert!(task_fits(&back, home));
     assert!(hex_bytes(b"").is_none() && hex_bytes(b"error-text").is_none());
 }
+
+fn spawn_http(
+    listener: std::net::TcpListener,
+    count: usize,
+    respond: impl Fn(&str) -> String + Send + 'static,
+) -> std::thread::JoinHandle<()> {
+    std::thread::spawn(move || {
+        for _ in 0..count {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut buf = [0u8; 4096];
+            let mut request = Vec::new();
+            loop {
+                let n = std::io::Read::read(&mut stream, &mut buf).unwrap();
+                if n == 0 {
+                    break;
+                }
+                request.extend_from_slice(&buf[..n]);
+                if request.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let line = String::from_utf8_lossy(&request)
+                .lines()
+                .next()
+                .unwrap_or("")
+                .to_string();
+            let body = respond(&line);
+            let _ = std::io::Write::write_all(&mut stream, body.as_bytes());
+        }
+    })
+}
+
+fn http_body(status: &str, content_type: &str, body: &str) -> String {
+    format!(
+        "HTTP/1.1 {status}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+        body.len()
+    )
+}
+
+fn plain_client() -> reqwest::Client {
+    reqwest::Client::builder()
+        .no_proxy()
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(Duration::from_secs(5))
+        .build()
+        .unwrap()
+}
+
+#[tokio::test]
+async fn response_stops_over_limit_without_content_length() {
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let handle = std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        let mut buf = [0u8; 1024];
+        let _ = std::io::Read::read(&mut stream, &mut buf);
+        let _ = std::io::Write::write_all(
+            &mut stream,
+            b"HTTP/1.1 202 Accepted\r\nConnection: close\r\n\r\n",
+        );
+        let block = vec![b'a'; 1024];
+        for _ in 0..256 {
+            if std::io::Write::write_all(&mut stream, &block).is_err() {
+                break;
+            }
+        }
+    });
+    let raw = plain_client()
+        .get(format!("http://{addr}/"))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(response(raw).await.unwrap(), Value::Null);
+    handle.join().unwrap();
+}
+
+async fn probe_against(metadata: impl FnOnce(&str) -> String) -> ServerCheck {
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    let origin = format!("http://{addr}");
+    let metadata = {
+        let origin = origin.clone();
+        metadata(&origin)
+    };
+    let handle = spawn_http(listener, 2, move |line| {
+        if line.starts_with("POST /device-pair/request ") {
+            http_body(
+                "400 Bad Request",
+                "application/json",
+                r#"{"error":"linux_read_denied"}"#,
+            )
+        } else if line.starts_with("GET /.well-known/oauth-protected-resource ") {
+            http_body("200 OK", "application/json", &metadata)
+        } else {
+            http_body("404 Not Found", "text/plain", "")
+        }
+    });
+    let status = probe_with(&plain_client(), &origin).await.unwrap();
+    handle.join().unwrap();
+    status
+}
+
+#[tokio::test]
+async fn probe_requires_matching_public_origin() {
+    let ok = probe_against(|origin| {
+        format!(r#"{{"resource":"{origin}/mcp","authorization_servers":["{origin}"]}}"#)
+    })
+    .await;
+    assert_eq!(ok, ServerCheck::Ok);
+    let foreign = probe_against(|_| {
+        r#"{"resource":"https://other.example/mcp","authorization_servers":["https://other.example"]}"#
+            .to_string()
+    })
+    .await;
+    assert_eq!(foreign, ServerCheck::NotKassentra);
+    let missing = probe_against(|_| "{}".to_string()).await;
+    assert_eq!(missing, ServerCheck::NotKassentra);
+}

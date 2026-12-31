@@ -80,7 +80,7 @@ data class IdcExtension(val id: String, val client: String, val device: String, 
 data class IdcRequest(val id: String, val client: String, val device: String, val hours: Int, val phone: Boolean)
 /** A3: a dangerous action an AI wants to run; the owner allows or denies it (2 minutes). */
 data class IdcConfirm(val id: String, val client: String, val device: String, val tool: String, val detail: String,
-    val categories: List<String>, val expires: Long)
+    val categories: List<String>, val expires: Long, val mode: String = "")
 data class IdcSafety(val off: List<String> = emptyList(), val custom: List<String> = emptyList(), val names: Map<String, String> = emptyMap())
 data class IdcState(val devices: List<IdcDevice>, val requests: List<IdcRequest>, val pendingHash: String = "",
     val confirms: List<IdcConfirm> = emptyList(), val stopped: Boolean = false, val safety: IdcSafety = IdcSafety(), val serverNow: Long = 0, val extensions: List<IdcExtension> = emptyList(),
@@ -219,7 +219,7 @@ object Idc {
             }, j.optString("pending_hash", ""),
             j.optJSONArray("confirmations")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) }.map { o ->
                 IdcConfirm(o.getString("id"), o.optString("client"), o.optString("device_label"), o.optString("tool"), o.optString("detail"),
-                    o.optJSONArray("categories")?.let { c -> (0 until c.length()).map { c.getString(it) } } ?: emptyList(), o.optLong("expires"))
+                    o.optJSONArray("categories")?.let { c -> (0 until c.length()).map { c.getString(it) } } ?: emptyList(), o.optLong("expires"), o.optString("mode"))
             } } ?: emptyList(),
             j.optBoolean("stopped"),
             j.optJSONObject("safety")?.let { sf ->
@@ -345,6 +345,31 @@ suspend fun stopAll(c: Context): Pair<Int, Int> = withContext(Dispatchers.IO) {
         runCatching { AiTasks.list(c, d.id).filter { it.running }.forEach { t -> runCatching { AiTasks.stop(c, d.id, t.id); tasks++ } } }
     }
     servers to tasks
+}
+
+/** One computer with an open access: it may be open on several servers. */
+internal class OpenMachine(val label: String, val at: List<Pair<IdcLink, IdcDevice>>)
+
+internal fun openMachines(active: List<Pair<IdcLink, IdcDevice>>): List<OpenMachine> =
+    active.groupBy { (_, d) -> d.id }.values.map { OpenMachine(it.first().second.label, it) }.sortedBy { it.label.lowercase() }
+
+/**
+ * C423: STOP for one computer: its access closes on every server where it is open and the AI tasks started from this
+ * app stop on it; the other computers are not touched. An access that has already ended is not an error.
+ */
+suspend fun stopMachine(c: Context, at: List<Pair<IdcLink, IdcDevice>>) = withContext(Dispatchers.IO) {
+    var failed: Exception? = null
+    at.forEach { (l, d) ->
+        try { Idc.closeShift(l, d.id) }
+        catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (e: Exception) { if (!(e is IdcError && e.message == "no_shift")) failed = e }
+    }
+    runCatching {
+        sshProfileFor(at.first().second.label, KassentraData.devices(c).first())?.let { profile ->
+            AiTasks.list(c, profile.id).filter { it.running }.forEach { t -> runCatching { AiTasks.stop(c, profile.id, t.id) } }
+        }
+    }
+    failed?.let { throw it }
 }
 
 /** Seconds left on a confirmation, from the server's clock at the last refresh. */
@@ -817,6 +842,7 @@ fun IdcScreen(directory: MachineDirectory) {
             }
         }
     } else Action(tr(R.string.idc_edit_server, Idc.label(l.origin)), Modifier.fillMaxWidth()) { editing = true }
+    if (!editing) ConnectAi(l.origin)
     Action(tr(R.string.idc_add_server), Modifier.fillMaxWidth(), icon = Glyph.Plus) { adding = true }
     Action(if (confirmForget) tr(R.string.idc_really_disconnect_server, Idc.label(l.origin)) else tr(R.string.idc_disconnect_server),
         Modifier.fillMaxWidth(), kind = Kind.Danger) {
@@ -856,12 +882,40 @@ private fun ServerSwitcher(links: List<IdcLink>, active: String, pick: (IdcLink)
 private fun ConfirmCard(x: IdcConfirm, st: IdcState, busy: Boolean, deny: () -> Unit, allow: () -> Unit) {
     val p = LocalPalette.current
     Panel(highlight = true) {
-        Txt(if (x.device.isNotEmpty()) tr(R.string.idc_wants_to_run_on, x.client, x.device) else tr(R.string.idc_wants_to_run, x.client), 15, bold = true)
-        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(p.console).padding(10.dp)) { Ltr { Txt(x.detail, 14, mono = true) } }
-        Caption(tr(R.string.idc_confirmation_left, x.categories.joinToString(" · ") { st.safety.names[it] ?: it }, secondsLeft(x, st).toInt()), p.warn)
+        val count = remember(x.detail) { x.detail.codePointCount(0, x.detail.length) }
+        val client = visibleText(x.client)
+        if (client.isNotBlank()) {
+            Txt(if (x.device.isNotEmpty()) tr(R.string.idc_wants_to_run_on, client, visibleText(x.device))
+                else tr(R.string.idc_wants_to_run, client), 15, bold = true)
+        } else if (x.device.isNotBlank()) Txt(visibleText(x.device), 15, bold = true)
+        val wait = Regex("^wait (\\d{1,3}) s$").find(x.mode)?.groupValues?.get(1)
+        if (x.mode.isNotBlank()) Caption(when {
+            x.mode == "background" -> tr(R.string.c421_mode_background)
+            wait != null -> tr(R.string.c421_mode_wait, wait)
+            else -> visibleText(x.mode)
+        })
+        Txt(trPlural(R.plurals.c420_chars, count, count), 14, bold = true)
+        val scope = rememberCoroutineScope()
+        val scroll = remember(x) { androidx.compose.foundation.ScrollState(0) }
+        var reviewed by remember(x) { mutableStateOf(!needsReview(x.detail)) }
+        val atEnd by remember(scroll) { derivedStateOf { reviewAtEnd(scroll.value, scroll.maxValue) } }
+        LaunchedEffect(scroll, atEnd) {
+            if (atEnd) reviewed = true
+        }
+        if (!reviewed) Caption(tr(R.string.c420_scroll), p.warn)
+        val detail = remember(x.detail) { visibleText(x.detail) }
+        Box(Modifier.fillMaxWidth().heightIn(max = 280.dp).clip(RoundedCornerShape(10.dp))
+            .background(p.console).verticalScroll(scroll).padding(10.dp)) {
+            Ltr { Txt(detail, 14, mono = true) }
+        }
+        Caption(tr(R.string.idc_confirmation_left, x.categories.map { categoryName(it, st.safety.names[it] ?: it) }.joinToString(" · "), secondsLeft(x, st).toInt()), p.warn)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Action(tr(R.string.common_action_deny), Modifier.weight(1f), kind = Kind.Danger, enabled = !busy, onClick = deny)
-            Action(tr(R.string.common_action_allow), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy, onClick = allow)
+            // C425: a long command is shown to its end first; the button says so instead of a grey "Allow".
+            if (reviewed) Action(tr(R.string.common_action_allow), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy, onClick = allow)
+            else Action(tr(R.string.c425_to_end), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy) {
+                scope.launch { scroll.animateScrollTo(scroll.maxValue, tween(1200)) }
+            }
         }
     }
 }
@@ -882,6 +936,8 @@ fun categoryName(id: String, fallback: String): String = when (id) {
     "install" -> tr(R.string.idc_cat_install)
     "system" -> tr(R.string.idc_cat_system)
     "disk" -> tr(R.string.idc_cat_disk)
+    "agent" -> tr(R.string.idc_cat_agent)
+    "hidden" -> tr(R.string.idc_cat_hidden)
     else -> fallback
 }
 
@@ -989,6 +1045,7 @@ fun IdcHero(directory: MachineDirectory, open: () -> Unit) {
     val p = LocalPalette.current
     val ls = directory.links
     var stopping by remember { mutableStateOf(false) }
+    var choosing by remember { mutableStateOf(false) }
     var extending by remember { mutableStateOf(false) }
     var extendError by remember { mutableStateOf<Throwable?>(null) }
     val scope = rememberCoroutineScope()
@@ -1083,6 +1140,7 @@ fun IdcHero(directory: MachineDirectory, open: () -> Unit) {
         }
         extendError?.let { Caption(idcMessage(it), p.bad) }
         val waiting = (h?.pending ?: 0) + (h?.confirms ?: 0)
+        val machines = openMachines(h?.active.orEmpty())
         val canStop = h != null && h.error == null && !h.stopped && (h.shifts > 0 || waiting > 0)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Action(when {
@@ -1090,11 +1148,30 @@ fun IdcHero(directory: MachineDirectory, open: () -> Unit) {
                 waiting > 0 -> tr(R.string.idc_hero_review)
                 else -> tr(R.string.idc_hero_open_access)
             }, Modifier.weight(1f), kind = if (ls.isEmpty() || waiting > 0 || h?.shifts == 0) Kind.Primary else Kind.Normal) { open() }
-            if (canStop) Action(if (stopping) tr(R.string.idc_hero_stopping) else tr(R.string.common_action_stop), Modifier.widthIn(min = 96.dp), kind = Kind.Danger, enabled = !stopping) {
+            if (canStop) Action(if (stopping) tr(R.string.idc_hero_stopping) else tr(if (machines.size > 1) R.string.idc_stop_all_short else R.string.common_action_stop),
+                Modifier.widthIn(min = 96.dp), kind = Kind.Danger, enabled = !stopping) {
                 stopping = true
                 scope.launch { try { stopAll(c) } finally { stopping = false; directory.refresh++ } }
             }
         }
+        // C423: with several computers open, one of them can be stopped without touching the others.
+        if (canStop && machines.size > 1) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+            .clickable(role = Role.Button, enabled = !stopping) { choosing = true }.padding(vertical = 6.dp),
+            horizontalArrangement = Arrangement.Center) { Txt(tr(R.string.c423_stop_one), 14, p.bad) }
+        if (choosing) ConfirmDialog(tr(R.string.c423_stop_one_title), listOf(tr(R.string.c423_stop_one_note)),
+            machines.map { m ->
+                DialogAction(m.label, Kind.Danger) {
+                    choosing = false
+                    stopping = true
+                    extendError = null
+                    scope.launch {
+                        try { stopMachine(c, m.at) }
+                        catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                        catch (e: Exception) { extendError = e }
+                        finally { stopping = false; directory.refresh++ }
+                    }
+                }
+            } + DialogAction(tr(R.string.common_action_cancel)) { choosing = false }) { choosing = false }
     }
 }
 
@@ -1406,8 +1483,9 @@ private fun Scenarios() {
                 Action(tr(R.string.idc_scen_update_go), Modifier.weight(1f), kind = Kind.Primary, enabled = !ScenarioRun.busy) {
                     ask = false; ScenarioRun.busy = true; ScenarioRun.title = str(R.string.idc_scen_update); ScenarioRun.health = emptyList(); ScenarioRun.progress = 0; ScenarioRun.lines = listOf(str(R.string.idc_scen_downloading) to true)
                     ScenarioRun.scope.launch {
-                        val b = ServiceUpdate.fetch(c)
-                        if (b == null) { ScenarioRun.lines = listOf(str(R.string.idc_scen_no_bundle) to false); ScenarioRun.busy = false; ScenarioRun.progress = -1; return@launch }
+                        var failure = R.string.idc_scen_no_bundle
+                        val b = ServiceUpdate.fetch(c) { failure = R.string.c420_signature }
+                        if (b == null) { ScenarioRun.lines = listOf(str(failure) to false); ScenarioRun.busy = false; ScenarioRun.progress = -1; return@launch }
                         ScenarioRun.progress = 10
                         val out = mutableListOf(str(R.string.idc_scen_bundle, ServiceUpdate.version(b.name)) to true)
                         ScenarioRun.lines = out.toList()
@@ -1420,9 +1498,12 @@ private fun Scenarios() {
                             done++
                             val win = runCatching { ServiceUpdate.isWindows(c, d) }.getOrNull()
                             if (win == null) { out += str(R.string.idc_scen_unreachable, d.name) to false; ScenarioRun.lines = out.toList(); continue }
-                            if (win && winBundle == null) winBundle = ServiceUpdate.fetch(c, windows = true)
+                            if (win && winBundle == null) {
+                                failure = R.string.idc_scen_no_bundle
+                                winBundle = ServiceUpdate.fetch(c, windows = true) { failure = R.string.c420_signature }
+                            }
                             val wb = winBundle
-                            if (win && wb == null) { out += (d.name + ": " + str(R.string.idc_scen_no_bundle)) to false; ScenarioRun.lines = out.toList(); continue }
+                            if (win && wb == null) { out += (d.name + ": " + str(failure)) to false; ScenarioRun.lines = out.toList(); continue }
                             val r = runCatching { if (win && wb != null) ServiceUpdate.installWindows(c, d, wb) else ServiceUpdate.install(c, d, b) }
                             out += r.fold({ t ->
                                 val last = t.lines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("RC=") }
@@ -1711,5 +1792,26 @@ fun RequestBar(directory: MachineDirectory, open: () -> Unit) {
         }
         Spacer(Modifier.width(8.dp))
         Action(tr(R.string.idc_hero_review), kind = Kind.Primary) { open() }
+    }
+}
+
+@Composable
+private fun ConnectAi(origin: String) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val commands = remember(origin) { aiCommands(origin, Idc.isCloud(origin)) }
+    Section(tr(R.string.c418_ai))
+    Panel {
+        val rows = listOf(tr(R.string.c418_address) to commands.address,
+            "Claude Code" to commands.claude, "Codex" to commands.codex)
+        for ((label, value) in rows) {
+            if (value == null) continue
+            Caption(label)
+            Ltr { Txt(value, 14, mono = true) }
+            Action(tr(R.string.c418_copy)) {
+                context.getSystemService(android.content.ClipboardManager::class.java)
+                    ?.setPrimaryClip(android.content.ClipData.newPlainText(label, value))
+            }
+        }
+        if (commands.claude != null) Caption(tr(R.string.c418_hint))
     }
 }

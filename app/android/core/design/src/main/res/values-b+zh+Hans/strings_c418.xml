@@ -1,0 +1,26 @@
+<resources>
+    <string name="c418_auto">自动检查更新</string>
+    <string name="c418_daily">每天打开应用时检查一次</string>
+    <string name="c418_check">检查更新</string>
+    <string name="c418_latest">已是最新版本</string>
+    <string name="c418_offline">无法连接到 GitHub，请检查网络。</string>
+    <string name="c418_new">版本 %1$s 已发布</string>
+    <string name="c418_notes">更新内容</string>
+    <string name="c418_update">更新</string>
+    <string name="c418_later">稍后</string>
+    <string name="c418_metered">使用移动数据下载 %1$d MB？</string>
+    <string name="c418_download">下载</string>
+    <string name="c418_invalid">文件未通过验证，无法安装。</string>
+    <string name="c418_failed">更新失败，请重试。</string>
+    <string name="c418_install">安装</string>
+    <string name="c418_permission">请在 Android 设置中允许此应用安装应用，然后返回并点按“安装”。</string>
+    <string name="c418_settings">打开设置</string>
+    <string name="c418_ai">连接 AI</string>
+    <string name="c418_address">Claude 和 ChatGPT 的地址</string>
+    <string name="c418_copy">复制</string>
+    <string name="c418_hint">将命令粘贴到电脑终端。浏览器会打开登录页面，请使用所有者密钥登录。</string>
+    <string name="c418_q_update">如何更新应用？</string>
+    <string name="c418_a_update">1) 打开“关于”，点按“检查更新”。\n2) 如果有新版本，点按“更新”。\n3) 点按“安装”，然后在 Android 中确认。</string>
+    <string name="c418_q_ai">如何连接 Claude Code 或 Codex？</string>
+    <string name="c418_a_ai">1) 在“AI 访问”中打开“服务器”，选择一个服务器。\n2) 在“连接 AI”中复制所需命令。\n3) 将命令粘贴到电脑终端，在浏览器中使用所有者密钥登录。</string>
+</resources>

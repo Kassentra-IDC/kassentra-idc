@@ -6,16 +6,18 @@ The main rule: **the AI never gets anything forever**. It has no permanent keys 
 
 - **Only by your decision.** The AI sends a request: which AI, which computer, for how long. You allow or deny.
 - **Always with an end.** Access is opened for 5 minutes to 12 hours and ends by itself. Extending also needs your consent.
-- **Stop with one tap.** «Stop» on «Home» or «Stop all» in «AI access» close access everywhere and stop AI tasks.
-- **Dangerous actions wait for you.** You choose in «What to confirm» what needs consent. Confirmation can require a fingerprint; then a notification can only deny.
-- **Limits per computer.** «Read only», forbidden kinds of commands, allowed folders. Forbidden actions are refused at once. Folders limit only file tools; the hard boundary is «Read only».
+- **Stop with one tap.** «Stop» on «Home» or «Stop all» in «AI access» close access everywhere and stop AI tasks. Nothing new starts after that. On Linux and SteamOS everything the AI started is closed as well. Stop does not undo what is already done: a changed file, a scheduled task or a program added to startup stays.
+- **Dangerous actions wait for you.** You choose in «What to confirm» what needs consent. You see the whole text, and your answer is good for one AI and one access. This protects from mistakes. It does not stop an AI that means harm or was tricked by a text it read: a command can be written in endless ways. Confirmation can require a fingerprint; then a notification can only deny.
+- **Limits per computer.** «Read only», forbidden kinds of commands, allowed folders. Forbidden actions are refused at once. The computer checks «Read only» and the length of access itself. Folders limit only file tools; a command can still read everything your user can.
 - **Files for the AI.** By default the AI file tools work only in the workspace. You can allow the home folder per computer; system folders outside it stay out of reach of the file tools. «Change only the workspace» takes priority.
+- **Your own limits on the computer.** A file `~/.config/kassentra-idc/limits.json`, for example `{"readonly": true, "max_hours": 4}`. No server can widen them.
 - **Schedule.** Access by days and hours, optionally read only.
 - **«What the AI did» journal.** 7 days, up to 2000 actions. Command texts and input are not stored — only the program name and the number of characters. No passwords, keys, file contents, prompts or clipboard.
 - **Access summary.** When access ends, a summary arrives: how many actions and commands, how many files changed and how many can be restored.
 
 ## Server
 
+- **The server is trusted.** Your computers do what your server sends while access is open. Commands, file contents and screenshots pass through it and stay in its queue for a short time without extra encryption. Protect the owner key and the Cloudflare account, or run the server at home.
 - Runs as an ordinary user, without root.
 - The owner key is created on your computer (mode 0600) and never printed; only its SHA-256 hash leaves the machine.
 - A phone connects with a one-time code (10 minutes). Connected phones are listed on the owner page and revoked there.
@@ -37,12 +39,12 @@ Device search and checks (ping, ports, route, Wake-on-LAN) run from your compute
 
 ## Reviews
 
-Before the release a security audit (15 points) and a penetration test (10 attack scenarios) were done; findings were fixed and checked again.
+We check every release ourselves. Before 0.1.6 a separate AI agent that did not know the project reviewed the code and tried to get around the limits in an isolated copy. It did not get in without a token. It did find weak places inside an open access, and 0.1.6 fixes most of them. This is not a professional audit. The strict file mode on Windows has not been checked on a real computer yet.
 
 ## What stays with you
 
 - Keep the owner key in a password manager and never send pairing codes to anyone.
-- Open access only to AIs and computers you trust, and only for as long as needed.
+- Open access only to AIs and computers you trust, and only for as long as needed. An open access without limits is like giving the AI your user account for that time.
 - The Windows setup wizard is not code-signed yet — take it only from the server owner.
 - The software comes as is, without warranty (see `LICENSE`).
 

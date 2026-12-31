@@ -4,7 +4,7 @@ export const extensionTool={
   description:"Ask the owner for a new end measured from now. Repeat within 10 minutes to check pending/approved/denied status. Cannot grant access.",
   annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false},
   inputSchema:{type:"object",additionalProperties:false,required:["device_id","minutes","reason"],properties:{
-    device_id:{type:"string",pattern:"^[0-9a-f-]{36}$"},minutes:{type:"integer",minimum:5,maximum:240},reason:{type:"string",maxLength:200}}}
+    device_id:{type:"string",pattern:"^[0-9a-f-]{36}$",description:"Device whose access is open: device_id from idc_list_devices."},minutes:{type:"integer",minimum:5,maximum:240,description:"New end of the access, in minutes from now."},reason:{type:"string",maxLength:200,description:"Short reason the owner sees in the request."}}}
 };
 const clock="CAST(strftime('%s','now') AS INTEGER)*1000+CAST(substr(strftime('%f','now'),4,3) AS INTEGER)";
 const running="NOT EXISTS(SELECT 1 FROM idc_owner_safety WHERE owner=? AND stopped=1)";

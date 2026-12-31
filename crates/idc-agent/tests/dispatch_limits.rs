@@ -95,7 +95,11 @@ fn trusted_with(tools: BTreeMap<String, Decision>) -> PolicyConfig {
 fn ctx_with(dir: &std::path::Path, response_bytes: u64) -> Arc<ToolCtx> {
     Arc::new(ToolCtx {
         guard: Arc::new(Guard::open(&[dir.to_path_buf()], false).unwrap()),
-        sessions: Arc::new(SessionStore::with_spool_dir(64, 32 * 1024 * 1024, std::env::temp_dir().join("idc-test-spool"))),
+        sessions: Arc::new(SessionStore::with_spool_dir(
+            64,
+            32 * 1024 * 1024,
+            std::env::temp_dir().join("idc-test-spool"),
+        )),
         limits: Limits {
             response_bytes,
             ..Limits::default()

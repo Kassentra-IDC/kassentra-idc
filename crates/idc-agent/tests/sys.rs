@@ -9,7 +9,11 @@ use tokio_util::sync::CancellationToken;
 fn ctx(root: &std::path::Path) -> ToolCtx {
     ToolCtx {
         guard: Arc::new(Guard::open(&[root.to_path_buf()], false).unwrap()),
-        sessions: Arc::new(SessionStore::with_spool_dir(64, 32 * 1024 * 1024, std::env::temp_dir().join("idc-test-spool"))),
+        sessions: Arc::new(SessionStore::with_spool_dir(
+            64,
+            32 * 1024 * 1024,
+            std::env::temp_dir().join("idc-test-spool"),
+        )),
         limits: Limits::default(),
         device_id: "dev".into(),
         client_id: "cli".into(),

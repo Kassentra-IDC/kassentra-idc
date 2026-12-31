@@ -1,4 +1,5 @@
 // Isolated candidate: registration is not consent to system data.
+import {deviceRulesOf} from "../server/safety.js";
 import {scopedFetch} from "../worker/device-worker.js";
 import {DeviceRegistry,DeviceQueue,runArgs,commandHash,deviceDigest} from "../worker/device-scope.js";
 import {LinuxGrant} from "../worker/linux-grant.js";
@@ -148,10 +149,12 @@ export default {async fetch(request,env){
       // C339: the owner's "change only the workspace" limit travels with the grant; the device enforces it.
       // Limits are stored under the owner's account name, devices under the owner's hash: look up by the device,
       // which the rules route only lets its own owner change.
-      let sandbox=false;try{sandbox=!!(await env.DB.prepare("SELECT workspace_only FROM idc_device_rules WHERE device=? AND workspace_only=1").bind(id).first())}catch{}
+      // C421: limits that cannot be read count as the strictest ones; the device checks "readonly" itself.
+      const rules=await deviceRulesOf(env.DB,null,id),sandbox=rules.workspace_only;
+      const readonly=rules.readonly||(current?.scope??"workspace-read")==="workspace-read";
       // C378: the owner's "files for the AI: home folder"; the workspace-only limit wins over it.
-      let home=false;if(!sandbox)try{home=!!(await env.DB.prepare("SELECT files_home FROM idc_device_rules WHERE device=? AND files_home=1").bind(id).first())}catch{}
-      return Response.json({grant_until:until>Date.now()?until:null,...(current?.deadline?{shift_id:epoch}:{}),...(sandbox?{sandbox:true}:{}),...(home?{files_home:true}:{})},{headers:security});
+      const home=!sandbox&&rules.files_home;
+      return Response.json({grant_until:until>Date.now()?until:null,...(current?.deadline?{shift_id:epoch}:{}),...(sandbox?{sandbox:true}:{}),...(until>Date.now()&&readonly?{readonly:true}:{}),...(home?{files_home:true}:{})},{headers:security});
     }
     if(release&&path==="/device-pair/request"){
       // New device asks to be paired: only digests, bounded pending rows, owner approval required.

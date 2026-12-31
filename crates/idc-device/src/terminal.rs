@@ -88,6 +88,27 @@ session_ops! {
     ]
 }
 
+/// C421: what a read-only shift may do, checked on this computer (the server checks the same list).
+pub const READ_OPS: &[&str] = &[
+    "idc_file_read",
+    "idc_file_info",
+    "idc_search",
+    "idc_doc_read",
+    "idc_read_lines",
+    "idc_image_read",
+    "idc_backup_list",
+    "idc_system_health",
+    "idc_process_output",
+    "idc_window_list",
+    "idc_screen_screenshot",
+    "idc_adb_devices",
+    "idc_adb_screenshot",
+    "idc_adb_info",
+    "idc_clipboard_get",
+    "idc_a11y_tree",
+    "idc_agent_list",
+];
+
 // Python rejects Unicode Cc and Cf except newline and tab. Rust strings
 // cannot contain surrogate code points.
 fn clean(s: &str, limit: usize) -> bool {
@@ -117,6 +138,15 @@ fn relative(s: &str) -> bool {
         && !s.contains(['\n', '\t'])
         && (!cfg!(windows) || !s.contains(['\\', ':']))
         && s.split('/').all(|p| !matches!(p, "" | "." | ".."))
+}
+/// Names Windows would change or treat as a device. The server does not know the system of the
+/// computer, so this is an ordinary refusal of one call and not an invalid lease.
+fn names_ok(a: &Value) -> bool {
+    ["path", "from", "to", "apk", "local", "workdir"]
+        .iter()
+        .filter_map(|key| a[*key].as_str())
+        .flat_map(|path| path.split('/'))
+        .all(|name| name == "." || idc_core::pathguard::windows_name_ok(name))
 }
 fn session(s: &str) -> bool {
     s.len() == 34
@@ -171,21 +201,25 @@ fn digits(s: &str, n: usize) -> bool {
     !s.is_empty() && s.len() <= n && s.bytes().all(|b| b.is_ascii_digit())
 }
 fn lan(s: &str) -> bool {
-    let Some((ip, port)) = s.split_once(':') else {
-        return false;
-    };
-    let parts: Vec<_> = ip.split('.').collect();
-    digits(port, 5)
-        && port.parse::<u16>().is_ok_and(|v| v > 0)
-        && parts.len() == 4
-        && parts
-            .iter()
-            .all(|p| digits(p, 3) && p.parse::<u8>().is_ok())
-        && (parts[0] == "10"
-            || parts[0] == "192" && parts[1] == "168"
-            || parts[0] == "172"
-                && parts[1].len() == 2
-                && parts[1].parse::<u8>().is_ok_and(|n| (16..=31).contains(&n)))
+    endpoint(s).is_some()
+}
+fn endpoint(s: &str) -> Option<String> {
+    let (ip, port) = s.split_once(':')?;
+    if !digits(port, 5) {
+        return None;
+    }
+    let port = port.parse::<u16>().ok()?;
+    let mut parts = ip.split('.');
+    let mut bytes = [0u8; 4];
+    for byte in &mut bytes {
+        let v = parts.next()?;
+        if !digits(v, 3) {
+            return None;
+        }
+        *byte = v.parse().ok()?;
+    }
+    let ip = std::net::Ipv4Addr::from(bytes);
+    (parts.next().is_none() && ip.is_private() && port != 0).then(|| format!("{ip}:{port}"))
 }
 fn package(s: &str) -> bool {
     s.len() <= 128
@@ -556,6 +590,8 @@ struct Pipe {
 }
 impl Pipe {
     fn spawn(mut cmd: Command, cfg: &Config, data: &Path) -> Result<Self> {
+        #[cfg(target_os = "linux")]
+        let scoped = cmd.as_std().get_program() == "/usr/bin/systemd-run";
         cmd.env_clear()
             .env("IDC_DATA_DIR", data)
             .env("IDC_STATE_DIR", data.join("state"))
@@ -588,6 +624,14 @@ impl Pipe {
                     "LANG",
                     std::env::var("LANG").unwrap_or_else(|_| "C.UTF-8".into()),
                 );
+        }
+        #[cfg(target_os = "linux")]
+        if scoped {
+            for key in ["XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS"] {
+                if let Some(v) = std::env::var_os(key) {
+                    cmd.env(key, v);
+                }
+            }
         }
         if let Some(p) = &cfg.java_home {
             cmd.env("JAVA_HOME", p);
@@ -790,6 +834,9 @@ pub struct TerminalAgent {
     jobs: Vec<std::os::windows::io::OwnedHandle>,
     #[cfg(windows)]
     adb_server: bool,
+    #[cfg(target_os = "linux")]
+    scope: Option<String>,
+    phone_transfers: PhoneTransfers,
     awake: HashMap<String, String>,
     widths: HashMap<String, u64>,
     /// A run with wait_seconds keeps a command that outlives the wait as a background session.
@@ -855,9 +902,37 @@ impl TerminalAgent {
         ] {
             writeln!(config, "idc_{name} = \"allow\"")?
         }
+        if sandbox {
+            // C421: only the commands are confined (idc-agent does it for each one), so they cannot
+            // touch the shift's own state, backups or logs. Files of the workspace go through the
+            // agent's folder handles. "scratch" is for programs that need a private folder.
+            let scratch = data.join("scratch");
+            if !scratch.is_dir() {
+                builder.create(&scratch)?;
+            }
+            let dirs = [
+                cfg.workspace.canonicalize()?,
+                scratch,
+                PathBuf::from("/tmp"),
+                PathBuf::from("/dev"),
+            ];
+            writeln!(
+                config,
+                "[limits]\nshell_write_dirs = {}",
+                serde_json::to_string(&dirs)?
+            )?;
+        }
         drop(config);
+        #[cfg(target_os = "linux")]
+        let scope = shift_scope(data).await;
         #[cfg(unix)]
         let mut cmd = {
+            #[cfg(target_os = "linux")]
+            let mut c = scope
+                .as_deref()
+                .map(scope_command)
+                .unwrap_or_else(|| Command::new("/usr/bin/setpriv"));
+            #[cfg(not(target_os = "linux"))]
             let mut c = Command::new("/usr/bin/setpriv");
             c.arg("--no-new-privs");
             if sandbox {
@@ -865,18 +940,6 @@ impl TerminalAgent {
                     landlock_available(),
                     "workspace-only mode needs Landlock (setpriv 2.40+)"
                 );
-                // C343 (audit): only this shift's own folder, not the whole state root, so the
-                // AI cannot touch the outbox, backups, recordings or other shifts' logs.
-                c.args(["--landlock-access", &format!("fs:{LANDLOCK_WRITE}")]);
-                for dir in [
-                    cfg.workspace.as_path(),
-                    data,
-                    Path::new("/tmp"),
-                    Path::new("/dev"),
-                ] {
-                    c.arg("--landlock-rule")
-                        .arg(format!("path-beneath:{LANDLOCK_WRITE}:{}", dir.display()));
-                }
             }
             c.arg("--").arg(cfg.agent.canonicalize()?);
             c
@@ -921,6 +984,9 @@ impl TerminalAgent {
             jobs: Vec::new(),
             #[cfg(windows)]
             adb_server: false,
+            #[cfg(target_os = "linux")]
+            scope,
+            phone_transfers: HashMap::new(),
             awake: HashMap::new(),
             widths: HashMap::new(),
             keep_running: false,
@@ -1069,7 +1135,7 @@ impl TerminalAgent {
     }
     async fn file(&mut self, op: &str, a: &Value) -> Result<Value> {
         if op == "idc_doc_read" {
-            return doc_read(&self.files, a).await;
+            return doc_read(&self.files, &self.temp.0, a).await;
         }
         // C376: a part of a large file goes to its end; the path stays inside the workspace and is not a link.
         if op == "idc_write_file" && a["append"] == true {
@@ -1100,22 +1166,14 @@ impl TerminalAgent {
         // C324: keep the old content before it is replaced, so the AI or the owner can put it back.
         let backup_id = match op {
             "idc_write_file" | "idc_edit_file" => {
-                crate::extra::ws_target(&self.files, string(&a["path"])?)
+                crate::extra::backup(&self.files, &self.data, string(&a["path"])?)
                     .ok()
-                    .and_then(|f| {
-                        crate::extra::backup(&self.files, &self.data, &f)
-                            .ok()
-                            .flatten()
-                    })
+                    .flatten()
             }
             "idc_move" if a["overwrite"] == true => {
-                crate::extra::ws_target(&self.files, string(&a["to"])?)
+                crate::extra::backup(&self.files, &self.data, string(&a["to"])?)
                     .ok()
-                    .and_then(|f| {
-                        crate::extra::backup(&self.files, &self.data, &f)
-                            .ok()
-                            .flatten()
-                    })
+                    .flatten()
             }
             _ => None,
         };
@@ -1142,6 +1200,10 @@ impl TerminalAgent {
         approved: Option<&str>,
         q: &mut HttpsQueue,
     ) -> Result<Value> {
+        ensure!(
+            !cfg!(windows) || names_ok(a),
+            "this file name is not allowed on Windows"
+        );
         ensure!(
             self.mcp.pipe.child.try_wait()?.is_none()
                 && stop_generation(&self.data)? == self.generation,
@@ -1173,6 +1235,7 @@ impl TerminalAgent {
             }
             "idc_process_output" => {
                 let d=self.mcp.tool(op,json!({"session_id":a["session_id"],"stream":a["stream"],"offset":a["offset_bytes"],"max_bytes":crate::extra::TEXT_MAX})).await?;
+                finish_phone(&mut self.phone_transfers, string(&a["session_id"])?, &d)?;
                 page(&d, a["offset_bytes"].as_u64().unwrap())
             }
             "idc_process_input" => {
@@ -1371,6 +1434,8 @@ impl TerminalAgent {
             let _ = self.restore_timeout(&serial, &old).await;
         }
         self.mcp.pipe.close().await;
+        #[cfg(target_os = "linux")]
+        stop_shift_scope(self.scope.as_deref(), &self.data).await;
     }
 }
 /// Switches and simple paths that cmd.exe must get without quotes.
@@ -1472,48 +1537,39 @@ finally:
 
 /// C376: append one part (<= TEXT_MAX) to a workspace file; the file may grow to 512 MB.
 fn append_part(workspace: &std::path::Path, a: &Value) -> Result<Value> {
-    use std::io::Write;
     let rel = a["path"]
         .as_str()
         .ok_or_else(|| anyhow!("invalid file path"))?;
     if a["create_dirs"] == true {
         if let Some(parent) = std::path::Path::new(rel).parent() {
             if !parent.as_os_str().is_empty() {
-                let root = std::fs::canonicalize(workspace)?;
-                let dir = workspace.join(parent);
-                std::fs::create_dir_all(&dir)?;
-                ensure!(
-                    std::fs::canonicalize(&dir)?.starts_with(&root),
-                    "invalid file path"
-                );
+                crate::wsdir::create_dirs(workspace, parent)?;
             }
         }
     }
-    let file = crate::extra::ws_target(workspace, rel)?;
     let data = a["content"]
         .as_str()
         .ok_or_else(|| anyhow!("invalid content"))?
         .as_bytes();
-    let mut o = std::fs::OpenOptions::new();
-    o.create(true).append(true);
-    #[cfg(target_os = "linux")]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        o.custom_flags(0o400000); // O_NOFOLLOW
-    }
-    let mut f = o.open(&file)?;
-    let before = f.metadata()?.len();
-    ensure!(
-        before + data.len() as u64 <= 512 * 1024 * 1024,
-        "file too large"
-    );
-    f.write_all(data)?;
-    f.flush()?;
-    Ok(
-        json!({"bytes_written": data.len(), "total_bytes": before + data.len() as u64, "appended": true}),
-    )
+    let total = crate::wsdir::append(workspace, rel, data, 512 * 1024 * 1024)?;
+    Ok(json!({"bytes_written": data.len(), "total_bytes": total, "appended": true}))
 }
 
+#[cfg(test)]
+mod name_tests {
+    use super::*;
+    #[test]
+    fn odd_windows_names_are_a_plain_refusal() {
+        for bad in ["a/NUL.txt", "dir./b", "com1", "b "] {
+            let a = json!({"path":bad,"content":"x","create_dirs":false});
+            assert!(!names_ok(&a), "{bad}");
+        }
+        let odd = json!({"path":"a/NUL.txt","content":"x","create_dirs":false});
+        assert!(session_args("idc_write_file", &odd).is_ok());
+        assert!(names_ok(&json!({"path":"."})));
+        assert!(names_ok(&json!({"from":"a/b.txt","to":"тест/c.txt"})));
+    }
+}
 #[cfg(test)]
 mod tests {
     #[test]
@@ -2077,8 +2133,23 @@ mod phone_tests {
 
 use std::collections::{HashMap, HashSet};
 
+fn hardware_id(raw: &str) -> &str {
+    let v = raw
+        .strip_suffix("\r\n")
+        .or_else(|| raw.strip_suffix('\n'))
+        .unwrap_or(raw);
+    if v.len() <= 64
+        && v.bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
+    {
+        v
+    } else {
+        ""
+    }
+}
 fn serial_ok(v: &str) -> bool {
-    (1..=64).contains(&v.len())
+    !v.starts_with('-')
+        && (1..=64).contains(&v.len())
         && v.bytes()
             .all(|c| c.is_ascii_alphanumeric() || b"._:-".contains(&c))
 }
@@ -2088,7 +2159,9 @@ fn devices(input: &str) -> Value {
         .filter_map(|line| {
             let parts: Vec<_> = line.split_whitespace().collect();
             match parts.as_slice() {
-                ["HW", serial, id] if serial_ok(serial) => Some((*serial, *id)),
+                ["HW", serial, id] if serial_ok(serial) && !hardware_id(id).is_empty() => {
+                    Some((*serial, *id))
+                }
                 _ => None,
             }
         })
@@ -2290,10 +2363,6 @@ impl TerminalAgent {
             let (Some(serial), Some(state)) = (p.next(), p.next()) else {
                 continue;
             };
-            if state == "offline" && lan(serial) {
-                self.phone_run(&format!("{base} disconnect {serial}"), false, 6000)
-                    .await?;
-            }
             if state == "device" {
                 connected.insert(serial);
             }
@@ -2302,17 +2371,22 @@ impl TerminalAgent {
             .phone_run(&format!("{base} mdns services"), false, 6000)
             .await?;
         let mut output = String::new();
-        for line in string(&found["output"])?
-            .lines()
-            .filter(|l| l.contains("_adb-tls-connect"))
-            .filter(|l| l.split_whitespace().last().is_some_and(lan))
-            .take(4)
-        {
-            let name = line.split_whitespace().next().unwrap();
-            let address = line.split_whitespace().last().unwrap();
-            if connected.contains(format!("{name}._adb-tls-connect._tcp").as_str()) {
+        let phones = known(&self.cfg.state_dir)?;
+        let mut attempts = 0;
+        for (name, address) in services(string(&found["output"])?, false) {
+            if connected.contains(format!("{name}._adb-tls-connect._tcp").as_str())
+                || connected.contains(address.as_str())
+            {
                 continue;
             }
+            if !phones.contains(name) && !phones.contains(&address) {
+                output.push_str(&format!("a new phone was found; to connect it, ask the owner and call idc_adb_connect with the address {address}\n"));
+                continue;
+            }
+            if attempts >= 4 {
+                continue;
+            }
+            attempts += 1;
             let v = self
                 .phone_run(&format!("{base} connect {address}"), false, 6000)
                 .await?;
@@ -2351,49 +2425,71 @@ impl TerminalAgent {
                             8000,
                         )
                         .await?;
-                    out.push_str(&format!("\nHW {id} {}", string(&hw["output"])?.trim()));
+                    out.push_str(&format!(
+                        "\nHW {id} {}",
+                        hardware_id(string(&hw["output"])?)
+                    ));
                 }
                 return Ok(devices(&out));
             }
-            "idc_adb_connect" => {
-                if let Some(address) = a["address"].as_str() {
-                    (format!("{base} connect {address}"), false, 6000)
-                } else {
+            "idc_adb_connect" | "idc_adb_pair" => {
+                let pair = op == "idc_adb_pair";
+                if !pair && a.get("address").is_none() {
                     return self.discover(&base).await;
                 }
+                let address =
+                    endpoint(string(&a["address"])?).ok_or_else(|| anyhow!("invalid address"))?;
+                let root = self.cfg.state_dir.clone();
+                let stamp = now();
+                let cmd = if pair {
+                    let code = string(&a["code"])?;
+                    ensure!(digits(code, 6) && code.len() == 6);
+                    reserve_pair(&root, stamp)?;
+                    format!("{base} pair {address} {code}")
+                } else {
+                    format!("{base} connect {address}")
+                };
+                let result = self.phone_run(&cmd, false, 6000).await?;
+                if phone_success(&result, &address, pair) {
+                    if pair {
+                        release_pair(&root, stamp)?;
+                    }
+                    let found = self
+                        .phone_run(&format!("{base} mdns services"), false, 6000)
+                        .await
+                        .unwrap_or_default();
+                    remember(&root, &address, found["output"].as_str().unwrap_or(""))?;
+                    let guid = string(&result["output"])?
+                        .split_once("[guid=")
+                        .and_then(|(_, rest)| rest.split_once(']'))
+                        .map(|(id, _)| id)
+                        .filter(|id| pair && serial_ok(id));
+                    if let Some(id) = guid {
+                        save_phones(&root, [id.to_owned()])?;
+                    }
+                }
+                return Ok(result);
             }
-            "idc_adb_pair" => (
-                format!(
-                    "{base} pair {} {}",
-                    string(&a["address"])?,
-                    string(&a["code"])?
-                ),
-                false,
-                6000,
-            ),
             "idc_adb_shell" => {
                 return self
                     .phone_shell(&dev, string(&a["command"])?, a["background"] == true, 2500)
                     .await
             }
             "idc_adb_push" | "idc_adb_pull" => {
-                let pull = op == "idc_adb_pull";
-                let local = path_arg(&self.inside(string(&a["local"])?, pull)?)?;
+                let rel = string(&a["local"])?;
                 let remote = quote(string(&a["remote"])?)?;
-                (
-                    if pull {
-                        format!("{dev} pull {remote} {local}")
-                    } else {
-                        format!("{dev} push {local} {remote}")
-                    },
-                    true,
-                    2500,
-                )
+                if op == "idc_adb_pull" {
+                    return self
+                        .phone_download(rel, &format!("{dev} pull {remote}"), "")
+                        .await;
+                }
+                let local = self.phone_upload(rel)?;
+                (format!("{dev} push {local} {remote}"), true, 2500)
             }
             "idc_adb_install" => (
                 format!(
                     "{dev} install -r {}",
-                    path_arg(&self.inside(string(&a["apk"])?, false)?)?
+                    self.phone_upload(string(&a["apk"])?)?
                 ),
                 true,
                 2500,
@@ -2414,14 +2510,9 @@ impl TerminalAgent {
                 return self.phone_shell(&dev, &remote, false, 6000).await;
             }
             "idc_adb_record" => {
-                let local = path_arg(&self.inside(string(&a["local"])?, true)?)?;
                 let seconds = a["seconds"].as_u64().unwrap_or(10);
                 let remote = "/sdcard/Download/idc-record.mp4";
-                (
-                    format!("{dev} shell screenrecord --time-limit {seconds} {remote} && {dev} pull {remote} {local} && {dev} shell rm {remote}"),
-                    true,
-                    2500,
-                )
+                return self.phone_download(string(&a["local"])?, &format!("{dev} shell screenrecord --time-limit {seconds} {remote} && {dev} pull {remote}"), &format!(" && {dev} shell rm {remote}")).await;
             }
             "idc_adb_launch" => (
                 format!(
@@ -2799,23 +2890,22 @@ foreach($sh in $sheets){
 "#;
 
 /// Text of a PDF, DOCX or XLSX file inside the workspace, in pages of 8000 characters.
-async fn doc_read(workspace: &std::path::Path, a: &Value) -> Result<Value> {
-    let root = std::fs::canonicalize(workspace)?;
-    let file = std::fs::canonicalize(workspace.join(string(&a["path"])?))
+async fn doc_read(workspace: &Path, scratch: &Path, a: &Value) -> Result<Value> {
+    let mut opened = crate::wsdir::open(workspace, string(&a["path"])?)
         .map_err(|_| anyhow!("document not found"))?;
-    ensure!(
-        file.starts_with(&root) && file.is_file(),
-        "invalid document path"
-    );
-    ensure!(
-        std::fs::metadata(&file)?.len() <= 50 << 20,
-        "document too large"
-    );
-    let ext = file
+    ensure!(opened.meta.len() <= 50 << 20, "document too large");
+    let ext = opened
+        .rel
         .extension()
         .and_then(|e| e.to_str())
         .unwrap_or("")
         .to_ascii_lowercase();
+    ensure!(
+        matches!(ext.as_str(), "pdf" | "docx" | "xlsx"),
+        "unsupported document type (pdf, docx, xlsx)"
+    );
+    let copy = crate::wsdir::private_copy(&mut opened.file, scratch, &ext)?;
+    let file = &copy.0;
     let mut cmd = match ext.as_str() {
         "pdf" if cfg!(windows) => bail!("PDF text is not available on Windows yet"),
         // C326: Windows has no python3 by default; PowerShell reads DOCX/XLSX (zip + XML) the same way.
@@ -2835,12 +2925,12 @@ async fn doc_read(workspace: &std::path::Path, a: &Value) -> Result<Value> {
         }
         "pdf" => {
             let mut c = Command::new("pdftotext");
-            c.args(["-layout", "-enc", "UTF-8"]).arg(&file).arg("-");
+            c.args(["-layout", "-enc", "UTF-8"]).arg(file).arg("-");
             c
         }
         "docx" | "xlsx" => {
             let mut c = Command::new("python3");
-            c.args(["-I", "-c", DOC_PY]).arg(&file);
+            c.args(["-I", "-c", DOC_PY]).arg(file);
             c
         }
         _ => bail!("unsupported document type (pdf, docx, xlsx)"),
@@ -2930,33 +3020,31 @@ with zipfile.ZipFile(w + '/b.xlsx', 'w') as z:
         if !made.map(|s| s.success()).unwrap_or(false) {
             return; // no python3 here: nothing to check
         }
-        let d = doc_read(&w, &json!({"path":"a.docx","offset_chars":0}))
+        let d = doc_read(&w, &w, &json!({"path":"a.docx","offset_chars":0}))
             .await
             .unwrap();
         assert_eq!(d["text"], "Hello & world\nSecond\n");
-        let x = doc_read(&w, &json!({"path":"b.xlsx","offset_chars":0}))
+        let x = doc_read(&w, &w, &json!({"path":"b.xlsx","offset_chars":0}))
             .await
             .unwrap();
         assert_eq!(x["text"], "# sheet1\nName\t42\nAnn\n");
-        let page = doc_read(&w, &json!({"path":"a.docx","offset_chars":6}))
+        let page = doc_read(&w, &w, &json!({"path":"a.docx","offset_chars":6}))
             .await
             .unwrap();
         assert_eq!(page["text"], "& world\nSecond\n");
         std::os::unix::fs::symlink("/etc/hostname", w.join("out.docx")).unwrap();
-        assert!(doc_read(&w, &json!({"path":"out.docx","offset_chars":0}))
-            .await
-            .is_err());
+        assert!(
+            doc_read(&w, &w, &json!({"path":"out.docx","offset_chars":0}))
+                .await
+                .is_err()
+        );
         std::fs::write(w.join("c.txt"), "x").unwrap();
-        assert!(doc_read(&w, &json!({"path":"c.txt","offset_chars":0}))
+        assert!(doc_read(&w, &w, &json!({"path":"c.txt","offset_chars":0}))
             .await
             .is_err());
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
-
-/// C339: every kind of change Landlock can stop; reading stays allowed everywhere.
-#[cfg(unix)]
-const LANDLOCK_WRITE: &str = "write-file,remove-dir,remove-file,make-char,make-dir,make-reg,make-sock,make-fifo,make-block,make-sym,refer,truncate";
 
 /// Whether this machine can confine the shift: setpriv knows Landlock and the kernel enables it.
 #[cfg(unix)]
@@ -2971,37 +3059,653 @@ pub fn landlock_available() -> bool {
         .unwrap_or(false)
 }
 
-#[cfg(all(test, unix))]
-mod landlock_tests {
+#[cfg(any(target_os = "linux", windows))]
+#[path = "leftovers.rs"]
+pub mod leftovers;
+#[cfg(any(windows, test))]
+#[path = "wmi_children.rs"]
+pub mod wmi_children;
+
+#[cfg(all(test, target_os = "linux"))]
+mod device_checks {
     use super::*;
-    /// C339: the exact Landlock rules of a workspace-only shift let a command write in the workspace
-    /// and refuse a write next to it (skipped where the machine has no Landlock).
-    #[test]
-    fn workspace_only_refuses_writes_outside() {
-        if !landlock_available() {
-            return;
-        }
-        let d = std::env::temp_dir().join(format!("idc-ll-{}-{}", std::process::id(), now()));
-        let ws = d.join("ws");
-        std::fs::create_dir_all(&ws).unwrap();
-        let mut c = std::process::Command::new("/usr/bin/setpriv");
-        c.args([
-            "--no-new-privs",
-            "--landlock-access",
-            &format!("fs:{LANDLOCK_WRITE}"),
-        ]);
-        for dir in [ws.as_path(), Path::new("/dev")] {
-            c.arg("--landlock-rule")
-                .arg(format!("path-beneath:{LANDLOCK_WRITE}:{}", dir.display()));
-        }
-        let script = format!(
-            "echo in > '{}/a' && echo out > '{}/b' 2>/dev/null; test -f '{}/b' && echo LEAK || echo HELD",
-            ws.display(), d.display(), d.display()
-        );
-        let out = c.args(["--", "/bin/sh", "-c", &script]).output().unwrap();
-        let text = String::from_utf8_lossy(&out.stdout);
-        assert!(ws.join("a").is_file(), "write inside the workspace works");
-        assert!(text.contains("HELD"), "write outside is refused: {text}");
-        let _ = std::fs::remove_dir_all(&d);
+    use std::os::unix::fs::PermissionsExt;
+    fn temp(label: &str) -> Scratch {
+        let path = std::env::temp_dir().join(format!("device-{label}-{}", std::process::id()));
+        fs::create_dir(&path).unwrap();
+        Scratch(path)
     }
+    #[tokio::test]
+    async fn phone_protocol() {
+        let root = temp("protocol");
+        let dir = &root.0;
+        let agent = dir.join("agent");
+        let adb = dir.join("adb");
+        fs::write(
+            &agent,
+            r#"#!/usr/bin/python3 -I
+import json, subprocess, sys
+for line in sys.stdin:
+    r = json.loads(line)
+    if 'id' not in r:
+        continue
+    if r['method'] == 'initialize':
+        result = {'protocolVersion':'2025-11-25'}
+    else:
+        cmd = r['params']['arguments']['command']
+        p = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        value = dict(session_id='s-'+'0'*32, running=False, exit_code=p.returncode,
+                     output=p.stdout, stderr=p.stderr, truncated=False)
+        result = dict(content=[dict(type='text',text=json.dumps(value))])
+    print(json.dumps(dict(jsonrpc='2.0', id=r['id'], result=result)),flush=True)
+"#,
+        )
+        .unwrap();
+        fs::write(
+            &adb,
+            r#"#!/bin/sh
+echo "$*" >> "$IDC_DATA_DIR/log"
+case "$1" in
+ devices) printf 'List of devices attached\n10.0.0.9:1234 offline\nusb device\n' ;;
+ mdns) printf 'phone _adb-tls-connect._tcp. 10.0.0.1:1234\n' ;;
+ connect) echo "connected to $2" ;;
+ -s) printf 'hw\nsecond device\n' ;;
+esac
+"#,
+        )
+        .unwrap();
+        for path in [&agent, &adb] {
+            fs::set_permissions(path, fs::Permissions::from_mode(0o700)).unwrap();
+        }
+        let cfg = Config {
+            agent,
+            adb: Some(adb),
+            workspace: dir.clone(),
+            state_dir: dir.clone(),
+            scripts: dir.clone(),
+            gradle: None,
+            java_home: None,
+            limits: Default::default(),
+        };
+        let mut terminal = TerminalAgent::open(&cfg, dir).await.unwrap();
+        let result = terminal.phone("idc_adb_connect", &json!({})).await.unwrap();
+        assert!(result["output"]
+            .as_str()
+            .unwrap()
+            .contains("a new phone was found"));
+        let log = || fs::read_to_string(dir.join("log")).unwrap();
+        assert!(!log().contains("connect "));
+        terminal
+            .phone("idc_adb_connect", &json!({"address": "010.0.0.001:01234"}))
+            .await
+            .unwrap();
+        terminal.phone("idc_adb_connect", &json!({})).await.unwrap();
+        assert_eq!(log().matches("connect 10.0.0.1:1234").count(), 2);
+        assert!(!log().contains("disconnect"));
+        let list = terminal.phone("idc_adb_devices", &json!({})).await.unwrap();
+        assert!(!list.to_string().contains("second"));
+        terminal.mcp.pipe.close().await;
+    }
+    #[test]
+    fn phone_values() {
+        assert!(!serial_ok("-id"));
+        assert_eq!(hardware_id("abc\r\n"), "abc");
+        for v in ["abc\nsecond device", "abc ", "a:b", &"x".repeat(65)] {
+            assert_eq!(hardware_id(v), "");
+        }
+        assert_eq!(endpoint("010.000.012.001:01234").unwrap(), "10.0.12.1:1234");
+    }
+    #[test]
+    fn phone_history() {
+        let d = temp("history");
+        let addr = "10.0.0.1:1234";
+        let services = "phone _adb-tls-connect._tcp. 10.0.0.1:1234\nother _adb-tls-connect._tcp. 10.0.0.2:1234";
+        assert!(!known(&d.0).unwrap().contains(addr));
+        remember(&d.0, addr, services).unwrap();
+        let set = known(&d.0).unwrap();
+        assert!(set.contains(addr) && set.contains("phone") && !set.contains("other"));
+        assert_eq!(
+            fs::metadata(d.0.join("known-phones.json"))
+                .unwrap()
+                .permissions()
+                .mode()
+                & 0o777,
+            0o600
+        );
+        assert!(!phone_success(
+            &json!({"exit_code": 0, "output": "failed to connect to 10.0.0.1:1234"}),
+            addr,
+            false
+        ));
+        assert!(phone_success(
+            &json!({"exit_code": 0, "output": "Successfully paired to 10.0.0.1:1234 [guid=phone]"}),
+            addr,
+            true
+        ));
+    }
+    #[test]
+    fn pair_window() {
+        let d = temp("pair");
+        for i in 0..5 {
+            reserve_pair(&d.0, i).unwrap();
+        }
+        assert!(reserve_pair(&d.0, 599999).is_err());
+        reserve_pair(&d.0, 600000).unwrap();
+    }
+    #[test]
+    fn transfer_status() {
+        let d = temp("status");
+        for (i, result) in [
+            json!({"running": true, "exit_code": null}),
+            json!({"running": false, "exit_code": 1}),
+            json!({"running": false, "exit_code": 0}),
+        ]
+        .iter()
+        .enumerate()
+        {
+            let mut pending = HashMap::new();
+            let src = PhonePath::new(&d.0, "stage").unwrap();
+            fs::write(src.path(), b"file").unwrap();
+            pending.insert("s".to_owned(), (src, PhonePath::new(&d.0, "out").unwrap()));
+            finish_phone(&mut pending, "s", result).unwrap();
+            assert_eq!(d.0.join("out").exists(), i == 2);
+            assert_eq!(pending.is_empty(), i != 0);
+        }
+    }
+    #[test]
+    fn transfer_directory() {
+        let d = temp("transfer");
+        let root = &d.0;
+        fs::create_dir(root.join("out")).unwrap();
+        let dest = PhonePath::new(root, "out/file").unwrap();
+        fs::rename(root.join("out"), root.join("saved")).unwrap();
+        fs::create_dir(root.join("out")).unwrap();
+        let src = PhonePath::new(root, "stage").unwrap();
+        fs::write(src.path(), b"data").unwrap();
+        fs::hard_link(src.path(), root.join("link")).unwrap();
+        assert!(src.regular().is_err());
+        fs::remove_file(root.join("link")).unwrap();
+        dest.publish(&src).unwrap();
+        assert!(root.join("saved/file").is_file());
+        assert!(!root.join("out/file").exists());
+    }
+    #[tokio::test]
+    async fn shift_controller() {
+        let d = temp("controller");
+        let control = d.0.join("systemctl");
+        let runner = d.0.join("systemd-run");
+        let data = d.0.join("terminal-42");
+        fs::write(
+            &control,
+            r#"#!/bin/sh
+echo "$*" >> "$0.log"
+test "$2" != stop
+"#,
+        )
+        .unwrap();
+        fs::set_permissions(&control, fs::Permissions::from_mode(0o700)).unwrap();
+        assert!(probe_scope(&data, &runner, &control).await.is_none());
+        fs::write(&runner, "#!/bin/sh\nexit 0").unwrap();
+        assert!(probe_scope(&data, &runner, &control).await.is_none());
+        fs::set_permissions(&runner, fs::Permissions::from_mode(0o700)).unwrap();
+        let unit = probe_scope(&data, &runner, &control).await.unwrap();
+        assert!(unit.starts_with("kassentra-idc-shift-42-"));
+        assert!(stop_unit(&control, &unit).await);
+        let log = fs::read_to_string(d.0.join("systemctl.log")).unwrap();
+        assert!(log.contains(&format!(
+            "--user stop {unit}.scope\n--user kill {unit}.scope"
+        )));
+    }
+
+    #[test]
+    fn shift_process_selection() {
+        let d = temp("proc");
+        for (pid, env) in [
+            (
+                "9000045",
+                b"IDC_DATA_DIR=/s\0IDC_SHIFT_SHELL=1\0".as_slice(),
+            ),
+            ("46", b"IDC_DATA_DIR=/s2\0IDC_SHIFT_SHELL=1\0"),
+            ("47", b"IDC_DATA_DIR=/s\0"),
+        ] {
+            let path = d.0.join(pid);
+            fs::create_dir(&path).unwrap();
+            fs::write(path.join("environ"), env).unwrap();
+        }
+        let uid = crate::platform::current_euid();
+        let selected = |user| {
+            let mut ids = Vec::new();
+            visit_shells(&d.0, Path::new("/s"), user, Some, |pid| ids.push(pid));
+            ids
+        };
+        assert_eq!(selected(uid), [9000045]);
+        assert!(selected(uid.wrapping_add(1)).is_empty());
+    }
+
+    #[test]
+    fn shift_commands() {
+        let cmd = scope_command("kassentra-idc-shift-42");
+        let args: Vec<_> = cmd.as_std().get_args().collect();
+        for arg in [
+            "--user",
+            "--scope",
+            "--collect",
+            "MemoryMax=75%",
+            "TasksMax=2048",
+            "CPUWeight=50",
+            "/usr/bin/setpriv",
+        ] {
+            assert!(args.contains(&std::ffi::OsStr::new(arg)));
+        }
+        assert!(shift_env(
+            b"IDC_DATA_DIR=/s\0IDC_SHIFT_SHELL=1\0",
+            Path::new("/s")
+        ));
+        assert!(!shift_env(
+            b"IDC_DATA_DIR=/s2\0IDC_SHIFT_SHELL=1\0",
+            Path::new("/s")
+        ));
+        assert!(!shift_env(b"IDC_DATA_DIR=/s\0", Path::new("/s")));
+    }
+}
+
+fn services(lines: &str, pair: bool) -> impl Iterator<Item = (&str, String)> {
+    lines.lines().filter_map(move |line| {
+        let mut parts = line.split_whitespace();
+        let name = parts.next()?;
+        let ty = parts.next()?.trim_end_matches('.');
+        if !serial_ok(name)
+            || !(ty == "_adb-tls-connect._tcp" || pair && ty == "_adb-tls-pairing._tcp")
+        {
+            return None;
+        }
+        Some((name, endpoint(parts.next()?)?))
+    })
+}
+fn phone_success(result: &Value, address: &str, pair: bool) -> bool {
+    if result["exit_code"] != 0 {
+        return false;
+    }
+    let line = result["output"].as_str().unwrap_or("").trim();
+    if pair {
+        let prefix = format!("Successfully paired to {address}");
+        line == prefix || line.starts_with(&format!("{prefix} [guid="))
+    } else {
+        line == format!("connected to {address}")
+            || line == format!("already connected to {address}")
+    }
+}
+
+static PHONE_STATE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+fn read_state<T: serde::de::DeserializeOwned + Default>(path: &Path) -> Result<T> {
+    match options().read(true).open(path) {
+        Ok(file) => {
+            ensure!(file.metadata()?.is_file());
+            Ok(serde_json::from_reader(file)?)
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(T::default()),
+        Err(e) => Err(e.into()),
+    }
+}
+fn save_state(path: &Path, value: &impl serde::Serialize) -> Result<()> {
+    let tmp = path.with_extension(format!("tmp-{}-{}", std::process::id(), now()));
+    let mut file = options().write(true).create_new(true).open(&tmp)?;
+    let res = (|| -> Result<()> {
+        serde_json::to_writer(&mut file, value)?;
+        file.sync_all()?;
+        drop(file);
+        fs::rename(&tmp, path)?;
+        Ok(())
+    })();
+    if res.is_err() {
+        let _ = fs::remove_file(tmp);
+    }
+    res
+}
+fn known(root: &Path) -> Result<HashSet<String>> {
+    read_state(&root.join("known-phones.json"))
+}
+fn save_phones(root: &Path, values: impl IntoIterator<Item = String>) -> Result<()> {
+    let _lock = PHONE_STATE
+        .lock()
+        .map_err(|_| anyhow!("phone state unavailable"))?;
+    let mut set = known(root)?;
+    set.extend(values);
+    save_state(&root.join("known-phones.json"), &set)
+}
+fn remember(root: &Path, address: &str, lines: &str) -> Result<()> {
+    let names = services(lines, true)
+        .filter(|(_, a)| a == address)
+        .map(|(name, _)| name.to_owned());
+    save_phones(root, std::iter::once(address.to_owned()).chain(names))
+}
+fn reserve_pair(root: &Path, stamp: u64) -> Result<()> {
+    update_pairs(root, stamp, true)
+}
+fn release_pair(root: &Path, stamp: u64) -> Result<()> {
+    update_pairs(root, stamp, false)
+}
+fn update_pairs(root: &Path, stamp: u64, reserve: bool) -> Result<()> {
+    let _lock = PHONE_STATE
+        .lock()
+        .map_err(|_| anyhow!("phone state unavailable"))?;
+    let path = root.join("pair-attempts.json");
+    let mut times: Vec<u64> = read_state(&path)?;
+    times.retain(|t| stamp.saturating_sub(*t) < 600_000);
+    if reserve {
+        ensure!(
+            times.len() < 5,
+            "too many failed pairing attempts, wait 10 minutes"
+        );
+        times.push(stamp);
+    } else if let Some(i) = times.iter().position(|t| *t == stamp) {
+        times.remove(i);
+    }
+    save_state(&path, &times)
+}
+
+struct PhonePath {
+    #[cfg(target_os = "linux")]
+    _dir: fs::File,
+    path: PathBuf,
+}
+impl PhonePath {
+    fn new(root: &Path, rel: &str) -> Result<Self> {
+        ensure!(relative(rel), "invalid phone file");
+        let rel = Path::new(rel);
+        let parent = rel.parent().ok_or_else(|| anyhow!("missing directory"))?;
+        let name = rel.file_name().ok_or_else(|| anyhow!("missing name"))?;
+        #[cfg(target_os = "linux")]
+        {
+            use std::os::{fd::AsRawFd, unix::fs::OpenOptionsExt};
+            // O_PATH | O_DIRECTORY | O_NOFOLLOW. Each step starts at the pinned parent.
+            let open = |p: &Path| {
+                fs::OpenOptions::new()
+                    .read(true)
+                    .custom_flags(0o10000000 | 0o200000 | 0o400000)
+                    .open(p)
+            };
+            let fd_path = |f: &fs::File| PathBuf::from(format!("/proc/self/fd/{}", f.as_raw_fd()));
+            let mut dir = open(root)?;
+            for component in parent {
+                dir = open(&fd_path(&dir).join(component))?;
+            }
+            Ok(Self {
+                path: fd_path(&dir).join(name),
+                _dir: dir,
+            })
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            let mut path = root.to_owned();
+            for component in parent {
+                path.push(component);
+                ensure!(path.symlink_metadata()?.is_dir(), "invalid directory");
+            }
+            Ok(Self {
+                path: path.join(name),
+            })
+        }
+    }
+    fn path(&self) -> &Path {
+        &self.path
+    }
+    fn regular(&self) -> Result<fs::File> {
+        ensure!(
+            self.path().symlink_metadata()?.is_file(),
+            "regular file required"
+        );
+        let file = options().read(true).open(self.path())?;
+        let meta = file.metadata()?;
+        ensure!(meta.is_file(), "regular file required");
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+            ensure!(meta.nlink() == 1, "single link required");
+        }
+        Ok(file)
+    }
+    fn destination(&self) -> Result<()> {
+        match self.path().symlink_metadata() {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            Err(e) => Err(e.into()),
+            Ok(_) => self.regular().map(drop),
+        }
+    }
+    fn publish(&self, source: &Self) -> Result<()> {
+        let mut from = source.regular()?;
+        self.destination()?;
+        if fs::rename(source.path(), self.path()).is_ok() {
+            return Ok(());
+        }
+        // The service folder and the workspace may be on different disks: copy next to the target, then rename.
+        let part =
+            self.path()
+                .with_file_name(format!(".idc-phone-{}-{}", std::process::id(), now()));
+        let result = (|| -> Result<()> {
+            let mut to = options().write(true).create_new(true).open(&part)?;
+            std::io::copy(&mut from, &mut to)?;
+            to.sync_all()?;
+            fs::rename(&part, self.path())?;
+            Ok(())
+        })();
+        if result.is_err() {
+            let _ = fs::remove_file(&part);
+        }
+        let _ = fs::remove_file(source.path());
+        result
+    }
+}
+type PhoneTransfers = HashMap<String, (PhonePath, PhonePath)>;
+fn finish_phone(pending: &mut PhoneTransfers, id: &str, result: &Value) -> Result<()> {
+    if result["running"] == false {
+        if let Some((source, dest)) = pending.remove(id) {
+            if result["exit_code"] == 0 {
+                dest.publish(&source)?
+            } else {
+                let _ = fs::remove_file(source.path());
+            }
+        }
+    }
+    Ok(())
+}
+impl TerminalAgent {
+    /// Where adb may write: in a workspace-only shift a command reaches only the "scratch" folder.
+    fn stage(&self) -> PathBuf {
+        let scratch = self.data.join("scratch");
+        if scratch.is_dir() {
+            scratch
+        } else {
+            self.temp.0.clone()
+        }
+    }
+    async fn phone_download(&mut self, rel: &str, command: &str, tail: &str) -> Result<Value> {
+        let dest = PhonePath::new(&self.cfg.workspace, rel)?;
+        dest.destination()?;
+        let name = format!("download-{}", self.mcp.id);
+        let stage = self.stage();
+        let source = PhonePath::new(&stage, &name)?;
+        options().create_new(true).write(true).open(source.path())?;
+        let path = path_arg(&stage.join(name))?;
+        let result = self
+            .phone_run(&format!("{command} {path}{tail}"), true, 2500)
+            .await?;
+        let id = string(&result["session_id"])?;
+        self.phone_transfers.insert(id.to_owned(), (source, dest));
+        finish_phone(&mut self.phone_transfers, id, &result)?;
+        Ok(result)
+    }
+    fn phone_upload(&self, rel: &str) -> Result<String> {
+        let source = PhonePath::new(&self.cfg.workspace, rel)?;
+        let mut input = source.regular()?;
+        let dir = self.temp.0.join(format!("upload-{}", self.mcp.id));
+        fs::create_dir(&dir)?;
+        let path = dir.join(
+            Path::new(rel)
+                .file_name()
+                .ok_or_else(|| anyhow!("missing name"))?,
+        );
+        let mut output = options().create_new(true).write(true).open(&path)?;
+        std::io::copy(&mut input, &mut output)?;
+        path_arg(&path)
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn scope_command(name: &str) -> Command {
+    let mut cmd = Command::new("/usr/bin/systemd-run");
+    cmd.args([
+        "--user",
+        "--scope",
+        "--collect",
+        "--quiet",
+        "-p",
+        "MemoryMax=75%",
+        "-p",
+        "TasksMax=2048",
+        "-p",
+        "CPUWeight=50",
+        "--unit",
+        name,
+        "--",
+        "/usr/bin/env",
+        "-u",
+        "XDG_RUNTIME_DIR",
+        "-u",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "/usr/bin/setpriv",
+    ]);
+    cmd
+}
+
+#[cfg(target_os = "linux")]
+async fn shift_scope(data: &Path) -> Option<String> {
+    probe_scope(
+        data,
+        Path::new("/usr/bin/systemd-run"),
+        Path::new("/usr/bin/systemctl"),
+    )
+    .await
+}
+
+#[cfg(target_os = "linux")]
+async fn probe_scope(data: &Path, runner: &Path, control: &Path) -> Option<String> {
+    use std::os::unix::fs::PermissionsExt;
+    let epoch = data.file_name()?.to_str()?.strip_prefix("terminal-")?;
+    let meta = runner.metadata().ok()?;
+    if epoch.is_empty()
+        || !epoch.bytes().all(|v| v.is_ascii_digit())
+        || !meta.is_file()
+        || meta.permissions().mode() & 0o111 == 0
+    {
+        return None;
+    }
+    control_ok(control, &["show", "--property=Version"], 2)
+        .await
+        .then(|| {
+            // Two servers may give the same end of access: their state folders tell them apart.
+            let place = sha256(data.as_os_str().as_encoded_bytes());
+            format!("kassentra-idc-shift-{epoch}-{}", &place[..8])
+        })
+}
+
+#[cfg(target_os = "linux")]
+async fn control_ok(control: &Path, args: &[&str], seconds: u64) -> bool {
+    let result = timeout(
+        Duration::from_secs(seconds),
+        Command::new(control)
+            .arg("--user")
+            .args(args)
+            .kill_on_drop(true)
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status(),
+    )
+    .await;
+    matches!(result, Ok(Ok(status)) if status.success())
+}
+
+#[cfg(target_os = "linux")]
+fn shift_env(env: &[u8], data: &Path) -> bool {
+    use std::os::unix::ffi::OsStrExt;
+    let mut fields = env.split(|b| *b == 0);
+    fields.clone().any(|v| v == b"IDC_SHIFT_SHELL=1")
+        && fields.any(|v| v.strip_prefix(b"IDC_DATA_DIR=") == Some(data.as_os_str().as_bytes()))
+}
+
+#[cfg(target_os = "linux")]
+fn visit_shells<T>(
+    root: &Path,
+    data: &Path,
+    uid: u32,
+    pin: impl Fn(i32) -> Option<T>,
+    mut stop: impl FnMut(T),
+) {
+    use std::os::unix::fs::MetadataExt;
+    let Ok(entries) = fs::read_dir(root) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let Some(pid) = entry
+            .file_name()
+            .to_str()
+            .and_then(|v| v.parse::<i32>().ok())
+        else {
+            continue;
+        };
+        if pid <= 1 || pid == std::process::id() as i32 {
+            continue;
+        }
+        let path = entry.path();
+        if !path.metadata().is_ok_and(|m| m.uid() == uid) {
+            continue;
+        }
+        let Some(handle) = pin(pid) else {
+            continue;
+        };
+        if fs::read(path.join("environ")).is_ok_and(|env| shift_env(&env, data)) {
+            stop(handle);
+        }
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn stop_shells(data: &Path) {
+    use std::ffi::c_long;
+    use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
+
+    unsafe extern "C" {
+        fn syscall(number: c_long, ...) -> c_long;
+    }
+    visit_shells(
+        Path::new("/proc"),
+        data,
+        crate::platform::current_euid(),
+        |pid| {
+            // pidfd_open pins the process identity while its environment is checked.
+            let raw = unsafe { syscall(434, pid, 0u32) };
+            (raw >= 0).then(|| unsafe { OwnedFd::from_raw_fd(raw as i32) })
+        },
+        |fd| {
+            // pidfd_send_signal(SIGKILL), no siginfo or flags.
+            unsafe {
+                syscall(424, fd.as_raw_fd(), 9i32, std::ptr::null::<u8>(), 0u32);
+            }
+        },
+    );
+}
+
+#[cfg(target_os = "linux")]
+async fn stop_unit(control: &Path, name: &str) -> bool {
+    let unit = format!("{name}.scope");
+    control_ok(control, &["stop", &unit], 4).await
+        || control_ok(control, &["kill", &unit, "--signal=KILL"], 4).await
+}
+
+#[cfg(target_os = "linux")]
+async fn stop_shift_scope(scope: Option<&str>, data: &Path) {
+    if let Some(name) = scope {
+        stop_unit(Path::new("/usr/bin/systemctl"), name).await;
+    }
+    stop_shells(data)
 }

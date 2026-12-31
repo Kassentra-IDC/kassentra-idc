@@ -1,0 +1,26 @@
+<resources>
+    <string name="c418_auto">Проверять обновления</string>
+    <string name="c418_daily">Раз в сутки при открытии приложения</string>
+    <string name="c418_check">Проверить обновления</string>
+    <string name="c418_latest">У вас последняя версия</string>
+    <string name="c418_offline">Нет связи с GitHub. Проверьте подключение.</string>
+    <string name="c418_new">Вышла версия %1$s</string>
+    <string name="c418_notes">Что нового</string>
+    <string name="c418_update">Обновить</string>
+    <string name="c418_later">Позже</string>
+    <string name="c418_metered">Скачать %1$d МБ по мобильной сети?</string>
+    <string name="c418_download">Скачать</string>
+    <string name="c418_invalid">Файл не прошёл проверку и не будет установлен</string>
+    <string name="c418_failed">Не удалось обновить приложение. Попробуйте ещё раз.</string>
+    <string name="c418_install">Установить</string>
+    <string name="c418_permission">В настройках Android разрешите установку из этого приложения. Вернитесь и нажмите «Установить».</string>
+    <string name="c418_settings">Открыть настройки</string>
+    <string name="c418_ai">Подключить ИИ</string>
+    <string name="c418_address">Адрес для Claude и ChatGPT</string>
+    <string name="c418_copy">Скопировать</string>
+    <string name="c418_hint">Вставьте команду в терминал компьютера. В браузере откроется страница входа. Используйте ключ владельца.</string>
+    <string name="c418_q_update">Как обновить приложение?</string>
+    <string name="c418_a_update">1) Откройте «О приложении» и нажмите «Проверить обновления».\n2) Если вышла новая версия, нажмите «Обновить».\n3) Нажмите «Установить» и подтвердите установку в Android.</string>
+    <string name="c418_q_ai">Как подключить Claude Code или Codex?</string>
+    <string name="c418_a_ai">1) Откройте «Доступ ИИ», затем «Серверы» и выберите сервер.\n2) В блоке «Подключить ИИ» скопируйте нужную команду.\n3) Вставьте её в терминал компьютера и войдите в браузере с ключом владельца.</string>
+</resources>

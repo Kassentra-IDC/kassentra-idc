@@ -1,0 +1,26 @@
+<resources>
+    <string name="c418_auto">Rechercher les mises à jour</string>
+    <string name="c418_daily">Une fois par jour à l’ouverture de l’application</string>
+    <string name="c418_check">Vérifier maintenant</string>
+    <string name="c418_latest">Vous avez la dernière version</string>
+    <string name="c418_offline">GitHub est inaccessible. Vérifiez votre connexion.</string>
+    <string name="c418_new">La version %1$s est disponible</string>
+    <string name="c418_notes">Nouveautés</string>
+    <string name="c418_update">Mettre à jour</string>
+    <string name="c418_later">Plus tard</string>
+    <string name="c418_metered">Télécharger %1$d Mo via les données mobiles ?</string>
+    <string name="c418_download">Télécharger</string>
+    <string name="c418_invalid">Le fichier a échoué au contrôle et ne sera pas installé.</string>
+    <string name="c418_failed">Échec de la mise à jour. Réessayez.</string>
+    <string name="c418_install">Installer</string>
+    <string name="c418_permission">Dans les paramètres Android, autorisez les installations depuis cette application. Revenez et appuyez sur Installer.</string>
+    <string name="c418_settings">Ouvrir les paramètres</string>
+    <string name="c418_ai">Connecter une IA</string>
+    <string name="c418_address">Adresse pour Claude et ChatGPT</string>
+    <string name="c418_copy">Copier</string>
+    <string name="c418_hint">Collez la commande dans le terminal de votre ordinateur. Le navigateur s’ouvrira pour vous connecter avec la clé du propriétaire.</string>
+    <string name="c418_q_update">Comment mettre à jour l’application ?</string>
+    <string name="c418_a_update">1) Ouvrez À propos et appuyez sur Vérifier maintenant.\n2) Si une nouvelle version est disponible, appuyez sur Mettre à jour.\n3) Appuyez sur Installer et confirmez dans Android.</string>
+    <string name="c418_q_ai">Comment connecter Claude Code ou Codex ?</string>
+    <string name="c418_a_ai">1) Dans Accès IA, ouvrez Serveurs et choisissez un serveur.\n2) Dans Connecter une IA, copiez la commande souhaitée.\n3) Collez-la dans le terminal de votre ordinateur et connectez-vous dans le navigateur avec la clé du propriétaire.</string>
+</resources>

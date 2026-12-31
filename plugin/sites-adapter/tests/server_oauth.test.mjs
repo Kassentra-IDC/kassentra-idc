@@ -290,6 +290,7 @@ test("MCP Apps: the access request shows an approval card in chat (ui resource),
 
 test("owner app (Android): one-time code pairing, own token kind, state, decide AI requests, open/close shifts",async t=>{
   const {req,env}=await setup(t);
+  env.IDC_ACCESS_HOLD_MS=0;  // this test answers requests later, not while the call waits
   const {DeviceRegistry,deviceDigest}=await import("../worker/device-scope.js");
   const A="44444444-4444-4444-8444-444444444444";
   await new DeviceRegistry(env.DB).register(await sha256("owner"),A,await deviceDigest("4".repeat(64)));

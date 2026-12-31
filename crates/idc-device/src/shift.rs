@@ -53,6 +53,30 @@ pub struct Config {
     pub adb: Option<PathBuf>,
     pub gradle: Option<PathBuf>,
     pub java_home: Option<PathBuf>,
+    pub limits: Limits,
+}
+/// C421: limits the owner keeps on the computer itself, in ~/.config/kassentra-idc/limits.json, for
+/// example {"readonly":true,"max_hours":4}. No server can widen them.
+#[derive(Clone, Copy, Debug, Default, PartialEq, serde::Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Limits {
+    pub readonly: bool,
+    pub max_hours: Option<u8>,
+}
+impl Limits {
+    fn load(home: &Path) -> Self {
+        match fs::read(home.join(".config/kassentra-idc/limits.json")) {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Self::default(),
+            // A damaged file must not silently lift the limit.
+            other => other
+                .ok()
+                .and_then(|raw| serde_json::from_slice(&raw).ok())
+                .unwrap_or(Self {
+                    readonly: true,
+                    max_hours: None,
+                }),
+        }
+    }
 }
 fn dirs(p: &Path) -> Vec<PathBuf> {
     let mut paths: Vec<_> = fs::read_dir(p)
@@ -116,6 +140,7 @@ impl Config {
             gradle,
             java_home,
             adb,
+            limits: Limits::load(home),
         }
     }
 }
@@ -123,7 +148,11 @@ impl Config {
 /// service first, then the Android SDK of the user.
 /// C379: ~/.config/kassentra-idc/<name> holds one absolute path chosen by the owner (workspace, adb).
 fn owner_path(home: &Path, name: &str) -> Option<PathBuf> {
-    let p = PathBuf::from(std::fs::read_to_string(home.join(".config/kassentra-idc").join(name)).ok()?.trim());
+    let p = PathBuf::from(
+        std::fs::read_to_string(home.join(".config/kassentra-idc").join(name))
+            .ok()?
+            .trim(),
+    );
     (p.is_absolute() && p.exists()).then_some(p)
 }
 
@@ -275,11 +304,28 @@ async fn watch_apps(
     }
 }
 
+/// When this shift was first opened on this computer; written once.
+fn started_at(data: &Path) -> Option<u64> {
+    let path = data.join("started");
+    match options().write(true).create_new(true).open(&path) {
+        Ok(mut f) => {
+            let at = now();
+            f.write_all(at.to_string().as_bytes()).ok()?;
+            f.sync_all().ok()?;
+            Some(at)
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+            fs::read_to_string(path).ok()?.trim().parse().ok()
+        }
+        Err(_) => None,
+    }
+}
+
 pub async fn run_shift(
     server: &Server,
     mut q: HttpsQueue,
     stop: &mut watch::Receiver<bool>,
-) -> anyhow::Result<()> {
+) -> anyhow::Result<bool> {
     let epoch = q.epoch.ok_or_else(|| fatal("missing shift"))?;
     let scope = sha256(format!("kassentra-idc-shift-v1:{}:{epoch}", server.seed).as_bytes());
     let root = &server.config.state_dir;
@@ -289,6 +335,11 @@ pub async fn run_shift(
     let outbox = Outbox::open(&root.join(format!("outbox-{epoch}")), scope)?;
     let mut bridge = Bridge::new(&q, outbox)?;
     bridge.frames = Some(root.join("recordings").join(epoch.to_string()));
+    // C421: what starts by itself later (cron, services, login files), before the shift and after it.
+    #[cfg(any(target_os = "linux", windows))]
+    let before = crate::terminal::leftovers::snapshot();
+    #[cfg(windows)]
+    let started_by_wmi = crate::terminal::wmi_children::Watch::start();
     let mut agent =
         TerminalAgent::open_with(&server.config, &data, q.sandbox, q.files_home).await?;
     // A shift longer than 13 h can only be the read-only access (up to 30 days): the machine may sleep then.
@@ -297,6 +348,17 @@ pub async fn run_shift(
     } else {
         None
     };
+    q.read_only |= server.config.limits.readonly;
+    // Counted from the first start of this shift here, so a restart does not begin the time anew.
+    let own_end = server.config.limits.max_hours.map(|hours| {
+        let full = u64::from(hours) * 3_600_000;
+        started_at(&data).map_or(0, |at| {
+            // A clock set back does not add time.
+            now()
+                .checked_sub(at)
+                .map_or(0, |used| full.saturating_sub(used))
+        })
+    });
     let monitor = watch_apps(q.clone(), agent.apps.subscribe(), 2000);
     let work = async {
         let mut delay = 1000;
@@ -335,12 +397,32 @@ pub async fn run_shift(
     };
     let result = tokio::select! {
         biased;
-        _=stopped(stop)=>Ok(()),
-        _=local_stop(&data,&generation)=>Ok(()),
-        result=monitor=>result,
-        result=work=>result,
+        _=stopped(stop)=>Ok(false),
+        _=local_stop(&data,&generation)=>Ok(false),
+        _=paused(own_end.unwrap_or(0)), if own_end.is_some()=>Ok(true),
+        result=monitor=>result.map(|_| false),
+        result=work=>result.map(|_: ()| false),
     };
     agent.close().await;
+    #[cfg(windows)]
+    {
+        let ended = started_by_wmi.finish();
+        if ended > 0 {
+            server.emit(&format!("SHIFT_ENDED_PROGRAMS {ended}"));
+        }
+    }
+    #[cfg(any(target_os = "linux", windows))]
+    {
+        use crate::terminal::leftovers;
+        let changes = leftovers::diff(&before, &leftovers::snapshot());
+        #[cfg(windows)]
+        leftovers::end_new_tasks(&changes);
+        if !changes.is_empty() {
+            server.emit(&format!("SHIFT_LEFT_AUTOSTART {}", changes.len()));
+            let text = serde_json::to_string(&changes).unwrap_or_default();
+            let _ = fs::write(root.join(format!("leftovers-{epoch}.json")), text);
+        }
+    }
     Ok(result?)
 }
 pub async fn serve(server: &mut Server, stop: &mut watch::Receiver<bool>) -> anyhow::Result<()> {
@@ -368,7 +450,11 @@ pub async fn serve(server: &mut Server, stop: &mut watch::Receiver<bool>) -> any
                 waiting = false;
                 server.emit(&format!("SHIFT_ACTIVE {end}"));
                 let before = stop_generation(&data);
-                run_shift(server, q, stop).await?;
+                if run_shift(server, q, stop).await? {
+                    // The owner's own time limit is used up: this shift is not opened again.
+                    server.emit("SHIFT_LOCAL_LIMIT");
+                    blocked = server.queue.epoch
+                }
                 if before.ok() != stop_generation(&data).ok() {
                     blocked = server.queue.epoch
                 }
@@ -499,6 +585,7 @@ echo closed >> "$IDC_DATA_DIR/lifetime"
             adb: None,
             java_home: None,
             gradle: None,
+            limits: Limits::default(),
         };
         let mut servers = servers(
             cfg,
@@ -586,5 +673,35 @@ mod adb_tests {
         let linux = adb_candidates(false, lib, home, None);
         assert_eq!(linux[0], Path::new("/lib/platform-tools/adb"));
         assert!(linux.contains(&"/usr/bin/adb".into()));
+    }
+}
+
+#[cfg(test)]
+mod limit_tests {
+    use super::*;
+    #[test]
+    fn owner_limits_are_read_from_this_computer() {
+        let home =
+            std::env::temp_dir().join(format!("idc-limits-{}-{}", std::process::id(), now()));
+        let conf = home.join(".config/kassentra-idc");
+        fs::create_dir_all(&conf).unwrap();
+        assert_eq!(Limits::load(&home), Limits::default());
+        fs::write(
+            conf.join("limits.json"),
+            r#"{"readonly":true,"max_hours":4}"#,
+        )
+        .unwrap();
+        let want = Limits {
+            readonly: true,
+            max_hours: Some(4),
+        };
+        assert_eq!(Limits::load(&home), want);
+        fs::write(conf.join("limits.json"), "{broken").unwrap();
+        assert!(Limits::load(&home).readonly);
+        let first = started_at(&home).unwrap();
+        assert_eq!(started_at(&home), Some(first), "a restart keeps the start");
+        fs::write(home.join("started"), "x").unwrap();
+        assert_eq!(started_at(&home), None);
+        fs::remove_dir_all(home).unwrap();
     }
 }

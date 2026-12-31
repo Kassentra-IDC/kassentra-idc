@@ -10,8 +10,13 @@ description = "Kassentra IDC device service in Rust (replaces scripts/idc-device
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 tokio = { version = "1.54.2", features = ["macros", "rt", "rt-multi-thread", "process", "time", "io-util", "sync", "fs"] }
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
 anyhow = "1"
+cap-std = "4.0.3"
+idc-core = { path = "../idc-core" }
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading"] }
 
 [features]
 # Only the agent integration tests enable the local HTTP fixture.

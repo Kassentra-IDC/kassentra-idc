@@ -35,8 +35,7 @@ internal fun Notification.Action.Builder.unlocked(): Notification.Action.Builder
 object IdcNav {
     var open by mutableStateOf(false)
     var openReports by mutableStateOf(false)
-    /** A computer alert was tapped: open Diagnostics and repair of this computer (profile id). */
-    var openDiag by mutableStateOf<String?>(null)
+    var openDiag by mutableStateOf<MachineProblem?>(null)
 }
 
 /** Owner's switch for AI request notifications (kept on the phone). */
@@ -82,10 +81,10 @@ private object IdcNotify {
         NotifyLevels.ensure(c)
     }
     private fun open(c: Context): PendingIntent = PendingIntent.getActivity(c, 1,
-        Intent(c, MainActivity::class.java).putExtra("open", "idc").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        NavigationIdentity.mark(c, Intent(c, MainActivity::class.java)).putExtra("open", "idc").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     private fun openReports(c: Context): PendingIntent = PendingIntent.getActivity(c, 2,
-        Intent(c, MainActivity::class.java).putExtra("open", "reports").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        NavigationIdentity.mark(c, Intent(c, MainActivity::class.java)).putExtra("open", "reports").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
     fun authorReports(c: Context, count: Int) {
@@ -155,8 +154,10 @@ private object IdcNotify {
     /** A3: a risky AI action; Allow/Deny right from the notification (the owner has 2 minutes). */
     fun confirm(c: Context, origin: String, x: IdcConfirm) {
         val id = 7300 + (x.id.hashCode() and 0xffff)
-        val text = if (x.device.isNotEmpty()) str(R.string.idc_notif_wants_to_run_on, x.client, x.device, x.detail)
-            else str(R.string.idc_notif_wants_to_run, x.client, x.detail)
+        val detail = visibleText(x.detail)
+        val client = visibleText(x.client)
+        val text = if (x.device.isNotEmpty()) str(R.string.idc_notif_wants_to_run_on, client, visibleText(x.device), detail)
+            else str(R.string.idc_notif_wants_to_run, client, detail)
         fun act(allow: Boolean) = PendingIntent.getBroadcast(c, id * 2 + if (allow) 1 else 0,
             Intent(c, IdcActionReceiver::class.java).putExtra("origin", origin).putExtra("id", x.id).putExtra("allow", allow).putExtra("nid", id),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
@@ -169,7 +170,11 @@ private object IdcNotify {
             .setTimeoutAfter(maxOf(5_000L, x.expires - System.currentTimeMillis()))
             .addAction(Notification.Action.Builder(null, str(R.string.common_action_deny), act(false)).build())
             // With the fingerprint check on, "Allow" happens in the app (the check needs the screen).
-            .apply { if (!BiometricGate.enabled(c)) addAction(Notification.Action.Builder(null, str(R.string.common_action_allow), act(true)).unlocked().build()) }
+            // C425: then the second button opens the request, so "Deny" is never the only choice.
+            .apply {
+                addAction(if (!needsReview(x.detail) && !BiometricGate.enabled(c)) Notification.Action.Builder(null, str(R.string.common_action_allow), act(true)).unlocked().build()
+                    else Notification.Action.Builder(null, str(R.string.idc_hero_review), open(c)).build())
+            }
             .setContentIntent(open(c)).setAutoCancel(true).build()
         nm(c).notify(id, n)
         NotifyLevels.remind(c, id, n, x.expires)

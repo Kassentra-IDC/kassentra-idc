@@ -1,0 +1,17 @@
+<resources>
+    <plurals name="c420_chars">
+        <item quantity="one">%1$d caractere</item>
+        <item quantity="many">%1$d caracteres</item>
+        <item quantity="other">%1$d caracteres</item>
+    </plurals>
+    <string name="c420_scroll">Role até o fim para permitir o comando.</string>
+    <string name="c420_signature">Atualização bloqueada. Assinatura ausente ou inválida.</string>
+    <string name="idc_cat_agent">Outra IA que pode alterar arquivos</string>
+    <string name="idc_cat_hidden">Comando com conteúdo oculto</string>
+    <string name="c421_mode_background">Roda em segundo plano</string>
+    <string name="c421_mode_wait">Espera até %1$s s</string>
+    <string name="c423_stop_one">Parar um só computador</string>
+    <string name="c423_stop_one_title">Qual computador parar?</string>
+    <string name="c423_stop_one_note">O acesso fecha só nesse computador, e o que a IA iniciou nele é encerrado. Os outros continuam. A IA poderá pedir acesso de novo.</string>
+    <string name="c425_to_end">Mostrar até o fim</string>
+</resources>

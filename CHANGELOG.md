@@ -2,6 +2,43 @@
 
 **English** · **[Русский](CHANGELOG.ru.md)**
 
+## 0.1.6
+
+**This is a security update. We recommend it to everyone; it covers 0.1.5 and older.**
+
+**How to update:** update the server first (take the new code and run `sh scripts/idc-server.sh local` or `sh scripts/idc-server.sh cloudflare` again), then the app, then the program on your computers. Older parts keep working, but the new protection works fully only when all three are updated. You may have to sign in again in your AI app.
+
+**Fixed: security**
+- File tools can no longer reach outside the work folder when folders change during the work.
+- «Read only» and the length of access are now checked by the computer itself, not only by the server. You can add your own limits in a file on the computer.
+- In «Change only the workspace» a command no longer reaches the service's own files.
+- A confirmation shows the whole command, says when it runs in the background, and is good for one AI and one access. More kinds of actions ask first, including starting another AI that may change files.
+- If the server cannot read the limits of a computer, it refuses instead of allowing.
+- Limits you switch on now also stop tasks that were already waiting.
+- Stop on Linux and SteamOS also closes programs that moved to the background.
+- Stop on Windows also closes programs the AI started through system services (WMI) and through new scheduled tasks. The computer keeps a list of what was added to autostart during the access.
+- Special Windows file names are refused without closing the access.
+- Sign-in of AI apps ends after 90 days, and a copied sign-in key is noticed and closed. Strangers cannot lock you out of your own server.
+- Phone (ADB): the AI connects only to phones you already used, pairing attempts are limited, files are checked before copying.
+- The app installs an update of the computer program only with a valid signature of the project.
+
+**Added**
+- Stop one computer: with several open, you can close one and leave the others working.
+- The app tells you about a new version and updates itself after your tap.
+- «AI access» shows ready commands to connect Claude, ChatGPT, Claude Code and Codex.
+- A tap on a notification about a computer opens the problem itself.
+
+**Improved**
+- An access request comes once: if your phone is connected, you answer there and the chat goes on by itself.
+- When something fails on the computer, the AI gets the usual reasons instead of «Linux operation failed».
+- Claude Code signs in from the terminal.
+- The terminal keyboard keeps the digits layout.
+
+**Good to know**
+- Confirmations protect from mistakes, not from an AI that means harm. Stop does not undo what is already done. [What is protected and what is not](docs/guide/en/security.md)
+- On Windows a program started through another program, for example Explorer, can still stay after Stop. Open access to Windows for a short time and only to an AI you trust.
+- «Change only the workspace» does not work for commands on Windows, the program refuses it.
+
 ## 0.1.5
 
 **Updating:** install the app over the old one, your data stays. For «Phone only» and the phone inside an open access update the server too: get the new code and run `sh scripts/idc-server.sh local` or `sh scripts/idc-server.sh cloudflare` again. The program on the computers has not changed, no need to reinstall it. If you use the app's quick settings tiles, add them again after the update.

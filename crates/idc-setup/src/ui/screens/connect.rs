@@ -12,12 +12,16 @@ const CHECK_WIDTH: f32 = 140.0;
 impl SetupApp {
     /// Экран «Подключение».
     pub fn screen_connect(&mut self, ui: &mut Ui) {
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::ConnectTitle))
                 .text_style(TextStyle::Heading)
                 .color(th::TEXT),
         );
-        th::label(ui, RichText::new(self.t(Msg::ConnectIntro)).color(th::MUTED));
+        th::label(
+            ui,
+            RichText::new(self.t(Msg::ConnectIntro)).color(th::MUTED),
+        );
         ui.add_space(8.0);
 
         th::card().show(ui, |ui| {

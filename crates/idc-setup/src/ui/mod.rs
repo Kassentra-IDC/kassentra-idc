@@ -270,18 +270,21 @@ impl SetupApp {
             }
             ui.vertical(|ui| {
                 ui.horizontal(|ui| {
-                    th::label(ui, 
+                    th::label(
+                        ui,
                         RichText::new(self.t(Msg::BrandKassentra))
                             .font(th::bold(22.0))
                             .color(th::TEXT),
                     );
-                    th::label(ui, 
+                    th::label(
+                        ui,
                         RichText::new(self.t(Msg::BrandIdc))
                             .font(th::bold(22.0))
                             .color(eframe::egui::Color32::from_rgb(0x25, 0xe3, 0xfd)),
                     );
                 });
-                th::label(ui, 
+                th::label(
+                    ui,
                     RichText::new(self.t(Msg::BrandTagline))
                         .size(11.0)
                         .color(th::MUTED),
@@ -316,7 +319,11 @@ impl SetupApp {
         let rtl = self.lang.is_rtl();
         let dir = if rtl { -1.0 } else { 1.0 };
         let center = |index: usize| {
-            let slot = if rtl { STEP_MSGS.len() - 1 - index } else { index };
+            let slot = if rtl {
+                STEP_MSGS.len() - 1 - index
+            } else {
+                index
+            };
             eframe::egui::pos2(
                 rect.left() + column * (slot as f32 + 0.5),
                 rect.top() + 12.0,
@@ -535,12 +542,21 @@ impl SetupApp {
                             let hover = ui.ctx().pointer_hover_pos();
                             for option in &options {
                                 let selected = *option == current_lang;
-                                let next = eframe::egui::Rect::from_min_size(ui.cursor().min, Vec2::new(MENU_WIDTH - 12.0, 28.0));
+                                let next = eframe::egui::Rect::from_min_size(
+                                    ui.cursor().min,
+                                    Vec2::new(MENU_WIDTH - 12.0, 28.0),
+                                );
                                 let hovered = !selected && hover.is_some_and(|p| next.contains(p));
                                 let text = RichText::new(bidi::visual(option.native_name()))
                                     .color(if selected { th::ON_ACCENT } else { th::TEXT });
                                 let button = eframe::egui::Button::new(text)
-                                    .fill(if selected { th::ACCENT } else if hovered { th::LINE } else { th::CARD })
+                                    .fill(if selected {
+                                        th::ACCENT
+                                    } else if hovered {
+                                        th::LINE
+                                    } else {
+                                        th::CARD
+                                    })
                                     .stroke(eframe::egui::Stroke::NONE)
                                     .corner_radius(eframe::egui::CornerRadius::same(6))
                                     .min_size(Vec2::new(MENU_WIDTH - 12.0, 28.0));

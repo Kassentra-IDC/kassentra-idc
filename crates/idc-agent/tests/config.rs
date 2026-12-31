@@ -143,3 +143,18 @@ fn audit_path_rejects_dangling_symlink_and_parent_components() {
         assert!(cfg.audit_path(&data).is_err(), "audit.path принят: {path}");
     }
 }
+
+#[test]
+fn bounded_roots_allow_private_subdirectories() {
+    let dir = tempfile::tempdir().unwrap();
+    let state = dir.path().join("state");
+    let child = state.join("child");
+    std::fs::create_dir_all(&child).unwrap();
+    let mut cfg = Config {
+        roots: vec![dir.path().into()],
+        ..Default::default()
+    };
+    cfg.validate(&state, &state).unwrap();
+    cfg.roots = vec![child];
+    assert!(cfg.validate(&state, &state).is_err());
+}

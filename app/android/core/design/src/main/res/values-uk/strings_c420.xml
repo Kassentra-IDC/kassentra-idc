@@ -1,0 +1,18 @@
+<resources>
+    <plurals name="c420_chars">
+        <item quantity="one">%1$d знак</item>
+        <item quantity="few">%1$d знаки</item>
+        <item quantity="many">%1$d знаків</item>
+        <item quantity="other">%1$d знака</item>
+    </plurals>
+    <string name="c420_scroll">Щоб дозволити команду, прокрутіть її до кінця.</string>
+    <string name="c420_signature">Оновлення зупинено. Підпис відсутній або недійсний.</string>
+    <string name="idc_cat_agent">Запуск іншого ШІ з правом змінювати файли</string>
+    <string name="idc_cat_hidden">Команда, прихована від читання</string>
+    <string name="c421_mode_background">Запуститься у фоні</string>
+    <string name="c421_mode_wait">Чекає до %1$s с</string>
+    <string name="c423_stop_one">Зупинити одну машину</string>
+    <string name="c423_stop_one_title">Яку машину зупинити?</string>
+    <string name="c423_stop_one_note">Доступ закриється лише на ній, і все, що запустив там ШІ, зупиниться. Інші працюватимуть далі. ШІ зможе попросити доступ знову.</string>
+    <string name="c425_to_end">Показати до кінця</string>
+</resources>

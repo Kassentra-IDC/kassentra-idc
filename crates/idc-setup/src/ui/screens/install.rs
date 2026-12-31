@@ -23,7 +23,8 @@ impl SetupApp {
             crate::api::Action::RollBack => self.t(Msg::RollbackTitle).to_string(),
             _ => self.t(Msg::InstallTitle).to_string(),
         };
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(title)
                 .text_style(TextStyle::Heading)
                 .color(th::TEXT),
@@ -99,7 +100,8 @@ impl SetupApp {
                 Msg::DownloadLabel,
                 &[("done", &done_text), ("total", &total_text)],
             );
-            th::label(ui, 
+            th::label(
+                ui,
                 RichText::new(format!("{}: {}", self.t(what_name), line))
                     .color(th::MUTED)
                     .size(12.0),
@@ -119,7 +121,10 @@ impl SetupApp {
                     th::label(ui, RichText::new("—").color(th::MUTED));
                 }
                 for line in logs.iter().rev().take(40) {
-                    th::label(ui, RichText::new(self.shown(line)).color(th::MUTED).size(12.0));
+                    th::label(
+                        ui,
+                        RichText::new(self.shown(line)).color(th::MUTED).size(12.0),
+                    );
                 }
             });
         }
@@ -129,12 +134,16 @@ impl SetupApp {
     pub fn cancel_confirm(&mut self, ui: &mut Ui) {
         th::card().show(ui, |ui| {
             th::full_width(ui);
-            th::label(ui, 
+            th::label(
+                ui,
                 RichText::new(self.t(Msg::CancelConfirmTitle))
                     .text_style(TextStyle::Heading)
                     .color(th::WARN),
             );
-            th::label(ui, RichText::new(self.t(Msg::CancelConfirmBody)).color(th::TEXT));
+            th::label(
+                ui,
+                RichText::new(self.t(Msg::CancelConfirmBody)).color(th::TEXT),
+            );
             ui.add_space(8.0);
             let rtl = self.lang.is_rtl();
             th::row(ui, rtl, |ui| {

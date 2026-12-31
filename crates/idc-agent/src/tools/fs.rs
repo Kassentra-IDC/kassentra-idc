@@ -354,7 +354,7 @@ fn read_text(
     while line_no < offset {
         buf.clear();
         let n = reader
-            .read_until(b'\n', &mut buf)
+            .skip_until(b'\n')
             .map_err(|e| IdcError::Io(e.to_string()))?;
         if n == 0 {
             break;
@@ -363,17 +363,21 @@ fn read_text(
     }
 
     let mut content = String::new();
+    let mut overflow = false;
     let mut bytes = 0u64;
     let mut read_lines = 0u64;
     while read_lines < limit && bytes < cap_bytes {
         buf.clear();
         let n = reader
+            .by_ref()
+            .take((cap_bytes - bytes).saturating_add(1))
             .read_until(b'\n', &mut buf)
             .map_err(|e| IdcError::Io(e.to_string()))?;
         if n == 0 {
             break;
         }
-        if bytes + n as u64 > cap_bytes {
+        if n as u64 > cap_bytes - bytes {
+            overflow = true;
             break;
         }
         let s = String::from_utf8(buf.clone()).map_err(|_| {
@@ -384,15 +388,11 @@ fn read_text(
         read_lines += 1;
     }
 
-    let truncated = if read_lines >= limit || bytes >= cap_bytes {
-        buf.clear();
-        reader
-            .read_until(b'\n', &mut buf)
+    let truncated = overflow
+        || !reader
+            .fill_buf()
             .map_err(|e| IdcError::Io(e.to_string()))?
-            > 0
-    } else {
-        false
-    };
+            .is_empty();
 
     Ok(json!({
         "content": content,
@@ -810,26 +810,30 @@ fn search_dir(
     cancel: &CancellationToken,
     st: &mut SearchState,
 ) -> Result<()> {
-    if cancel.is_cancelled() {
-        return Err(IdcError::Cancelled("cancelled by client".into()));
-    }
-    if Instant::now() >= deadline {
-        st.truncated = true;
-        st.reason = Some("timeout".into());
+    let stop = |st: &mut SearchState| -> Result<bool> {
+        check_cancel(cancel)?;
+        if !st.truncated && Instant::now() >= deadline {
+            st.truncated = true;
+            st.reason = Some("timeout".into());
+        }
+        Ok(st.truncated)
+    };
+    if stop(st)? {
         return Ok(());
     }
     let dir = guard.open_dir(index, rel)?;
-    let mut entries: Vec<_> = dir
-        .entries()
-        .map_err(|e| IdcError::Io(e.to_string()))?
-        .flatten()
-        .collect();
-    entries.sort_by_key(|e| e.file_name());
-    for entry in entries {
-        if cancel.is_cancelled() {
-            return Err(IdcError::Cancelled("cancelled by client".into()));
+    let mut entries = Vec::new();
+    for entry in dir.entries().map_err(|e| IdcError::Io(e.to_string()))? {
+        if stop(st)? {
+            return Ok(());
         }
-        if st.truncated {
+        if let Ok(entry) = entry {
+            entries.push(entry);
+        }
+    }
+    entries.sort_by_cached_key(|e| e.file_name());
+    for entry in entries {
+        if stop(st)? {
             return Ok(());
         }
         if st.results.len() >= max_results {
@@ -873,24 +877,43 @@ fn search_dir(
         if file_type.is_symlink() {
             continue;
         }
-        let (mut file, meta) = match guard.open_file(index, &child_rel, &read_opts(guard)) {
+        let (file, meta) = match guard.open_file(index, &child_rel, &read_opts(guard)) {
             Ok(v) => v,
             Err(_) => continue,
         };
         if meta.len() > max_file_bytes {
             continue;
         }
+        let limit = max_file_bytes.min(max_scan_bytes - st.scanned_bytes);
+        let mut reader = file.take(limit.saturating_add(1));
         let mut raw = Vec::new();
-        file.read_to_end(&mut raw)
-            .map_err(|e| IdcError::Io(e.to_string()))?;
-        st.scanned_bytes += raw.len() as u64;
-        if st.scanned_bytes > max_scan_bytes {
-            st.truncated = true;
-            st.reason = Some("max_scan_bytes".into());
-            return Ok(());
+        let mut chunk = [0; 16384];
+        loop {
+            if stop(st)? {
+                return Ok(());
+            }
+            let n = reader
+                .read(&mut chunk)
+                .map_err(|e| IdcError::Io(e.to_string()))?;
+            if n == 0 {
+                break;
+            }
+            st.scanned_bytes = st.scanned_bytes.saturating_add(n as u64);
+            if st.scanned_bytes > max_scan_bytes {
+                st.truncated = true;
+                st.reason = Some("max_scan_bytes".into());
+                return Ok(());
+            }
+            raw.extend_from_slice(&chunk[..n]);
+        }
+        if raw.len() as u64 > max_file_bytes {
+            continue;
         }
         let text = String::from_utf8_lossy(&raw);
         for (i, line) in text.lines().enumerate() {
+            if stop(st)? {
+                return Ok(());
+            }
             if st.results.len() >= max_results {
                 st.truncated = true;
                 st.reason = Some("max_results".into());
@@ -905,6 +928,7 @@ fn search_dir(
             }
         }
     }
+    stop(st)?;
     Ok(())
 }
 
@@ -965,7 +989,9 @@ impl Tool for SearchTool {
             let max_scan_bytes = arg_u64(args, "max_scan_bytes")?
                 .unwrap_or(ctx.limits.search_max_scan_bytes)
                 .min(ctx.limits.search_max_scan_bytes);
-            let timeout_ms = arg_u64(args, "timeout_ms")?.unwrap_or(ctx.limits.search_timeout_ms);
+            let timeout_ms = arg_u64(args, "timeout_ms")?
+                .unwrap_or(ctx.limits.search_timeout_ms)
+                .min(ctx.limits.search_timeout_ms);
 
             let (index, rel) = ctx.guard.locate(path)?;
             let guard = ctx.guard.clone();
@@ -1100,6 +1126,31 @@ fn rename_noreplace(from: &Dir, source: &OsStr, to: &Dir, dest: &OsStr) -> std::
     }
 }
 
+#[cfg(unix)]
+fn check_move_parent(guard: &Guard, index: usize, parent: &Dir, name: &OsStr) -> Result<()> {
+    use cap_std::fs::MetadataExt;
+    if !guard.allows_symlinks() {
+        return Ok(());
+    }
+    let identity = |dir: &Dir| {
+        dir.dir_metadata()
+            .map(|m| (m.dev(), m.ino()))
+            .map_err(|e| IdcError::Io(e.to_string()))
+    };
+    for denied in guard.denied_paths() {
+        let Ok(relative) = Path::new(&denied).strip_prefix(guard.root_path(index)) else {
+            continue;
+        };
+        for ancestor in relative.ancestors().filter(|p| p.file_name() == Some(name)) {
+            let (expected, _) = guard.open_parent(index, ancestor)?;
+            if identity(parent)? == identity(&expected)? {
+                return Err(IdcError::PathDenied("protected directory ancestor".into()));
+            }
+        }
+    }
+    Ok(())
+}
+
 pub struct MoveTool;
 
 impl Tool for MoveTool {
@@ -1131,6 +1182,21 @@ impl Tool for MoveTool {
             let overwrite = arg_bool(args, "overwrite")?.unwrap_or(false);
             let (idx_from, rel_from) = ctx.guard.locate(&from)?;
             let (idx_to, rel_to) = ctx.guard.locate(&to)?;
+            for denied in ctx.guard.denied_paths() {
+                let contains = |path: &str| {
+                    #[cfg(windows)]
+                    {
+                        Path::new(&denied.to_lowercase()).starts_with(path.to_lowercase())
+                    }
+                    #[cfg(not(windows))]
+                    {
+                        Path::new(&denied).starts_with(path)
+                    }
+                };
+                if contains(&from) || contains(&to) {
+                    return Err(IdcError::PathDenied("protected directory ancestor".into()));
+                }
+            }
             if idx_from != idx_to {
                 return Err(IdcError::Unsupported(
                     "move between different roots is not supported".into(),
@@ -1141,6 +1207,11 @@ impl Tool for MoveTool {
                 let (parent_from, name_from) = guard.open_parent(idx_from, &rel_from)?;
                 let (parent_to, name_to) = guard.open_parent(idx_to, &rel_to)?;
                 with_directory_locks(&parent_from, Some(&parent_to), &cancel, || {
+                    #[cfg(unix)]
+                    {
+                        check_move_parent(&guard, idx_from, &parent_from, &name_from)?;
+                        check_move_parent(&guard, idx_to, &parent_to, &name_to)?;
+                    }
                     let result = if overwrite {
                         parent_from.rename(&name_from, &parent_to, &name_to)
                     } else {

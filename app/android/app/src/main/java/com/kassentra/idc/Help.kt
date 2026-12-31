@@ -40,6 +40,7 @@ private val topics = listOf(
         Faq(R.string.help_q_project_who, R.string.help_a_project_who),
         Faq(R.string.help_q_project_vs_remote, R.string.help_a_project_vs_remote),
         Faq(R.string.help_q_project_parts, R.string.help_a_project_parts),
+        Faq(R.string.c418_q_update, R.string.c418_a_update),
     )),
     Topic(R.string.help_topic_access, HelpSystem.App, listOf(
         Faq(R.string.help_q_access_shift, R.string.help_a_access_shift),
@@ -53,6 +54,7 @@ private val topics = listOf(
         Faq(R.string.help_q_access_requests, R.string.help_a_access_requests),
         Faq(R.string.help_q_access_server_where, R.string.help_a_access_server_where),
         Faq(R.string.help_q_access_connect_app, R.string.help_a_access_connect_app),
+        Faq(R.string.c418_q_ai, R.string.c418_a_ai),
         Faq(R.string.help_q_access_adb, R.string.help_a_access_adb),
         Faq(R.string.help_q_access_revoke_phone, R.string.help_a_access_revoke_phone),
         Faq(R.string.help_q_access_readonly, R.string.help_a_access_readonly),

@@ -111,6 +111,8 @@ pub struct Wizard {
     pub servers: Vec<String>,
     /// Результат проверки каждого адреса.
     pub checks: Vec<Option<ServerCheck>>,
+    /// Origin, который вернула проверка для каждого поля.
+    pub checked: Vec<Option<String>>,
     /// Идёт ли сейчас проверка адреса.
     pub checking: bool,
     pub install: InstallState,
@@ -153,6 +155,7 @@ impl Wizard {
             app_public_key: String::new(),
             servers,
             checks: vec![None, None],
+            checked: vec![None, None],
             checking: false,
             install: InstallState::new(),
             pairing_code: None,
@@ -242,7 +245,8 @@ impl Wizard {
 
     /// Адрес сервера приведён к виду https://host без слеша на конце.
     pub fn normalize(address: &str) -> String {
-        let trimmed = address.trim().trim_end_matches('/');
+        let lower = address.trim().to_ascii_lowercase();
+        let trimmed = lower.trim_end_matches('/');
         if trimmed.is_empty() {
             return String::new();
         }
@@ -258,26 +262,55 @@ impl Wizard {
         if index < self.servers.len() {
             self.servers[index] = address.to_string();
             self.checks[index] = None;
+            self.checked[index] = None;
         }
     }
 
-    /// Результат проверки адреса.
-    pub fn set_server_check(&mut self, address: &str, check: ServerCheck) {
-        let wanted = address.trim();
-        let normalized = Self::normalize(wanted);
-        let index = self.servers.iter().position(|server| {
-            let trimmed = server.trim();
-            trimmed == wanted || Self::normalize(trimmed) == normalized
-        });
+    /// Результат проверки адреса: origin должен точно совпадать с введённым адресом.
+    pub fn set_server_check(&mut self, origin: &str, check: ServerCheck) {
+        let origin = origin.trim();
+        let index = if check == ServerCheck::Ok {
+            self.servers
+                .iter()
+                .position(|server| Self::normalize(server) == origin)
+        } else {
+            self.servers
+                .iter()
+                .position(|server| Self::normalize(server) == origin || server.trim() == origin)
+        };
         if let Some(index) = index {
+            if check == ServerCheck::Ok {
+                self.servers[index] = origin.to_string();
+                self.checked[index] = Some(origin.to_string());
+            }
             self.checks[index] = Some(check);
         }
         self.checking = false;
     }
 
-    /// Готов ли адрес к работе.
+    fn server_confirmed(&self, index: usize) -> bool {
+        let Some(server) = self.servers.get(index) else {
+            return false;
+        };
+        let origin = Self::normalize(server);
+        !origin.is_empty()
+            && self.checks.get(index) == Some(&Some(ServerCheck::Ok))
+            && self.checked.get(index).and_then(Option::as_deref) == Some(origin.as_str())
+    }
+
+    /// Готовы ли все введённые адреса к работе.
     pub fn server_ok(&self) -> bool {
-        self.checks.contains(&Some(ServerCheck::Ok))
+        let mut any = false;
+        for index in 0..self.servers.len() {
+            if self.servers[index].trim().is_empty() {
+                continue;
+            }
+            any = true;
+            if !self.server_confirmed(index) {
+                return false;
+            }
+        }
+        any
     }
 
     /// Можно ли нажать «Далее».
@@ -294,12 +327,11 @@ impl Wizard {
             }
             Screen::Components => {
                 // C387: an update that downloads nothing was already chosen on the first screen; no second consent.
-                let update_only = self.maintenance_action == Some(Action::Install) && self.selected_bytes() == 0;
+                let update_only =
+                    self.maintenance_action == Some(Action::Install) && self.selected_bytes() == 0;
                 (self.consent || update_only) && self.required_selected()
             }
-            Screen::Connect => {
-                self.servers.iter().any(|server| !server.trim().is_empty()) && self.server_ok()
-            }
+            Screen::Connect => self.server_ok(),
             Screen::Install | Screen::Pairing | Screen::Done => false,
         }
     }
@@ -367,8 +399,9 @@ impl Wizard {
             servers: self
                 .servers
                 .iter()
-                .map(|server| Self::normalize(server))
-                .filter(|server| !server.is_empty())
+                .enumerate()
+                .filter(|(index, _)| self.server_confirmed(*index))
+                .map(|(_, server)| Self::normalize(server))
                 .collect(),
             components,
             app_public_key: match self.app_public_key.trim() {
@@ -657,6 +690,8 @@ mod tests {
         wizard.selected = vec![ComponentId::Service];
         wizard.set_server(0, "example.org/");
         wizard.set_server(1, "https://second.example.org");
+        wizard.set_server_check("https://example.org", ServerCheck::Ok);
+        wizard.set_server_check("https://second.example.org", ServerCheck::Ok);
         let plan = wizard.plan();
         assert_eq!(
             plan.servers,
@@ -668,6 +703,27 @@ mod tests {
         assert_eq!(
             wizard.plan().app_public_key.as_deref(),
             Some("ssh-ed25519 AAAA")
+        );
+    }
+
+    #[test]
+    fn plan_uses_only_exactly_checked_origin() {
+        let mut wizard = Wizard::new(detected());
+        wizard.set_server(0, "Example.org/");
+        wizard.set_server(1, "https://second.example.org");
+        assert!(!wizard.server_ok());
+        wizard.set_server_check("https://example.org", ServerCheck::Ok);
+        assert_eq!(wizard.servers[0], "https://example.org");
+        assert!(!wizard.server_ok());
+        assert_eq!(wizard.plan().servers, vec!["https://example.org"]);
+        wizard.set_server_check("https://other.example.org", ServerCheck::Ok);
+        assert_eq!(wizard.checks[1], None);
+        assert!(!wizard.server_ok());
+        wizard.set_server_check("https://second.example.org", ServerCheck::Ok);
+        assert!(wizard.server_ok());
+        assert_eq!(
+            wizard.plan().servers,
+            vec!["https://example.org", "https://second.example.org"]
         );
     }
 

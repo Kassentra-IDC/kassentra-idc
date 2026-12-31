@@ -20,28 +20,59 @@ const WIN={
   system:new RegExp("[a-z]:\\\\(?:windows|program files(?: \\(x86\\))?|programdata)\\\\|%(?:windir|systemroot|programfiles|programdata)%|\\$env:(?:windir|systemroot|programfiles|programdata)\\b|\\breg(?:\\.exe)?\\s+(?:add|delete|import|restore)\\b|\\b(?:set|new|remove)-itemproperty\\b[^\\n]*\\bhk(?:lm|cu)\\b|\\bbcdedit\\b|\\bsc(?:\\.exe)?\\s+(?:delete|stop|config|create)\\b|\\b(?:stop|set|remove)-service\\b|\\b(?:takeown|icacls)\\b|\\bnetsh\\b[^\\n]*\\b(?:firewall|advfirewall)\\b|\\bset-mppreference\\b|\\bschtasks(?:\\.exe)?\\s+/(?:create|delete|change)\\b|\\bset-executionpolicy\\b","i"),
   disk:new RegExp(WB+"(?:format(?:\\.com)?\\s+[a-z]:|(?:diskpart|format-volume|clear-disk|initialize-disk|remove-partition|new-partition|resize-partition)\\b)|\\bvssadmin\\b[^\\n]*\\bdelete\\b|\\bwbadmin\\b[^\\n]*\\bdelete\\b","i"),
 };
+// C421: work handed to another program that then acts on its own, and commands whose text does not show what they do.
+CATEGORIES.push(
+  {id:"agent",ru:"Запуск другого ИИ с правом изменять",re:/(?!)/},
+  {id:"hidden",ru:"Команда, скрытая от чтения",re:/\b(?:base64|xxd|openssl)\b[^\n]*\|\s*(?:\S*\/)?(?:env\s+)?(?:ba|z|da|k)?sh\b|\$'[^']*\\(?:x[0-9a-f]{2}|[0-7]{3}|u[0-9a-f]{4})|\b(?:powershell|pwsh)(?:\.exe)?\b[^\n]*\s-e(?:c|nc|ncodedcommand)?\s+[A-Za-z0-9+\/=]{8,}|\bfrombase64string\b/i});
 const IDS=CATEGORIES.map(c=>c.id);
-// Which argument of a tool is the text that will be executed.
-import {publicName} from "../worker/device-worker.js";
-const TEXT_OF={idc_app_launch:"app",idc_run:"command",idc_process_input:"data",idc_adb_shell:"command",idc_shell_exec:"command",idc_batch:"commands"};
-const textOf=(op,args)=>{const v=args?.[TEXT_OF[op]];return Array.isArray(v)?v.filter(x=>typeof x==="string").join("\n"):typeof v==="string"?v:null};
-export function classify(op,args,rules){
-  op=publicName(op);
-  const off=new Set(rules?.off||[]),custom=rules?.custom||[],hit=[];
-  if(op==="idc_adb_install")return off.has("install")?[]:["install"];
+// The same command written with a full path, quotes or backslashes inside its name is still that command.
+const plain=text=>text.replace(/\\\n/g," ").replace(/(^|[\s;&|(`{])(?:[\w.~-]*\/)+(?=[A-Za-z][\w.-]*(?:\s|$|;))/g,"$1");
+const unquoted=text=>plain(text.replace(/\\([A-Za-z])/g,"$1").replace(/(["'])([\w.\/-]*)\1/g,"$2"));
+const CODE=[
+  ["delete",/\b(?:rmtree|unlinkSync|rmSync|rmdirSync|os\.(?:remove|unlink|rmdir|removedirs)|FileUtils\.rm\w*|File\.delete|shutil\.rmtree|\.unlink\(|Directory\]?::Delete|File\]::Delete)/i],
+  ["delete",/\b(?:x?args|exec|execdir|env|nohup|setsid|time|nice|busybox|command|builtin|eval)\s+(?:-\S+\s+)*(?:rm|rmdir|unlink|shred)\b/],
+  ["install",/\b(?:apt|apt-get|dnf|yum|zypper|apk|pip3?|npm|cargo|go|gem|pipx|uv)\s+(?:-\S+\s+)+(?:install|remove|purge|uninstall)\b|\b(?:cargo|go|gem|pipx)\s+(?:install|uninstall)\b|\b(?:curl|wget)\b[^\n]*(?:&&|;)\s*(?:ba|z)?sh\s/],
+  ["git",/\bgit\s+(?:-\S+\s+\S+\s+)+(?:push\b[^\n;&|]*(?:\s-f\b|\s--force|\s--delete\b)|reset\s+--hard\b|clean\b)/],
+  ["power",/(?:^|[\s;&|])init\s+[06]\b|\bkill\s+-(?:9|KILL|SEGV)\s+1\b/],
+  ["system",/>>?\s*\/(?:etc|usr|boot|bin|sbin|lib|lib64|opt|var|sys|proc|root)\//],
+  // Things that start by themselves later, after the access is closed.
+  ["system",/\bcrontab\s+(?!-l\b)\S|(?:^|[\s;&|])at\s+(?:now|\d|-)|\bsystemd-run\b|\bsystemctl\s+(?:--user\s+)?(?:enable|link)\b|\.config\/(?:autostart|systemd\/user)\b|authorized_keys\b|>>?\s*(?:~|\$HOME|\/home\/[^\/\s]+)\/\.(?:bashrc|profile|bash_profile|zshrc)\b/],
+];
+/** Every kind of dangerous action a call contains. */
+function kinds(op,args){
+  if(op==="idc_adb_install")return new Set(["install"]);
+  const hit=new Set();
+  if(op==="idc_agent_start"&&args?.mode==="edit")hit.add("agent");
   const text=textOf(op,args);
   if(!text)return hit;
-  // A full path must trigger the same command rules as the program name.
   const program=op==="idc_app_launch"?text.split(/[\\/]/).pop().replace(/\.exe$/i,"").toLowerCase():"";
-  for(const c of CATEGORIES){const w=WIN[c.id];if(!off.has(c.id)&&(c.re.test(text)||program&&c.re.test(program)||w&&(w.test(text)||program&&w.test(program))))hit.push(c.id)}
-  const low=text.toLowerCase();
-  if(custom.some(s=>s&&low.includes(s.toLowerCase())))hit.push("custom");
+  const forms=[text,plain(text),unquoted(text),program].filter(Boolean);
+  for(const c of CATEGORIES)if(forms.some(f=>c.re.test(f)||WIN[c.id]?.test(f)))hit.add(c.id);
+  for(const [id,re] of CODE)if(forms.some(f=>re.test(f)))hit.add(id);
   return hit;
 }
+// Which argument of a tool is the text that will be executed.
+import {publicName} from "../worker/device-worker.js";
+const TEXT_OF={idc_app_launch:"app",idc_run:"command",idc_process_input:"data",idc_adb_shell:"command",idc_shell_exec:"command",idc_batch:"commands",idc_agent_start:"prompt",idc_screen_input:"text",idc_adb_input:"text"};
+const textOf=(op,args)=>{
+  if(op==="idc_screen_batch"){const list=Array.isArray(args?.actions)?args.actions:Array.isArray(args?.steps)?args.steps:[];return list.map(x=>x?.text).filter(x=>typeof x==="string").join("\n")||null}
+  const v=args?.[TEXT_OF[op]];return Array.isArray(v)?v.filter(x=>typeof x==="string").join("\n"):typeof v==="string"?v:null};
+export function classify(op,args,rules){
+  op=publicName(op);
+  const off=new Set(rules?.off||[]),custom=rules?.custom||[];
+  const hit=[...kinds(op,args)].filter(id=>!off.has(id));
+  const low=(textOf(op,args)||"").toLowerCase();
+  if(low&&custom.some(s=>s&&low.includes(s.toLowerCase())))hit.push("custom");
+  return hit;
+}
+export const DETAIL_MAX=40000;
+/** The whole text the owner decides about; never shortened. */
 export const detailOf=(name,args)=>{
   const op=publicName(name);
-  return String(textOf(op,args)??(op==="idc_adb_install"?"adb install "+(args?.apk||""):op)).slice(0,1200);
+  return String(textOf(op,args)??(op==="idc_adb_install"?"adb install "+(args?.apk||""):op));
 };
+/** How it will run, for the owner: part of what is confirmed. */
+export const modeOf=(name,args)=>args?.background===true?"background":Number.isInteger(args?.wait_seconds)?"wait "+args.wait_seconds+" s":publicName(name)==="idc_agent_start"?String(args?.agent||"").slice(0,20)+" "+String(args?.mode||"read").slice(0,10):"";
 // ---- C325: limits of one machine. They refuse, they do not ask: the owner set them in advance.
 // Read-only lets through only reading tools; folders limit the paths of file tools (commands still
 // see the whole user account, so read-only is the real fence); deny refuses these kinds of commands.
@@ -60,9 +91,11 @@ export function cleanDeviceRules(b){
 }
 export async function deviceRulesOf(db,owner,device){
   try{
-    const r=await db.prepare("SELECT readonly,workspace_only,files_home,deny,folders FROM idc_device_rules WHERE owner=? AND device=?").bind(owner,device).first();
+    // owner null: asked on behalf of the device itself (only its own owner can change its rules).
+    const r=owner===null?await db.prepare("SELECT readonly,workspace_only,files_home,deny,folders FROM idc_device_rules WHERE device=? ORDER BY updated DESC LIMIT 1").bind(device).first()
+      :await db.prepare("SELECT readonly,workspace_only,files_home,deny,folders FROM idc_device_rules WHERE owner=? AND device=?").bind(owner,device).first();
     return {readonly:!!r?.readonly,workspace_only:!!r?.workspace_only,files_home:!!r?.files_home,deny:r?JSON.parse(r.deny):[],folders:r?JSON.parse(r.folders):[]};
-  }catch{return {readonly:false,workspace_only:false,files_home:false,deny:[],folders:[]}}
+  }catch{return {unavailable:true,readonly:true,workspace_only:true,files_home:false,deny:[],folders:[]}}
 }
 export async function saveDeviceRules(db,owner,device,r){
   await db.prepare("INSERT INTO idc_device_rules(owner,device,readonly,workspace_only,files_home,deny,folders,updated) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(owner,device) DO UPDATE SET readonly=excluded.readonly,workspace_only=excluded.workspace_only,files_home=excluded.files_home,deny=excluded.deny,folders=excluded.folders,updated=excluded.updated")
@@ -71,12 +104,12 @@ export async function saveDeviceRules(db,owner,device,r){
 /** Why the owner's limits refuse this call on this machine, or null. */
 export function deviceDenial(op,args,r){
   op=publicName(op);
+  // C421: limits that cannot be read are not "no limits".
+  if(r.unavailable&&!READ_TOOLS.has(op))return "unavailable";
   if(r.readonly&&!READ_TOOLS.has(op))return "read-only";
-  if(r.deny.length){
-    const text=textOf(op,args);
-    if(op==="idc_adb_install"&&r.deny.includes("install"))return "install";
-    if(text)for(const c of CATEGORIES)if(r.deny.includes(c.id)&&(c.re.test(text)||WIN[c.id]?.test(text)))return c.id;
-  }
+  if(r.deny.length)for(const id of kinds(op,args))if(r.deny.includes(id))return id;
+  // A backup knows its path only on the computer, so with a list of folders it is not restored.
+  if(r.folders.length&&op==="idc_restore")return "folder";
   if(r.folders.length){
     for(const k of PATH_KEYS){
       const v=args?.[k];

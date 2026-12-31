@@ -1,0 +1,20 @@
+<resources>
+    <plurals name="c420_chars">
+        <item quantity="zero">%1$d حرف</item>
+        <item quantity="one">%1$d حرف</item>
+        <item quantity="two">%1$d حرفان</item>
+        <item quantity="few">%1$d أحرف</item>
+        <item quantity="many">%1$d حرفًا</item>
+        <item quantity="other">%1$d حرف</item>
+    </plurals>
+    <string name="c420_scroll">للسماح بالأمر، مرّر حتى النهاية.</string>
+    <string name="c420_signature">توقف التحديث. التوقيع مفقود أو غير صالح.</string>
+    <string name="idc_cat_agent">تشغيل ذكاء اصطناعي آخر يمكنه تعديل الملفات</string>
+    <string name="idc_cat_hidden">أمر محتواه مخفي</string>
+    <string name="c421_mode_background">يعمل في الخلفية</string>
+    <string name="c421_mode_wait">ينتظر حتى %1$s ثانية</string>
+    <string name="c423_stop_one">إيقاف جهاز واحد</string>
+    <string name="c423_stop_one_title">أي جهاز تريد إيقافه؟</string>
+    <string name="c423_stop_one_note">يُغلق الوصول على هذا الجهاز فقط ويتوقف ما شغّله الذكاء الاصطناعي عليه. تستمر الأجهزة الأخرى في العمل. يمكن للذكاء الاصطناعي طلب الوصول مجددًا.</string>
+    <string name="c425_to_end">عرض حتى النهاية</string>
+</resources>

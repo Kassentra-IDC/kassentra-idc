@@ -37,7 +37,7 @@ test("A3: owner confirms a dangerous AI action on the phone; denial and STOP blo
   const run=command=>req("/mcp",{method:"POST",headers:{...J,Authorization:"Bearer at-a3","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify({jsonrpc:"2.0",id:++n,method:"tools/call",params:{name:"idc_run",arguments:{device_id:A,command}}})}).then(r=>r.json());
   const state=()=>req("/app/v1/state",{headers:H}).then(r=>r.json());
   const decide=(id,decision)=>req("/app/v1/confirmations/"+id,{method:"POST",headers:H,body:JSON.stringify({decision})});
-  const waitConf=async()=>{for(let i=0;i<40;i++){const s=await state();if(s.confirmations.length)return s;await new Promise(r=>setTimeout(r,100))}throw new Error("no confirmation")};
+  const waitConf=async()=>{for(let i=0;i<40;i++){const s=await state();if(s.confirmations.length)return state();await new Promise(r=>setTimeout(r,100))}throw new Error("no confirmation")};
   const s0=await state();assert.equal(s0.stopped,false);assert.ok(s0.safety.categories.some(c=>c.id==="delete"));
   // Ordinary command: no confirmation.
   const plain=await run("ls -la");assert.equal(plain.result?.structuredContent?.confirmation,undefined);

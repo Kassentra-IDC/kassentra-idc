@@ -28,6 +28,8 @@ impl ProcHandle {
         #[cfg(unix)]
         {
             use std::os::unix::process::CommandExt;
+            #[cfg(target_os = "linux")]
+            mark_shell(cmd, std::env::var_os("IDC_DATA_DIR").as_deref());
             cmd.process_group(0);
             let child = cmd.spawn()?;
             let pgid = child.id() as i32;
@@ -370,4 +372,21 @@ mod win {
         }
         Ok(())
     }
+}
+
+#[cfg(target_os = "linux")]
+fn mark_shell(cmd: &mut Command, data: Option<&std::ffi::OsStr>) {
+    if let Some(data) = data {
+        cmd.env("IDC_DATA_DIR", data).env("IDC_SHIFT_SHELL", "1");
+    }
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn shift_shell_marker() {
+    let mut cmd = Command::new("fixture");
+    mark_shell(&mut cmd, Some(std::ffi::OsStr::new("/session")));
+    assert!(cmd
+        .get_envs()
+        .any(|(k, v)| k == "IDC_SHIFT_SHELL" && v == Some(std::ffi::OsStr::new("1"))));
 }

@@ -578,7 +578,9 @@ class TerminalAgent:
                 r=subprocess.run(["busctl","--user","--json=short","call","org.freedesktop.ScreenSaver","/ScreenSaver","org.freedesktop.ScreenSaver","GetActive"],
                                  capture_output=True,text=True,timeout=4,env={**os.environ,**self._gui_env()})
                 locked=bool(json.loads(r.stdout)["data"][0]) if r.returncode==0 else False
-            except (OSError,ValueError,KeyError,IndexError,subprocess.TimeoutExpired):locked=False
+            except OSError:locked=True  # C421: no way to ask about the screen lock is not "unlocked"
+            except subprocess.TimeoutExpired:locked=True
+            except (ValueError,KeyError,IndexError):locked=False
         elif callable(locked):locked=locked()
         if locked:return {"exit_code":75,"output":"","stderr":"IDC_PAUSED: screen locked","truncated":False}
         last=self.gui_tools.get("human_last")
@@ -754,7 +756,10 @@ class TerminalAgent:
         helper=self.gui_tools.get("uinput") or str(Path(__file__).resolve().with_name("idc_uinput.py"))
         py=q(self.gui_tools.get("python") or sys.executable)
         if a=="text":
-            cmd=self._gui()+q(self._tool_path("qdbus"))+" org.kde.klipper /klipper org.kde.klipper.klipper.setClipboardContents "+q(args["text"])+" >/dev/null && "+py+" "+q(helper)+" keys ctrl+v"
+            # C421: the owner's clipboard comes back after the paste; the typed text does not stay in it.
+            clip=self._gui()+q(self._tool_path("qdbus"))+" org.kde.klipper /klipper org.kde.klipper.klipper."
+            cmd=("old=$("+clip+"getClipboardContents); "+clip+"setClipboardContents "+q(args["text"])+" >/dev/null && "+py+" "+q(helper)+" keys ctrl+v; r=$?; sleep 0.3; "
+                 "if [ -n \"$old\" ]; then "+clip+"setClipboardContents \"$old\"; else "+clip+"clearClipboardContents; fi >/dev/null; exit $r")
             return self._run(cmd,False,6000)
         if a=="keys":
             return self._run(py+" "+q(helper)+" keys "+q(args["keys"]),False,6000)
@@ -769,7 +774,7 @@ class TerminalAgent:
         """Stage C via the session D-Bus (scripts/idc_desktop.py); window geometry mapped to screenshot pixels."""
         import shlex
         q=shlex.quote
-        if op in ("idc_window_activate","idc_clipboard_set","idc_a11y_act"):
+        if op in ("idc_window_activate","idc_clipboard_get","idc_clipboard_set","idc_a11y_act"):
             paused=self._guard()
             if paused:return paused
         helper=self.gui_tools.get("desktop") or str(Path(__file__).resolve().with_name("idc_desktop.py"))

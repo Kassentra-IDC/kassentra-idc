@@ -1,10 +1,12 @@
 //! C324: file tools that work straight on the workspace (lines, line edits, backups, images).
-//! Every path is resolved inside the canonical workspace; symlinks that lead out are refused.
+//! Files are opened through the held workspace folder (wsdir.rs); links that lead out are refused.
 use anyhow::{anyhow, bail, ensure, Result};
 use serde_json::{json, Value};
 use std::fs;
-use std::io::{BufRead, BufReader, Read, Write};
+use std::io::{BufRead, BufReader, Read, Seek};
 use std::path::{Path, PathBuf};
+
+use crate::wsdir;
 
 /// Text per result: commands, process pages, file pages and line slices.
 pub const TEXT_MAX: usize = 131072;
@@ -19,46 +21,6 @@ fn now_ms() -> u64 {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis() as u64)
         .unwrap_or(0)
-}
-
-/// An existing regular file inside the workspace.
-pub fn ws_file(workspace: &Path, rel: &str) -> Result<PathBuf> {
-    let root = fs::canonicalize(workspace)?;
-    let file = fs::canonicalize(workspace.join(rel)).map_err(|_| anyhow!("file not found"))?;
-    ensure!(
-        file.starts_with(&root) && file.is_file(),
-        "invalid file path"
-    );
-    Ok(file)
-}
-
-/// A file that may not exist yet: its folder must exist inside the workspace, the file must not be a link.
-pub fn ws_target(workspace: &Path, rel: &str) -> Result<PathBuf> {
-    let root = fs::canonicalize(workspace)?;
-    let joined = workspace.join(rel);
-    let name = joined
-        .file_name()
-        .ok_or_else(|| anyhow!("invalid file path"))?
-        .to_owned();
-    let parent = fs::canonicalize(
-        joined
-            .parent()
-            .ok_or_else(|| anyhow!("invalid file path"))?,
-    )
-    .map_err(|_| anyhow!("folder not found"))?;
-    ensure!(parent.starts_with(&root), "invalid file path");
-    let file = parent.join(name);
-    if let Ok(meta) = fs::symlink_metadata(&file) {
-        ensure!(meta.is_file(), "not a regular file");
-    }
-    Ok(file)
-}
-
-fn rel_of(workspace: &Path, file: &Path) -> String {
-    let root = fs::canonicalize(workspace).unwrap_or_else(|_| workspace.to_path_buf());
-    file.strip_prefix(&root)
-        .map(|p| p.to_string_lossy().replace('\\', "/"))
-        .unwrap_or_else(|_| file.display().to_string())
 }
 
 fn hex(bytes: &[u8]) -> String {
@@ -87,22 +49,45 @@ fn backup_dir(data: &Path) -> Result<PathBuf> {
 }
 
 /// Keeps a copy of a file before it is changed. Returns the backup id, or None when there was no file.
-pub fn backup(workspace: &Path, data: &Path, file: &Path) -> Result<Option<String>> {
-    let Ok(meta) = fs::symlink_metadata(file) else {
-        return Ok(None);
-    };
-    if !meta.is_file() || meta.len() > BACKUP_MAX_FILE {
+pub fn backup(workspace: &Path, data: &Path, rel: &str) -> Result<Option<String>> {
+    let (folder, name) = wsdir::target(workspace, rel)?;
+    if folder.symlink_metadata(&name).is_err() {
         return Ok(None);
     }
+    keep(workspace, data, wsdir::open(workspace, rel)?)
+}
+
+fn keep(workspace: &Path, data: &Path, mut file: wsdir::Opened) -> Result<Option<String>> {
+    if file.meta.len() > BACKUP_MAX_FILE {
+        return Ok(None);
+    }
+    let rel = file.rel.to_string_lossy().replace('\\', "/");
     let dir = backup_dir(data)?;
     let created = now_ms();
-    let tag =
-        &sha256_hex(format!("{}:{}:{}", file.display(), created, std::process::id()).as_bytes())
-            [..8];
-    let id = format!("b-{created:013}-{tag}");
-    fs::copy(file, dir.join(format!("{id}.bak")))?;
     let root = fs::canonicalize(workspace).unwrap_or_else(|_| workspace.to_path_buf());
-    let info = json!({"path": rel_of(workspace, file), "root": root.display().to_string(), "created_unix": created / 1000, "size": meta.len()});
+    let mut n = 0;
+    let (id, mut out) = loop {
+        let tag = &sha256_hex(
+            format!(
+                "{}/{rel}:{created}:{}:{n}",
+                root.display(),
+                std::process::id()
+            )
+            .as_bytes(),
+        )[..8];
+        let id = format!("b-{created:013}-{tag}");
+        match fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(dir.join(format!("{id}.bak")))
+        {
+            Ok(f) => break (id, f),
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && n < 100 => n += 1,
+            Err(e) => return Err(e.into()),
+        }
+    };
+    let size = std::io::copy(&mut file.file, &mut out)?;
+    let info = json!({"path": rel, "root": root.display().to_string(), "created_unix": created / 1000, "size": size});
     fs::write(dir.join(format!("{id}.json")), info.to_string())?;
     prune(&dir);
     Ok(Some(id))
@@ -180,19 +165,18 @@ pub fn restore(workspace: &Path, data: &Path, a: &Value) -> Result<Value> {
         .as_str()
         .ok_or_else(|| anyhow!("backup damaged"))?
         .to_owned();
-    let target = ws_target(workspace, &rel)?;
-    backup(workspace, data, &target)?;
-    let tmp = target.with_extension(format!("idc-restore-{}", std::process::id()));
-    fs::copy(dir.join(format!("{id}.bak")), &tmp)?;
-    fs::rename(&tmp, &target)?;
+    let mut saved = fs::File::open(dir.join(format!("{id}.bak")))?;
+    let (folder, name) = wsdir::target(workspace, &rel)?;
+    backup(workspace, data, &rel)?;
+    wsdir::replace(&folder, &name, &mut saved)?;
     Ok(json!({"restored": true, "path": rel}))
 }
 
-fn read_text(file: &Path) -> Result<String> {
-    let meta = fs::metadata(file)?;
-    ensure!(meta.len() <= 64 << 20, "file too large for line tools");
+fn read_text(file: &mut wsdir::Opened) -> Result<String> {
+    const MAX: u64 = 64 << 20;
     let mut raw = Vec::new();
-    fs::File::open(file)?.read_to_end(&mut raw)?;
+    (&mut file.file).take(MAX + 1).read_to_end(&mut raw)?;
+    ensure!(raw.len() as u64 <= MAX, "file too large for line tools");
     ensure!(
         !raw[..raw.len().min(8192)].contains(&0),
         "file looks binary"
@@ -202,21 +186,36 @@ fn read_text(file: &Path) -> Result<String> {
 
 /// Numbered lines of a text file: a range, the tail, or only lines that contain `grep`.
 pub fn read_lines(workspace: &Path, a: &Value) -> Result<Value> {
-    let file = ws_file(workspace, a["path"].as_str().unwrap_or(""))?;
-    ensure!(fs::metadata(&file)?.len() <= 1 << 30, "file too large");
+    let mut opened = wsdir::open(workspace, a["path"].as_str().unwrap_or(""))?;
+    ensure!(opened.meta.len() <= 1 << 30, "file too large");
     let mut head = vec![0u8; 8192];
-    let n = fs::File::open(&file)?.read(&mut head)?;
+    let n = opened.file.read(&mut head)?;
     ensure!(!head[..n].contains(&0), "file looks binary");
+    opened.file.seek(std::io::SeekFrom::Start(0))?;
     let count = a["count"].as_u64().unwrap_or(200).min(2000) as usize;
     let grep = a["grep"].as_str().map(str::to_lowercase);
-    let reader = BufReader::new(fs::File::open(&file)?);
+    let mut reader = BufReader::new(opened.file);
     let mut total = 0usize;
     let mut picked: std::collections::VecDeque<(usize, String)> = Default::default();
     let tail = a["tail"].as_u64().map(|t| t.min(2000) as usize);
     let start = a["start_line"].as_u64().unwrap_or(1).max(1) as usize;
     let mut stopped_at: Option<usize> = None;
-    for line in reader.split(b'\n') {
-        let line = line?;
+    // A line longer than a whole answer is cut: the rest of it is passed over without keeping it.
+    let mut line = Vec::new();
+    loop {
+        line.clear();
+        let n = (&mut reader)
+            .take(TEXT_MAX as u64 + 1)
+            .read_until(b'\n', &mut line)?;
+        if n == 0 {
+            break;
+        }
+        if line.last() == Some(&b'\n') {
+            line.pop();
+        } else if n > TEXT_MAX {
+            line.truncate(TEXT_MAX / 2);
+            reader.skip_until(b'\n')?;
+        }
         total += 1;
         if stopped_at.is_some() {
             continue;
@@ -263,8 +262,8 @@ pub fn read_lines(workspace: &Path, a: &Value) -> Result<Value> {
 
 /// Replaces lines start..end (inclusive) with new text; end = start - 1 inserts.
 pub fn edit_lines(workspace: &Path, data: &Path, a: &Value) -> Result<Value> {
-    let file = ws_file(workspace, a["path"].as_str().unwrap_or(""))?;
-    let text = read_text(&file)?;
+    let mut opened = wsdir::open(workspace, a["path"].as_str().unwrap_or(""))?;
+    let text = read_text(&mut opened)?;
     if let Some(want) = a["expected_sha256"].as_str() {
         ensure!(
             sha256_hex(text.as_bytes()) == want,
@@ -310,17 +309,10 @@ pub fn edit_lines(workspace: &Path, data: &Path, a: &Value) -> Result<Value> {
     if ends_with_newline || (text.is_empty() && !body.is_empty()) {
         body.push_str(eol);
     }
-    let backup_id = backup(workspace, data, &file)?;
-    let tmp = file.with_extension(format!("idc-edit-{}", std::process::id()));
-    {
-        let mut f = fs::File::create(&tmp)?;
-        f.write_all(body.as_bytes())?;
-        f.sync_all()?;
-    }
-    if let Ok(meta) = fs::metadata(&file) {
-        let _ = fs::set_permissions(&tmp, meta.permissions());
-    }
-    fs::rename(&tmp, &file)?;
+    let (folder, name) = (opened.dir.try_clone()?, opened.name.clone());
+    opened.file.seek(std::io::SeekFrom::Start(0))?;
+    let backup_id = keep(workspace, data, opened)?;
+    wsdir::replace(&folder, &name, &mut body.as_bytes())?;
     Ok(
         json!({"bytes_written": body.len(), "total_lines": result.len(), "sha256": sha256_hex(body.as_bytes()), "backup_id": backup_id}),
     )
@@ -374,13 +366,21 @@ pub fn image_size(data: &[u8]) -> Option<(u64, u64)> {
 
 /// An image file or one PDF page as a JPEG (max width 1600) for the AI to see.
 pub async fn image_read(workspace: &Path, scratch: &Path, a: &Value) -> Result<Value> {
-    let file = ws_file(workspace, a["path"].as_str().unwrap_or(""))?;
-    ensure!(fs::metadata(&file)?.len() <= 100 << 20, "file too large");
-    let ext = file
+    let mut opened = wsdir::open(workspace, a["path"].as_str().unwrap_or(""))?;
+    ensure!(opened.meta.len() <= 100 << 20, "file too large");
+    let ext = opened
+        .rel
         .extension()
         .and_then(|e| e.to_str())
         .unwrap_or("")
         .to_ascii_lowercase();
+    let mut raw = Vec::new();
+    if ext != "pdf" {
+        opened.file.read_to_end(&mut raw)?;
+        opened.file.seek(std::io::SeekFrom::Start(0))?;
+    }
+    // The tools below take only a path: they get a private copy, not the workspace path.
+    let file = wsdir::private_copy(&mut opened.file, scratch, &ext)?;
     let out = scratch.join(format!("image-{}-{}.jpg", std::process::id(), now_ms()));
     let mut cmd = if ext == "pdf" {
         ensure!(!cfg!(windows), "PDF pages are not available on Windows yet");
@@ -396,11 +396,10 @@ pub async fn image_read(workspace: &Path, scratch: &Path, a: &Value) -> Result<V
             "1600",
             "-singlefile",
         ])
-        .arg(&file)
+        .arg(&file.0)
         .arg(out.with_extension(""));
         c
     } else {
-        let raw = fs::read(&file)?;
         if let Some((w, h)) = image_size(&raw) {
             if raw.len() <= 1800 * 1024 && w <= 1600 && h <= 4096 {
                 let mime = if raw.starts_with(&[0xff, 0xd8]) {
@@ -415,7 +414,7 @@ pub async fn image_read(workspace: &Path, scratch: &Path, a: &Value) -> Result<V
         }
         let mut c = tokio::process::Command::new("ffmpeg");
         c.args(["-v", "error", "-y", "-i"])
-            .arg(&file)
+            .arg(&file.0)
             .args([
                 "-frames:v",
                 "1",
@@ -649,7 +648,7 @@ mod tests {
         )
         .is_err());
         assert!(edit_lines(&ws, &data, &json!({"path":"a.txt","start_line":1,"end_line":1,"new_text":"x","expected_sha256":"0".repeat(64)})).is_err());
-        assert!(ws_file(&ws, "../data/x").is_err());
+        assert!(read_lines(&ws, &json!({"path":"../data/x"})).is_err());
         let _ = fs::remove_dir_all(&d);
     }
 

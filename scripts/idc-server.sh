@@ -32,7 +32,11 @@ case "${1:-}" in
 cloudflare)
   command -v node >/dev/null || { echo "Node.js is required." >&2; exit 1; }
   WR="$TOOLS/node_modules/.bin/wrangler"
-  [ -x "$WR" ] || (mkdir -p "$TOOLS" && cd "$TOOLS" && npm install --silent --no-audit --no-fund wrangler@4)
+  WR_VER=$(node -p "require('$TOOLS/node_modules/wrangler/package.json').version" 2>/dev/null || true)
+  if [ "$WR_VER" != "4.173.1" ] || [ ! -x "$WR" ]; then
+    mkdir -p "$TOOLS"
+    (cd "$TOOLS" && npm install --silent --no-audit --no-fund wrangler@4.173.1)
+  fi
   B="$HOME/.local/share/kassentra-idc-server/cloudflare"; stage "$B"; cd "$B"
   # Headless machines: an API token in a 0600 file replaces the browser login.
   if [ -f "$CONF/cloudflare-token" ]; then CLOUDFLARE_API_TOKEN=$(tr -d '\n' < "$CONF/cloudflare-token"); export CLOUDFLARE_API_TOKEN; fi
@@ -110,7 +114,22 @@ funnel)
   TS="$TOOLS/tailscale"; SOCK="${XDG_RUNTIME_DIR:-/tmp}/idc-tailscaled.sock"; ST="$HOME/.local/state/idc-tailscale"
   if [ ! -x "$TS/tailscale" ]; then
     mkdir -p "$TS"; V=$(curl -fsSL "https://pkgs.tailscale.com/stable/?mode=json" | python3 -c 'import json,sys;print(json.load(sys.stdin)["Tarballs"]["amd64"])')
-    curl -fsSL "https://pkgs.tailscale.com/stable/$V" | tar xz -C "$TS" --strip-components=1
+    case "$V" in ''|*/*|*..*) echo "Invalid Tailscale tarball name." >&2; exit 1;; esac
+    URL="https://pkgs.tailscale.com/stable/$V"
+    TMP=$(mktemp -d "${TMPDIR:-/tmp}/idc-ts.XXXXXX")
+    trap 'rm -rf "$TMP"' 0 1 2 15
+    curl -fsSL "$URL" -o "$TMP/ts.tgz"
+    curl -fsSL "$URL.sha256" -o "$TMP/ts.sha256"
+    EXPECTED=$(awk 'NR==1{print $1}' "$TMP/ts.sha256")
+    case "$EXPECTED" in
+      ''|*[!0-9a-fA-F]*) echo "Invalid Tailscale checksum file." >&2; exit 1;;
+    esac
+    [ "${#EXPECTED}" -eq 64 ] || { echo "Invalid Tailscale checksum file." >&2; exit 1; }
+    if ! printf '%s  %s\n' "$EXPECTED" "$TMP/ts.tgz" | sha256sum -c - >/dev/null 2>&1; then
+      echo "Tailscale tarball checksum mismatch." >&2; exit 1
+    fi
+    tar xzf "$TMP/ts.tgz" -C "$TS" --strip-components=1
+    rm -rf "$TMP"; trap - 0 1 2 15
   fi
   mkdir -p "$ST"; U="$HOME/.config/systemd/user"; mkdir -p "$U"
   cat > "$U/kassentra-idc-tailscaled.service" <<EOF

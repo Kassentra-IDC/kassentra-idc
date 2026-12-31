@@ -560,7 +560,7 @@ esac
                     r=call(b,"idc_screen_input",args);self.assertFalse(r.get("isError"),(args,r))
                 bad=transport.receive(transport.send(path="/mcp",headers={"oai-authenticated-user-id":"fixture-owner","Idempotency-Key":str(uuid.uuid4())},body={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"idc_screen_input","arguments":{"device_id":device,"action":"keys","keys":"ctrl+alt+delete; rm"}}}))
                 self.assertTrue(bad["result"].get("isError"))
-            self.assertEqual(log.read_text().splitlines(),["click 16396 16406","click 0 0 right","scroll 32767 32767 -3","drag 0 0 32767 32767","keys ctrl+alt+t","clip Привет, мир","keys ctrl+v"])
+            self.assertEqual(log.read_text().splitlines(),["click 16396 16406","click 0 0 right","scroll 32767 32767 -3","drag 0 0 32767 32767","keys ctrl+alt+t","clip org.kde.klipper.klipper.getClipboardContents","clip Привет, мир","keys ctrl+v","clip org.kde.klipper.klipper.clearClipboardContents"])
             self.assertEqual(list((data/"shots").iterdir()),[])
     def test_phone_input_logcat_and_android_build_through_persistent_agent(self):
         from sites_linux_info import TerminalAgent

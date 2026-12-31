@@ -440,7 +440,7 @@ object TransferOps {
 /** Issue a read grant for an isolated copy, never for the storage root. */
 internal fun sharedFileUri(c: Context, file: File): Uri {
     val root = File(c.cacheDir, "shared")
-    root.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 86_400_000L }
+    root.listFiles()?.filter { it.name != "update" && System.currentTimeMillis() - it.lastModified() > 86_400_000L }
         ?.forEach { it.deleteRecursively() }
     val dir = File(root, java.util.UUID.randomUUID().toString())
     if (!dir.mkdirs()) throw java.io.IOException("Cannot create share directory")

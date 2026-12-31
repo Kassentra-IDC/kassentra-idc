@@ -10,7 +10,7 @@
 Claude, ChatGPT and other AI assistants work on your Linux, SteamOS and Windows computers and your Android phone,<br>
 only through **your own server** and only while **you** keep access open.
 
-[![Version](https://img.shields.io/badge/version-0.1.5-22d3ee?style=flat-square)](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.1.6-22d3ee?style=flat-square)](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)
 ![Platforms](https://img.shields.io/badge/Windows%2011%20%C2%B7%20Linux%20%C2%B7%20SteamOS%20%C2%B7%20Android-0b1220?style=flat-square)
 ![AI](https://img.shields.io/badge/Claude%20%C2%B7%20ChatGPT%20%C2%B7%20any%20MCP%20client-0b1220?style=flat-square)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-34d399?style=flat-square)](LICENSE-ADDENDUM.md)
@@ -32,7 +32,7 @@ The question is how to let an AI onto your machines without giving away the keys
 
 - 🔐 **Access is a shift, not a key.** The AI asks, you tap «Allow» on your phone and choose the computer and the time: 15 minutes, an hour, a whole working day. When the time runs out, access closes by itself. «Stop all» closes it everywhere at once and stops what the AI started.
 - 🏠 **Your server, your data, no subscription.** The server runs on your own computer (no limits at all) or on a free Cloudflare account. Cloudflare's free plan gives 100,000 requests a day. Nobody sits in the middle, and nothing to pay.
-- ✋ **Dangerous steps wait for you.** Deleting files, installing software, shutdown, disk commands: you decide which ones need your «yes». Linux and Windows commands are both recognized, in any spelling.
+- ✋ **Dangerous steps wait for you.** Deleting files, installing software, shutdown, disk commands: you decide which ones need your «yes». It guards against mistakes on Linux and Windows; it is [not a wall](docs/guide/en/security.md) against an AI that means harm.
 - 👀 **You see everything.** Every action of the AI goes to a log: what, where, when and with what result. A read-only mode and per-machine rules are one tap away.
 - 📱 **One phone app for everything.** Requests and approvals, access timers, an SSH terminal, files, a network scan, machine health and repair, in 10 languages.
 - 🧩 **Works with any AI.** Claude, ChatGPT and any client that supports remote MCP. One address, standard OAuth sign-in, no keys to copy.
@@ -124,10 +124,10 @@ In short: with Remote Desktop Commander you start paying once your AI really get
 
 ## Tested, not just written
 
-- **354** Rust tests for the computer service and the setup wizard
-- **121** server tests: sign-in, access, pairing, limits, rules
+- **390** Rust tests for the computer service and the setup wizard
+- **133** server tests: sign-in, access, pairing, limits, rules
 - Android unit tests on every build
-- A full security audit and penetration test before release: forged tokens, foreign origins, look-alike sign-in apps, oversized requests, path tricks. Every attack was refused.
+- A separate check of 0.1.5 by an AI agent that did not know the project: it did not get in without a token, found weak places inside an open access, and 0.1.6 fixes most of them. [What is protected and what is not](docs/guide/en/security.md)
 - Installed and removed for real on Windows 11 (as a standard user, several users on one PC), Debian and SteamOS.
 
 ## Try it on Glama

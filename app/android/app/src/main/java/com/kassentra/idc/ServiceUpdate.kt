@@ -21,7 +21,8 @@ object ServiceUpdate {
     private val WINDOWS_NAME = Regex("""^kassentra-idc-device-[A-Za-z0-9._-]+-windows-x86_64\.exe$""")
 
     /** C345: [windows] = the Windows service (one .exe) instead of the Linux bundle. */
-    suspend fun fetch(c: Context, windows: Boolean = false): Bundle? = withContext(Dispatchers.IO) {
+    suspend fun fetch(c: Context, windows: Boolean = false, onInvalidSignature: () -> Unit = {}): Bundle? = withContext(Dispatchers.IO) {
+        var invalid = false
         for (l in Idc.links(c)) {
             val b = runCatching {
                 val con = URL(l.origin + "/app/v1/device-bundle" + if (windows) "?os=windows" else "").openConnection() as HttpURLConnection
@@ -43,6 +44,10 @@ object ServiceUpdate {
                         }
                     }
                     val bytes = out.toByteArray()
+                    if (!UpdateSignature.verify(bytes, con.getHeaderField("X-IDC-Bundle-Signature"))) {
+                        invalid = true
+                        return@runCatching null
+                    }
                     if (hex(MessageDigest.getInstance("SHA-256").digest(bytes)) != sum) return@runCatching null
                     if (!(if (windows) WINDOWS_NAME else LINUX_NAME).matches(name)) return@runCatching null
                     Bundle(name, bytes, sum)
@@ -50,6 +55,7 @@ object ServiceUpdate {
             }.getOrNull()
             if (b != null) return@withContext b
         }
+        if (invalid) onInvalidSignature()
         null
     }
 

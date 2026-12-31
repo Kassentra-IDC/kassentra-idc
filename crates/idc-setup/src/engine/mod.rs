@@ -152,6 +152,7 @@ fn checked(c: &mut Command, step: &str, kind: ErrorKind) -> Result<std::process:
 }
 fn client(seconds: u64) -> Result<reqwest::Client> {
     reqwest::Client::builder()
+        .no_proxy()
         .https_only(true)
         .redirect(reqwest::redirect::Policy::none())
         .timeout(Duration::from_secs(seconds))
@@ -159,8 +160,12 @@ fn client(seconds: u64) -> Result<reqwest::Client> {
         .map_err(|_| Network.into())
 }
 async fn probe(origin: &str) -> Result<ServerCheck> {
+    let client = client(8)?;
+    probe_with(&client, origin).await
+}
+async fn probe_with(client: &reqwest::Client, origin: &str) -> Result<ServerCheck> {
     // An empty object cannot register a pending device.
-    let r = client(8)?
+    let r = client
         .post(format!("{origin}/device-pair/request"))
         .json(&serde_json::json!({}))
         .send()
@@ -169,13 +174,30 @@ async fn probe(origin: &str) -> Result<ServerCheck> {
     if r.status() != 400 {
         return Ok(ServerCheck::NotKassentra);
     }
-    Ok(
-        if response(r).await? == json!({"error":"linux_read_denied"}) {
-            ServerCheck::Ok
-        } else {
-            ServerCheck::NotKassentra
-        },
-    )
+    if response(r).await? != json!({"error":"linux_read_denied"}) {
+        return Ok(ServerCheck::NotKassentra);
+    }
+    let r = client
+        .get(format!("{origin}/.well-known/oauth-protected-resource"))
+        .send()
+        .await
+        .map_err(|_| Network)?;
+    if r.status() != 200 {
+        return Ok(ServerCheck::NotKassentra);
+    }
+    let metadata = response(r).await?;
+    Ok(if metadata_matches(origin, &metadata) {
+        ServerCheck::Ok
+    } else {
+        ServerCheck::NotKassentra
+    })
+}
+fn metadata_matches(origin: &str, metadata: &Value) -> bool {
+    metadata.get("resource").and_then(Value::as_str) == Some(&format!("{origin}/mcp"))
+        && metadata
+            .get("authorization_servers")
+            .and_then(Value::as_array)
+            .is_some_and(|servers| servers.len() == 1 && servers[0].as_str() == Some(origin))
 }
 async fn response(mut r: reqwest::Response) -> Result<Value> {
     let mut body = Vec::new();
@@ -559,6 +581,7 @@ impl Job {
         let mut pending = vec![];
         for origin in &p.servers {
             self.check()?;
+            self.log(&format!("Сервер {origin}"));
             if !is_service(origin).await? {
                 return Err(Failure::from(Network).at("Сервер не распознан как Kassentra IDC"));
             }
@@ -582,11 +605,7 @@ impl Job {
                 let mut done = vec![false; pending.len()];
                 loop {
                     self.send(Event::PairingServers(
-                        pending
-                            .iter()
-                            .map(|origin| origin.trim_start_matches("https://").to_owned())
-                            .zip(done.iter().copied())
-                            .collect(),
+                        pending.iter().cloned().zip(done.iter().copied()).collect(),
                     ));
                     if done.iter().all(|&ok| ok) {
                         return Ok::<_, Failure>(());

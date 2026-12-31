@@ -10,7 +10,7 @@ import idc from "../qa/linux-read-entry.js";
 import {LinuxGrant} from "../worker/linux-grant.js";
 import {DeviceRegistry,DeviceQueue} from "../worker/device-scope.js";
 import {DevicePresence} from "../worker/device-presence.js";
-import {CATEGORIES,classify,detailOf,cleanRules,rulesOf,saveRules,cleanDeviceRules,deviceRulesOf,saveDeviceRules,deviceDenial} from "./safety.js";
+import {CATEGORIES,DETAIL_MAX,classify,detailOf,modeOf,cleanRules,rulesOf,saveRules,cleanDeviceRules,deviceRulesOf,saveDeviceRules,deviceDenial} from "./safety.js";
 import {requestTranslator,translator} from "./i18n.js";
 import {ICON_PNG_B64} from "./icon.js";
 
@@ -35,27 +35,62 @@ function origin(env,url){return env.IDC_PUBLIC_ORIGIN||url.origin}
 async function ownerKeyOk(env,key){if(typeof key==="string")key=key.trim();return typeof key==="string"&&key.length>=16&&key.length<=200&&!!env.IDC_OWNER_KEY_SHA256&&same(await sha256(key),env.IDC_OWNER_KEY_SHA256)}
 
 // C337 (audit): at most 5 wrong owner keys per address and 50 in all per 15 minutes; then the key is not even checked.
-const LOGIN_WINDOW=15*60_000,LOGIN_PER_SOURCE=5,LOGIN_TOTAL=50;
+// C421: past the total only an address without a mistake may still try, so strangers cannot lock the owner out.
+const LOGIN_WINDOW=15*60_000,LOGIN_PER_SOURCE=5,LOGIN_TOTAL=50,LOGIN_HARD=1000;
 function loginSource(request){
   const h=request.headers;
-  return (h.get("CF-Connecting-IP")||(h.get("X-Forwarded-For")||"").split(",")[0].trim()||"local").slice(0,64);
+  // C421: only a header set by the proxy in front counts: Cloudflare's own on Workers, otherwise the last
+  // address (the one the tunnel added). IPv6 is counted by its /64 network.
+  const ip=(request.cf?h.get("CF-Connecting-IP"):(h.get("X-Forwarded-For")||"").split(",").pop().trim())||"local";
+  return (ip.includes(":")&&!ip.includes(".")?ip.split(":").slice(0,4).join(":")+"::":ip).slice(0,64);
 }
 async function ownerKeyGate(env,request,key){
   const now=Date.now(),src=loginSource(request);
   try{
     await env.DB.prepare("DELETE FROM idc_login_fail WHERE at<=?").bind(now-LOGIN_WINDOW).run();
     const r=await env.DB.prepare("SELECT (SELECT count(*) FROM idc_login_fail WHERE source=?) AS mine,(SELECT count(*) FROM idc_login_fail) AS total").bind(src).first();
-    if(r&&(r.mine>=LOGIN_PER_SOURCE||r.total>=LOGIN_TOTAL))return "locked";
-  }catch{}
+    if(!r||r.mine>=LOGIN_PER_SOURCE||r.total>=LOGIN_TOTAL&&r.mine>0||r.total>=LOGIN_HARD)return "locked";
+  }catch{return "locked"}
   if(await ownerKeyOk(env,key))return "ok";
   try{await env.DB.prepare("INSERT INTO idc_login_fail(source,at) VALUES(?,?)").bind(src,now).run()}catch{}
   return "wrong";
 }
 const ownerName=env=>env.IDC_OWNER_NAME||"owner";
 
+// C418: a program on the owner's own computer listens on a new port each time, so for a loopback address the port is not
+// compared (RFC 8252, 7.3). Scheme, host, path and query stay exact; every other address must match in full.
+const loopback=u=>{try{const x=new URL(u);return x.protocol==="http:"&&["localhost","127.0.0.1","[::1]"].includes(x.hostname)&&!x.username&&!x.password&&!x.hash?x.hostname+x.pathname+x.search:null}catch{return null}};
+const redirectAllowed=(list,uri)=>typeof uri==="string"&&(list.includes(uri)||(loopback(uri)!==null&&list.some(u=>loopback(u)===loopback(uri))));
+
 // Fallback for well-known clients whose metadata host may refuse server-side fetches (bot protection).
 // Redirects stay pinned to the client's own domain, so this cannot be used to impersonate it.
-const KNOWN_CLIENTS={"https://claude.ai/oauth/mcp-oauth-client-metadata":{name:"Claude",redirect_uris:["https://claude.ai/api/mcp/auth_callback"]}};
+const KNOWN_CLIENTS={"https://claude.ai/oauth/mcp-oauth-client-metadata":{name:"Claude",redirect_uris:["https://claude.ai/api/mcp/auth_callback"]},
+  "https://claude.ai/oauth/claude-code-client-metadata":{name:"Claude Code",redirect_uris:["http://localhost/callback","http://127.0.0.1/callback"]}};
+// C421: metadata is read only from public web addresses, in small answers and not too often.
+function publicHost(u){
+  const h=u.hostname.toLowerCase();
+  return u.port===""&&!u.username&&!u.password&&/^(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]*$/.test(h)&&!/\.(?:local|localhost|internal|intranet|lan|home|arpa|test|invalid|onion)$/.test(h)&&!h.endsWith(".ts.net");
+}
+const METADATA_MAX=16384,metadataSeen=[],metadataCache=new Map();
+async function metadataText(env,u){
+  const now=Date.now(),old=metadataCache.get(u.href);
+  if(old&&now-old.at<300_000)return old.value;
+  while(metadataSeen.length&&now-metadataSeen[0]>60_000)metadataSeen.shift();
+  if(metadataSeen.length>=20)return {status:429,text:""};
+  metadataSeen.push(now);
+  const headers={Accept:"application/json","User-Agent":"Kassentra-IDC/1 (+MCP client metadata)"};
+  let value;
+  if(env.fetchMetadata)value=await env.fetchMetadata(u,headers,METADATA_MAX);  // self-hosted: also checks the resolved address
+  else{
+    const r=await fetch(u,{headers,redirect:"error",signal:AbortSignal.timeout(5000)});
+    let text="",size=0;const dec=new TextDecoder();
+    if(r.ok&&r.body)for await(const part of r.body){size+=part.length;if(size>METADATA_MAX)return {status:200,text:""};text+=dec.decode(part,{stream:true})}
+    value={status:r.status,text:text+dec.decode()};
+  }
+  if(metadataCache.size>=50)metadataCache.delete(metadataCache.keys().next().value);
+  if(value.status===200)metadataCache.set(u.href,{at:now,value});
+  return value;
+}
 async function client(env,id){
   if(typeof id!=="string"||id.length<8||id.length>512)return null;
   const row=await env.DB.prepare("SELECT id,name,redirect_uris,secret_digest FROM idc_oauth_clients WHERE id=?").bind(id).first();
@@ -65,10 +100,11 @@ async function client(env,id){
   if(u.protocol!=="https:"||u.hash)return null;
   const known=KNOWN_CLIENTS[id]?{id,...KNOWN_CLIENTS[id],secret_digest:null,cimd:true}:chatgptClient(id);
   if(env.IDC_FETCH_CLIENT_METADATA==="0")return known;
+  if(!publicHost(u))return known;
   try{
-    const r=await fetch(u,{headers:{Accept:"application/json","User-Agent":"Kassentra-IDC/1 (+MCP client metadata)"},redirect:"error",signal:AbortSignal.timeout(5000)});
-    if(!r.ok){console.log("IDC_CIMD_FETCH",r.status,u.hostname);return known;}
-    const text=r.ok?await r.text():"";if(!text||text.length>16384)return null;
+    const r=await metadataText(env,u);
+    if(r.status!==200){console.log("IDC_CIMD_FETCH",r.status,u.hostname);return known;}
+    const text=r.text;if(!text)return null;
     const m=JSON.parse(text);
     if(m.client_id!==id||!Array.isArray(m.redirect_uris)||!m.redirect_uris.length||m.redirect_uris.length>10||!m.redirect_uris.every(redirectOk))return null;
     return {id,name:String(m.client_name||u.hostname).slice(0,100),redirect_uris:m.redirect_uris,secret_digest:null,cimd:true};
@@ -91,7 +127,10 @@ async function register(request,env){
   const method=m.token_endpoint_auth_method||"none";
   if(!["none","client_secret_post","client_secret_basic"].includes(method))return oauthError("invalid_client_metadata","token_endpoint_auth_method");
   const n=(await env.DB.prepare("SELECT count(*) AS n FROM idc_oauth_clients").bind().first()).n;
-  if(n>=MAX_CLIENTS)return oauthError("temporarily_unavailable",503,"client limit");
+  // C421: a full list gives up its oldest entry that nobody is signed in with.
+  if(n>=MAX_CLIENTS&&!changed(await env.DB.prepare(`DELETE FROM idc_oauth_clients WHERE id=(SELECT c.id FROM idc_oauth_clients c
+    WHERE c.created<? AND NOT EXISTS(SELECT 1 FROM idc_oauth_tokens t WHERE t.client=c.id AND t.revoked=0 AND t.expires>?)
+    ORDER BY c.created LIMIT 1)`).bind(Date.now()-300_000,Date.now()).run()))return oauthError("temporarily_unavailable",503,"client limit");
   const id="idc-"+random(18),secret=method==="none"?null:random(32);
   const name=String(m.client_name||"MCP client").replace(/[\u0000-\u001f]/g,"").slice(0,100)||"MCP client";
   await env.DB.prepare("INSERT INTO idc_oauth_clients(id,name,redirect_uris,secret_digest,created) VALUES(?,?,?,?,?)").bind(id,name,JSON.stringify(uris),secret?await sha256(secret):null,Date.now()).run();
@@ -109,7 +148,7 @@ async function authorize(request,env,url,base){
   const p=request.method==="POST"?Object.fromEntries(new URLSearchParams((await request.text()).slice(0,8192))):Object.fromEntries(url.searchParams);
   const c=await client(env,p.client_id);
   if(!c)return page(t("auth.error_title"),"<p>"+esc(t("auth.unknown_app"))+"</p>",null,tr);
-  if(!p.redirect_uri||!c.redirect_uris.includes(p.redirect_uri))return page(t("auth.error_title"),"<p>"+esc(t("auth.redirect_mismatch"))+"</p>",null,tr);
+  if(!redirectAllowed(c.redirect_uris,p.redirect_uri))return page(t("auth.error_title"),"<p>"+esc(t("auth.redirect_mismatch"))+"</p>",null,tr);
   const back=params=>{const u=new URL(p.redirect_uri);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);if(p.state)u.searchParams.set("state",p.state);u.searchParams.set("iss",base);return new Response(null,{status:302,headers:{...sec,Location:u.toString()}})};
   if(p.response_type!=="code")return back({error:"unsupported_response_type"});
   if(p.code_challenge_method!=="S256"||!/^[A-Za-z0-9._~-]{43,128}$/.test(p.code_challenge||""))return back({error:"invalid_request",error_description:"PKCE S256 required"});
@@ -130,11 +169,14 @@ async function authorize(request,env,url,base){
   return page(t("auth.consent_title"),head+"<p>"+esc(t("auth.consent_text"))+"</p>"+keyForm(hidden,tr),null,tr);
 }
 
-async function issue(env,clientId,owner){
-  const access=random(32),refresh=random(32),now=Date.now();
-  await env.DB.prepare("INSERT INTO idc_oauth_tokens(digest,kind,client,owner,expires,created) VALUES(?,?,?,?,?,?)").bind(await sha256(access),"access",clientId,owner,now+ACCESS_TTL,now).run();
-  await env.DB.prepare("INSERT INTO idc_oauth_tokens(digest,kind,client,owner,expires,created) VALUES(?,?,?,?,?,?)").bind(await sha256(refresh),"refresh",clientId,owner,now+REFRESH_TTL,now).run();
-  return json({access_token:access,token_type:"Bearer",expires_in:ACCESS_TTL/1000,refresh_token:refresh,scope:"idc"});
+// C421: every refresh token belongs to one sign-in ("family") that ends 90 days after the owner's consent.
+const FAMILY_TTL=90*86400_000,REUSE_GRACE=60_000;
+async function issue(env,clientId,owner,family=random(16),started=Date.now()){
+  const access=random(32),refresh=random(32),now=Date.now(),end=started+FAMILY_TTL;
+  const add=async(value,kind,ttl)=>env.DB.prepare("INSERT INTO idc_oauth_tokens(digest,kind,client,owner,expires,created,family,started) VALUES(?,?,?,?,?,?,?,?)")
+    .bind(await sha256(value),kind,clientId,owner,Math.min(now+ttl,end),now,family,started).run();
+  await add(access,"access",ACCESS_TTL);await add(refresh,"refresh",REFRESH_TTL);
+  return json({access_token:access,token_type:"Bearer",expires_in:Math.floor(Math.min(ACCESS_TTL,end-now)/1000),refresh_token:refresh,scope:"idc"});
 }
 
 async function token(request,env){
@@ -149,21 +191,31 @@ async function token(request,env){
   if(p.grant_type==="authorization_code"){
     if(typeof p.code!=="string"||typeof p.code_verifier!=="string"||!/^[A-Za-z0-9._~-]{43,128}$/.test(p.code_verifier))return oauthError("invalid_request");
     const d=await sha256(p.code);
-    const row=await env.DB.prepare("SELECT redirect_uri,challenge,owner FROM idc_oauth_codes WHERE digest=? AND client=?").bind(d,c.id).first();
-    if(!row)return oauthError("invalid_grant");
+    const row=await env.DB.prepare("SELECT redirect_uri,challenge,owner,expires FROM idc_oauth_codes WHERE digest=? AND client=?").bind(d,c.id).first();
+    if(!row||row.expires<=now)return oauthError("invalid_grant");
+    // C421: a request that does not prove it is the same app changes nothing.
+    if(row.redirect_uri!==p.redirect_uri)return oauthError("invalid_grant");
+    if(!same(b64url(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p.code_verifier))),row.challenge))return oauthError("invalid_grant");
     // One-time: a replayed code revokes every token of that client.
     if(!changed(await env.DB.prepare("UPDATE idc_oauth_codes SET used=1 WHERE digest=? AND used=0 AND expires>?").bind(d,now).run())){
       await env.DB.prepare("UPDATE idc_oauth_tokens SET revoked=1 WHERE client=?").bind(c.id).run();return oauthError("invalid_grant")}
-    if(row.redirect_uri!==p.redirect_uri)return oauthError("invalid_grant");
-    if(!same(b64url(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p.code_verifier))),row.challenge))return oauthError("invalid_grant");
     return issue(env,c.id,row.owner);
   }
   if(p.grant_type==="refresh_token"){
     if(typeof p.refresh_token!=="string")return oauthError("invalid_request");
     const d=await sha256(p.refresh_token);
-    const row=await env.DB.prepare("SELECT owner FROM idc_oauth_tokens WHERE digest=? AND kind='refresh' AND client=? AND revoked=0 AND expires>?").bind(d,c.id,now).first();
-    if(!row||!changed(await env.DB.prepare("UPDATE idc_oauth_tokens SET revoked=1 WHERE digest=? AND revoked=0").bind(d).run()))return oauthError("invalid_grant");
-    return issue(env,c.id,row.owner);
+    const row=await env.DB.prepare("SELECT owner,revoked,expires,family,started,rotated FROM idc_oauth_tokens WHERE digest=? AND kind='refresh' AND client=?").bind(d,c.id).first();
+    if(!row)return oauthError("invalid_grant");
+    const family=row.family||random(16);
+    if(row.revoked){
+      // Used again later than a lost answer or two parallel requests explain: somebody else has a copy.
+      if(row.rotated&&row.family&&now-row.rotated>REUSE_GRACE)await env.DB.prepare("UPDATE idc_oauth_tokens SET revoked=1 WHERE family=?").bind(row.family).run();
+      return oauthError("invalid_grant");
+    }
+    const started=row.started??now;
+    if(row.expires<=now||started+FAMILY_TTL<=now)return oauthError("invalid_grant");
+    if(!changed(await env.DB.prepare("UPDATE idc_oauth_tokens SET revoked=1,rotated=?,family=?,started=? WHERE digest=? AND revoked=0").bind(now,family,started,d).run()))return oauthError("invalid_grant");
+    return issue(env,c.id,row.owner,family,started);
   }
   return oauthError("unsupported_grant_type");
 }
@@ -268,7 +320,7 @@ async function longPoll(request,env,base,path){
 // ---- Access requests: the AI asks, the owner approves with one tap on a link (works in every client).
 const REQUEST_TOOL={name:"idc_request_access",title:"Request access to a device",
   description:"Ask the owner to open a shift on a device so you can work on it. Returns a link the owner taps to approve (1, 8 or 12 hours, optionally with the phone via ADB). Tell the owner to open the link, then check idc_get_access_status. Use when operations are denied because no shift is open.",
-  inputSchema:{type:"object",additionalProperties:false,properties:{device_id:{type:"string",pattern:"^[0-9a-f-]{36}$"},hours:{type:"integer",enum:[1,8,12]},phone:{type:"boolean"}},required:["hours"]},
+  inputSchema:{type:"object",additionalProperties:false,properties:{device_id:{type:"string",pattern:"^[0-9a-f-]{36}$",description:"Device to open: device_id from idc_list_devices. Omit for the primary device."},hours:{type:"integer",enum:[1,8,12],description:"How long to ask for, in hours."},phone:{type:"boolean",description:"true also asks for the Android phone over ADB. Default false."}},required:["hours"]},
   annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false},
   // MCP Apps (C174): clients that render ui:// resources (ChatGPT) show the approval card in chat; others use the text link.
   _meta:{ui:{resourceUri:"ui://kassentra/access.html"},"openai/outputTemplate":"ui://kassentra/access.html"}};
@@ -350,15 +402,32 @@ async function requestAccess(env,base,who,id,args,url=false){
   const d=a.device_id?devices.find(x=>x.device===a.device_id):devices.length===1?devices[0]:null;
   if(!d)return toolText(id,devices.length?"Choose a device_id: "+list.map(x=>x.label+" = "+x.device_id).join("; "):"No paired devices. The owner pairs one at "+base+"/owner.",{devices:list},true);
   const rid=random(32),now=Date.now(),name=(who.name||"AI client").slice(0,100);
+  if((await env.DB.prepare("SELECT count(*) AS n FROM idc_access_requests WHERE owner=? AND state='pending' AND expires>?").bind(who.owner,now).first()).n>=5)
+    return toolText(id,"Several access requests already wait for the owner. Wait for an answer before asking again.",null,true);
   await env.DB.prepare("DELETE FROM idc_access_requests WHERE expires<?").bind(now-86400_000).run();
   await env.DB.prepare("INSERT INTO idc_access_requests(id,owner,device,hours,android,client_name,created,expires) VALUES(?,?,?,?,?,?,?,?)").bind(rid,who.owner,d.device,a.hours,a.phone?1:0,name,now,now+1800_000).run();
   const link=base+"/owner/access/"+rid;
+  // C421: the owner's app has already shown this request. Wait for its answer instead of opening a second window in the chat.
+  const app=await env.DB.prepare("SELECT 1 AS x FROM idc_owner_apps WHERE kind='token' AND owner=? AND revoked=0 AND expires>? AND last_used>? LIMIT 1").bind(who.owner,now,now-3600_000).first();
+  if(app){
+    const end=now+(env.IDC_ACCESS_HOLD_MS??CONFIRM_HOLD);let state="pending";
+    while(true){
+      state=(await env.DB.prepare("SELECT state FROM idc_access_requests WHERE id=?").bind(rid).first())?.state;
+      if(state!=="pending"||Date.now()>=end)break;
+      await sleep(Math.min(1500,end-Date.now()));
+    }
+    const how={device_id:d.device,hours:a.hours,phone:!!a.phone};
+    if(state==="approved")return toolText(id,`The owner approved access for ${a.hours} h${a.phone?" with the phone (ADB)":""}. Continue the task on device ${d.device}.`,{approved:true,...how});
+    if(state!=="pending")return toolText(id,"The owner declined this access request. Do not retry unless the owner asks.",{approved:false,...how},true);
+    url=false;
+  }
   if(url)return rpc(id,{resultType:"input_required",inputRequests:{access:{method:"elicitation/create",params:{mode:"url",url:link,
     message:`${name} asks to work on ${d.label||d.device} for ${a.hours} h${a.phone?" with the phone (ADB)":""}. Open the link, sign in if asked, and tap Allow; then continue here.`}}},requestState:"v1."+rid});
   // The device name comes first so the AI reports the machine the request was actually made for (C173: ChatGPT named another one).
   const label=d.label||d.device.slice(0,8);
   return toolText(id,`Device: ${label} (${d.device}), ${a.hours} h${a.phone?", with phone (ADB)":""}.\nAsk the owner to open this link and approve (valid 30 minutes): ${link}\nThen call idc_get_access_status.`,{device_label:label,approval_url:link,device_id:d.device,hours:a.hours,phone:!!a.phone,expires_in:1800});
 }
+const CACHEABLE=["server/discover","tools/list","prompts/list","resources/list","resources/templates/list","resources/read"];
 // 2026-07-28: every result carries resultType; list results carry cache hints; tools/list also gets the server-added tool.
 async function v26Result(res,v26,msg){
   if(!v26)return res;
@@ -367,7 +436,9 @@ async function v26Result(res,v26,msg){
     if(j&&j.result&&typeof j.result==="object"){
       if(!j.result.resultType)j.result.resultType="complete";
       if(msg?.method==="initialize"&&j.result.capabilities&&typeof j.result.capabilities==="object")j.result.capabilities.resources={};
-      if(msg?.method==="tools/list"){if(Array.isArray(j.result.tools)&&!j.result.tools.some(t=>t.name===REQUEST_TOOL.name))j.result.tools.push(REQUEST_TOOL,extensionTool);j.result.ttlMs=60000;j.result.cacheScope="private"}
+      if(msg?.method==="tools/list"){if(Array.isArray(j.result.tools)&&!j.result.tools.some(t=>t.name===REQUEST_TOOL.name))j.result.tools.push(REQUEST_TOOL,extensionTool)}
+      // C423: cache hints are required on every cacheable result; without them Claude refuses to draw the access card.
+      if(CACHEABLE.includes(msg?.method)&&j.result.resultType==="complete"){j.result.ttlMs??=60000;j.result.cacheScope??="private"}
     }
     return json(j);
   }catch{return res}
@@ -375,6 +446,7 @@ async function v26Result(res,v26,msg){
 // ---- A3 safety: STOP switch and owner confirmation of dangerous actions (rules in safety.js).
 const CONFIRM_TTL=120_000,CONFIRM_HOLD=45_000,ALLOW_TTL=600_000;
 import {internalName,publicName} from "../worker/device-worker.js";
+import {CMD_MAX} from "../worker/device-scope.js";
 async function resume(env,owner){if((await rulesOf(env.DB,owner)).stopped)await saveRules(env.DB,owner,{stopped:false})}
 async function guard(env,who,msg){
   const op=publicName(msg.params.name),args=msg.params.arguments&&typeof msg.params.arguments==="object"?msg.params.arguments:{};
@@ -383,19 +455,29 @@ async function guard(env,who,msg){
     return toolText(msg.id,"STOPPED: the owner pressed STOP in the Kassentra IDC app, all AI actions are paused. Do not retry or work around it; tell the owner and wait until they resume access.",{stopped:true},true);
   if(typeof args.device_id==="string"&&/^[0-9a-f-]{36}$/.test(args.device_id)){
     const why=deviceDenial(op,args,await deviceRulesOf(env.DB,who.owner,args.device_id));
-    if(why)return toolText(msg.id,"DENIED by the owner's limits for this machine ("+why+(why==="read-only"?": only reading tools are allowed":why==="folder"?": file tools may use only the folders the owner allowed":": this kind of command is forbidden here")+"). It was not run. Do not work around it; ask the owner if you need it.",{denied:why},true);
+    if(why)return toolText(msg.id,"DENIED by the owner's limits for this machine ("+why+(why==="read-only"?": only reading tools are allowed":why==="unavailable"?": the limits cannot be read right now, so nothing is allowed":why==="folder"?": file tools may use only the folders the owner allowed":": this kind of command is forbidden here")+"). It was not run. Do not work around it; ask the owner if you need it.",{denied:why},true);
   }
   const cats=classify(op,args,rules);
   if(!cats.length)return null;
-  const h=await sha256(who.owner+"\n"+internalName(op)+"\n"+JSON.stringify(args));let now=Date.now();
+  // C424: what the computer would refuse anyway is not shown to the owner for an answer.
+  if(typeof args.command==="string"&&new TextEncoder().encode(args.command).length>CMD_MAX)
+    return toolText(msg.id,"NOT RUN: a command may have at most 16 KB. Write the script to a workspace file with idc_write_file and run it, or split it.",{confirmation:"too_long"},true);
+  const detail=detailOf(op,args);
+  if(detail.length>DETAIL_MAX)return toolText(msg.id,"NOT RUN: this text needs the owner's confirmation but is too long to show in full. Split it into smaller steps.",{confirmation:"too_long"},true);
+  // C421: an answer is good for this app and this access only.
+  const access=async()=>typeof args.device_id==="string"?String((await env.DB.prepare("SELECT expires FROM stage1b_linux_authorized_devices_v3 WHERE device=? AND owner=?").bind(args.device_id,await sha256(who.owner)).first())?.expires??""):"";
+  const epoch=await access();
+  const h=await sha256([who.owner,who.client||who.name||"",epoch,internalName(op),JSON.stringify(args)].join("\n"));let now=Date.now();
   const take=()=>env.DB.prepare("UPDATE idc_confirmations SET state='used' WHERE id=(SELECT id FROM idc_confirmations WHERE owner=? AND args_hash=? AND state='allowed' AND expires>? ORDER BY created DESC LIMIT 1) RETURNING id").bind(who.owner,h,Date.now()).first();
   if(await take())return null;
   let row=await env.DB.prepare("SELECT id,expires FROM idc_confirmations WHERE owner=? AND args_hash=? AND state='pending' AND expires>? ORDER BY created DESC LIMIT 1").bind(who.owner,h,now).first();
   if(!row){
+    const waiting=(await env.DB.prepare("SELECT count(*) AS n FROM idc_confirmations WHERE owner=? AND state='pending' AND expires>?").bind(who.owner,now).first()).n;
+    if(waiting>=5)return toolText(msg.id,"NOT RUN: five actions already wait for the owner's answer. Wait for it before asking for more.",{confirmation:"busy"},true);
     row={id:random(32),expires:now+CONFIRM_TTL};
     await env.DB.prepare("DELETE FROM idc_confirmations WHERE expires<?").bind(now-86400_000).run();
-    await env.DB.prepare("INSERT INTO idc_confirmations(id,owner,device,client,tool,detail,categories,args_hash,created,expires) VALUES(?,?,?,?,?,?,?,?,?,?)")
-      .bind(row.id,who.owner,typeof args.device_id==="string"?args.device_id.slice(0,36):"",(who.name||"AI").slice(0,100),op.slice(0,64),detailOf(op,args),JSON.stringify(cats),h,now,row.expires).run();
+    await env.DB.prepare("INSERT INTO idc_confirmations(id,owner,device,client,tool,detail,mode,categories,args_hash,created,expires) VALUES(?,?,?,?,?,?,?,?,?,?,?)")
+      .bind(row.id,who.owner,typeof args.device_id==="string"?args.device_id.slice(0,36):"",(who.name||"AI").slice(0,100),op.slice(0,64),detail,modeOf(op,args),JSON.stringify(cats),h,now,row.expires).run();
   }
   // Hold the call while the owner decides, so a quick tap on the phone needs no retry.
   const deadline=Math.min(now+CONFIRM_HOLD,row.expires);let state="pending";
@@ -405,6 +487,7 @@ async function guard(env,who,msg){
     await sleep(Math.min(1500,deadline-Date.now()));
   }
   const what="This action ("+cats.join(", ")+") needs the owner's confirmation in the Kassentra IDC app";
+  if(state==="allowed"&&await access()!==epoch)return toolText(msg.id,"NOT RUN: the access changed while the owner was answering. Ask again.",{confirmation:"expired"},true);
   if(state==="allowed"&&await take())return null;
   if(state==="denied"||state==="used")return toolText(msg.id,"DENIED: the owner refused this action. It was not run. Do not run it another way; ask the owner what to do instead.",{confirmation:"denied"},true);
   if(Date.now()>=row.expires){
@@ -655,7 +738,7 @@ async function appApi(request,env,path,owner){
     const win=new URL(request.url).searchParams.get("os")==="windows";
     const b=typeof env.deviceBundle==="function"?env.deviceBundle(win?"windows":"linux"):null;
     if(!b)return json({error:"not_available"},404);
-    return new Response(b.bytes,{status:200,headers:{"Content-Type":win?"application/octet-stream":"application/gzip","Cache-Control":"no-store","X-IDC-Bundle-Name":b.name,"X-IDC-Bundle-Sha256":b.sha256,"X-Content-Type-Options":"nosniff"}});
+    return new Response(b.bytes,{status:200,headers:{"Content-Type":win?"application/octet-stream":"application/gzip","Cache-Control":"no-store","X-IDC-Bundle-Name":b.name,"X-IDC-Bundle-Sha256":b.sha256,...(b.signature?{"X-IDC-Bundle-Signature":b.signature}:{}),"X-Content-Type-Options":"nosniff"}});
   }
   if(path==="/app/v1/journal"&&request.method==="GET"){
     const id=new URL(request.url).searchParams.get("device")||"";
@@ -679,14 +762,14 @@ async function appApi(request,env,path,owner){
     }
     const {results}=await env.DB.prepare("SELECT id,client_name,device,hours,android,created,expires FROM idc_access_requests WHERE owner=? AND state='pending' AND expires>? ORDER BY created DESC LIMIT 20").bind(owner,now).all();
     const label=id=>devices.find(x=>x.device===id)?.label||id.slice(0,8);
-    const conf=(await env.DB.prepare("SELECT id,client,device,tool,detail,categories,created,expires FROM idc_confirmations WHERE owner=? AND state='pending' AND expires>? ORDER BY created DESC LIMIT 20").bind(owner,now).all()).results;
+    const conf=(await env.DB.prepare("SELECT id,client,device,tool,detail,mode,categories,created,expires FROM idc_confirmations WHERE owner=? AND state='pending' AND expires>? ORDER BY created DESC LIMIT 20").bind(owner,now).all()).results;
     const rules=await rulesOf(env.DB,owner);
     const rows=await env.DB.prepare("SELECT p.* "+unpaired+" ORDER BY p.expires").bind(now).all();
     const pending_devices=await Promise.all(rows.results.map(async row=>({
       device_id:row.device,short_code:await shortCode(row),expires:row.expires
     })));
     return json({phone_only:true,pending_devices,devices:out,requests:results.map(r=>({id:r.id,client:r.client_name,device_id:r.device,device_label:label(r.device),hours:r.hours,phone:!!r.android,created:r.created,expires:r.expires})),
-      confirmations:conf.map(c=>({id:c.id,client:c.client,device_id:c.device,device_label:c.device?label(c.device):"",tool:c.tool,detail:c.detail,categories:JSON.parse(c.categories),created:c.created,expires:c.expires})),
+      confirmations:conf.map(c=>({id:c.id,client:c.client,device_id:c.device,device_label:c.device?label(c.device):"",tool:c.tool,detail:c.detail,mode:c.mode,categories:JSON.parse(c.categories),created:c.created,expires:c.expires})),
       stopped:rules.stopped,safety:{off:rules.off,custom:rules.custom,categories:[...CATEGORIES.map(c=>({id:c.id,name:c.ru})),{id:"custom",name:"Свои слова"}]},
       pending_hash,now,extensions:(await pending(env.DB,owner,now)).map(r=>({...r,device_label:label(r.device_id)}))});
   }
@@ -736,6 +819,8 @@ async function appApi(request,env,path,owner){
     if(request.method==="GET")return json(await deviceRulesOf(env.DB,owner,d.device));
     const r=cleanDeviceRules(await jsonBody(request,8192));if(!r)return json({error:"bad_request"},400);
     await saveDeviceRules(env.DB,owner,d.device,r);
+    // C421: what waits in the queue is checked again when it starts; an "Allow" given before is void.
+    await env.DB.prepare("UPDATE idc_confirmations SET state='denied' WHERE owner=? AND device=? AND state='allowed'").bind(owner,d.device).run();
     return json(r);
   }
   m=path.match(/^\/app\/v1\/devices\/([0-9a-f-]{36})\/shift$/);

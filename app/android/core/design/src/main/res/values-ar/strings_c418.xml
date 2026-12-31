@@ -1,0 +1,26 @@
+<resources>
+    <string name="c418_auto">البحث عن تحديثات</string>
+    <string name="c418_daily">مرة يوميًا عند فتح التطبيق</string>
+    <string name="c418_check">البحث عن تحديثات الآن</string>
+    <string name="c418_latest">لديك أحدث إصدار</string>
+    <string name="c418_offline">تعذّر الاتصال بـ GitHub. تحقق من اتصالك.</string>
+    <string name="c418_new">الإصدار %1$s متاح</string>
+    <string name="c418_notes">ما الجديد؟</string>
+    <string name="c418_update">تحديث</string>
+    <string name="c418_later">لاحقًا</string>
+    <string name="c418_metered">هل تريد تنزيل %1$d ميغابايت عبر بيانات الهاتف؟</string>
+    <string name="c418_download">تنزيل</string>
+    <string name="c418_invalid">لم يجتز الملف التحقق ولن يتم تثبيته.</string>
+    <string name="c418_failed">تعذّر التحديث. حاول مرة أخرى.</string>
+    <string name="c418_install">تثبيت</string>
+    <string name="c418_permission">اسمح بالتثبيت من هذا التطبيق في إعدادات Android، ثم ارجع واضغط على تثبيت.</string>
+    <string name="c418_settings">فتح الإعدادات</string>
+    <string name="c418_ai">ربط الذكاء الاصطناعي</string>
+    <string name="c418_address">عنوان Claude وChatGPT</string>
+    <string name="c418_copy">نسخ</string>
+    <string name="c418_hint">الصق الأمر في الطرفية على الكمبيوتر. سيفتح المتصفح لتسجيل الدخول بمفتاح المالك.</string>
+    <string name="c418_q_update">كيف أحدّث التطبيق؟</string>
+    <string name="c418_a_update">1) افتح «حول التطبيق» واضغط على «البحث عن تحديثات الآن».\n2) إذا توفر إصدار جديد، اضغط على «تحديث».\n3) اضغط على «تثبيت» وأكّد في Android.</string>
+    <string name="c418_q_ai">كيف أربط Claude Code أو Codex؟</string>
+    <string name="c418_a_ai">1) في «الوصول»، افتح «الخوادم» واختر خادمًا.\n2) انسخ الأمر المطلوب من «ربط الذكاء الاصطناعي».\n3) الصقه في الطرفية على الكمبيوتر وسجّل الدخول في المتصفح بمفتاح المالك.</string>
+</resources>

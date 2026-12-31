@@ -1,0 +1,26 @@
+<resources>
+    <string name="c418_auto">Buscar actualizaciones</string>
+    <string name="c418_daily">Una vez al día al abrir la aplicación</string>
+    <string name="c418_check">Buscar actualizaciones ahora</string>
+    <string name="c418_latest">Tienes la última versión</string>
+    <string name="c418_offline">No hay conexión con GitHub. Revisa tu conexión.</string>
+    <string name="c418_new">Ya está disponible la versión %1$s</string>
+    <string name="c418_notes">Novedades</string>
+    <string name="c418_update">Actualizar</string>
+    <string name="c418_later">Más tarde</string>
+    <string name="c418_metered">¿Descargar %1$d MB con datos móviles?</string>
+    <string name="c418_download">Descargar</string>
+    <string name="c418_invalid">El archivo no pasó la verificación y no se instalará.</string>
+    <string name="c418_failed">No se pudo actualizar. Inténtalo de nuevo.</string>
+    <string name="c418_install">Instalar</string>
+    <string name="c418_permission">Permite las instalaciones desde esta aplicación en los ajustes de Android. Vuelve y pulsa Instalar.</string>
+    <string name="c418_settings">Abrir ajustes</string>
+    <string name="c418_ai">Conectar IA</string>
+    <string name="c418_address">Dirección para Claude y ChatGPT</string>
+    <string name="c418_copy">Copiar</string>
+    <string name="c418_hint">Pega el comando en la terminal del ordenador. Se abrirá el navegador para iniciar sesión con la clave del propietario.</string>
+    <string name="c418_q_update">¿Cómo actualizo la aplicación?</string>
+    <string name="c418_a_update">1) Abre Acerca de y pulsa Buscar actualizaciones ahora.\n2) Si hay una versión nueva, pulsa Actualizar.\n3) Pulsa Instalar y confirma en Android.</string>
+    <string name="c418_q_ai">¿Cómo conecto Claude Code o Codex?</string>
+    <string name="c418_a_ai">1) En Acceso de IA, abre Servidores y elige un servidor.\n2) En Conectar IA, copia el comando que necesitas.\n3) Pégalo en la terminal del ordenador e inicia sesión en el navegador con la clave del propietario.</string>
+</resources>

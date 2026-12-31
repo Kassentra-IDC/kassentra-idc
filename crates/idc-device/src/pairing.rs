@@ -270,7 +270,10 @@ pub fn show_code(identity: &Identity) -> String {
 pub fn server_origins(config_dir: &Path) -> Result<Vec<String>> {
     let path = config_dir.join("server");
     if !path.exists() {
-        bail!("no IDC server set: run Kassentra IDC Setup or write your server address to {}", path.display());
+        bail!(
+            "no IDC server set: run Kassentra IDC Setup or write your server address to {}",
+            path.display()
+        );
     }
     let text = fs::read_to_string(&path).context("cannot read the server file")?;
     let mut origins = Vec::new();
@@ -307,17 +310,34 @@ pub fn validate_service(service: &str, config_dir: &Path) -> Result<()> {
     Ok(())
 }
 
+fn pairing_client() -> Result<reqwest::Client> {
+    reqwest::Client::builder()
+        .no_proxy()
+        .https_only(true)
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(Duration::from_secs(10))
+        .build()
+        .context("cannot build the https client")
+}
+
+async fn read_limited(mut response: reqwest::Response) -> Result<Vec<u8>> {
+    let mut raw = Vec::new();
+    while let Some(chunk) = response.chunk().await.context("pairing response failed")? {
+        if raw.len() + chunk.len() > MAX_STATE_BYTES {
+            bail!("oversized response");
+        }
+        raw.extend_from_slice(&chunk);
+    }
+    Ok(raw)
+}
+
 /// Asks every server to accept the pairing: POST /device-pair/request,
 /// 202 and {"pending":true} are expected, redirects are not followed.
 pub async fn request(identity: &Identity, origins: &[String], service: Option<&str>) -> Result<()> {
     if origins.is_empty() {
         bail!("no server origin");
     }
-    let client = reqwest::Client::builder()
-        .redirect(reqwest::redirect::Policy::none())
-        .timeout(Duration::from_secs(10))
-        .build()
-        .context("cannot build the https client")?;
+    let client = pairing_client()?;
     let body = payload(identity);
     for origin in origins {
         let host = origin
@@ -340,10 +360,7 @@ pub async fn request(identity: &Identity, origins: &[String], service: Option<&s
                 bail!("oversized response");
             }
         }
-        let raw = response.bytes().await.context("pairing response failed")?;
-        if raw.len() > MAX_STATE_BYTES {
-            bail!("oversized response");
-        }
+        let raw = read_limited(response).await?;
         if status.as_u16() != 202 {
             bail!("pairing not accepted");
         }
@@ -485,4 +502,53 @@ pub fn sha256(data: &[u8]) -> [u8; 32] {
 /// sha256 of the data, lower-case hex.
 pub fn sha256_hex(data: &[u8]) -> String {
     hex(&sha256(data))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::net::TcpListener;
+
+    #[test]
+    fn client_refuses_plain_http() {
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap();
+        let client = pairing_client().unwrap();
+        let result = rt.block_on(client.post("http://127.0.0.1:9/x").send());
+        assert!(result.is_err());
+    }
+
+    #[tokio::test]
+    async fn long_response_without_content_length_is_rejected() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server = std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut request = [0u8; 1024];
+            let _ = stream.read(&mut request);
+            let _ = stream.write_all(b"HTTP/1.1 202 Accepted\r\nConnection: close\r\n\r\n");
+            let block = vec![b'a'; 1024];
+            for _ in 0..256 {
+                if stream.write_all(&block).is_err() {
+                    break;
+                }
+            }
+        });
+        let client = reqwest::Client::builder()
+            .no_proxy()
+            .redirect(reqwest::redirect::Policy::none())
+            .timeout(Duration::from_secs(5))
+            .build()
+            .unwrap();
+        let response = client
+            .post(format!("http://{addr}/device-pair/request"))
+            .json(&json!({}))
+            .send()
+            .await
+            .unwrap();
+        assert!(read_limited(response).await.is_err());
+        server.join().unwrap();
+    }
 }

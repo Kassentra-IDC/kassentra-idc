@@ -66,7 +66,7 @@ object FilesOpenExtras {
         open.path?.let { i.putExtra(PATH, it) }
         open.tree?.let { i.putExtra(TREE, it.toString()) }
         open.names?.let { i.putStringArrayListExtra(NAMES, ArrayList(it)) }
-        return i
+        return NavigationIdentity.mark(c, i)
     }
 
     fun read(intent: Intent?): FilesOpen? {
@@ -471,4 +471,23 @@ class TransferService : Service() {
         current?.let { TransferHub.finish(it.id) }
         super.onDestroy()
     }
+}
+
+
+object NavigationIdentity {
+    private const val EXTRA = "internal_navigation"
+
+    private fun prefs(c: Context) = c.getSharedPreferences(EXTRA, Context.MODE_PRIVATE)
+
+    @Synchronized
+    fun mark(c: Context, intent: Intent): Intent {
+        val store = prefs(c)
+        val token = store.getString(EXTRA, null) ?: java.util.UUID.randomUUID().toString().also {
+            store.edit().putString(EXTRA, it).apply()
+        }
+        return intent.putExtra(EXTRA, token)
+    }
+
+    fun accepts(c: Context, intent: Intent) =
+        matchesNavigation(prefs(c).getString(EXTRA, null), intent.getStringExtra(EXTRA))
 }

@@ -4,6 +4,9 @@
 //   node server/node.mjs CONFIG.json
 // CONFIG (0600): {"listen_port":8787,"database":"/path/idc.sqlite","env":{IDC_PUBLIC_ORIGIN,IDC_OWNER_KEY_SHA256,...}}
 import http from "node:http";
+import https from "node:https";
+import {lookup} from "node:dns";
+import {isIP} from "node:net";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync,statSync,readdirSync} from "node:fs";
 import {createHash} from "node:crypto";
@@ -51,13 +54,45 @@ export function deviceBundles(dir){
     if(!newest)return null;
     const bytes=readFileSync(join(dir,newest.n));
     if(bytes.length>64*1024*1024)return null;
-    return {name:newest.n,bytes,sha256:createHash("sha256").update(bytes).digest("hex")};
+    // C421: the release signature next to the bundle; the app installs only what this signature covers.
+    let signature="";try{signature=readFileSync(join(dir,newest.n+".sig")).toString("base64")}catch{}
+    return {name:newest.n,bytes,sha256:createHash("sha256").update(bytes).digest("hex"),...(signature&&signature.length<=4096?{signature}:{})};
   };
+}
+
+// C421: a client's metadata is fetched over https only from an address of the public internet. The address is
+// checked in the very lookup the connection uses, so a changed DNS answer does not matter.
+export function publicAddress(ip){
+  if(isIP(ip)===4){
+    const [a,b,c]=ip.split(".").map(Number);
+    return !(a===0||a===10||a===127||a>=224||a===100&&b>=64&&b<=127||a===169&&b===254||a===172&&b>=16&&b<=31||a===192&&b===168||a===192&&b===0&&(c===0||c===2)||a===198&&(b===18||b===19||b===51&&c===100)||a===203&&b===0&&c===113);
+  }
+  return isIP(ip)===6&&/^[23][0-9a-f]{3}:/i.test(ip)&&!/^(?:2001:0{0,3}:|2001::|2001:0?db8:|2002:|3fff:)/i.test(ip);
+}
+function publicLookup(host,options,done){
+  lookup(host,{...options,all:true},(error,list)=>{
+    if(!error&&(!list.length||!list.every(x=>publicAddress(x.address))))error=Object.assign(new Error("address not allowed"),{code:"EADDRNOTAVAIL"});
+    if(error)return done(error);
+    options.all?done(null,list):done(null,list[0].address,list[0].family);
+  });
+}
+export function fetchMetadata(url,headers,max){
+  return new Promise((resolve,reject)=>{
+    const req=https.get(url,{headers,lookup:publicLookup,agent:false,timeout:5000},res=>{
+      const parts=[];let size=0;
+      if(res.statusCode!==200){res.destroy();return resolve({status:res.statusCode,text:""})}
+      res.on("data",part=>{size+=part.length;if(size>max){res.destroy();resolve({status:200,text:""})}else parts.push(part)});
+      res.on("end",()=>resolve({status:200,text:Buffer.concat(parts).toString("utf8")}));
+      res.on("error",reject);
+    });
+    const timer=setTimeout(()=>req.destroy(new Error("timeout")),5000);
+    req.on("close",()=>clearTimeout(timer));req.on("error",reject);
+  });
 }
 
 export function createServer(config){
   const {db}=openDatabase(config.database);
-  const env={DB:db,KASSENTRA_LINUX_READ_MODE:"release",...config.env,localPolls:new Set()};
+  const env={DB:db,fetchMetadata,KASSENTRA_LINUX_READ_MODE:"release",...config.env,localPolls:new Set()};
   // C326: the newest device service bundle for "Update the service" in the owner's app (self-hosted server only).
   const bundles=config.bundle_dir||join(homedir(),".config","kassentra-idc-server","bundles");
   env.deviceBundle=deviceBundles(bundles);

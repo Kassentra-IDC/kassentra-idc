@@ -102,7 +102,7 @@ test("C413: an AI request for the phone is honest when an access is already open
 
 test("C413: the migration keeps open accesses and the words exist in every language",()=>{
   const db=new DatabaseSync(":memory:"),at=MIGRATIONS.indexOf("0040_phone_window.sql");
-  assert.equal(at,MIGRATIONS.length-1);
+  assert.ok(at>0);
   const run=f=>db.exec(readFileSync(new URL("../drizzle/"+f,import.meta.url),"utf8"));
   MIGRATIONS.slice(0,at).forEach(run);
   const cols="SELECT device,owner,generation,digest,expires,deadline,scope,command_hash,command_job_id FROM stage1b_linux_authorized_devices_v3 ORDER BY device";

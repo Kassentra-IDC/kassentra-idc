@@ -90,9 +90,14 @@ pub struct HttpsQueue {
     pub(crate) waited: bool,
     /// C339: the owner's "change only the workspace" limit for this shift (Landlock on Linux).
     pub sandbox: bool,
+    /// C421: only reading operations for this shift; once set it stays until the shift ends.
+    pub read_only: bool,
     /// C378: the owner lets the file tools work from the home folder for this shift.
     pub files_home: bool,
 }
+/// C421: the longest time a working shift may still have left, whatever the server says (12 h and
+/// 10 min for clock differences). A longer one can only be the read-only access.
+pub(crate) const WORK_LEFT_MAX: u64 = (12 * 60 + 10) * 60_000;
 fn parse_end(s: &str, epoch: u64) -> Result<u64> {
     s.parse::<u64>()
         .ok()
@@ -156,6 +161,7 @@ impl HttpsQueue {
             until: None,
             waited: false,
             sandbox: false,
+            read_only: false,
             files_home: false,
         })
     }
@@ -165,9 +171,17 @@ impl HttpsQueue {
             return Err(fatal("invalid shift identity"));
         }
         let mut q = self.clone();
-        q.until = Some(end);
+        q.until = Some(q.bounded(end));
         q.epoch = Some(epoch);
         Ok(q)
+    }
+    /// The end of the shift as this computer accepts it.
+    fn bounded(&self, end: u64) -> u64 {
+        if self.read_only {
+            end
+        } else {
+            end.min(now() + WORK_LEFT_MAX)
+        }
     }
     fn accept_grant(&mut self, v: &Value) -> Result<Option<u64>> {
         let end = match v.get("grant_until") {
@@ -183,9 +197,13 @@ impl HttpsQueue {
             if self.epoch != Some(epoch) {
                 return Ok(None);
             }
-            self.until = Some(end)
+            self.read_only |= v["readonly"] == true;
+            let end = self.bounded(end);
+            self.until = Some(end);
+            return Ok(Some(end));
         } else {
             self.epoch = Some(epoch);
+            self.read_only = v["readonly"] == true || end > now() + WORK_LEFT_MAX;
             self.sandbox = v["sandbox"] == true;
             self.files_home = v["files_home"] == true && !self.sandbox;
         }
@@ -308,7 +326,7 @@ impl HttpsQueue {
         if self.until.is_some() && path != "/device-agent/grant" {
             if let Some(v) = res.headers().get("x-idc-deadline") {
                 let end = parse_end(v.to_str().unwrap_or(""), self.epoch.unwrap_or(1))?;
-                self.until = Some(end);
+                self.until = Some(self.bounded(end));
             }
         }
         let mut raw = Vec::new();
@@ -344,6 +362,31 @@ mod tests {
             assert!(matches!(status(n, false), Err(Retryable(_))))
         }
         assert!(status(200, false).is_err());
+    }
+    #[test]
+    fn a_working_shift_has_an_upper_bound_on_this_computer() {
+        let id = Some("11111111-1111-4111-8111-111111111111");
+        let mut q = HttpsQueue::new("https://a", "", "", id).unwrap();
+        let start = now() + 3_600_000;
+        q.accept_grant(&json!({"grant_until":start,"shift_id":start}))
+            .unwrap();
+        assert!(!q.read_only);
+        let mut q = q.pinned(start).unwrap();
+        q.accept_grant(&json!({"grant_until":(1u64 << 53) - 1,"shift_id":start}))
+            .unwrap();
+        assert!(q.until.unwrap() <= now() + WORK_LEFT_MAX);
+        q.accept_grant(&json!({"grant_until":start,"shift_id":start,"readonly":true}))
+            .unwrap();
+        q.accept_grant(&json!({"grant_until":start,"shift_id":start}))
+            .unwrap();
+        assert!(q.read_only, "read-only stays until the shift ends");
+        let mut long = HttpsQueue::new("https://a", "", "", id).unwrap();
+        let month = now() + 30 * 86_400_000;
+        assert_eq!(
+            long.accept_grant(&json!({"grant_until":month})).unwrap(),
+            Some(month)
+        );
+        assert!(long.read_only, "a longer access is only for reading");
     }
     #[test]
     fn extension() {

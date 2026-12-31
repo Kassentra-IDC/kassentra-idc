@@ -1,0 +1,16 @@
+<resources>
+    <plurals name="c420_chars">
+        <item quantity="one">%1$d Zeichen</item>
+        <item quantity="other">%1$d Zeichen</item>
+    </plurals>
+    <string name="c420_scroll">Zum Erlauben bis zum Ende scrollen.</string>
+    <string name="c420_signature">Update gestoppt. Die Signatur fehlt oder ist ungültig.</string>
+    <string name="idc_cat_agent">Andere KI, die Dateien ändern darf</string>
+    <string name="idc_cat_hidden">Befehl, dessen Inhalt verborgen ist</string>
+    <string name="c421_mode_background">Läuft im Hintergrund</string>
+    <string name="c421_mode_wait">Wartet bis zu %1$s s</string>
+    <string name="c423_stop_one">Einen Computer stoppen</string>
+    <string name="c423_stop_one_title">Welchen Computer stoppen?</string>
+    <string name="c423_stop_one_note">Der Zugriff endet nur auf diesem Computer, und was die KI dort gestartet hat, wird beendet. Die anderen arbeiten weiter. Die KI kann erneut um Zugriff bitten.</string>
+    <string name="c425_to_end">Bis zum Ende zeigen</string>
+</resources>

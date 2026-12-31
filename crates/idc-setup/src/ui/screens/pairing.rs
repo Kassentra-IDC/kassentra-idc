@@ -18,19 +18,24 @@ impl SetupApp {
             self.cancel_confirm(ui);
             return;
         }
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::PairingTitle))
                 .text_style(TextStyle::Heading)
                 .color(th::TEXT),
         );
-        th::label(ui, RichText::new(self.t(Msg::PairingIntro)).color(th::MUTED));
+        th::label(
+            ui,
+            RichText::new(self.t(Msg::PairingIntro)).color(th::MUTED),
+        );
         ui.add_space(th::CARD_GAP);
 
         th::card().show(ui, |ui| {
             th::full_width(ui);
             match self.wizard.pairing_code.clone() {
                 Some(code) => {
-                    th::label(ui, 
+                    th::label(
+                        ui,
                         RichText::new(self.t(Msg::PairingCodeLabel))
                             .color(th::MUTED)
                             .size(12.0),
@@ -39,7 +44,10 @@ impl SetupApp {
                     self.code_groups(ui, &code.short);
                 }
                 None => {
-                    th::label(ui, RichText::new(self.t(Msg::PairingAutoNote)).color(th::MUTED));
+                    th::label(
+                        ui,
+                        RichText::new(self.t(Msg::PairingAutoNote)).color(th::MUTED),
+                    );
                 }
             }
             ui.add_space(th::CARD_GAP);
@@ -140,7 +148,8 @@ impl SetupApp {
             });
         }
         ui.add_space(6.0);
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::PairingAutoNote))
                 .color(th::MUTED)
                 .size(12.0),

@@ -766,3 +766,116 @@ async fn cancelling_a_waiting_write_leaves_the_file_intact() {
     assert_eq!(std::fs::read_to_string(file).unwrap(), "before");
     assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1);
 }
+
+#[tokio::test]
+async fn bounded_text_page() {
+    let dir = tempfile::tempdir().unwrap();
+    let file = dir.path().join("text");
+    std::fs::write(&file, "x".repeat(1000000)).unwrap();
+    let mut c = ctx(dir.path());
+    c.limits.read_bytes = 16;
+    let result = call("idc_read_file", json!({"path":file}), &c)
+        .await
+        .unwrap();
+    assert_eq!(result["truncated"], true);
+    assert!(result["content"].as_str().unwrap().len() <= 16);
+}
+
+#[tokio::test]
+async fn bounded_search() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut c = ctx(dir.path());
+    c.limits.search_timeout_ms = 0;
+    let result = call(
+        "idc_search",
+        json!({"path":dir.path(),"pattern":"x","timeout_ms":60000}),
+        &c,
+    )
+    .await
+    .unwrap();
+    assert_eq!(result["truncated_reason"], "timeout");
+}
+
+#[tokio::test]
+async fn bounded_scan_in_one_directory() {
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::write(dir.path().join("text"), "x\n".repeat(500000)).unwrap();
+    let mut c = ctx(dir.path());
+    c.limits.search_max_file_bytes = 2000000;
+    for (args, reason) in [
+        (json!({"timeout_ms":1}), "timeout"),
+        (json!({"max_scan_bytes":10}), "max_scan_bytes"),
+    ] {
+        let mut query = json!({"path":dir.path(),"pattern":"missing"});
+        query
+            .as_object_mut()
+            .unwrap()
+            .extend(args.as_object().unwrap().clone());
+        let result = call("idc_search", query, &c).await.unwrap();
+        assert_eq!(result["truncated_reason"], reason);
+        if reason == "max_scan_bytes" {
+            assert!(result["scanned_bytes"].as_u64().unwrap() <= 11);
+        }
+    }
+}
+
+#[tokio::test]
+async fn bounded_state_access() {
+    let dir = tempfile::tempdir().unwrap();
+    let parent = dir.path().join("parent");
+    let state = parent.join("state");
+    std::fs::create_dir_all(&state).unwrap();
+    let file = state.join("file");
+    std::fs::write(&file, "old").unwrap();
+    let mut c = ctx(dir.path());
+    let cfg = idc_agent::config::Config {
+        roots: vec![dir.path().into()],
+        ..Default::default()
+    };
+    for trusted in [false, true] {
+        c.guard = Arc::new(
+            Guard::open_with_denied(&cfg.roots, trusted, std::slice::from_ref(&state)).unwrap(),
+        );
+        assert!(call("idc_read_file", json!({"path":file}), &c)
+            .await
+            .is_err());
+        assert!(
+            call("idc_write_file", json!({"path":file,"content":"new"}), &c)
+                .await
+                .is_err()
+        );
+        for path in [&file, &parent] {
+            assert!(call(
+                "idc_move",
+                json!({"from":path,"to":dir.path().join("other")}),
+                &c
+            )
+            .await
+            .is_err());
+        }
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), "old");
+    }
+    cfg.validate(&state, &state).unwrap();
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn protected_parent_keeps_its_name_in_trusted_profile() {
+    let dir = tempfile::tempdir().unwrap();
+    let base = dir.path().join("base");
+    let state = base.join("parent/state");
+    std::fs::create_dir_all(&state).unwrap();
+    std::os::unix::fs::symlink("base", dir.path().join("alias")).unwrap();
+    let mut c = ctx(dir.path());
+    c.guard = Arc::new(
+        Guard::open_with_denied(&[dir.path().into()], true, std::slice::from_ref(&state)).unwrap(),
+    );
+    let result = call(
+        "idc_move",
+        json!({"from":dir.path().join("alias/parent"),"to":dir.path().join("other")}),
+        &c,
+    )
+    .await;
+    assert!(result.is_err());
+    assert!(state.is_dir());
+}

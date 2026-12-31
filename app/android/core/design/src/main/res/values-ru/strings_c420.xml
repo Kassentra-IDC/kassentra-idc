@@ -1,0 +1,18 @@
+<resources>
+    <plurals name="c420_chars">
+        <item quantity="one">%1$d знак</item>
+        <item quantity="few">%1$d знака</item>
+        <item quantity="many">%1$d знаков</item>
+        <item quantity="other">%1$d знака</item>
+    </plurals>
+    <string name="c420_scroll">Чтобы разрешить команду, прокрутите её до конца.</string>
+    <string name="c420_signature">Обновление остановлено. Подпись отсутствует или неверна.</string>
+    <string name="idc_cat_agent">Запуск другого ИИ с правом менять файлы</string>
+    <string name="idc_cat_hidden">Команда, скрытая от чтения</string>
+    <string name="c421_mode_background">Запустится в фоне</string>
+    <string name="c421_mode_wait">Ждёт до %1$s с</string>
+    <string name="c423_stop_one">Остановить одну машину</string>
+    <string name="c423_stop_one_title">Какую машину остановить?</string>
+    <string name="c423_stop_one_note">Доступ закроется только на ней, и всё, что запустил там ИИ, остановится. Остальные продолжат работать. ИИ сможет попросить доступ снова.</string>
+    <string name="c425_to_end">Показать до конца</string>
+</resources>

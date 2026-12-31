@@ -330,10 +330,14 @@ impl Bridge {
         {
             return Ok("start_denied");
         }
-        let mut out = terminal
-            .execute(op, &j["args"], reply["command_hash"].as_str(), q)
-            .await
-            .unwrap_or_else(|_| json!({"error":true}));
+        let mut out = if q.read_only && !crate::terminal::READ_OPS.contains(&op) {
+            json!({"error":true})
+        } else {
+            terminal
+                .execute(op, &j["args"], reply["command_hash"].as_str(), q)
+                .await
+                .unwrap_or_else(|_| json!({"error":true}))
+        };
         if out.get("_blob").is_some() {
             if let (Some(dir), Some(raw)) = (&self.frames, out["_blob"].as_str().and_then(decode)) {
                 crate::extra::keep_frame(dir, op, &raw);
@@ -509,6 +513,7 @@ done
             scripts: root.clone(),
             adb: None,
             java_home: None,
+            limits: Default::default(),
             gradle: None,
         };
         let mut t = TerminalAgent::open(&cfg, &root).await?;

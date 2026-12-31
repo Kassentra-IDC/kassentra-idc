@@ -11,7 +11,11 @@ use tokio_util::sync::CancellationToken;
 fn ctx(root: &std::path::Path) -> ToolCtx {
     ToolCtx {
         guard: Arc::new(Guard::open(&[root.to_path_buf()], false).unwrap()),
-        sessions: Arc::new(SessionStore::with_spool_dir(64, 32 * 1024 * 1024, std::env::temp_dir().join("idc-test-spool"))),
+        sessions: Arc::new(SessionStore::with_spool_dir(
+            64,
+            32 * 1024 * 1024,
+            std::env::temp_dir().join("idc-test-spool"),
+        )),
         limits: Limits::default(),
         device_id: "dev".into(),
         client_id: "cli".into(),
@@ -604,4 +608,48 @@ async fn background_exit_observed_by_list_poll() {
         tokio::time::sleep(Duration::from_millis(50)).await;
     }
     panic!("background session never reported its exit via list");
+}
+
+/// A command limited to folders changes files only there; the skip is for machines without Landlock.
+#[cfg(target_os = "linux")]
+#[tokio::test]
+async fn a_confined_command_writes_only_in_its_folders() {
+    let help = std::process::Command::new("/usr/bin/setpriv")
+        .arg("--help")
+        .output();
+    let known =
+        help.is_ok_and(|o| String::from_utf8_lossy(&o.stdout).contains("--landlock-access"));
+    let lsm = std::fs::read_to_string("/sys/kernel/security/lsm").unwrap_or_default();
+    if !known || !lsm.contains("landlock") {
+        return;
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let (ws, state) = (dir.path().join("ws"), dir.path().join("state"));
+    std::fs::create_dir_all(&ws).unwrap();
+    std::fs::create_dir_all(&state).unwrap();
+    std::fs::write(state.join("STOP"), "1").unwrap();
+    let mut c = ctx(&ws);
+    c.limits.shell_write_dirs = vec![ws.clone(), "/dev".into()];
+    let command = format!(
+        "echo in > a; echo x > '{0}/new'; rm -f '{0}/STOP'; echo 2 > '{0}/STOP'; ln '{0}/STOP' b; cat '{0}/STOP'",
+        state.display()
+    );
+    let out = call(
+        "idc_run",
+        json!({"command": command, "cwd": ws.to_str().unwrap()}),
+        &c,
+    )
+    .await
+    .unwrap();
+    assert_eq!(
+        out["stdout"]
+            .as_str()
+            .or(out["output"].as_str())
+            .unwrap()
+            .trim(),
+        "1"
+    );
+    assert_eq!(std::fs::read_to_string(ws.join("a")).unwrap(), "in\n");
+    assert_eq!(std::fs::read_to_string(state.join("STOP")).unwrap(), "1");
+    assert!(!state.join("new").exists() && !ws.join("b").exists());
 }

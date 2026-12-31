@@ -27,7 +27,8 @@ impl SetupApp {
     }
 
     fn welcome_intro(&mut self, ui: &mut Ui) {
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::WelcomeTitle))
                 .text_style(TextStyle::Heading)
                 .color(th::TEXT),
@@ -35,7 +36,8 @@ impl SetupApp {
         ui.add_space(10.0);
         th::card().show(ui, |ui| {
             th::full_width(ui);
-            th::label(ui, 
+            th::label(
+                ui,
                 RichText::new(self.t(Msg::WhatTitle))
                     .strong()
                     .color(th::TEXT),
@@ -51,7 +53,8 @@ impl SetupApp {
         ];
         th::card().show(ui, |ui| {
             th::full_width(ui);
-            th::label(ui, 
+            th::label(
+                ui,
                 RichText::new(self.t(Msg::WizardTitle))
                     .strong()
                     .color(th::TEXT),
@@ -68,7 +71,8 @@ impl SetupApp {
             }
         });
         ui.add_space(th::CARD_GAP);
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::ServiceNote))
                 .color(th::MUTED)
                 .size(12.0),
@@ -77,7 +81,8 @@ impl SetupApp {
 
     /// Настоящий движок ещё не подключён.
     fn welcome_pending(&mut self, ui: &mut Ui) {
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::PendingTitle))
                 .text_style(TextStyle::Heading)
                 .color(th::WARN),
@@ -91,7 +96,8 @@ impl SetupApp {
 
     /// Установка на этом компьютере невозможна.
     fn welcome_blocked(&mut self, ui: &mut Ui) {
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::BlockersTitle))
                 .text_style(TextStyle::Heading)
                 .color(th::WARN),
@@ -107,7 +113,8 @@ impl SetupApp {
             });
             ui.add_space(th::CARD_GAP);
         }
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::ServiceNote))
                 .color(th::MUTED)
                 .size(12.0),
@@ -122,7 +129,8 @@ impl SetupApp {
             .installed_version
             .clone()
             .unwrap_or_default();
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::MaintenanceTitle))
                 .text_style(TextStyle::Heading)
                 .color(th::TEXT),
@@ -130,12 +138,16 @@ impl SetupApp {
         ui.add_space(10.0);
         th::card().show(ui, |ui| {
             th::full_width(ui);
-            th::label(ui, 
+            th::label(
+                ui,
                 RichText::new(self.fill(Msg::MaintenanceBody, &[("version", &version)]))
                     .color(th::TEXT),
             );
             ui.add_space(4.0);
-            th::label(ui, RichText::new(self.t(Msg::MaintenanceChoose)).color(th::MUTED));
+            th::label(
+                ui,
+                RichText::new(self.t(Msg::MaintenanceChoose)).color(th::MUTED),
+            );
         });
         ui.add_space(th::CARD_GAP);
 
@@ -159,7 +171,8 @@ impl SetupApp {
             }
         });
         ui.add_space(6.0);
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::ServiceNote))
                 .color(th::MUTED)
                 .size(12.0),
@@ -170,12 +183,16 @@ impl SetupApp {
     pub fn uninstall_confirm(&mut self, ui: &mut Ui) {
         th::card().show(ui, |ui| {
             th::full_width(ui);
-            th::label(ui, 
+            th::label(
+                ui,
                 RichText::new(self.t(Msg::UninstallTitle))
                     .text_style(TextStyle::Heading)
                     .color(th::WARN),
             );
-            th::label(ui, RichText::new(self.t(Msg::UninstallBody)).color(th::TEXT));
+            th::label(
+                ui,
+                RichText::new(self.t(Msg::UninstallBody)).color(th::TEXT),
+            );
             ui.add_space(8.0);
             let mut forget = self.wizard.uninstall_forget;
             let changed = th::checkbox(

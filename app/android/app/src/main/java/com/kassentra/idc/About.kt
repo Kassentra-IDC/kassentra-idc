@@ -42,6 +42,7 @@ fun About() {
             copied = true
         }
     }
+    UpdateAbout()
     Section(tr(R.string.common_about_project_title))
     Panel {
         Txt(tr(R.string.common_about_project_lead), 15)

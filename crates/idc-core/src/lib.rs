@@ -8,7 +8,6 @@ pub mod policy;
 pub mod tool;
 pub mod winlock;
 
-
 pub const NAME: &str = "idc-core";
 
 #[cfg(test)]

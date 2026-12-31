@@ -1,0 +1,26 @@
+<resources>
+    <string name="c418_auto">בדיקה אוטומטית של עדכונים</string>
+    <string name="c418_daily">פעם ביום בפתיחת האפליקציה</string>
+    <string name="c418_check">בדיקת עדכונים כעת</string>
+    <string name="c418_latest">הגרסה האחרונה כבר מותקנת</string>
+    <string name="c418_offline">אין חיבור ל־GitHub. יש לבדוק את החיבור לאינטרנט.</string>
+    <string name="c418_new">גרסה %1$s זמינה</string>
+    <string name="c418_notes">מה חדש</string>
+    <string name="c418_update">עדכון</string>
+    <string name="c418_later">אחר כך</string>
+    <string name="c418_metered">להוריד %1$d מ״ב דרך הרשת הסלולרית?</string>
+    <string name="c418_download">הורדה</string>
+    <string name="c418_invalid">הקובץ נכשל בבדיקה ולא יותקן.</string>
+    <string name="c418_failed">העדכון נכשל. נסו שוב.</string>
+    <string name="c418_install">התקנה</string>
+    <string name="c418_permission">בהגדרות Android יש לאפשר התקנות מהאפליקציה הזו. לאחר מכן חזרו ולחצו על התקנה.</string>
+    <string name="c418_settings">פתיחת ההגדרות</string>
+    <string name="c418_ai">חיבור בינה מלאכותית</string>
+    <string name="c418_address">כתובת עבור Claude ו־ChatGPT</string>
+    <string name="c418_copy">העתקה</string>
+    <string name="c418_hint">הדביקו את הפקודה במסוף במחשב. הדפדפן ייפתח לכניסה עם מפתח הבעלים.</string>
+    <string name="c418_q_update">איך מעדכנים את האפליקציה?</string>
+    <string name="c418_a_update">1) פתחו את ״מידע על האפליקציה״ ולחצו על ״בדיקת עדכונים כעת״.\n2) אם יש גרסה חדשה, לחצו על ״עדכון״.\n3) לחצו על ״התקנה״ ואשרו ב־Android.</string>
+    <string name="c418_q_ai">איך מחברים את Claude Code או Codex?</string>
+    <string name="c418_a_ai">1) ב״גישה ל־AI״ פתחו את ״שרתים״ ובחרו שרת.\n2) ב״חיבור בינה מלאכותית״ העתיקו את הפקודה המתאימה.\n3) הדביקו אותה במסוף במחשב והיכנסו בדפדפן עם מפתח הבעלים.</string>
+</resources>

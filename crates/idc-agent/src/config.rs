@@ -142,10 +142,6 @@ impl From<RawConfig> for Config {
     }
 }
 
-fn overlaps(a: &Path, b: &Path) -> bool {
-    a.starts_with(b) || b.starts_with(a)
-}
-
 impl Config {
     /// Читает конфигурацию из файла TOML.
     pub fn load(path: &Path) -> anyhow::Result<Self> {
@@ -154,7 +150,7 @@ impl Config {
         toml::from_str(&text).map_err(|e| anyhow::anyhow!("config {}: {e}", path.display()))
     }
 
-    /// Проверяет корни: они существуют, являются каталогами и не пересекаются
+    /// Проверяет корни: они существуют, являются каталогами и не совпадают
     /// с каталогами состояния и данных агента (журнал аудита, spool, флаг STOP,
     /// идентификатор устройства).
     pub fn validate(&self, state_dir: &Path, data_dir: &Path) -> Result<(), String> {
@@ -164,15 +160,15 @@ impl Config {
             return Err(reason);
         }
         for root in &self.roots {
-            let canon =
-                idc_core::pathguard::canonical(root).map_err(|e| format!("root {}: {e}", root.display()))?;
+            let canon = idc_core::pathguard::canonical(root)
+                .map_err(|e| format!("root {}: {e}", root.display()))?;
             if !canon.is_dir() {
                 return Err(format!("root {} is not a directory", canon.display()));
             }
             for protected in [state_dir, data_dir] {
-                let protected_canon =
-                    idc_core::pathguard::canonical(protected).unwrap_or_else(|_| protected.to_path_buf());
-                if overlaps(&canon, &protected_canon) {
+                let protected_canon = idc_core::pathguard::canonical(protected)
+                    .unwrap_or_else(|_| protected.to_path_buf());
+                if canon.starts_with(&protected_canon) {
                     return Err(format!(
                         "root {} overlaps the agent state directory {}; choose a narrower root",
                         canon.display(),
@@ -193,8 +189,8 @@ impl Config {
     pub fn audit_path(&self, data_dir: &Path) -> Result<PathBuf, String> {
         use std::path::Component;
 
-        let base =
-            idc_core::pathguard::canonical(data_dir).map_err(|e| format!("audit data directory: {e}"))?;
+        let base = idc_core::pathguard::canonical(data_dir)
+            .map_err(|e| format!("audit data directory: {e}"))?;
         let path = self
             .audit
             .path

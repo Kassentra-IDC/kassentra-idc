@@ -1,4 +1,5 @@
 // C36 candidate only; private Sites boundary required. Not the C35 entrypoint.
+import {deviceDenial,deviceRulesOf} from "../server/safety.js";
 import {DeviceRegistry,DeviceQueue,deviceDigest,fileArgs,runArgs,sessionArgs,adbArgs,commandHash,batchHash,WORKSPACE_FILES,SESSION_OPS,ADB_OPS,PHONE_OPS,ANDROID_KEYS,BUILD_TASKS,TEXT_MAX,CMD_MAX,IMAGE_OPS,ADB_INFO,READONLY_OPS} from "./device-scope.js";
 const SERIAL_SCHEMA={type:"string",pattern:"^[A-Za-z0-9._:-]{1,64}$"};
 const SESSION_ID_SCHEMA={type:"string",pattern:"^s-[0-9a-f]{32}$"};
@@ -267,7 +268,7 @@ function safeOutcome(op,data,device,requestArgs=null){
       const im=data?.image;
       return object(data)&&Object.keys(data).join(",")==="image"&&object(im)&&Object.keys(im).sort().join(",")==="bytes,chunks,height,mime,sha256,width"&&(im.mime==="image/jpeg"||im.mime==="image/png")&&Number.isSafeInteger(im.bytes)&&im.bytes>0&&im.bytes<=2359296&&Number.isInteger(im.chunks)&&im.chunks>=1&&im.chunks<=64&&sha(im.sha256)&&[im.width,im.height].every(v=>Number.isInteger(v)&&v>0&&v<=4096)?{image:{mime:im.mime,bytes:im.bytes,sha256:im.sha256,chunks:im.chunks,width:im.width,height:im.height}}:null;
     }
-    if(op==="rdc_process_input")return k==="bytes_written"&&Number.isSafeInteger(data.bytes_written)&&data.bytes_written>=0&&data.bytes_written<=1025?{bytes_written:data.bytes_written}:null;
+    if(op==="rdc_process_input")return k==="bytes_written"&&Number.isSafeInteger(data.bytes_written)&&data.bytes_written>=0&&data.bytes_written<=CMD_MAX+1?{bytes_written:data.bytes_written}:null;
     return k==="exit_code,stopped"&&typeof data.stopped==="boolean"&&exitCode(data.exit_code)?{stopped:data.stopped,exit_code:data.exit_code}:null;
   }
   if(op==="rdc_run"&&runArgs(JSON.parse(requestArgs))?.wait_seconds&&object(data)&&"session_id" in data){
@@ -437,12 +438,21 @@ async function mcp(request,env,msg,pin){
     if(row.state==="done"){
       const v=recoverOutcome(row);
       if(name==="rdc_screen_batch"&&typeof v.error==="string")return err(id,JSON.stringify(v));
-      return v.error?err(id,pin?"Linux operation failed":"Fixture failed"):result(id,{content:await content(q,job.row.id,name,v)});
+      return v.error?err(id,pin?failure(publicName(name)):"Fixture failed"):result(id,{content:await content(q,job.row.id,name,v)});
     }
     if(["cancelled","expired","unknown"].includes(row.state))return err(id,"Task "+row.state);
     await new Promise(r=>setTimeout(r,Date.now()+20000<end?500:200));
   }
   return err(id,pin?"Result pending; job_id="+job.row.id+"; use idc_get_task_result, do not repeat the operation":"Result pending; do not automatically repeat without the same key");
+}
+// C421: the computer says only "failed"; tell the AI what that usually means for this kind of operation.
+function failure(op){
+  const why=op.startsWith("idc_adb_")?"the phone is not connected or adb is missing on the computer; check with idc_adb_devices":
+    /^idc_(?:screen|window|clipboard|a11y|app)_/.test(op)?"no desktop session is open, the owner is using the computer, or the window changed":
+    /^idc_(?:file|read|write|edit|move|search|doc|image|restore|backup)/.test(op)?"the file is missing, outside the workspace, not a regular file, or was changed meanwhile":
+    /^idc_(?:process|kill|shell)/.test(op)?"the session has ended or its id is wrong":
+    "the access is read-only, the program is missing, or the command could not be started";
+  return op+" failed on the computer. Usual reasons: "+why+".";
 }
 async function agent(env,path,data,pin,canonical){
   if(pin){
@@ -476,7 +486,17 @@ async function agent(env,path,data,pin,canonical){
   }
   if(!validId(data.id)||!validId(data.lease))return json({error:"bad_request"},400);
   if(path==="/device-agent/blob")return json({stored:await q.blob(data.device_id,digest,data.id,data.lease,data.seq,data.data)});
-  if(data.start===true)return json({execute:await q.start(data.device_id,digest,data.id,data.lease)});
+  if(data.start===true){
+    // C421: the owner's limits as they are now, not as they were when the task was queued.
+    if(pin){
+      const job=await q.leased(data.device_id,digest,data.id,data.lease);
+      if(job&&deviceDenial(job.op,job.request_args?JSON.parse(job.request_args):{},await deviceRulesOf(env.DB,null,data.device_id))){
+        await q.refuse(data.device_id,data.id,data.lease);
+        return json({execute:false});
+      }
+    }
+    return json({execute:await q.start(data.device_id,digest,data.id,data.lease)});
+  }
   const row=await q.operation(data.device_id,digest,data.id,data.lease);
   if(!row)return json({accepted:false});
   const safe=safeOutcome(row.op,data.outcome,data.device_id,row.request_args);

@@ -1,0 +1,26 @@
+<resources>
+    <string name="c418_auto">Buscar atualizações</string>
+    <string name="c418_daily">Uma vez por dia ao abrir o app</string>
+    <string name="c418_check">Buscar atualizações agora</string>
+    <string name="c418_latest">Você já tem a versão mais recente</string>
+    <string name="c418_offline">Sem conexão com o GitHub. Verifique a internet.</string>
+    <string name="c418_new">Versão %1$s disponível</string>
+    <string name="c418_notes">Novidades</string>
+    <string name="c418_update">Atualizar</string>
+    <string name="c418_later">Mais tarde</string>
+    <string name="c418_metered">Baixar %1$d MB usando dados móveis?</string>
+    <string name="c418_download">Baixar</string>
+    <string name="c418_invalid">O arquivo não passou na verificação e não será instalado.</string>
+    <string name="c418_failed">Não foi possível atualizar. Tente de novo.</string>
+    <string name="c418_install">Instalar</string>
+    <string name="c418_permission">Nas configurações do Android, permita instalações deste app. Volte e toque em Instalar.</string>
+    <string name="c418_settings">Abrir configurações</string>
+    <string name="c418_ai">Conectar IA</string>
+    <string name="c418_address">Endereço para Claude e ChatGPT</string>
+    <string name="c418_copy">Copiar</string>
+    <string name="c418_hint">Cole o comando no terminal do computador. O navegador vai abrir para você entrar com a chave do proprietário.</string>
+    <string name="c418_q_update">Como atualizar o app?</string>
+    <string name="c418_a_update">1) Abra Sobre e toque em Buscar atualizações agora.\n2) Se houver uma nova versão, toque em Atualizar.\n3) Toque em Instalar e confirme no Android.</string>
+    <string name="c418_q_ai">Como conectar Claude Code ou Codex?</string>
+    <string name="c418_a_ai">1) Em Acesso de IA, abra Servidores e selecione um servidor.\n2) Em Conectar IA, copie o comando desejado.\n3) Cole o comando no terminal do computador e entre pelo navegador com a chave do proprietário.</string>
+</resources>

@@ -22,7 +22,8 @@ impl SetupApp {
             Action::RollBack => (Msg::RollbackTitle, Msg::RollbackBody),
             _ => (Msg::DoneTitle, Msg::DoneBody),
         };
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(title))
                 .text_style(TextStyle::Heading)
                 .color(th::OK),
@@ -36,13 +37,15 @@ impl SetupApp {
                 Action::Uninstall { .. } | Action::RollBack
             ) {
                 ui.add_space(8.0);
-                th::label(ui, 
+                th::label(
+                    ui,
                     RichText::new(self.t(Msg::DoneNextTitle))
                         .strong()
                         .color(th::TEXT),
                 );
                 th::label(ui, RichText::new(self.t(Msg::DoneNextBody)).color(th::TEXT));
-                th::label(ui, 
+                th::label(
+                    ui,
                     RichText::new(self.t(Msg::DoneServiceNote))
                         .color(th::MUTED)
                         .size(12.0),
@@ -59,7 +62,8 @@ impl SetupApp {
         } else {
             (self.t(Msg::ErrorTitle), th::ERR)
         };
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(title)
                 .text_style(TextStyle::Heading)
                 .color(color),
@@ -71,7 +75,8 @@ impl SetupApp {
             th::full_width(ui);
             th::label(ui, RichText::new(kind_text).color(th::TEXT));
             if !detail.is_empty() {
-                th::label(ui, 
+                th::label(
+                    ui,
                     RichText::new(self.fill(Msg::ErrorDetail, &[("detail", &detail)]))
                         .color(th::MUTED)
                         .size(12.0),
@@ -84,7 +89,8 @@ impl SetupApp {
                     .installed_version
                     .clone()
                     .unwrap_or_else(|| "—".to_string());
-                th::label(ui, 
+                th::label(
+                    ui,
                     RichText::new(self.fill(Msg::ErrorRolledBack, &[("version", &version)]))
                         .color(th::OK)
                         .size(12.0),
@@ -113,7 +119,8 @@ impl SetupApp {
                 .unwrap_or_else(|| "—".to_string());
             th::raised_card().show(ui, |ui| {
                 th::full_width(ui);
-                th::label(ui, 
+                th::label(
+                    ui,
                     RichText::new(self.fill(Msg::LogPath, &[("path", &path)]))
                         .color(th::MUTED)
                         .size(12.0),

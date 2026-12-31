@@ -65,9 +65,9 @@ async fn main() -> Result<()> {
         rustls::crypto::ring::default_provider()
             .install_default()
             .map_err(|_| anyhow::anyhow!("TLS crypto provider already configured"))?;
+        use rustls::pki_types::{pem::PemObject, CertificateDer};
         let mut roots = rustls::RootCertStore::empty();
-        let mut reader = std::io::BufReader::new(std::fs::File::open(ca)?);
-        for cert in rustls_pemfile::certs(&mut reader) {
+        for cert in CertificateDer::pem_file_iter(ca)? {
             roots.add(cert?)?;
         }
         ensure!(!roots.is_empty(), "TLS CA file contains no certificates");

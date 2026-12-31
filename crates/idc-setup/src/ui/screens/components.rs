@@ -9,12 +9,16 @@ use crate::ui::{theme as th, SetupApp};
 impl SetupApp {
     /// Экран «Компоненты»: заголовок и прокручиваемый список.
     pub fn screen_components(&mut self, ui: &mut Ui) {
-        th::label(ui, 
+        th::label(
+            ui,
             RichText::new(self.t(Msg::ComponentsTitle))
                 .text_style(TextStyle::Heading)
                 .color(th::TEXT),
         );
-        th::label(ui, RichText::new(self.t(Msg::ComponentsIntro)).color(th::MUTED));
+        th::label(
+            ui,
+            RichText::new(self.t(Msg::ComponentsIntro)).color(th::MUTED),
+        );
         ui.add_space(8.0);
         eframe::egui::ScrollArea::vertical()
             .auto_shrink([false, false])
@@ -56,21 +60,24 @@ impl SetupApp {
                         }
                     }
                     if required {
-                        th::label(ui, 
+                        th::label(
+                            ui,
                             RichText::new(self.t(Msg::CompRequired))
                                 .color(th::ACCENT2)
                                 .size(12.0),
                         );
                     }
                     if needs_admin {
-                        th::label(ui, 
+                        th::label(
+                            ui,
                             RichText::new(self.t(Msg::CompNeedsAdmin))
                                 .color(th::WARN)
                                 .size(12.0),
                         );
                     }
                     if installed {
-                        th::label(ui, 
+                        th::label(
+                            ui,
                             RichText::new(self.t(Msg::CompInstalled))
                                 .color(th::OK)
                                 .size(12.0),
@@ -79,12 +86,16 @@ impl SetupApp {
                 });
                 th::label(ui, RichText::new(what).color(th::MUTED).size(13.0));
                 if id == ComponentId::Ssh && checked {
-                    th::label(ui, RichText::new(admin_warn.clone()).color(th::WARN).size(12.0));
+                    th::label(
+                        ui,
+                        RichText::new(admin_warn.clone()).color(th::WARN).size(12.0),
+                    );
                 }
                 ui.horizontal(|ui| {
                     th::label(ui, RichText::new(source).color(th::MUTED).size(12.0));
                     if let Some(size) = size {
-                        th::label(ui, 
+                        th::label(
+                            ui,
                             RichText::new(self.fill(Msg::CompSize, &[("size", &size)]))
                                 .color(th::MUTED)
                                 .size(12.0),
@@ -99,7 +110,8 @@ impl SetupApp {
                     }
                 }
                 if required {
-                    th::label(ui, 
+                    th::label(
+                        ui,
                         RichText::new(self.t(Msg::RequiredNote))
                             .color(th::ACCENT2)
                             .size(12.0),
@@ -121,7 +133,13 @@ impl SetupApp {
                 let value = th::checkbox(
                     ui,
                     consent,
-                    RichText::new(self.t(if total == 0 { Msg::ConsentInstall } else { Msg::Consent })).strong().color(th::TEXT),
+                    RichText::new(self.t(if total == 0 {
+                        Msg::ConsentInstall
+                    } else {
+                        Msg::Consent
+                    }))
+                    .strong()
+                    .color(th::TEXT),
                 );
                 if value != consent {
                     self.wizard.consent = value;
@@ -129,10 +147,15 @@ impl SetupApp {
                 ui.with_layout(
                     eframe::egui::Layout::right_to_left(eframe::egui::Align::Center),
                     |ui| {
-                        th::label(ui, 
-                            RichText::new(if total == 0 { self.t(Msg::NothingToDownload) } else { self.fill(Msg::TotalSize, &[("size", &total_text)]) })
-                                .color(th::MUTED)
-                                .size(12.0),
+                        th::label(
+                            ui,
+                            RichText::new(if total == 0 {
+                                self.t(Msg::NothingToDownload)
+                            } else {
+                                self.fill(Msg::TotalSize, &[("size", &total_text)])
+                            })
+                            .color(th::MUTED)
+                            .size(12.0),
                         );
                     },
                 );
@@ -144,7 +167,8 @@ impl SetupApp {
     fn ssh_key(&mut self, ui: &mut Ui) {
         let mut key = self.wizard.app_public_key.clone();
         ui.vertical(|ui| {
-            th::label(ui, 
+            th::label(
+                ui,
                 RichText::new(self.t(Msg::SshKeyLabel))
                     .strong()
                     .color(th::TEXT),
@@ -154,7 +178,8 @@ impl SetupApp {
                     .desired_width(f32::INFINITY)
                     .hint_text("ssh-ed25519 AAAA..."),
             );
-            th::label(ui, 
+            th::label(
+                ui,
                 RichText::new(self.t(Msg::SshKeyHint))
                     .color(th::MUTED)
                     .size(12.0),

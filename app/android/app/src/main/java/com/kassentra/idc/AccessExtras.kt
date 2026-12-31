@@ -100,10 +100,11 @@ object MachineAlertCheck {
         }
         val nm = c.getSystemService(NotificationManager::class.java)
         val ch = NotifyLevels.channel(c, NotifyLevels.Level.Important) ?: return
-        // A tap opens Diagnostics and repair of this computer; one request code per alert keeps their targets apart.
+        // Keep each alert tied to its original computer and time.
         val tap = Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            .putExtra("open", "diag").putExtra("device", d.id)
-        val open = PendingIntent.getActivity(c, key.hashCode(), tap, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            .setIdentifier(key).putExtra("open", "diag").putExtra("device", d.id)
+            .putExtra("computer", d.name).putExtra("when", now).putExtra("problem", text)
+        val open = PendingIntent.getActivity(c, key.hashCode(), NavigationIdentity.mark(c, tap), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = Notification.Builder(c, ch).setSmallIcon(android.R.drawable.ic_dialog_alert)
             .setContentTitle(d.name).setContentText(text).setStyle(Notification.BigTextStyle().bigText(text))
             .setContentIntent(open).setAutoCancel(true).build()

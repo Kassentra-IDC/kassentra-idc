@@ -11,3 +11,4 @@ pub mod platform;
 pub mod shift;
 pub mod terminal;
 pub mod transport;
+pub mod wsdir;

@@ -151,13 +151,6 @@ fun KassentraApp(shared: ImportPreview?, visible: Boolean) {
         screen = Screen.Machines
         machineTab = 2
     }
-    LaunchedEffect(IdcNav.openDiag) {
-        val id = IdcNav.openDiag ?: return@LaunchedEffect
-        IdcNav.openDiag = null
-        if (id.isNotBlank() && id != active) KassentraData.update(context) { it.copy(activeDevice = id) }
-        screen = Screen.Machines
-        machineTab = 4  // Diagnostics and repair
-    }
     LaunchedEffect(IdcNav.open) { if (IdcNav.open) { screen = Screen.Idc; IdcNav.open = false } }
     LaunchedEffect(IdcNav.openReports) {
         if (IdcNav.openReports) {
@@ -206,6 +199,27 @@ fun KassentraApp(shared: ImportPreview?, visible: Boolean) {
             onDismiss = { pendingGo = null; pendingBack = false },
         )
         // The exit of the app: what is closed, what keeps running and what is lost.
+        IdcNav.openDiag?.let { issue ->
+            val available = issue.canRepair(deviceList.map { it.id })
+            AppDialog(onDismissRequest = { IdcNav.openDiag = null }) {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(colors.surface)
+                    .padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                        issue.lines { java.text.DateFormat.getDateTimeInstance().format(java.util.Date(it)) }
+                            .forEachIndexed { i, line -> Txt(line, if (i == 0) 18 else 15, bold = i == 0) }
+                    }
+                    Action(tr(R.string.common_tab_repair), Modifier.fillMaxWidth(), kind = Kind.Primary, enabled = available) {
+                        IdcNav.openDiag = null
+                        scope.launch {
+                            KassentraData.update(context) { it.copy(activeDevice = issue.device) }
+                            machineTab = 4
+                            go(Screen.Machines)
+                        }
+                    }
+                    Action(tr(R.string.common_action_cancel), Modifier.fillMaxWidth()) { IdcNav.openDiag = null }
+                }
+            }
+        }
         if (askExit) ConfirmDialog(
             title = tr(R.string.common_exit_title),
             body = listOf(
@@ -294,6 +308,7 @@ fun KassentraApp(shared: ImportPreview?, visible: Boolean) {
                         when (screen) {
                             Screen.Home -> {
                                 IdcHero(directory) { go(Screen.Idc) }
+                                UpdateCard()
                                 HomePairing(directory)
                                 BackupNotice(deviceList, onKeys = { go(Screen.Keys) }, onServers = { go(Screen.Idc) })
                                 val homeDevice = activeDevice

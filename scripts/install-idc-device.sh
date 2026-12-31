@@ -21,6 +21,10 @@ python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' || { echo "python3 
 command -v systemctl >/dev/null || { echo "systemd is required." >&2; exit 1; }
 
 HERE=$(cd "$(dirname "$0")" && pwd)
+if [ -f "$HERE/SHA256SUMS" ]; then
+  command -v sha256sum >/dev/null || { echo "CHECKSUM_FAILED: sha256sum is required." >&2; exit 5; }
+  (cd "$HERE" && sha256sum -c SHA256SUMS >/dev/null) || { echo "CHECKSUM_FAILED: SHA256SUMS check failed; nothing changed." >&2; exit 5; }
+fi
 if [ -f "$HERE/idc-agent" ]; then            # release bundle
   AGENT="$HERE/idc-agent"; SCRIPTS="$HERE/scripts"; UNIT="$HERE/kassentra-idc-device.service"
   NEWVER=$(cat "$HERE/VERSION" 2>/dev/null || echo unknown)

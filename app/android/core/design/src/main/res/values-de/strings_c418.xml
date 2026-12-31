@@ -1,0 +1,26 @@
+<resources>
+    <string name="c418_auto">Nach Updates suchen</string>
+    <string name="c418_daily">Einmal täglich beim Öffnen der App</string>
+    <string name="c418_check">Jetzt nach Updates suchen</string>
+    <string name="c418_latest">Die App ist aktuell</string>
+    <string name="c418_offline">GitHub ist nicht erreichbar. Prüfe die Verbindung.</string>
+    <string name="c418_new">Version %1$s ist verfügbar</string>
+    <string name="c418_notes">Was ist neu?</string>
+    <string name="c418_update">Aktualisieren</string>
+    <string name="c418_later">Später</string>
+    <string name="c418_metered">%1$d MB über mobile Daten herunterladen?</string>
+    <string name="c418_download">Herunterladen</string>
+    <string name="c418_invalid">Die Datei hat die Prüfung nicht bestanden und wird nicht installiert.</string>
+    <string name="c418_failed">Update fehlgeschlagen. Versuche es erneut.</string>
+    <string name="c418_install">Installieren</string>
+    <string name="c418_permission">Erlaube in den Android-Einstellungen Installationen aus dieser App. Kehre zurück und tippe auf „Installieren“.</string>
+    <string name="c418_settings">Einstellungen öffnen</string>
+    <string name="c418_ai">KI verbinden</string>
+    <string name="c418_address">Adresse für Claude und ChatGPT</string>
+    <string name="c418_copy">Kopieren</string>
+    <string name="c418_hint">Füge den Befehl im Terminal deines Computers ein. Im Browser kannst du dich dann mit dem Eigentümerschlüssel anmelden.</string>
+    <string name="c418_q_update">Wie aktualisiere ich die App?</string>
+    <string name="c418_a_update">1) Öffne „Über“ und tippe auf „Jetzt nach Updates suchen“.\n2) Ist eine neue Version verfügbar, tippe auf „Aktualisieren“.\n3) Tippe auf „Installieren“ und bestätige in Android.</string>
+    <string name="c418_q_ai">Wie verbinde ich Claude Code oder Codex?</string>
+    <string name="c418_a_ai">1) Wähle unter „KI-Zugriff“ im Bereich „Server“ einen Server aus.\n2) Kopiere unter „KI verbinden“ den passenden Befehl.\n3) Füge ihn im Terminal deines Computers ein und melde dich im Browser mit dem Eigentümerschlüssel an.</string>
+</resources>

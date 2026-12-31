@@ -1,0 +1,15 @@
+<resources>
+    <plurals name="c420_chars">
+        <item quantity="other">%1$d 个字符</item>
+    </plurals>
+    <string name="c420_scroll">请滚动到底部以允许此命令。</string>
+    <string name="c420_signature">更新已停止。签名缺失或无效。</string>
+    <string name="idc_cat_agent">启动另一个可修改文件的 AI</string>
+    <string name="idc_cat_hidden">内容被隐藏的命令</string>
+    <string name="c421_mode_background">在后台运行</string>
+    <string name="c421_mode_wait">最多等待 %1$s 秒</string>
+    <string name="c423_stop_one">停止一台电脑</string>
+    <string name="c423_stop_one_title">要停止哪台电脑？</string>
+    <string name="c423_stop_one_note">只关闭这台电脑的访问，AI 在其上启动的程序也会停止。其他电脑继续工作。AI 可以再次请求访问。</string>
+    <string name="c425_to_end">显示到末尾</string>
+</resources>

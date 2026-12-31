@@ -138,6 +138,76 @@ mod local {
         std::os::unix::fs::symlink("lock", path.join("pending.json")).unwrap();
         assert!(b.load().is_err());
     }
+    /// A real agent of a workspace-only shift: what its commands may change, and that nothing they
+    /// started is left when the shift ends.
+    #[cfg(target_os = "linux")]
+    #[tokio::test]
+    #[ignore = "requires IDC_TEST_AGENT pointing to a local idc-agent binary"]
+    async fn a_closed_shift_leaves_no_programs() -> anyhow::Result<()> {
+        let tmp = Temp::new("shift");
+        let home = std::env::var_os("HOME").map(PathBuf::from).unwrap();
+        let workspace = home.join(format!(".cache/idc-live-{}", std::process::id()));
+        fs::DirBuilder::new()
+            .mode(0o700)
+            .recursive(true)
+            .create(&workspace)?;
+        // Not under /tmp: a command may write there.
+        let state = home.join(format!(".cache/idc-live-state-{}", std::process::id()));
+        let data = state.join(format!(
+            "terminal-{}",
+            4_102_444_800_000u64 + u64::from(std::process::id())
+        ));
+        fs::DirBuilder::new()
+            .mode(0o700)
+            .recursive(true)
+            .create(&data)?;
+        let cfg = Config {
+            agent: std::env::var_os("IDC_TEST_AGENT").unwrap().into(),
+            workspace: workspace.clone(),
+            state_dir: state.clone(),
+            scripts: tmp.0.clone(),
+            adb: None,
+            gradle: None,
+            java_home: None,
+            limits: Default::default(),
+        };
+        let mut agent = TerminalAgent::open_with(&cfg, &data, true, false).await?;
+        let mut q = HttpsQueue::new("https://invalid.example", "", "", None)?;
+        let command = format!(
+            "echo ok > in.txt; echo no > '{0}/state/STOP' ; echo no > '{0}/new'; echo no > ~/.cache/idc-live-out; \
+             setsid sleep 987 & nohup sleep 986 >/dev/null 2>&1 & sleep 0.3; echo done",
+            data.display()
+        );
+        let result = agent
+            .execute(
+                "idc_run",
+                &json!({"command":command,"background":true}),
+                Some(&command_hash(&command)?),
+                &mut q,
+            )
+            .await?;
+        assert!(result["session_id"].is_string());
+        tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+        let running = || {
+            let out = std::process::Command::new("pgrep")
+                .args(["-fc", "^sleep 98[67]$"])
+                .output()
+                .unwrap();
+            String::from_utf8_lossy(&out.stdout).trim().to_owned()
+        };
+        assert_eq!(running(), "2");
+        assert_eq!(fs::read_to_string(workspace.join("in.txt"))?, "ok\n");
+        assert!(!data.join("new").exists() && !data.join("state/STOP").exists());
+        assert!(!home.join(".cache/idc-live-out").exists());
+        let edit = json!({"path":"in.txt","start_line":1,"end_line":1,"new_text":"edited"});
+        agent.execute("idc_edit_lines", &edit, None, &mut q).await?;
+        agent.close().await;
+        tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+        assert_eq!(running(), "0");
+        fs::remove_dir_all(workspace)?;
+        fs::remove_dir_all(state)?;
+        Ok(())
+    }
     #[tokio::test]
     #[ignore = "requires IDC_TEST_AGENT pointing to a local idc-agent binary"]
     async fn persistent_mcp() -> anyhow::Result<()> {
@@ -152,6 +222,7 @@ mod local {
             adb: None,
             gradle: None,
             java_home: None,
+            limits: Default::default(),
         };
         let mut agent = TerminalAgent::open(&cfg, &tmp.0).await?;
         let mut q = HttpsQueue::new("https://invalid.example", "", "", None)?;

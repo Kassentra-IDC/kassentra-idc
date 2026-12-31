@@ -54,15 +54,59 @@ fn dev_of(_meta: &Metadata) -> u64 {
     0
 }
 
+/// Число имён (hard links) открытого файла. На Windows его знает только сам открытый файл;
+/// если система не ответила, файл считается имеющим второе имя.
 #[cfg(unix)]
-fn nlink_of(meta: &Metadata) -> u64 {
+pub fn names_of(_file: &File, meta: &Metadata) -> u64 {
     use cap_std::fs::MetadataExt;
     meta.nlink()
 }
 
-#[cfg(not(unix))]
-fn nlink_of(_meta: &Metadata) -> u64 {
-    1
+#[cfg(windows)]
+pub fn names_of(file: &File, _meta: &Metadata) -> u64 {
+    use std::os::windows::io::AsRawHandle;
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetFileInformationByHandle(handle: *mut std::ffi::c_void, info: *mut [u32; 13]) -> i32;
+    }
+    // BY_HANDLE_FILE_INFORMATION: 13 DWORD подряд, nNumberOfLinks — одиннадцатый.
+    let mut info = [0u32; 13];
+    // SAFETY: дескриптор открыт на время вызова, буфер ровно в размер структуры (52 байта).
+    if unsafe { GetFileInformationByHandle(file.as_raw_handle(), &mut info) } == 0 {
+        return 2;
+    }
+    u64::from(info[10])
+}
+
+/// Имя файла, которое Windows откроет ровно под этим именем: без альтернативных потоков (`:`),
+/// без точки или пробела в конце (Win32 их отбрасывает) и без имён устройств.
+pub fn windows_name_ok(name: &str) -> bool {
+    if name.contains(':') || name.ends_with(['.', ' ']) {
+        return false;
+    }
+    let stem = name.split('.').next().unwrap_or("").trim_end();
+    let stem = stem.to_ascii_uppercase();
+    let numbered = |p: &str| {
+        stem.strip_prefix(p).is_some_and(|n| {
+            let mut c = n.chars();
+            matches!(
+                (c.next(), c.next()),
+                (Some('0'..='9' | '¹' | '²' | '³'), None)
+            )
+        })
+    };
+    !(matches!(
+        stem.as_str(),
+        "CON" | "PRN" | "AUX" | "NUL" | "CONIN$" | "CONOUT$" | "CLOCK$"
+    ) || numbered("COM")
+        || numbered("LPT"))
+}
+
+/// Точка повторной обработки (ссылка, junction) у уже открытого объекта Windows.
+#[cfg(windows)]
+fn is_reparse(meta: &Metadata) -> bool {
+    use cap_std::fs::MetadataExt;
+    meta.file_attributes() & 0x400 != 0
 }
 
 /// Отказ по пути: выход за корень, симлинк под `O_NOFOLLOW`, не каталог.
@@ -191,11 +235,15 @@ impl Guard {
             use std::os::unix::io::AsRawFd;
             self.check_denied_fd(file.as_raw_fd(), what)?;
         }
+        #[cfg(windows)]
+        if !self.allow_symlinks && is_reparse(meta) {
+            return Err(denied(format!("{what} is a link")));
+        }
         #[cfg(not(unix))]
         {
             let _ = (file, meta, what);
         }
-        if !self.allow_symlinks && meta.is_file() && nlink_of(meta) > 1 {
+        if !self.allow_symlinks && meta.is_file() && names_of(file, meta) > 1 {
             return Err(denied(format!(
                 "{what} has hard links; not allowed in the restricted profile"
             )));
@@ -284,6 +332,15 @@ impl Guard {
                 "parent traversal (..) is not allowed".into(),
             ));
         }
+        #[cfg(windows)]
+        if raw
+            .components()
+            .any(|c| matches!(c, Component::Normal(n) if !n.to_str().is_some_and(windows_name_ok)))
+        {
+            return Err(IdcError::InvalidArgs(
+                "this file name is not allowed on Windows".into(),
+            ));
+        }
         if self.is_denied_path(raw) {
             return Err(denied(format!(
                 "{candidate} is inside a protected directory"
@@ -334,11 +391,19 @@ impl Guard {
             #[cfg(windows)]
             {
                 use cap_std::fs::OpenOptionsExt;
-                o.custom_flags(0x0020_0000); // FILE_FLAG_OPEN_REPARSE_POINT
+                // FILE_FLAG_BACKUP_SEMANTICS (без него каталог не открыть) | FILE_FLAG_OPEN_REPARSE_POINT
+                o.custom_flags(0x0220_0000);
             }
             let f = cur
                 .open_with(name, &o)
                 .map_err(|e| classify(&e, &what, true))?;
+            #[cfg(windows)]
+            {
+                let meta = f.metadata().map_err(|e| classify(&e, &what, true))?;
+                if is_reparse(&meta) || !meta.is_dir() {
+                    return Err(denied(format!("{what} goes through a link")));
+                }
+            }
             cur = Dir::from_std_file(f.into_std());
             self.verify_dir(index, &cur, &what)?;
         }
@@ -362,8 +427,8 @@ impl Guard {
         #[cfg(windows)]
         {
             use cap_std::fs::OpenOptionsExt;
-            let _ = directory;
-            o.custom_flags(0x0020_0000); // FILE_FLAG_OPEN_REPARSE_POINT
+            // FILE_FLAG_OPEN_REPARSE_POINT; каталогу нужен ещё FILE_FLAG_BACKUP_SEMANTICS
+            o.custom_flags(if directory { 0x0220_0000 } else { 0x0020_0000 });
         }
     }
 
@@ -504,7 +569,7 @@ impl Guard {
         let meta = f
             .metadata()
             .map_err(|e| IdcError::Io(format!("{what}: {e}")))?;
-        if meta.is_file() && nlink_of(&meta) > 1 {
+        if meta.is_file() && names_of(&f, &meta) > 1 {
             return Err(denied(format!(
                 "{what} has hard links; not allowed in the restricted profile"
             )));
@@ -568,7 +633,8 @@ fn strip_root(p: &Path, root: &Path) -> Option<PathBuf> {
         for r in root.components() {
             let x = a.next()?;
             if !x.as_os_str().eq_ignore_ascii_case(r.as_os_str())
-                && x.as_os_str().to_string_lossy().to_lowercase() != r.as_os_str().to_string_lossy().to_lowercase()
+                && x.as_os_str().to_string_lossy().to_lowercase()
+                    != r.as_os_str().to_string_lossy().to_lowercase()
             {
                 return None;
             }
@@ -578,5 +644,42 @@ fn strip_root(p: &Path, root: &Path) -> Option<PathBuf> {
     #[cfg(not(windows))]
     {
         p.strip_prefix(root).ok().map(Path::to_path_buf)
+    }
+}
+
+#[cfg(test)]
+mod windows_names {
+    #[test]
+    fn a_second_name_of_a_file_is_counted() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join("a"), "x").unwrap();
+        let root = super::Dir::open_ambient_dir(dir.path(), cap_std::ambient_authority()).unwrap();
+        let count = || {
+            let f = root.open("a").unwrap();
+            let meta = f.metadata().unwrap();
+            super::names_of(&f, &meta)
+        };
+        assert_eq!(count(), 1);
+        std::fs::hard_link(dir.path().join("a"), dir.path().join("b")).unwrap();
+        assert_eq!(count(), 2);
+    }
+    #[test]
+    fn only_names_windows_keeps_as_they_are() {
+        for ok in [
+            "a.txt",
+            ".gitignore",
+            "console.log",
+            "com",
+            "com10",
+            "файл",
+            "a b",
+        ] {
+            assert!(super::windows_name_ok(ok), "{ok}");
+        }
+        for bad in [
+            "a.txt:s", "a.", "a ", "NUL", "nul.txt", "Com1.log", "CONIN$", "lpt9",
+        ] {
+            assert!(!super::windows_name_ok(bad), "{bad}");
+        }
     }
 }

@@ -22,16 +22,26 @@ fn task_name() -> &'static str {
     static NAME: std::sync::OnceLock<String> = std::sync::OnceLock::new();
     NAME.get_or_init(|| {
         let me = sid().unwrap_or_default();
-        let legacy = output(cmd("schtasks.exe").args(["/Query", "/TN", LEGACY_TASK, "/XML"]), "schtasks /Query")
-            .ok()
-            .filter(|o| o.status.success())
-            .map(|o| String::from_utf8_lossy(&o.stdout).contains(&me) || utf16_contains(&o.stdout, &me))
-            .unwrap_or(false);
-        if legacy || me.is_empty() { LEGACY_TASK.to_string() } else { format!("{LEGACY_TASK}-{me}") }
+        let legacy = output(
+            cmd("schtasks.exe").args(["/Query", "/TN", LEGACY_TASK, "/XML"]),
+            "schtasks /Query",
+        )
+        .ok()
+        .filter(|o| o.status.success())
+        .map(|o| String::from_utf8_lossy(&o.stdout).contains(&me) || utf16_contains(&o.stdout, &me))
+        .unwrap_or(false);
+        if legacy || me.is_empty() {
+            LEGACY_TASK.to_string()
+        } else {
+            format!("{LEGACY_TASK}-{me}")
+        }
     })
 }
 fn utf16_contains(raw: &[u8], needle: &str) -> bool {
-    let units: Vec<u16> = raw.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect();
+    let units: Vec<u16> = raw
+        .chunks_exact(2)
+        .map(|c| u16::from_le_bytes([c[0], c[1]]))
+        .collect();
     String::from_utf16_lossy(&units).contains(needle)
 }
 const KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\KassentraIDC";

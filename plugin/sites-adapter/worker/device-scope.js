@@ -530,6 +530,13 @@ export class DeviceQueue extends Sql {
     const {results}=await this.db.prepare("SELECT seq,data FROM stage1b_linux_blobs WHERE job=? ORDER BY seq").bind(id).all();
     return results;
   }
+  async leased(device,digest,id,lease){
+    return this.stmt("SELECT op,request_args FROM stage1b_device_jobs WHERE device=? AND id=? AND lease=? AND state='leased' AND "+authorized,device,id,lease,digest).first();
+  }
+  async refuse(device,id,lease){
+    await this.stmt("UPDATE stage1b_device_jobs SET state='cancelled' WHERE device=? AND id=? AND lease=? AND state='leased'",device,id,lease).run();
+    try{await this.db.prepare("UPDATE stage1b_linux_journal SET state='cancelled',result='отменено' WHERE id=?").bind(id).run()}catch{}
+  }
   async start(device,digest,id,lease){
     const now=this.clock();
     return Boolean(await this.stmt("UPDATE stage1b_device_jobs SET state='started' WHERE device=? AND id=? AND lease=? AND state='leased' AND lease_until>? AND expires>? AND "+authorized+" RETURNING id",

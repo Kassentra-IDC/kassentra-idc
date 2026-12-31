@@ -7,5 +7,6 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 dependencies {
+    implementation(files(rootProject.layout.projectDirectory.file("libs/bcprov-jdk18on-1.87.jar")))
     testImplementation("junit:junit:4.13.2")
 }

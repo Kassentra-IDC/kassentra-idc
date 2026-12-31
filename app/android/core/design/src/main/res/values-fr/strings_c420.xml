@@ -1,0 +1,17 @@
+<resources>
+    <plurals name="c420_chars">
+        <item quantity="one">%1$d caractère</item>
+        <item quantity="many">%1$d caractères</item>
+        <item quantity="other">%1$d caractères</item>
+    </plurals>
+    <string name="c420_scroll">Pour autoriser la commande, faites défiler jusqu’à la fin.</string>
+    <string name="c420_signature">Mise à jour bloquée. Signature absente ou invalide.</string>
+    <string name="idc_cat_agent">Autre IA autorisée à modifier des fichiers</string>
+    <string name="idc_cat_hidden">Commande au contenu masqué</string>
+    <string name="c421_mode_background">S’exécute en arrière-plan</string>
+    <string name="c421_mode_wait">Attend jusqu’à %1$s s</string>
+    <string name="c423_stop_one">Arrêter un seul ordinateur</string>
+    <string name="c423_stop_one_title">Quel ordinateur arrêter ?</string>
+    <string name="c423_stop_one_note">L’accès se ferme uniquement sur cet ordinateur et ce que l’IA y a lancé s’arrête. Les autres continuent. L’IA pourra redemander l’accès.</string>
+    <string name="c425_to_end">Afficher jusqu’à la fin</string>
+</resources>

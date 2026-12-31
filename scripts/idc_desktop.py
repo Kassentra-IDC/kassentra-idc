@@ -19,6 +19,9 @@ def call(*args,stdin=None):
     # Methods without a reply (Run, setClipboardContents) print nothing.
     return json.loads(r.stdout)["data"] if r.stdout.strip() else None
 
+def single(data):
+    return data[0] if isinstance(data,list) and len(data)==1 else data
+
 def screen():
     try:
         r=subprocess.run(["kscreen-doctor","-j"],capture_output=True,text=True,timeout=8)
@@ -128,6 +131,8 @@ def a11y_act(argv):
         if not ci or not ci.grab_focus():raise RuntimeError("element cannot take focus")
         return "OK"
     if argv[2]=="set_text":
+        if o.get_role_name()=="password text" or o.get_role()==At.Role.PASSWORD_TEXT:
+            raise RuntimeError("password field is read-only")
         t=sys.stdin.read()
         if len(t)>1000:raise ValueError("text too long")
         ei=o.get_editable_text_iface()
@@ -145,7 +150,7 @@ def main(argv):
     if len(argv)==2 and argv[0]=="activate" and UUID.fullmatch(argv[1]):
         call("org.kde.KWin","/WindowsRunner","org.kde.krunner1","Run","ss","0_"+argv[1],"");print("OK");return
     if argv==["clip-get"]:
-        t=call("org.kde.klipper","/klipper","org.kde.klipper.klipper","getClipboardContents")[0]
+        t=single(call("org.kde.klipper","/klipper","org.kde.klipper.klipper","getClipboardContents"))
         print(json.dumps({"text":t[:16384],"truncated":len(t)>16384},ensure_ascii=False));return
     if argv==["clip-set"]:
         t=sys.stdin.read()

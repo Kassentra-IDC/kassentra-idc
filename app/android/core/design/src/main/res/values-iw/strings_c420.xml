@@ -1,0 +1,17 @@
+<resources>
+    <plurals name="c420_chars">
+        <item quantity="one">%1$d תו</item>
+        <item quantity="two">%1$d תווים</item>
+        <item quantity="other">%1$d תווים</item>
+    </plurals>
+    <string name="c420_scroll">כדי לאשר את הפקודה, יש לגלול עד הסוף.</string>
+    <string name="c420_signature">העדכון נעצר. החתימה חסרה או לא תקינה.</string>
+    <string name="idc_cat_agent">הפעלת AI נוסף שיכול לשנות קבצים</string>
+    <string name="idc_cat_hidden">פקודה שתוכנה מוסתר</string>
+    <string name="c421_mode_background">תרוץ ברקע</string>
+    <string name="c421_mode_wait">ממתינה עד %1$s שניות</string>
+    <string name="c423_stop_one">עצירת מחשב אחד</string>
+    <string name="c423_stop_one_title">איזה מחשב לעצור?</string>
+    <string name="c423_stop_one_note">הגישה תיסגר רק במחשב הזה, ומה שה-AI הפעיל בו ייעצר. השאר ימשיכו לעבוד. ה-AI יוכל לבקש גישה שוב.</string>
+    <string name="c425_to_end">הצגה עד הסוף</string>
+</resources>

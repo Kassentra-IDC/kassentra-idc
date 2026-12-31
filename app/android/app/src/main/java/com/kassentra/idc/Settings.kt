@@ -108,6 +108,7 @@ fun Settings(theme: Theme, uiScale: Float, setScale: (Float) -> Unit, lang: Stri
     }
     // ---- Data
     Section(tr(R.string.set_group_data))
+    UpdateSetting()
     Panel {
         var passFor by remember { mutableStateOf<String?>(null) }  // "export" or "import"
         var target by remember { mutableStateOf<android.net.Uri?>(null) }

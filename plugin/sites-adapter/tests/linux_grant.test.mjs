@@ -13,6 +13,8 @@ const op="rdc_system_info";
 async function fixture(t,workspaceMigration=true){
   const sqlite=new DatabaseSync(":memory:");
   for(const f of ["0002_device_scope.sql","0004_device_presence.sql","0005_linux_read.sql","0006_linux_grant.sql","0007_linux_grant_epochs.sql","0008_linux_diagnostics.sql"])sqlite.exec(readFileSync(new URL("../drizzle/"+f,import.meta.url),"utf8"));
+  // Limits that cannot be read allow nothing (C421), so the table exists here as on every migrated server.
+  sqlite.exec("CREATE TABLE IF NOT EXISTS idc_device_rules(owner TEXT,device TEXT,readonly INTEGER,workspace_only INTEGER,files_home INTEGER,deny TEXT,folders TEXT,updated INTEGER)");
   if(workspaceMigration)for(const f of ["0009_linux_workspace.sql","0010_linux_terminal.sql","0011_linux_command.sql","0012_linux_session.sql","0013_linux_process_sessions.sql","0014_linux_shift.sql","0015_linux_android.sql","0016_linux_screenshot.sql","0017_linux_journal.sql","0018_linux_epoch_order.sql","0019_device_labels.sql","0003_device_pairing.sql","0032_device_pairing.sql","0020_linux_desktop.sql","0023_system_health.sql","0024_agent_runtime.sql","0025_desktop_windows.sql","0026_a11y.sql","0029_screenshot_retention.sql","0030_desktop_batch.sql"])sqlite.exec(readFileSync(new URL("../drizzle/"+f,import.meta.url),"utf8"));
   t.after(()=>sqlite.close());
   const db={prepare(sql){return {bind(...args){const s=sqlite.prepare(sql);return {async first(){return s.get(...args)??null},async all(){return {results:s.all(...args)}},async run(){return {meta:s.run(...args)}}}}}}};

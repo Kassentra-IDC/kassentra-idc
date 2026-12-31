@@ -42,6 +42,7 @@ FILES = {
     "strings_settings": "set_",
     "strings_prompts": "prompt_",
     "strings_help": "help_",
+    "strings_c418": "c418_",
     "strings_reports": "report_",
 }
 
@@ -351,10 +352,10 @@ def check_formatted_strings(report, languages):
                                 "not a format string: aapt2 reads it as a substitution")
 
 
-def check_help_answers(report, languages):
+def check_help_answers(report, languages, name):
     """The answers of the help: the same lines in every language, and commands that Android shows
     and copies as they are written."""
-    sets = languages.get("strings_help", {})
+    sets = languages.get(name, {})
     english = sets.get(BASE_LANGUAGE, {})
     for key in sorted(english):
         reference_kinds = None
@@ -362,7 +363,7 @@ def check_help_answers(report, languages):
         for language in LANGUAGES.values():
             if language not in sets or key not in sets[language]:
                 continue
-            where = f"strings_help.xml [{language}]"
+            where = f"{name}.xml [{language}]"
             lines = help_lines(sets[language][key][1])
             kinds = [kind for kind, _, _ in lines]
             commands = [text for kind, text, _ in lines if kind == "command"]
@@ -517,7 +518,8 @@ def main():
                             report.error(where, f"key {key} ({quantity}) is the English text word for word")
 
     check_formatted_strings(report, languages)
-    check_help_answers(report, languages)
+    for name in ("strings_help", "strings_c418"):
+        check_help_answers(report, languages, name)
 
     if report.errors:
         print(f"check-strings: {len(report.errors)} problem(s)")

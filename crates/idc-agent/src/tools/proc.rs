@@ -112,11 +112,7 @@ impl Stream {
         let total = self.ring.written();
         let offset = total.saturating_sub(max as u64);
         let s = self.read(offset, max);
-        (
-            decode_output(&s.data),
-            s.next_offset,
-            offset > 0,
-        )
+        (decode_output(&s.data), s.next_offset, offset > 0)
     }
 
     fn remove_spool(&mut self) {
@@ -594,19 +590,63 @@ fn oem_to_string(data: &[u8]) -> Option<String> {
         return None;
     }
     let n = unsafe {
-        MultiByteToWideChar(CP_OEMCP, 0, data.as_ptr(), data.len() as i32, std::ptr::null_mut(), 0)
+        MultiByteToWideChar(
+            CP_OEMCP,
+            0,
+            data.as_ptr(),
+            data.len() as i32,
+            std::ptr::null_mut(),
+            0,
+        )
     };
     if n <= 0 {
         return None;
     }
     let mut buf = vec![0u16; n as usize];
     let m = unsafe {
-        MultiByteToWideChar(CP_OEMCP, 0, data.as_ptr(), data.len() as i32, buf.as_mut_ptr(), n)
+        MultiByteToWideChar(
+            CP_OEMCP,
+            0,
+            data.as_ptr(),
+            data.len() as i32,
+            buf.as_mut_ptr(),
+            n,
+        )
     };
     if m <= 0 {
         return None;
     }
     Some(String::from_utf16_lossy(&buf[..m as usize]))
+}
+
+/// Every kind of change Landlock can stop; reading stays allowed.
+#[cfg(target_os = "linux")]
+const LANDLOCK_WRITE: &str = "write-file,remove-dir,remove-file,make-char,make-dir,make-reg,make-sock,make-fifo,make-block,make-sym,refer,truncate";
+
+/// The shell, limited to changes inside `dirs` when the list is not empty.
+fn confined(shell: &str, dirs: &[std::path::PathBuf]) -> Result<Command> {
+    if dirs.is_empty() {
+        return Ok(Command::new(shell));
+    }
+    #[cfg(target_os = "linux")]
+    {
+        let mut cmd = Command::new("/usr/bin/setpriv");
+        cmd.args([
+            "--no-new-privs",
+            "--landlock-access",
+            &format!("fs:{LANDLOCK_WRITE}"),
+        ]);
+        for dir in dirs {
+            cmd.arg("--landlock-rule")
+                .arg(format!("path-beneath:{LANDLOCK_WRITE}:{}", dir.display()));
+        }
+        cmd.arg("--").arg(shell);
+        Ok(cmd)
+    }
+    #[cfg(not(target_os = "linux"))]
+    Err(IdcError::Unsupported(
+        "limiting a command to folders is available on Linux only".into(),
+    ))
 }
 
 fn default_shell() -> &'static str {
@@ -712,13 +752,15 @@ impl Tool for RunTool {
             let device_id = ctx.device_id.clone();
             let client_id = ctx.client_id.clone();
             let command_display = sanitize(&command);
+            let write_dirs = ctx.limits.shell_write_dirs.clone();
             let sid = session_id.clone();
 
             let sessions = ctx.sessions.clone();
             let spawn_cancel = cancel.clone();
             let slot = session_id.clone();
             let launch = move || -> Result<Session> {
-                let mut cmd = Command::new(shell.unwrap_or_else(|| default_shell().to_string()));
+                let shell = shell.unwrap_or_else(|| default_shell().to_string());
+                let mut cmd = confined(&shell, &write_dirs)?;
                 #[cfg(unix)]
                 {
                     cmd.arg("-c").arg(&command);
@@ -729,7 +771,8 @@ impl Tool for RunTool {
                     use std::os::windows::process::CommandExt;
                     let prog = cmd.get_program().to_string_lossy().to_lowercase();
                     if prog.contains("powershell") || prog.contains("pwsh") {
-                        cmd.args(["-NoProfile", "-NonInteractive", "-Command"]).arg(&command);
+                        cmd.args(["-NoProfile", "-NonInteractive", "-Command"])
+                            .arg(&command);
                     } else {
                         // /S: cmd снимает только внешнюю пару кавычек. Без неё команда,
                         // начинающаяся с "C:\\...", теряла бы свою первую кавычку.

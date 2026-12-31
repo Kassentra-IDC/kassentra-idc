@@ -1,0 +1,26 @@
+<resources>
+    <string name="c418_auto">Check for updates</string>
+    <string name="c418_daily">Once a day when you open the app</string>
+    <string name="c418_check">Check for updates now</string>
+    <string name="c418_latest">You have the latest version</string>
+    <string name="c418_offline">Cannot reach GitHub. Check your connection.</string>
+    <string name="c418_new">Version %1$s is available</string>
+    <string name="c418_notes">What’s new</string>
+    <string name="c418_update">Update</string>
+    <string name="c418_later">Later</string>
+    <string name="c418_metered">Download %1$d MB over mobile data?</string>
+    <string name="c418_download">Download</string>
+    <string name="c418_invalid">The file failed verification and will not be installed.</string>
+    <string name="c418_failed">Could not complete the update. Try again.</string>
+    <string name="c418_install">Install</string>
+    <string name="c418_permission">Allow installs from this app in Android settings. Then come back and tap Install.</string>
+    <string name="c418_settings">Open settings</string>
+    <string name="c418_ai">Connect AI</string>
+    <string name="c418_address">Address for Claude and ChatGPT</string>
+    <string name="c418_copy">Copy</string>
+    <string name="c418_hint">Paste the command into your computer’s terminal. Your browser will open so you can sign in with the owner key.</string>
+    <string name="c418_q_update">How do I update the app?</string>
+    <string name="c418_a_update">1) Open About and tap Check for updates now.\n2) If a new version is available, tap Update.\n3) Tap Install and confirm in Android.</string>
+    <string name="c418_q_ai">How do I connect Claude Code or Codex?</string>
+    <string name="c418_a_ai">1) In AI access, open Servers and select a server.\n2) Under Connect AI, copy the command for your tool.\n3) Paste it into your computer’s terminal and sign in with the owner key in your browser.</string>
+</resources>

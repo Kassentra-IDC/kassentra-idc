@@ -364,7 +364,10 @@ mod win {
     pub(super) fn replace_generation(dir: &Path, name: &str, generation: u64) -> io::Result<()> {
         let temporary = dir.join(format!(".stop-{}.tmp", uuid::Uuid::new_v4()));
         let result = (|| {
-            let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(&temporary)?;
+            let mut file = std::fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&temporary)?;
             write!(file, "{generation}")?;
             file.sync_all()?;
             drop(file);
