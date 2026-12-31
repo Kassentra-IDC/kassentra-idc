@@ -2,16 +2,11 @@
 <resources>
     <!-- Écran terminal -->
     <string name="term_state_connecting">connexion…</string>
-    <string name="term_state_unavailable">Indisponible</string>
-    <string name="term_action_hide_metrics">Masquer les métriques</string>
-    <string name="term_action_show_metrics">Afficher les métriques</string>
     <string name="term_action_reconnect">Reconnecter</string>
     <string name="term_action_scroll_bottom">⤓ en bas</string>
     <string name="term_action_clear">Effacer</string>
     <string name="term_action_really_clear">Confirmer l\'effacement</string>
     <string name="term_action_history">Historique</string>
-    <string name="term_section_metrics">Métriques</string>
-    <string name="term_metric_temp">TEMP</string>
     <string name="term_notice_not_connected">Pas de connexion. Appuyez sur « Reconnecter ».</string>
     <string name="term_notice_no_multiline_paste">Impossible de coller plusieurs lignes ici : le programme n\'a pas de mode de collage sûr</string>
     <string name="term_notice_template_saved">★ Modèle enregistré : %1$s</string>

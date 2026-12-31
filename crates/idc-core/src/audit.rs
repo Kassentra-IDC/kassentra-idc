@@ -57,7 +57,7 @@ fn secret_re() -> &'static Regex {
         Regex::new(
             // Значение схемы авторизации (Bearer/Basic/Token) обязательно входит в совпадение:
             // иначе «Authorization: Bearer abc» маскируется до «*** abc» и токен утекает в журнал.
-            r#"(?i)(bearer\s+\S+|(?:password|passwd|secret|token|api[_-]?key|authorization)["'\s:=]+(?:(?:bearer|basic|token)\s+)?\S+)"#,
+            r#"(?i)((?:set-)?cookie[ \t]*:[^\r\n]*|https?://[^/\s@]+@|-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----(?s:.*?)(?:-----END [A-Z0-9 ]*PRIVATE KEY-----|\z)|(?:ghp_|github_pat_|gho_|sk-|xox[baprs]-)[a-z0-9_.-]+|AKIA[A-Z0-9]{16}|eyJ[\w-]+\.[\w-]+\.[\w-]+|bearer\s+\S+|(?:password|passwd|secret|token|api[_-]?key|authorization)["'\s:=]+(?:(?:bearer|basic|token)\s+)?\S+)"#,
         )
         .expect("валидное регулярное выражение масскирования")
     })
@@ -267,4 +267,27 @@ impl AuditWriter {
 #[cfg(windows)]
 fn dir_path(root: &Guard, rel: &std::path::Path) -> PathBuf {
     root.root_path(0).join(rel)
+}
+
+#[test]
+fn private_values_are_masked() {
+    for item in [
+        "ghp_example",
+        "github_pat_example",
+        "gho_example",
+        "sk-example",
+        "AKIA1234567890123456",
+        "xoxb-test",
+        "xoxa-test",
+        "xoxp-test",
+        "xoxr-test",
+        "xoxs-test",
+        "eyJtest.part.sig",
+        "-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----",
+        "Cookie: a=b; c=d",
+        "Set-Cookie: a=b; HttpOnly",
+        "https://user:pass@",
+    ] {
+        assert_eq!(sanitize(item), "***", "{item}");
+    }
 }

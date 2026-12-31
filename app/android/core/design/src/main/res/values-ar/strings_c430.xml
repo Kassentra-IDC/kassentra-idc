@@ -1,0 +1,25 @@
+<resources>
+    <string name="c430_protected">محمي بتوقيع هذا الهاتف · %1$s</string>
+    <string name="c430_other">يحمي هاتف آخر هذا الكمبيوتر. لإضافة هذا الهاتف شغّل الأمر على الكمبيوتر.</string>
+    <string name="c430_add">إضافة عبر SSH · %1$s</string>
+    <string name="c430_required">يلزم توقيع. تحقق من مفتاح الهاتف في بطاقة الكمبيوتر.</string>
+    <string name="c430_left">بقيت عناصر في بدء التشغيل بعد انتهاء الوصول · %1$s</string>
+    <string name="c430_task">مهمة مجدولة</string>
+    <string name="c430_registry">سجل النظام</string>
+    <string name="c430_auto">مجلد بدء التشغيل</string>
+    <string name="c430_systemd">خدمة النظام</string>
+    <string name="c430_cron">أمر مجدول</string>
+    <string name="c430_shell">بدء تشغيل الصدفة</string>
+    <string name="c430_ssh">وصول SSH</string>
+    <string name="c430_git">خطاف Git</string>
+    <string name="c430_screen">في وضع القراءة فقط اعرض أيضًا الشاشة والحافظة وإشعارات الهاتف</string>
+    <string name="c430_screen_note">ستظهر أيضًا النوافذ وبيانات تسهيل الاستخدام ومخرجات العمليات النشطة.</string>
+    <string name="idc_cat_build">بناء المشروع</string>
+    <string name="idc_cat_script">تشغيل برنامج نصي</string>
+    <string name="c430_vault">فتح المفاتيح ببصمة الإصبع</string>
+    <string name="c430_note">تفتح البصمة أو رمز الهاتف مفاتيح SSH وعبارات مرورها لمدة خمس دقائق. يبقى رمز الخادم منفصلًا لتعمل الجداول والإشعارات.</string>
+    <string name="c430_failed">تعذر تحديث المفاتيح. افتح الهاتف وحاول مجددًا.</string>
+    <string name="c430_lock">حماية التطبيق ببصمة الإصبع</string>
+    <string name="c430_enable">تفعيل</string>
+    <string name="c430_clock">وقت الهاتف ووقت الخادم مختلفان. تحقق من التاريخ والوقت على كليهما.</string>
+</resources>

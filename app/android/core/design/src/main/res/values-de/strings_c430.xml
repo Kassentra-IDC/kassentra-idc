@@ -1,0 +1,25 @@
+<resources>
+    <string name="c430_protected">Durch die Signatur dieses Telefons geschützt · %1$s</string>
+    <string name="c430_other">Ein anderes Telefon schützt diesen Computer. Führen Sie diesen Befehl am Computer aus, um dieses Telefon hinzuzufügen.</string>
+    <string name="c430_add">Über SSH hinzufügen · %1$s</string>
+    <string name="c430_required">Signatur erforderlich. Prüfen Sie den Telefonschlüssel auf der Computerkarte.</string>
+    <string name="c430_left">Nach dem Zugriff bleibt etwas im Autostart · %1$s</string>
+    <string name="c430_task">Geplante Aufgabe</string>
+    <string name="c430_registry">Registrierung</string>
+    <string name="c430_auto">Autostartordner</string>
+    <string name="c430_systemd">Systemdienst</string>
+    <string name="c430_cron">Geplanter Befehl</string>
+    <string name="c430_shell">Shell-Start</string>
+    <string name="c430_ssh">SSH-Zugang</string>
+    <string name="c430_git">Git-Hook</string>
+    <string name="c430_screen">Beim Lesen auch Bildschirm, Zwischenablage und Telefonmeldungen zeigen</string>
+    <string name="c430_screen_note">Auch Fenster, Bedienungshilfen und Ausgaben laufender Programme werden sichtbar.</string>
+    <string name="idc_cat_build">Projekt bauen</string>
+    <string name="idc_cat_script">Skript ausführen</string>
+    <string name="c430_vault">Schlüssel per Fingerabdruck entsperren</string>
+    <string name="c430_note">Fingerabdruck oder Gerätesperre gibt SSH-Schlüssel und Passphrasen für 5 Minuten frei. Das Server-Token bleibt für Zeitpläne und Meldungen separat.</string>
+    <string name="c430_failed">Aktualisierung fehlgeschlagen. Telefon entsperren und erneut versuchen.</string>
+    <string name="c430_lock">App per Fingerabdruck schützen</string>
+    <string name="c430_enable">Aktivieren</string>
+    <string name="c430_clock">Die Uhren von Telefon und Server weichen ab. Prüfen Sie Datum und Uhrzeit auf beiden.</string>
+</resources>

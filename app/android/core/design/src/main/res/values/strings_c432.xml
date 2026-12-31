@@ -1,0 +1,11 @@
+<resources>
+    <string name="c432_review">Review</string>
+    <string name="c432_more">and %1$d more</string>
+    <string name="c432_ended">The access ended: %1$s</string>
+    <string name="c432_note">If you did not ask for this, remove it on the computer. The card goes away when you close this window.</string>
+    <string name="c432_added">added</string>
+    <string name="c432_changed">changed</string>
+    <string name="c432_removed">removed</string>
+    <string name="c432_starts">Starts:</string>
+    <string name="c432_journal">What the AI did in this access</string>
+</resources>

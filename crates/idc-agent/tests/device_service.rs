@@ -8,6 +8,11 @@ fn missing_identity_fails_closed() {
         .arg(tmp.path().join("missing"))
         .output()
         .unwrap();
+    // A folder that other users of Windows may change is refused before the file is looked for.
+    if cfg!(windows) && out.stderr.starts_with(b"IDC_DEVICE_FATAL ACL") {
+        assert_eq!(out.status.code(), Some(2));
+        return;
+    }
     assert_eq!(out.status.code(), Some(1));
     assert!(out.stderr.starts_with(b"IDC_DEVICE_FAILED "));
 }
@@ -109,6 +114,8 @@ mod lifecycle {
             .spawn()
             .unwrap();
         let mut lines = BufReader::new(child.stdout.take().unwrap()).lines();
+        assert_eq!(request(&mut http, "owner-key").await["pinned"], json!([]));
+        reply(&mut http, "404 Not Found", json!({})).await;
         request(&mut http, "grant").await;
         reply(&mut http, "200 OK", json!({"grant_until":null})).await;
         assert_eq!(

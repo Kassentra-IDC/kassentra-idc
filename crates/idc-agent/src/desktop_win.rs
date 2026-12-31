@@ -18,7 +18,7 @@ use std::path::{Path, PathBuf};
 /// Magic of the raw screenshot format.
 pub const IDCRGB1_MAGIC: &[u8] = b"IDCRGB1";
 /// Human input newer than this (ms) pauses the AI.
-pub const PAUSE_LIMIT_MS: u32 = 5000;
+pub const PAUSE_LIMIT_MS: u32 = 10000;
 /// Exit code of the agent when the owner is using the computer.
 pub const PAUSE_EXIT_CODE: i32 = 3;
 /// The refusal line (stderr) of the agent when the owner is using the computer.
@@ -493,7 +493,7 @@ pub type LastInput = (u32, u32);
 ///
 /// The owner counts only if the last input of the system is NEWER than the last input of the
 /// agent (from the state file) and newer than now - PAUSE_LIMIT_MS. Without the state file
-/// every human input of the last 5 s pauses the agent.
+/// every human input of the last 10 s pauses the agent.
 pub fn owner_is_present_now(now: u32, last_input: u32, own: Option<LastInput>) -> bool {
     let future = |tick| now.wrapping_sub(tick) >= 0x8000_0000;
     if future(last_input) || own.is_some_and(|(tick, input)| future(tick) || future(input)) {
@@ -1711,7 +1711,7 @@ mod win {
 
     /// Is the owner at the keyboard? The input of the agent itself does not count.
     /// The state file keeps the last input of the agent: the owner counts only if the last
-    /// input of the system is newer than it and newer than 5 s.
+    /// input of the system is newer than it and newer than 10 s.
     pub fn owner_is_present() -> Result<bool, String> {
         let info = last_input_info()?;
         let now = unsafe { GetTickCount64() } as u32;
@@ -1903,6 +1903,13 @@ mod win {
                 send(&[mouse(0, 0, MOUSEEVENTF_LEFTUP, 0)], diag)?;
             }
             InputAction::Text => {
+                let focus = Some(diag.target_hwnd);
+                let check = || -> Result<(), String> {
+                    if !super::typing_allowed(focus, foreground_root(), owner_is_present()?) {
+                        return Err("Typing paused: owner present or focus changed".into());
+                    }
+                    Ok(())
+                };
                 // The batches keep the queue of the input of Windows free; the emoji are
                 // surrogate pairs and are never split between two batches. The line break
                 // of the file is the Enter key, not a character.
@@ -1921,15 +1928,19 @@ mod win {
                                         KEYEVENTF_UNICODE | KEYEVENTF_KEYUP,
                                     ));
                                 }
+                                check()?;
                                 send(&events, diag)?;
+                                record_own_input(last_input_info()?.dwTime);
                                 wait(super::TEXT_CHAR_PAUSE_MS);
                             }
                         }
                         super::TextPart::Break => {
+                            check()?;
                             send(
                                 &[keyboard(0x0D, 0, 0), keyboard(0x0D, 0, KEYEVENTF_KEYUP)],
                                 diag,
                             )?;
+                            record_own_input(last_input_info()?.dwTime);
                             wait(super::TEXT_BREAK_PAUSE_MS);
                         }
                     }
@@ -2837,4 +2848,17 @@ fn bounded_state_replacement() {
     std::fs::write(&other, "other").unwrap();
     write_last_input(dir.path(), (2, 1)).unwrap();
     assert_eq!(std::fs::read_to_string(other).unwrap(), "other");
+}
+
+#[test]
+fn typing_requires_stable_focus_and_ten_seconds_idle() {
+    assert!(owner_is_present_now(9000, 100, None));
+    assert!(!typing_allowed(Some(1), Some(2), false));
+    assert!(!typing_allowed(Some(1), Some(1), true));
+    assert!(typing_allowed(Some(1), Some(1), false));
+}
+
+#[cfg(any(windows, test))]
+fn typing_allowed(start: Option<i64>, current: Option<i64>, owner: bool) -> bool {
+    !owner && start.is_some() && start == current
 }

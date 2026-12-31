@@ -274,6 +274,7 @@ test("MCP Apps: the access request shows an approval card in chat (ui resource),
   assert.equal(tool._meta.ui.resourceUri,URI);assert.equal(tool._meta["openai/outputTemplate"],URI);
   assert.ok((await send("resources/list",{})).result.resources.some(r=>r.uri===URI&&r.mimeType==="text/html;profile=mcp-app"));
   const page=(await send("resources/read",{uri:URI})).result.contents[0];
+  assert.deepEqual(page._meta.ui.csp,{});for(const s of ["ping","ui/resource-teardown","-32601"])assert.ok(page.text.includes(s));
   assert.equal(page.mimeType,"text/html;profile=mcp-app");assert.match(page.text,/ui\/open-link/);assert.match(page.text,/openExternal/);
   assert.doesNotMatch(page.text,/<script[^>]+src=/,"no external scripts");
   // C242: without color-scheme a dark client paints a white canvas under the light text.

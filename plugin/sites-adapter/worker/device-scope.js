@@ -1,3 +1,4 @@
+import {seal,unseal} from "../server/data.js";
 // Independent scoped transport candidate. No admin route or real operation.
 import {TTL_MS} from "./queue.js";
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -394,8 +395,8 @@ export class DeviceRegistry extends Sql {
 const current="EXISTS(SELECT 1 FROM stage1b_active_devices a WHERE a.device=stage1b_device_jobs.device AND a.owner=stage1b_device_jobs.owner AND a.generation=stage1b_device_jobs.generation)";
 const authorized="EXISTS(SELECT 1 FROM stage1b_active_devices a WHERE a.device=stage1b_device_jobs.device AND a.owner=stage1b_device_jobs.owner AND a.generation=stage1b_device_jobs.generation AND a.digest=?)";
 export class DeviceQueue extends Sql {
-  constructor(db,clock=Date.now,uuid=()=>crypto.randomUUID(),mode="fixture",grantUntil=null,deadline=grantUntil){
-    super(db);this.clock=clock;this.uuid=uuid;
+  constructor(db,clock=Date.now,uuid=()=>crypto.randomUUID(),mode="fixture",grantUntil=null,deadline=grantUntil,dataKey=null){
+    super(db);this.clock=clock;this.uuid=uuid;this.dataKey=dataKey;
     if(!["fixture","linux-read"].includes(mode))throw Error("queue mode");
     this.linux=mode==="linux-read";
     if(grantUntil!==null&&(!this.linux||!Number.isSafeInteger(grantUntil)||grantUntil<=0))throw Error("grant deadline");
@@ -417,6 +418,13 @@ export class DeviceQueue extends Sql {
         .replaceAll("stage1b_device_jobs","stage1b_linux_jobs").replaceAll("stage1b_active_devices",auth);
     }
     return super.stmt(sql,...args);
+  }
+  async decoded(id,row){
+    if(row)for(const col of ["request_args","outcome"])if(row[col]!=null)row[col]=await unseal(this.dataKey,id,col,row[col]);
+    return row;
+  }
+  async delivered(id){
+    if(this.linux)await this.stmt("UPDATE stage1b_device_jobs SET purge=min(purge,?) WHERE id=? AND state='done'",this.clock()+60000,id).run();
   }
   async sweep(force=false){
     const now=this.clock();
@@ -447,18 +455,20 @@ export class DeviceQueue extends Sql {
     const approval=op==="rdc_run"?await commandHash(parsed.command):null;
     await this.sweep();
     const now=this.clock();
+    const jobId=this.uuid();
     const inserted=await this.stmt(
       "INSERT INTO stage1b_device_jobs(id,owner,device,generation,idem,op,created,expires,purge,state"+(this.linux?",grant_until,request_args":"")+") "+
       "SELECT ?,owner,device,generation,?,?,?,"+(this.linux?(this.extended?"min(?,deadline)":"min(?,expires)"):"?")+",?,'pending'"+(this.linux?",expires,?":"")+" FROM stage1b_active_devices WHERE owner=? AND device=? "+
       (this.linux?(op==="rdc_list_processes"?"AND scope IN ('diagnostics','workspace-read') ":READONLY_OPS.includes(op)?"AND scope IN ('terminal-session','terminal-session-android','workspace-read') ":op==="rdc_list_dir"?"AND scope IN ('workspace-list','workspace-read') ":op==="rdc_read_file"?"AND scope='workspace-read' ":PHONE_OPS.includes(op)?"AND scope IN ("+(adb?"":"'terminal-session',")+"'terminal-session-android','phone-session') ":adb?"AND scope='terminal-session-android' ":session||parsed?.background?"AND scope IN ('terminal-session','terminal-session-android') ":op==="rdc_run"?"AND ((scope='terminal-status' AND ?='git status') OR (scope='terminal-command' AND command_hash=? AND command_job_id IS NULL) OR scope IN ('terminal-session','terminal-session-android')) ":"AND scope IN ('system-info','diagnostics','workspace-read') "):"")+
       "AND (SELECT count(*) FROM stage1b_device_jobs WHERE state IN ('pending','leased','started') AND expires>?)<? "+
       "AND (SELECT count(*) FROM stage1b_device_jobs)<? ON CONFLICT(owner,idem) DO NOTHING RETURNING id,device,op,state,outcome,expires"+(this.linux?",request_args":""),
-      this.uuid(),key,op,now,now+ttl,now+ttl+RETAIN,...(this.linux?[encoded]:[]),owner,device,...(op==="rdc_run"&&!parsed.background?[parsed.command,approval]:[]),now,LIVE,CAP).first();
+      jobId,key,op,now,now+ttl,now+ttl+RETAIN,...(this.linux?[await seal(this.dataKey,jobId,"request_args",encoded)]:[]),owner,device,...(op==="rdc_run"&&!parsed.background?[parsed.command,approval]:[]),now,LIVE,CAP).first();
     if(inserted&&this.linux){
       // Journal is observability only: a failure here never changes authorization or execution.
       try{await this.db.prepare("INSERT OR IGNORE INTO stage1b_linux_journal(id,owner,device,epoch,created,op,summary) SELECT id,owner,device,grant_until,created,op,? FROM stage1b_linux_jobs WHERE id=?").bind(journalSummary(op,parsed),inserted.id).run()}catch{}
     }
     const row=inserted??await this.stmt("SELECT id,device,op,state,outcome,expires"+(this.linux?",request_args":"")+" FROM stage1b_device_jobs WHERE owner=? AND idem=?"+(this.linux?" AND "+current:""),owner,key).first();
+    await this.decoded(row?.id,row);
     if(row)return row.device!==device||(row.op!==null&&(row.op!==op||(this.linux&&row.request_args!==encoded)))?{kind:"conflict"}:{kind:"job",row};
     const active=await this.stmt("SELECT device FROM stage1b_active_devices WHERE owner=? AND device=?",owner,device).first();
     return {kind:active?"full":"denied"};
@@ -479,12 +489,12 @@ export class DeviceQueue extends Sql {
     return results;
   }
   // Owner's journal for one device: newest first; effective state for rows whose job was purged.
-  async journal(owner,device,limit=30){
+  async journal(owner,device,limit=30,epoch=null){
     const now=this.clock();
     // client (migration 0022) names the AI app; databases without the column fall back.
     const q=c=>this.db.prepare(
       "SELECT j.created,j.op,j.summary,j.state,j.result,"+c+"(SELECT state FROM stage1b_linux_jobs x WHERE x.id=j.id) AS live FROM stage1b_linux_journal j "+
-      "WHERE j.owner=? AND j.device=? ORDER BY j.created DESC,j.id DESC LIMIT ?").bind(owner,device,limit).all();
+      "WHERE j.owner=? AND j.device=?"+(epoch===null?"":" AND j.epoch=?")+" ORDER BY j.created DESC,j.id DESC LIMIT ?").bind(...[owner,device,...(epoch===null?[]:[epoch]),limit]).all();
     let results;try{({results}=await q("j.client,"))}catch{({results}=await q(""))}
     return results.map(r=>({created:r.created,op:r.op,summary:r.summary,...(r.client?{client:r.client}:{}),result:r.result??(r.live==="pending"||r.live==="leased"||r.live==="started"?"{running}":r.live?r.live:now-r.created>60000?"{no_result}":"{running}")}));
   }
@@ -502,7 +512,7 @@ export class DeviceQueue extends Sql {
   async get(owner,id){
     await this.sweep();
     if(this.linux)await this.trimScreenshots(this.clock());
-    return this.stmt("SELECT state,outcome,expires,device,op FROM stage1b_device_jobs WHERE owner=? AND id=?"+(this.linux?" AND "+current:""),owner,id).first();
+    return this.decoded(id,await this.stmt("SELECT state,outcome,expires,device,op FROM stage1b_device_jobs WHERE owner=? AND id=?"+(this.linux?" AND "+current:""),owner,id).first());
   }
   async claim(device,digest){
     if(!valid(device,UUID)||!valid(digest,HASH))return null;
@@ -513,7 +523,7 @@ export class DeviceQueue extends Sql {
       " ORDER BY created,id LIMIT 1) RETURNING id,op,lease,expires"+(this.linux?",request_args":""),
       this.uuid(),now+LEASE,device,now,now,digest).first();
     if(!row||!this.linux)return row;
-    const {request_args,...job}=row;
+    const {request_args,...job}=await this.decoded(row.id,row);
     return request_args===null?job:{...job,args:JSON.parse(request_args)};
   }
   // Image chunks for a started screenshot task only; same lease/credential/epoch fence as results.
@@ -522,16 +532,17 @@ export class DeviceQueue extends Sql {
     const now=this.clock();
     const ok=await this.stmt("SELECT id FROM stage1b_device_jobs WHERE device=? AND id=? AND lease=? AND state='started' AND op IN ('rdc_adb_screenshot','rdc_screen_screenshot','rdc_screen_batch','rdc_image_read') AND expires>? AND "+authorized,device,id,lease,now,digest).first();
     if(!ok)return false;
-    await this.db.prepare("INSERT OR REPLACE INTO stage1b_linux_blobs(job,seq,data) VALUES(?,?,?)").bind(id,seq,data).run();
+    await this.db.prepare("INSERT OR REPLACE INTO stage1b_linux_blobs(job,seq,data) VALUES(?,?,?)").bind(id,seq,await seal(this.dataKey,id+":"+seq,"data",data)).run();
     await this.trimScreenshots(now);
     return true;
   }
   async blobData(id){
     const {results}=await this.db.prepare("SELECT seq,data FROM stage1b_linux_blobs WHERE job=? ORDER BY seq").bind(id).all();
+    for(const r of results)r.data=await unseal(this.dataKey,id+":"+r.seq,"data",r.data);
     return results;
   }
   async leased(device,digest,id,lease){
-    return this.stmt("SELECT op,request_args FROM stage1b_device_jobs WHERE device=? AND id=? AND lease=? AND state='leased' AND "+authorized,device,id,lease,digest).first();
+    return this.decoded(id,await this.stmt("SELECT op,request_args FROM stage1b_device_jobs WHERE device=? AND id=? AND lease=? AND state='leased' AND "+authorized,device,id,lease,digest).first());
   }
   async refuse(device,id,lease){
     await this.stmt("UPDATE stage1b_device_jobs SET state='cancelled' WHERE device=? AND id=? AND lease=? AND state='leased'",device,id,lease).run();
@@ -543,19 +554,19 @@ export class DeviceQueue extends Sql {
       device,id,lease,now,now,digest).first());
   }
   async operation(device,digest,id,lease){
-    return this.stmt("SELECT op"+(this.linux?",request_args":"")+" FROM stage1b_device_jobs WHERE device=? AND id=? AND lease=? AND state IN ('started','done') AND "+authorized,
-      device,id,lease,digest).first();
+    return this.decoded(id,await this.stmt("SELECT op"+(this.linux?",request_args":"")+" FROM stage1b_device_jobs WHERE device=? AND id=? AND lease=? AND state IN ('started','done') AND "+authorized,
+      device,id,lease,digest).first());
   }
   async finish(device,digest,id,lease,result){
     const now=this.clock(),value=JSON.stringify(result);
     const row=await this.stmt("UPDATE stage1b_device_jobs SET state='done',outcome=? WHERE device=? AND id=? AND lease=? AND state='started' AND expires>? AND "+authorized+" RETURNING id",
-      value,device,id,lease,now,digest).first();
+      await seal(this.dataKey,id,"outcome",value),device,id,lease,now,digest).first();
     if(row){
       if(this.linux)try{await this.db.prepare("UPDATE stage1b_linux_journal SET state='done',result=? WHERE id=?").bind(journalResult(result),id).run()}catch{}
       return true;
     }
     const previous=await this.stmt("SELECT outcome FROM stage1b_device_jobs WHERE device=? AND id=? AND lease=? AND state='done' AND "+authorized,device,id,lease,digest).first();
-    return previous?.outcome===value;
+    return await unseal(this.dataKey,id,"outcome",previous?.outcome)===value;
   }
   async cancelById(owner,device,id){
     if(!this.linux||!valid(owner,HASH)||!valid(device,UUID)||!valid(id,UUID))return null;

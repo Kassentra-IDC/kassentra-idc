@@ -1,0 +1,11 @@
+<resources>
+    <string name="c432_review">Обзор</string>
+    <string name="c432_more">и ещё %1$d</string>
+    <string name="c432_ended">Доступ закончился: %1$s</string>
+    <string name="c432_note">Если вы об этом не просили, удалите это на компьютере. Когда закроете окно, карточка исчезнет.</string>
+    <string name="c432_added">добавлено</string>
+    <string name="c432_changed">изменено</string>
+    <string name="c432_removed">удалено</string>
+    <string name="c432_starts">Запускает:</string>
+    <string name="c432_journal">Что делал ИИ в этом доступе</string>
+</resources>

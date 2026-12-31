@@ -68,6 +68,7 @@ object KassentraData {
 
     suspend fun device(c: Context, id: String): Device? = db(c).devices().get(id)?.toModel()
     suspend fun setHostPin(c: Context, id: String, pin: String?) { db(c).devices().get(id)?.let { db(c).devices().upsert(it.copy(hostPin = pin)) } }
+    suspend fun setOs(c: Context, id: String, os: String) { db(c).devices().get(id)?.let { db(c).devices().upsert(it.copy(os = os)) } }
     suspend fun setKey(c: Context, id: String, keyId: String?) { db(c).devices().get(id)?.let { db(c).devices().upsert(it.copy(keyId = keyId)) } }
 
     /** Create (empty id) or update all fields. Host pin is reset when an existing address or the port changes. */

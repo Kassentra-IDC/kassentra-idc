@@ -29,7 +29,7 @@ pub(crate) fn options() -> OpenOptions {
     opts
 }
 #[cfg(unix)]
-fn lock(file: &File) -> io::Result<()> {
+pub(crate) fn lock(file: &File) -> io::Result<()> {
     use std::os::fd::AsRawFd;
     unsafe extern "C" {
         fn flock(fd: i32, op: i32) -> i32;
@@ -42,7 +42,7 @@ fn lock(file: &File) -> io::Result<()> {
     }
 }
 #[cfg(windows)]
-fn lock(file: &File) -> io::Result<()> {
+pub(crate) fn lock(file: &File) -> io::Result<()> {
     use std::os::windows::io::AsRawHandle;
     #[link(name = "kernel32")]
     unsafe extern "system" {
@@ -330,7 +330,11 @@ impl Bridge {
         {
             return Ok("start_denied");
         }
-        let mut out = if q.read_only && !crate::terminal::READ_OPS.contains(&op) {
+        // The owner may have allowed more a moment ago (the phone, for example): ask once before a refusal.
+        if q.permit.is_some() && !q.allows(op) && q.grant().await?.is_none() {
+            return Err(fatal("HTTP 403"));
+        }
+        let mut out = if !q.allows(op) {
             json!({"error":true})
         } else {
             terminal

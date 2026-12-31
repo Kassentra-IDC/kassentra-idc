@@ -2,16 +2,11 @@
 <resources>
     <!-- شاشة الطرفية -->
     <string name="term_state_connecting">جارٍ الاتصال…</string>
-    <string name="term_state_unavailable">غير متاحة</string>
-    <string name="term_action_hide_metrics">إخفاء المؤشرات</string>
-    <string name="term_action_show_metrics">عرض المؤشرات</string>
     <string name="term_action_reconnect">إعادة الاتصال</string>
     <string name="term_action_scroll_bottom">⤓ أسفل</string>
     <string name="term_action_clear">محو</string>
     <string name="term_action_really_clear">تأكيد المحو</string>
     <string name="term_action_history">السجل</string>
-    <string name="term_section_metrics">المؤشرات</string>
-    <string name="term_metric_temp">الحرارة</string>
     <string name="term_notice_not_connected">لا يوجد اتصال. اضغط على «إعادة الاتصال».</string>
     <string name="term_notice_no_multiline_paste">لا يمكن لصق أكثر من سطر هنا لأن البرنامج لا يدعم اللصق الآمن</string>
     <string name="term_notice_template_saved">★ تم حفظ القالب: %1$s</string>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="c431_window">Window %1$d</string>
+    <string name="c431_window_new">New window</string>
+    <string name="c431_window_name">Window name</string>
+    <string name="c431_window_close">Close window</string>
+    <string name="c431_window_close_note">The program in this window will stop.</string>
+</resources>

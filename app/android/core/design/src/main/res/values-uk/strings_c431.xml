@@ -1,0 +1,7 @@
+<resources>
+    <string name="c431_window">Вікно %1$d</string>
+    <string name="c431_window_new">Нове вікно</string>
+    <string name="c431_window_name">Назва вікна</string>
+    <string name="c431_window_close">Закрити вікно</string>
+    <string name="c431_window_close_note">Програма в цьому вікні зупиниться.</string>
+</resources>

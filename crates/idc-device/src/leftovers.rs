@@ -4,27 +4,49 @@ use std::os::windows::process::CommandExt;
 use std::{collections::BTreeMap, fs, path::Path, process::Command};
 
 #[derive(Default)]
-pub struct Snapshot(BTreeMap<(&'static str, String), String>);
+pub struct Snapshot(
+    BTreeMap<(&'static str, String), String>,
+    /// What the entry starts, in words for the owner.
+    BTreeMap<(&'static str, String), String>,
+);
+
+impl Snapshot {
+    fn about(&mut self, kind: &'static str, path: &str, text: String) {
+        let text = text.trim();
+        if !text.is_empty() {
+            self.1
+                .insert((kind, path.to_owned()), text.chars().take(DETAIL).collect());
+        }
+    }
+}
+
+pub const DETAIL: usize = 400;
 
 #[derive(serde::Serialize, Debug, PartialEq, Eq)]
 pub struct Change {
     pub kind: &'static str,
     pub path: String,
     pub change: &'static str,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub detail: String,
 }
 
 #[cfg(unix)]
-pub fn snapshot() -> Snapshot {
-    collect(&crate::platform::home_dir(), Path::new("/usr/bin"))
+pub fn snapshot(ws: &Path) -> Snapshot {
+    let home = crate::platform::home_dir();
+    let mut result = collect(&home, Path::new("/usr/bin"));
+    extra_files(&mut result, &home, ws);
+    result
 }
 
 /// Windows: scheduled tasks, the Run keys, the Startup folder, PowerShell profiles and SSH keys.
 #[cfg(windows)]
-pub fn snapshot() -> Snapshot {
+pub fn snapshot(ws: &Path) -> Snapshot {
     let mut result = Snapshot::default();
     // UTF-8, or a task with a Russian name could not be found again by its name.
     let list = r#"/d /c "chcp 65001 >nul & schtasks.exe /query /xml ONE""#;
     for (name, body) in tasks(&output("cmd.exe", |c| c.raw_arg(list)).unwrap_or_default()) {
+        result.about("task", &name, task_starts(&body));
         result.0.insert(("task", name), sha256_hex(body.as_bytes()));
     }
     for key in [
@@ -40,6 +62,8 @@ pub fn snapshot() -> Snapshot {
                 continue;
             }
             let path = format!(r"{key}\{name}");
+            let data = value.split_once("    ").map_or("", |(_, data)| data);
+            result.about("registry", &path, data.to_owned());
             result
                 .0
                 .insert(("registry", path), sha256_hex(value.as_bytes()));
@@ -65,6 +89,7 @@ pub fn snapshot() -> Snapshot {
     ] {
         visit(&mut result, kind, &home, Path::new(path));
     }
+    extra_files(&mut result, &home, ws);
     result
 }
 
@@ -97,6 +122,33 @@ fn tasks(xml: &str) -> Vec<(String, String)> {
                 .then(|| (name.to_owned(), body.to_owned()))
         })
         .collect()
+}
+
+/// The command lines in the definition of a task.
+#[cfg(any(windows, test))]
+fn task_starts(xml: &str) -> String {
+    let inner = |text: &str, tag: &str| {
+        let from = text.split_once(&format!("<{tag}>"))?.1;
+        let raw = from.split_once(&format!("</{tag}>"))?.0;
+        Some(
+            raw.replace("&lt;", "<")
+                .replace("&gt;", ">")
+                .replace("&quot;", "\"")
+                .replace("&apos;", "'")
+                .replace("&amp;", "&"),
+        )
+    };
+    xml.split("<Exec>")
+        .skip(1)
+        .filter_map(|part| {
+            let command = inner(part, "Command")?;
+            Some(match inner(part, "Arguments") {
+                Some(args) => format!("{command} {args}"),
+                None => command,
+            })
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 /// `    name    REG_SZ    data` lines of `reg query`.
@@ -171,6 +223,14 @@ fn visit(result: &mut Snapshot, kind: &'static str, home: &Path, rel: &Path) {
         if std::io::Read::read_to_end(&mut file, &mut bytes).is_err() {
             return;
         }
+        if matches!(kind, "systemd" | "autostart") {
+            let text = String::from_utf8_lossy(&bytes);
+            let starts: Vec<_> = text
+                .lines()
+                .filter_map(|l| l.strip_prefix("ExecStart=").or(l.strip_prefix("Exec=")))
+                .collect();
+            result.about(kind, &rel.to_string_lossy(), starts.join("\n"));
+        }
         sha256_hex(&bytes)
     } else {
         if meta.is_dir() && matches!(kind, "systemd" | "autostart") {
@@ -195,10 +255,17 @@ pub fn diff(before: &Snapshot, after: &Snapshot) -> Vec<Change> {
             Some(old) if old != value => "changed",
             _ => continue,
         };
+        if key.0 == "task"
+            && change == "changed"
+            && key.1.to_ascii_lowercase().starts_with(r"\microsoft\")
+        {
+            continue;
+        }
         changes.push(Change {
             kind: key.0,
             path: key.1.clone(),
             change,
+            detail: after.1.get(key).cloned().unwrap_or_default(),
         });
     }
     for key in before.0.keys().filter(|k| !after.0.contains_key(k)) {
@@ -206,6 +273,7 @@ pub fn diff(before: &Snapshot, after: &Snapshot) -> Vec<Change> {
             kind: key.0,
             path: key.1.clone(),
             change: "removed",
+            detail: before.1.get(key).cloned().unwrap_or_default(),
         });
     }
     changes
@@ -220,6 +288,9 @@ mod tests {
         assert_eq!(found.len(), 2);
         assert_eq!(found[1].0, "\\Моя задача");
         assert!(found[0].1.contains(">a<"));
+        let one = "<Actions><Exec>\r\n<Command>cmd.exe</Command><Arguments>/c \"a &amp; b\"</Arguments></Exec><Exec><Command>x</Command></Exec></Actions>";
+        assert_eq!(task_starts(one), "cmd.exe /c \"a & b\"\nx");
+        assert_eq!(task_starts("<Task>b</Task>"), "");
         let reg = "\r\nHKEY_CURRENT_USER\\Run\r\n    One Drive    REG_SZ    \"C:\\x y.exe\" /b\r\n    (Default)    REG_SZ    \r\n\r\n";
         let found = registry(reg);
         assert_eq!((found.len(), found[0].0.as_str()), (2, "One Drive"));
@@ -243,12 +314,96 @@ mod tests {
         fs::write(home.join(".profile"), "three").unwrap();
         fs::remove_file(home.join(".bashrc")).unwrap();
         symlink("../test.service", wants.join("test.service")).unwrap();
+        fs::write(
+            home.join(".config/systemd/user/own.service"),
+            "[Service]\nExecStart=/bin/true --now\n",
+        )
+        .unwrap();
         fs::write(home.join("at"), "#!/bin/sh\necho updated").unwrap();
         let changes = diff(&before, &collect(&home, &home));
-        assert_eq!(changes.len(), 4);
+        assert_eq!(changes.len(), 5);
+        assert!(changes.iter().any(|c| c.detail == "/bin/true --now"));
         for change in ["added", "removed", "changed"] {
             assert!(changes.iter().any(|v| v.change == change));
         }
         fs::remove_dir_all(home).unwrap();
     }
+}
+
+#[test]
+fn tracked_files_and_tasks() {
+    let root = std::env::temp_dir().join(format!("tracked-{}", std::process::id()));
+    for p in [
+        ".gitconfig",
+        ".config/git/config",
+        ".zprofile",
+        ".config/fish/config.fish",
+        "a/b/c/.git/hooks/post",
+        "a/b/c/.git/hooks/pre.sample",
+        "a/b/c/d/.git/hooks/post",
+    ] {
+        let path = root.join(p);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, "data").unwrap();
+    }
+    let mut s = Snapshot::default();
+    extra_files(&mut s, &root, &root);
+    assert_eq!(s.0.len(), 5);
+    let mut old = Snapshot::default();
+    old.0.insert(("task", r"\Microsoft\One".into()), "a".into());
+    let mut new = Snapshot::default();
+    for name in [r"\Microsoft\One", r"\Microsoft\Two"] {
+        new.0.insert(("task", name.into()), "b".into());
+    }
+    assert_eq!(diff(&old, &new).len(), 1);
+    fs::remove_dir_all(root).unwrap();
+}
+
+fn extra_files(s: &mut Snapshot, home: &Path, ws: &Path) {
+    for (kind, name) in [
+        ("git", ".gitconfig"),
+        ("git", ".config/git/config"),
+        ("shell", ".zprofile"),
+        ("shell", ".config/fish/config.fish"),
+    ] {
+        visit(s, kind, home, Path::new(name));
+    }
+    fn scan(s: &mut Snapshot, ws: &Path, rel: &Path, depth: u8, left: &mut usize) {
+        if *left == 0 {
+            return;
+        }
+        let base = ws.join(rel);
+        let dir = |p: &Path| p.symlink_metadata().is_ok_and(|m| m.is_dir());
+        if !dir(&base) {
+            return;
+        }
+        let git = base.join(".git");
+        if dir(&git) {
+            *left -= 1;
+            let hooks = git.join("hooks");
+            if dir(&hooks) {
+                for file in fs::read_dir(hooks).into_iter().flatten().flatten() {
+                    if !file.file_name().to_string_lossy().ends_with(".sample") {
+                        visit(
+                            s,
+                            "git-hook",
+                            ws,
+                            &rel.join(".git/hooks").join(file.file_name()),
+                        );
+                    }
+                }
+            }
+        }
+        if depth < 3 {
+            for entry in fs::read_dir(base).into_iter().flatten().flatten() {
+                if *left == 0 {
+                    break;
+                }
+                if entry.file_name() != ".git" && entry.file_type().is_ok_and(|t| t.is_dir()) {
+                    scan(s, ws, &rel.join(entry.file_name()), depth + 1, left);
+                }
+            }
+        }
+    }
+    scan(s, ws, Path::new(""), 0, &mut 200);
 }

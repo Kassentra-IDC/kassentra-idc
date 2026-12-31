@@ -36,6 +36,9 @@ struct Cli {
 
 #[derive(Subcommand, Debug)]
 enum Command {
+    OwnerKey {
+        args: Vec<String>,
+    },
     /// Служба устройства. Ожидает разрешения владельца.
     Service(service::Service),
     /// Подготовка и привязка устройства.
@@ -569,6 +572,9 @@ async fn main() -> Result<()> {
             .init();
     }
     match command {
+        Command::OwnerKey { args } => {
+            idc_device::owner::command(&idc_device::platform::app_dirs().0, &args)
+        }
         Command::Service(args) => service::run(args)
             .await
             .map_err(|e| service::failed(e, false)),

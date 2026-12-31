@@ -70,7 +70,7 @@ export default {async fetch(request,env){
   try{
     if(path==="/device-pair/request"){
       if(!exact(data,["device_id","credential_digest","code_digest"]))return reply({error:"bad_request"},400);
-      const ok=await p.limitedRequest(data.device_id,data.credential_digest,data.code_digest,await pairSource(request));
+      const ok=await p.limitedRequest(data.device_id,data.credential_digest,data.code_digest,await pairSource(request),null,false);
       if(ok===null)return reply({error:"rate_limited"},429);
       return reply({pending:ok},ok?202:409);
     }

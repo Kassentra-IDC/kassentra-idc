@@ -1,0 +1,11 @@
+<resources>
+    <string name="c432_review">Ansehen</string>
+    <string name="c432_more">und %1$d weitere</string>
+    <string name="c432_ended">Zugriff beendet: %1$s</string>
+    <string name="c432_note">Wenn Sie das nicht wollten, entfernen Sie es am Computer. Die Karte verschwindet, wenn Sie dieses Fenster schließen.</string>
+    <string name="c432_added">hinzugefügt</string>
+    <string name="c432_changed">geändert</string>
+    <string name="c432_removed">entfernt</string>
+    <string name="c432_starts">Startet:</string>
+    <string name="c432_journal">Was die KI in diesem Zugriff getan hat</string>
+</resources>

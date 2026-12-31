@@ -401,7 +401,7 @@ async function mcp(request,env,msg,pin){
   if(pin&&((await new DeviceRegistry(env.DB).auth(pin.id,pin.digest))?.owner!==who||Date.now()>=pin.until))return err(id,"Device or request denied");
   const key=request.headers.get("Idempotency-Key");
   if(key!==null&&!validId(key))return err(id,"Invalid idempotency key");
-  const q=new DeviceQueue(env.DB,undefined,undefined,pin?"linux-read":"fixture",pin?.epoch??pin?.until??null,pin?.until);
+  const q=new DeviceQueue(env.DB,undefined,undefined,pin?"linux-read":"fixture",pin?.epoch??pin?.until??null,pin?.until,env.IDC_DATA_KEY);
   if(msg.method==="notifications/cancelled"&&msg.id===undefined){
     if(!key||!validId(msg.params?.device_id)||(pin&&msg.params.device_id!==pin.id)||!await q.cancel(who,msg.params.device_id,key))
       return json({error:"cancel_not_committed"},409);
@@ -418,6 +418,7 @@ async function mcp(request,env,msg,pin){
     if(!object(args)||Object.keys(args).length!==1||!validId(args.job_id))return err(id,"Operation or arguments denied");
     const row=await q.get(who,args.job_id);
     if(!row||row.device!==pin.id||Date.now()>=pin.until)return err(id,"Device or request denied");
+    if(row.state==="done")await q.delivered(args.job_id);
     const data={job_id:args.job_id,state:row.state,...(row.state==="done"?{result:recoverOutcome(row)}:{})};
     if(row.state==="done"&&IMAGE_OPS.includes(row.op)){const c=await content(q,args.job_id,row.op,data.result);return result(id,{content:c.length>1?[c[0],{type:"text",text:JSON.stringify(data)}]:[{type:"text",text:JSON.stringify(data)}]});}
     return result(id,{content:[{type:"text",text:JSON.stringify(data)}]});
@@ -437,6 +438,7 @@ async function mcp(request,env,msg,pin){
     if(!row||(pin&&Date.now()>=pin.until))break;
     if(row.state==="done"){
       const v=recoverOutcome(row);
+      await q.delivered(job.row.id);
       if(name==="rdc_screen_batch"&&typeof v.error==="string")return err(id,JSON.stringify(v));
       return v.error?err(id,pin?failure(publicName(name)):"Fixture failed"):result(id,{content:await content(q,job.row.id,name,v)});
     }
@@ -465,7 +467,7 @@ async function agent(env,path,data,pin,canonical){
   let digest;try{digest=await deviceDigest(data.token)}catch{return json({error:"unauthorized"},401)}
   if((pin&&(data.device_id!==pin.id||digest!==pin.digest))||!await new DeviceRegistry(env.DB).auth(data.device_id,digest))return json({error:"unauthorized"},401);
   if(pin&&Date.now()>=pin.until)return json({error:"closed"},403);
-  const q=new DeviceQueue(env.DB,undefined,undefined,pin?"linux-read":"fixture",pin?.epoch??pin?.until??null,pin?.until);
+  const q=new DeviceQueue(env.DB,undefined,undefined,pin?"linux-read":"fixture",pin?.epoch??pin?.until??null,pin?.until,env.IDC_DATA_KEY);
   if(path==="/device-agent/poll"){
     if(pin&&!await new DevicePresence(env.DB).touch(data.device_id,digest,pin.epoch??pin.until))return json({error:"unauthorized"},401);
     const lease=await q.claim(data.device_id,digest);

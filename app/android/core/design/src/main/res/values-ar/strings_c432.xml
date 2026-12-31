@@ -1,0 +1,11 @@
+<resources>
+    <string name="c432_review">عرض</string>
+    <string name="c432_more">و%1$d أخرى</string>
+    <string name="c432_ended">انتهى الوصول: %1$s</string>
+    <string name="c432_note">إذا لم تطلب ذلك فاحذفه من الكمبيوتر. تختفي البطاقة عند إغلاق هذه النافذة.</string>
+    <string name="c432_added">أضيف</string>
+    <string name="c432_changed">تغيّر</string>
+    <string name="c432_removed">حُذف</string>
+    <string name="c432_starts">يشغّل:</string>
+    <string name="c432_journal">ما فعله الذكاء الاصطناعي في هذا الوصول</string>
+</resources>

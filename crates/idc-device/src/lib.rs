@@ -6,6 +6,7 @@ pub mod bridge;
 pub mod desktop_linux;
 pub mod extra;
 pub mod health;
+pub mod owner;
 pub mod pairing;
 pub mod platform;
 pub mod shift;

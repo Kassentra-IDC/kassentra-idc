@@ -2,16 +2,11 @@
 <resources>
     <!-- מסך המסוף -->
     <string name="term_state_connecting">מתבצע חיבור…</string>
-    <string name="term_state_unavailable">לא זמינים</string>
-    <string name="term_action_hide_metrics">הסתרת מדדים</string>
-    <string name="term_action_show_metrics">הצגת מדדים</string>
     <string name="term_action_reconnect">חיבור מחדש</string>
     <string name="term_action_scroll_bottom">⤓ למטה</string>
     <string name="term_action_clear">ניקוי</string>
     <string name="term_action_really_clear">אישור הניקוי</string>
     <string name="term_action_history">היסטוריה</string>
-    <string name="term_section_metrics">מדדים</string>
-    <string name="term_metric_temp">טמפ׳</string>
     <string name="term_notice_not_connected">אין חיבור. יש ללחוץ על ״חיבור מחדש״.</string>
     <string name="term_notice_no_multiline_paste">אי אפשר להדביק כאן כמה שורות בבת אחת כי התוכנה לא תומכת בהדבקה בטוחה</string>
     <string name="term_notice_template_saved">★ התבנית נשמרה: %1$s</string>

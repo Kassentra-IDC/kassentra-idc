@@ -1,0 +1,11 @@
+<resources>
+    <string name="c432_review">סקירה</string>
+    <string name="c432_more">ועוד %1$d</string>
+    <string name="c432_ended">הגישה הסתיימה: %1$s</string>
+    <string name="c432_note">אם לא ביקשתם זאת, הסירו את זה במחשב. הכרטיס ייעלם כשתסגרו את החלון.</string>
+    <string name="c432_added">נוסף</string>
+    <string name="c432_changed">השתנה</string>
+    <string name="c432_removed">הוסר</string>
+    <string name="c432_starts">מפעיל:</string>
+    <string name="c432_journal">מה עשתה הבינה המלאכותית בגישה הזו</string>
+</resources>

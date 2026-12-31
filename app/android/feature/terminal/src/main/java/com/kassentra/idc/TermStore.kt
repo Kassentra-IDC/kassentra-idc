@@ -14,6 +14,27 @@ class CommandSelection {
     }
 }
 
+/** One shell of the terminal; the first one keeps the key it always had. An empty name means the usual one. */
+data class TermWindow(val id: Int, val name: String = "") {
+    companion object {
+        const val MAX = 6
+        const val NAME = 24
+        fun key(device: String, id: Int) = if (id == 1) device else "$device#window#$id"
+        /** The smallest free number, so that "Window 2" comes back after it was closed; null when there are enough. */
+        fun add(list: List<TermWindow>): List<TermWindow>? {
+            if (list.size >= MAX) return null
+            return list + TermWindow((1..MAX).first { n -> list.none { it.id == n } })
+        }
+        fun rename(list: List<TermWindow>, id: Int, name: String) =
+            list.map { if (it.id == id) it.copy(name = name.filter { c -> !c.isISOControl() }.trim().take(NAME).trim()) else it }
+        /** One line per window, "number name": a name has no line breaks. */
+        fun write(list: List<TermWindow>) = list.joinToString("\n") { "${it.id} ${it.name}" }
+        fun read(text: String?): List<TermWindow> = text.orEmpty().lines().mapNotNull { line ->
+            line.substringBefore(' ').toIntOrNull()?.takeIf { it in 1..MAX }?.let { TermWindow(it, line.substringAfter(' ', "")) }
+        }.distinctBy { it.id }.ifEmpty { listOf(TermWindow(1)) }
+    }
+}
+
 /** Persistent terminal command history (last 200, no consecutive duplicates) and user command templates. */
 object TermStore {
     fun migrate(c: Context) {
@@ -29,6 +50,10 @@ object TermStore {
     }
     private fun write(c: Context, key: String, list: List<String>) =
         prefs(c).edit().putString(key, JSONArray(list).toString()).apply()
+
+    fun windows(c: Context, device: String) = TermWindow.read(prefs(c).getString("windows|$device", null))
+    fun saveWindows(c: Context, device: String, list: List<TermWindow>) =
+        prefs(c).edit().putString("windows|$device", TermWindow.write(list)).apply()
 
     fun history(c: Context): ArrayList<String> = read(c, "history")
     fun addHistory(c: Context, list: List<String>, cmd: String): ArrayList<String> {

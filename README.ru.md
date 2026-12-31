@@ -10,7 +10,7 @@
 Claude, ChatGPT и другие ИИ работают на ваших компьютерах с Linux, SteamOS и Windows и на телефоне с Android<br>
 только через **ваш собственный сервер** и только пока **вы** держите доступ открытым.
 
-[![Version](https://img.shields.io/badge/version-0.1.6-22d3ee?style=flat-square)](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.1.7-22d3ee?style=flat-square)](https://github.com/Kassentra-IDC/kassentra-idc/releases/latest)
 ![Platforms](https://img.shields.io/badge/Windows%2011%20%C2%B7%20Linux%20%C2%B7%20SteamOS%20%C2%B7%20Android-0b1220?style=flat-square)
 ![AI](https://img.shields.io/badge/Claude%20%C2%B7%20ChatGPT%20%C2%B7%20any%20MCP%20client-0b1220?style=flat-square)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-34d399?style=flat-square)](LICENSE-ADDENDUM.md)

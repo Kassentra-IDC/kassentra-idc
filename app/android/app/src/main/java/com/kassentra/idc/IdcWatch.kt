@@ -98,6 +98,15 @@ private object IdcNotify {
             .setAutoCancel(true).build())
     }
 
+    fun leftovers(c: Context, tag: String, label: String) {
+        channels(c)
+        val text = str(R.string.c430_left, label)
+        nm(c).notify(tag, 2, Notification.Builder(c, important(c) ?: return)
+            .setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle(str(R.string.idc_app_title))
+            .setContentText(text).setStyle(Notification.BigTextStyle().bigText(text))
+            .setOnlyAlertOnce(true).setContentIntent(open(c)).setAutoCancel(true).build())
+    }
+
     fun servicesUpdated(c: Context, title: String, text: String) {
         channels(c)
         val ch = important(c) ?: return
@@ -180,13 +189,15 @@ private object IdcNotify {
         NotifyLevels.remind(c, id, n, x.expires)
         shown["$origin|${x.id}"] = id
     }
-    fun extension(c: Context, origin: String, key: String, text: String, left: Long, device: IdcDevice? = null) {
+    fun extension(c: Context, origin: String, key: String, text: String, left: Long, device: IdcDevice? = null, review: IdcExtension? = null) {
         val id = ("$origin|$key".hashCode() and 0x3fffffff) + 100000
         fun action(allow: Boolean): PendingIntent {
             val intent = Intent(c, IdcActionReceiver::class.java)
                 .setData(android.net.Uri.Builder().scheme("idc").authority("extension")
                     .appendPath(origin).appendPath(key).appendPath(allow.toString()).build())
                 .putExtra("origin", origin).putExtra("id", key).putExtra("nid", id)
+                .putExtra("expectedMinutes", review?.minutes ?: 0)
+                .putExtra("expectedTarget", review?.let { it.deviceId.ifEmpty { it.device } })
                 .putExtra("kind", if (device == null) "extension" else "reminder")
                 .putExtra("device", device?.id).putExtra("epoch", device?.epoch ?: 0L).putExtra("allow", allow)
             return PendingIntent.getBroadcast(c, id, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
@@ -305,11 +316,16 @@ class IdcWatchService : Service() {
                     ids.add(x.id)
                     if (x.id !in notified) {
                         val text = str(R.string.idc_notif_extension_text, x.client, x.device, x.minutes, x.reason)
-                        IdcNotify.extension(this, origin, x.id, text, x.expires - now)
+                        IdcNotify.extension(this, origin, x.id, text, x.expires - now, review = x)
                         notified += x.id
                     }
                 }
                 st.devices.forEach { d ->
+                    d.leftovers.forEach { report ->
+                        val tag = "leftovers:$origin:${d.id}:${report.epoch}"
+                        ids.add(tag)
+                        if (notified.add(tag)) IdcNotify.leftovers(this, tag, d.label)
+                    }
                     val end = d.shiftUntil ?: return@forEach
                     if (d.epoch != null && end - now in 1L..600_000L) {
                         val key = "end:" + d.id + ":" + d.epoch + ":" + end
@@ -364,7 +380,8 @@ class IdcActionReceiver : android.content.BroadcastReceiver() {
                 runCatching {
                     when (i.getStringExtra("kind")) {
                         "reminder" -> Idc.extend(l, requireNotNull(i.getStringExtra("device")), i.getLongExtra("epoch", 0L), 60)
-                        "extension" -> Idc.extension(l, id, allow)
+                        "extension" -> Idc.extension(l, id, allow, i.getIntExtra("expectedMinutes", 0),
+                            i.getStringExtra("expectedTarget").orEmpty())
                         else -> Idc.confirm(l, id, allow)
                     }
                 }.onSuccess { IdcNotify.cancel(c, i.getIntExtra("nid", 0)) }

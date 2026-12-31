@@ -24,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -89,7 +88,7 @@ private fun ctrlCode(c: Char): String? = when (c) {
  * toolbar; pasting also works from the keyboard's clipboard. Keys, templates and history go straight into the live session.
  */
 @Composable
-fun Terminal(modifier: Modifier, deviceId: String, name: String, hasMetrics: Boolean, wide: Boolean, keyboard: Boolean) {
+fun Terminal(modifier: Modifier, deviceId: String, name: String, keyboard: Boolean) {
     val p = LocalPalette.current
     val context = LocalContext.current
     // The chosen agent session survives leaving the Terminal screen (saved as plain strings).
@@ -100,12 +99,16 @@ fun Terminal(modifier: Modifier, deviceId: String, name: String, hasMetrics: Boo
     LaunchedEffect(deviceId, jump) {
         if (jump?.first == deviceId) { agentTarget = jump.second.target; agentControl = jump.second.control; AgentJump.request = null }
     }
-    val key = agent?.key(deviceId) ?: deviceId
+    // Several shells on one computer, each with its own name. The list and the names stay after a restart of the app.
+    var windows by remember(deviceId) { mutableStateOf(TermStore.windows(context, deviceId)) }
+    var window by rememberSaveable(deviceId) { mutableIntStateOf(windows.first().id) }
+    if (windows.none { it.id == window }) window = windows.first().id
+    fun keep(next: List<TermWindow>) { windows = next; TermStore.saveWindows(context, deviceId, next) }
+    val key = agent?.key(deviceId) ?: TermWindow.key(deviceId, window)
     var session by remember(key) { mutableStateOf(TermSessions.peek(key)) }
     var size by remember(deviceId) { mutableStateOf(0 to 0) }
     var history by remember { mutableStateOf(TermStore.history(context)) }
     var templates by remember { mutableStateOf(TermStore.templates(context)) }
-    var stats by rememberSaveable { mutableStateOf(true) }
     var ctrl by rememberSaveable { mutableStateOf(false) }
     var alt by rememberSaveable { mutableStateOf(false) }
     var panel by rememberSaveable { mutableStateOf("") }
@@ -215,7 +218,18 @@ fun Terminal(modifier: Modifier, deviceId: String, name: String, hasMetrics: Boo
     val seen = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
     LaunchedEffect(session, st, seen) { if (seen) session?.resume(context) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            AgentBar(deviceId, agent, panelOpen = panel.isNotEmpty(), onOpened = { panel = "" }) { agentTarget = it?.target; agentControl = it?.control == true }
+            AgentBar(deviceId, agent, panelOpen = panel.isNotEmpty(), onOpened = { panel = "" }, shells = { close ->
+                WindowTabs(windows, window.takeIf { agent == null },
+                    onPick = { agentTarget = null; window = it; close() },
+                    onAdd = { TermWindow.add(windows)?.let { keep(it); agentTarget = null; window = it.last().id; close() } },
+                    onRename = { id, text -> keep(TermWindow.rename(windows, id, text)) },
+                    onClose = { id ->
+                        TermSessions.close(TermWindow.key(deviceId, id))
+                        val next = windows.filter { it.id != id }
+                        if (window == id) window = next[(windows.indexOfFirst { it.id == id } - 1).coerceAtLeast(0)].id
+                        keep(next)
+                    })
+            }) { agentTarget = it?.target; agentControl = it?.control == true }
             Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Panel(Modifier.weight(1f).fillMaxHeight(), console = true) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -228,20 +242,6 @@ fun Terminal(modifier: Modifier, deviceId: String, name: String, hasMetrics: Boo
                         Spacer(Modifier.width(8.dp))
                         Txt(if (notice.isNotEmpty()) notice else label, 13, if (notice.isNotEmpty()) p.info else p.ink, mono = true, maxLines = 1,
                             modifier = Modifier.weight(1f))
-                        val toggleLabel = if (stats) tr(R.string.term_action_hide_metrics) else tr(R.string.term_action_show_metrics)
-                        Box(Modifier.size(32.dp).clip(RoundedCornerShape(16.dp))
-                            .clickable(role = Role.Button, onClickLabel = toggleLabel) { stats = !stats }
-                            .semantics { contentDescription = toggleLabel }, contentAlignment = Alignment.Center) {
-                            Icon(Glyph.Down, p.muted, 16.dp, Modifier.rotate(if (stats) 180f else 0f))
-                        }
-                    }
-                    if (stats && !wide && hasMetrics) {
-                        val m = SshHub.metrics.collectAsState().value
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            MetricChip("CPU", m?.let { "${it.cpu.toInt()}%" } ?: "—", Modifier.weight(1f))
-                            MetricChip("RAM", m?.let { if (it.memTotal > 0) "${it.memUsed * 100 / it.memTotal}%" else "—" } ?: "—", Modifier.weight(1f))
-                            MetricChip(tr(R.string.term_metric_temp), m?.temps?.values?.maxOrNull()?.let { "${it.toInt()}°" } ?: "—", Modifier.weight(1f))
-                        }
                     }
                     agent?.let { a ->
                         Txt(tr(R.string.term_session_line, a.target.substringBeforeLast(":"),
@@ -315,12 +315,6 @@ fun Terminal(modifier: Modifier, deviceId: String, name: String, hasMetrics: Boo
                         if (view.offset > 0) Box(Modifier.align(Alignment.BottomEnd)) {
                             TermKey(tr(R.string.term_action_scroll_bottom)) { view.offset = 0 }
                         }
-                    }
-                }
-                if (stats && wide) {
-                    Panel(Modifier.width(164.dp)) {
-                        Txt(tr(R.string.term_section_metrics), bold = true)
-                        Caption(if (hasMetrics) (SshHub.metrics.collectAsState().value?.shortLine() ?: "—") else tr(R.string.term_state_unavailable))
                     }
                 }
             }
@@ -672,14 +666,3 @@ private fun TermKey(label: String, active: Boolean = false, modifier: Modifier =
     }
 }
 
-/** Equal-width metric chip for the terminal header. */
-@Composable
-private fun MetricChip(label: String, value: String, modifier: Modifier) {
-    val p = LocalPalette.current
-    Row(modifier.clip(RoundedCornerShape(10.dp)).background(p.raised).padding(horizontal = 10.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Txt(label, 11, p.muted, mono = true, maxLines = 1)
-        Spacer(Modifier.weight(1f))
-        Txt(value, 13, p.ink, mono = true, bold = true, maxLines = 1)
-    }
-}

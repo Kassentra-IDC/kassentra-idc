@@ -1,0 +1,25 @@
+<resources>
+    <string name="c430_protected">Protégé par la signature de ce téléphone · %1$s</string>
+    <string name="c430_other">Un autre téléphone protège cet ordinateur. Pour ajouter celui-ci, lancez cette commande sur l’ordinateur.</string>
+    <string name="c430_add">Ajouter via SSH · %1$s</string>
+    <string name="c430_required">Signature requise. Vérifiez la clé du téléphone sur la fiche de l’ordinateur.</string>
+    <string name="c430_left">Après l’accès, des éléments restent au démarrage · %1$s</string>
+    <string name="c430_task">Tâche planifiée</string>
+    <string name="c430_registry">Registre</string>
+    <string name="c430_auto">Dossier de démarrage</string>
+    <string name="c430_systemd">Service système</string>
+    <string name="c430_cron">Commande planifiée</string>
+    <string name="c430_shell">Démarrage du shell</string>
+    <string name="c430_ssh">Accès SSH</string>
+    <string name="c430_git">Hook Git</string>
+    <string name="c430_screen">En lecture seule, afficher aussi l’écran, le presse-papiers et les notifications du téléphone</string>
+    <string name="c430_screen_note">Les fenêtres, les données d’accessibilité et la sortie des programmes actifs seront visibles.</string>
+    <string name="idc_cat_build">Compiler un projet</string>
+    <string name="idc_cat_script">Exécuter un script</string>
+    <string name="c430_vault">Déverrouiller les clés par empreinte</string>
+    <string name="c430_note">L’empreinte ou le code du téléphone ouvre les clés SSH et leurs phrases secrètes pour 5 minutes. Le jeton du serveur reste séparé pour les horaires et notifications.</string>
+    <string name="c430_failed">Échec de la mise à jour des clés. Déverrouillez le téléphone et réessayez.</string>
+    <string name="c430_lock">Protéger l’application par empreinte</string>
+    <string name="c430_enable">Activer</string>
+    <string name="c430_clock">L’heure du téléphone et celle du serveur diffèrent. Vérifiez la date et l’heure des deux.</string>
+</resources>

@@ -2,16 +2,11 @@
 <resources>
     <!-- 终端页面 -->
     <string name="term_state_connecting">连接中…</string>
-    <string name="term_state_unavailable">不可用</string>
-    <string name="term_action_hide_metrics">隐藏指标</string>
-    <string name="term_action_show_metrics">显示指标</string>
     <string name="term_action_reconnect">重新连接</string>
     <string name="term_action_scroll_bottom">⤓ 底部</string>
     <string name="term_action_clear">清空</string>
     <string name="term_action_really_clear">确认清空</string>
     <string name="term_action_history">历史记录</string>
-    <string name="term_section_metrics">指标</string>
-    <string name="term_metric_temp">温度</string>
     <string name="term_notice_not_connected">没有连接。请点“重新连接”。</string>
     <string name="term_notice_no_multiline_paste">这里无法粘贴多行：该程序没有安全的粘贴模式</string>
     <string name="term_notice_template_saved">★ 模板已保存：%1$s</string>

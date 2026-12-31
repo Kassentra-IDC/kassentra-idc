@@ -66,6 +66,29 @@ fun KassentraApp(shared: ImportPreview?, visible: Boolean) {
     // The chosen language: services, notifications and the screens all read the same one.
     val lang = L10n.resolve(context, s.lang)
     L10n.apply(context, s.lang)
+    DisposableEffect(visible, context) {
+        var pending: kotlinx.coroutines.CompletableDeferred<Boolean>? = null
+        var retryAfter = 0L
+        if (visible) KeyVault.onLocked = {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
+                val now = android.os.SystemClock.elapsedRealtime()
+                val result = pending ?: kotlinx.coroutines.CompletableDeferred<Boolean>().also { answer ->
+                    pending = answer
+                    if (now < retryAfter) answer.complete(false)
+                    else BiometricGate.authenticate(context, str(R.string.c430_vault), {
+                        retryAfter = android.os.SystemClock.elapsedRealtime() + 30000
+                        answer.complete(false)
+                    }) { answer.complete(true) }
+                }
+                try { kotlinx.coroutines.withTimeoutOrNull(60000) { result.await() } == true }
+                finally { if (pending === result) pending = null }
+            }
+        }
+        onDispose {
+            KeyVault.onLocked = null
+            pending?.complete(false)
+        }
+    }
     val picker = screen == Screen.Home || screen == Screen.Terminal || screen == Screen.Machines
     val directory = rememberDirectory(visible, screen)
     var consent by remember { mutableStateOf(ErrorReports.consent(context)) }
@@ -284,7 +307,7 @@ fun KassentraApp(shared: ImportPreview?, visible: Boolean) {
             screens.SaveableStateProvider(if (screen == Screen.Terminal) "Terminal:$active" else screen.name) {
                 if (screen == Screen.Terminal && !idc) {
                     Terminal(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
-                        active, activeName, true, wide, keyboard)
+                        active, activeName, keyboard)
                 } else if (screen == Screen.Code) {
                     // The editor has a height of its own: the blocks scroll inside it, the screen itself does not.
                     Code(editDevice, editPath, editMachine, Modifier.weight(1f).fillMaxWidth()
@@ -309,6 +332,7 @@ fun KassentraApp(shared: ImportPreview?, visible: Boolean) {
                             Screen.Home -> {
                                 IdcHero(directory) { go(Screen.Idc) }
                                 UpdateCard()
+                                LockOffer()
                                 HomePairing(directory)
                                 BackupNotice(deviceList, onKeys = { go(Screen.Keys) }, onServers = { go(Screen.Idc) })
                                 val homeDevice = activeDevice
@@ -463,4 +487,24 @@ private fun Dashboard(name: String, os: String, wide: Boolean, tasksFirst: Boole
             Column(Modifier.weight(1f)) { second() }
         }
     } else { first(); second() }
+}
+
+@Composable
+private fun LockOffer() {
+    val c = LocalContext.current
+    val prefs = remember { c.getSharedPreferences("idc", 0) }
+    var show by remember { mutableStateOf(!prefs.getBoolean("lock_offer_430", false) &&
+        !AppPrefs.lockOn(c) && AppLock.deviceSecure(c)) }
+    if (!show) return
+    LaunchedEffect(Unit) { prefs.edit().putBoolean("lock_offer_430", true).apply() }
+    Panel {
+        Txt(tr(R.string.c430_lock), 16, bold = true)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Action(tr(R.string.common_action_no), Modifier.weight(1f)) { show = false }
+            Action(tr(R.string.c430_enable), Modifier.weight(1f), kind = Kind.Primary) {
+                AppPrefs.setLock(c, true)
+                show = false
+            }
+        }
+    }
 }

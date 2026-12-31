@@ -2,16 +2,11 @@
 <resources>
     <!-- Pantalla del terminal -->
     <string name="term_state_connecting">conectando…</string>
-    <string name="term_state_unavailable">No disponible</string>
-    <string name="term_action_hide_metrics">Ocultar métricas</string>
-    <string name="term_action_show_metrics">Mostrar métricas</string>
     <string name="term_action_reconnect">Reconectar</string>
     <string name="term_action_scroll_bottom">⤓ abajo</string>
     <string name="term_action_clear">Limpiar</string>
     <string name="term_action_really_clear">Confirmar limpieza</string>
     <string name="term_action_history">Historial</string>
-    <string name="term_section_metrics">Métricas</string>
-    <string name="term_metric_temp">TEMP</string>
     <string name="term_notice_not_connected">Sin conexión. Pulse «Reconectar».</string>
     <string name="term_notice_no_multiline_paste">Aquí no se puede pegar en varias líneas: el programa no tiene un modo de pegado seguro</string>
     <string name="term_notice_template_saved">★ Plantilla guardada: %1$s</string>

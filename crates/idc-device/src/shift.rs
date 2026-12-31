@@ -61,6 +61,7 @@ pub struct Config {
 #[serde(default, deny_unknown_fields)]
 pub struct Limits {
     pub readonly: bool,
+    pub read_only_workspace_view: bool,
     pub max_hours: Option<u8>,
 }
 impl Limits {
@@ -73,6 +74,7 @@ impl Limits {
                 .and_then(|raw| serde_json::from_slice(&raw).ok())
                 .unwrap_or(Self {
                     readonly: true,
+                    read_only_workspace_view: false,
                     max_hours: None,
                 }),
         }
@@ -242,6 +244,9 @@ pub fn servers(
             "invalid service token"
         );
     }
+    if multi {
+        spread_state(&config.state_dir, &origins)?;
+    }
     origins
         .into_iter()
         .map(|origin| {
@@ -251,7 +256,11 @@ pub fn servers(
             }
             private_dir(&config.state_dir)?;
             Ok(Server {
-                queue: HttpsQueue::new(&origin, credential, service.trim(), Some(device))?,
+                queue: {
+                    let mut q = HttpsQueue::new(&origin, credential, service.trim(), Some(device))?;
+                    q.configure(conf, &config.state_dir);
+                    q
+                },
                 config,
                 seed: format!("{origin}:{device}:{}", sha256(credential.as_bytes())),
                 tag: if multi {
@@ -262,6 +271,35 @@ pub fn servers(
             })
         })
         .collect()
+}
+/// With a second server every server gets a folder of its own. What the only server had written stays valid:
+/// spent accesses for all of them, reports that were not sent yet for the first one.
+fn spread_state(root: &Path, origins: &[String]) -> anyhow::Result<()> {
+    let folder = |origin: &String| root.join(&sha256(origin.as_bytes())[..12]);
+    let spent = root.join("closed-epochs.json");
+    if spent.is_file() {
+        for origin in origins {
+            let dir = folder(origin);
+            private_dir(&dir)?;
+            let copy = dir.join("closed-epochs.json");
+            if !copy.exists() {
+                let list: Vec<u64> = serde_json::from_reader(fs::File::open(&spent)?)?;
+                crate::owner::save(&dir, "closed-epochs.json", &list)?;
+            }
+        }
+    }
+    let Some(first) = origins.first().map(folder) else {
+        return Ok(());
+    };
+    for entry in fs::read_dir(root).into_iter().flatten().flatten() {
+        let name = entry.file_name();
+        let text = name.to_string_lossy();
+        if text.starts_with("leftovers-") && text.ends_with(".json") {
+            private_dir(&first)?;
+            fs::rename(entry.path(), first.join(&name))?;
+        }
+    }
+    Ok(())
 }
 async fn paused(ms: u64) {
     sleep(Duration::from_millis(ms)).await
@@ -282,7 +320,7 @@ fn backoff(delay: &mut u64, left: u64) -> u64 {
 
 // A long poll or a blocked MCP call must not extend the lifetime of launched
 // applications. A pinned grant query never acquires a lease or changes epoch.
-async fn watch_apps(
+pub(crate) async fn watch_apps(
     mut probe: HttpsQueue,
     mut apps: watch::Receiver<bool>,
     interval: u64,
@@ -337,7 +375,7 @@ pub async fn run_shift(
     bridge.frames = Some(root.join("recordings").join(epoch.to_string()));
     // C421: what starts by itself later (cron, services, login files), before the shift and after it.
     #[cfg(any(target_os = "linux", windows))]
-    let before = crate::terminal::leftovers::snapshot();
+    let before = crate::terminal::leftovers::snapshot(&server.config.workspace);
     #[cfg(windows)]
     let started_by_wmi = crate::terminal::wmi_children::Watch::start();
     let mut agent =
@@ -414,13 +452,16 @@ pub async fn run_shift(
     #[cfg(any(target_os = "linux", windows))]
     {
         use crate::terminal::leftovers;
-        let changes = leftovers::diff(&before, &leftovers::snapshot());
+        let changes = leftovers::diff(&before, &leftovers::snapshot(&server.config.workspace));
         #[cfg(windows)]
         leftovers::end_new_tasks(&changes);
         if !changes.is_empty() {
             server.emit(&format!("SHIFT_LEFT_AUTOSTART {}", changes.len()));
-            let text = serde_json::to_string(&changes).unwrap_or_default();
-            let _ = fs::write(root.join(format!("leftovers-{epoch}.json")), text);
+            crate::owner::save(
+                root,
+                &format!("leftovers-{epoch}.json"),
+                &serde_json::json!({"ended": now(), "changes": changes}),
+            )?;
         }
     }
     Ok(result?)
@@ -429,6 +470,7 @@ pub async fn serve(server: &mut Server, stop: &mut watch::Receiver<bool>) -> any
     let mut waiting = false;
     let mut blocked = None;
     loop {
+        tokio::select! {biased;_=stopped(stop)=>return Ok(()),_=server.queue.maintenance()=>{}}
         let grant =
             tokio::select! {biased;_=stopped(stop)=>return Ok(()),r=server.queue.grant()=>r};
         let wait = match grant {
@@ -449,8 +491,21 @@ pub async fn serve(server: &mut Server, stop: &mut watch::Receiver<bool>) -> any
                 }
                 waiting = false;
                 server.emit(&format!("SHIFT_ACTIVE {end}"));
+                server.queue.mark_open()?;
                 let before = stop_generation(&data);
-                if run_shift(server, q, stop).await? {
+                let result = run_shift(server, q, stop).await;
+                let result = match result {
+                    // Closed on this computer: the same access does not open again.
+                    Ok(limit)
+                        if limit
+                            || before.as_ref().ok() != stop_generation(&data).as_ref().ok() =>
+                    {
+                        server.queue.close_epoch()?;
+                        Ok(limit)
+                    }
+                    other => other,
+                };
+                if result? {
                     // The owner's own time limit is used up: this shift is not opened again.
                     server.emit("SHIFT_LOCAL_LIMIT");
                     blocked = server.queue.epoch
@@ -458,10 +513,13 @@ pub async fn serve(server: &mut Server, stop: &mut watch::Receiver<bool>) -> any
                 if before.ok() != stop_generation(&data).ok() {
                     blocked = server.queue.epoch
                 }
+                server.queue.quick = true;
                 server.emit("SHIFT_CLOSED");
                 continue;
             }
             _ => {
+                // The server says that the access is over: from now on its number is spent.
+                server.queue.close_ended()?;
                 if !waiting {
                     server.emit("WAIT_OWNER_GRANT");
                     waiting = true
@@ -611,8 +669,11 @@ echo closed >> "$IDC_DATA_DIR/lifetime"
         let calls = Arc::new(AtomicUsize::new(0));
         let counter = calls.clone();
         servers[1].queue.fixture = Some(Arc::new(move |request| {
-            let step = counter.fetch_add(1, Ordering::Relaxed);
             let path = request.url().path();
+            if path == "/device-agent/owner-key" {
+                return Ok(json!({"offer": null}));
+            }
+            let step = counter.fetch_add(1, Ordering::Relaxed);
             let v: Value =
                 serde_json::from_slice(request.body().unwrap().as_bytes().unwrap()).unwrap();
             if (2..=5).contains(&step) {
@@ -653,7 +714,7 @@ echo closed >> "$IDC_DATA_DIR/lifetime"
         }));
         tokio::time::timeout(Duration::from_secs(4), run(servers, rx)).await??;
         assert_eq!(calls.load(Ordering::Relaxed), 7);
-        assert_eq!(refused.load(Ordering::Relaxed), 1);
+        assert_eq!(refused.load(Ordering::Relaxed), 2);
         assert_eq!(fs::read_to_string(lifetime)?, "started\nclosed\n");
         fs::remove_dir_all(root)?;
         Ok(())
@@ -692,10 +753,17 @@ mod limit_tests {
         )
         .unwrap();
         let want = Limits {
+            read_only_workspace_view: false,
             readonly: true,
             max_hours: Some(4),
         };
         assert_eq!(Limits::load(&home), want);
+        fs::write(
+            conf.join("limits.json"),
+            r#"{"read_only_workspace_view":true}"#,
+        )
+        .unwrap();
+        assert!(Limits::load(&home).read_only_workspace_view);
         fs::write(conf.join("limits.json"), "{broken").unwrap();
         assert!(Limits::load(&home).readonly);
         let first = started_at(&home).unwrap();

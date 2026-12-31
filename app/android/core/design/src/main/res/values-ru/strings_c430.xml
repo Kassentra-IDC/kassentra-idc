@@ -1,0 +1,25 @@
+<resources>
+    <string name="c430_protected">Защищено подписью этого телефона · %1$s</string>
+    <string name="c430_other">Компьютер защищён другим телефоном. Чтобы добавить этот, выполните команду на компьютере.</string>
+    <string name="c430_add">Добавить по SSH · %1$s</string>
+    <string name="c430_required">Компьютеру нужна подпись. Проверьте ключ телефона в карточке компьютера.</string>
+    <string name="c430_left">После доступа в автозапуске остались изменения · %1$s</string>
+    <string name="c430_task">Задача по расписанию</string>
+    <string name="c430_registry">Реестр</string>
+    <string name="c430_auto">Папка автозапуска</string>
+    <string name="c430_systemd">Служба systemd</string>
+    <string name="c430_cron">Команда по расписанию</string>
+    <string name="c430_shell">Запуск оболочки</string>
+    <string name="c430_ssh">Доступ по SSH</string>
+    <string name="c430_git">Обработчик Git</string>
+    <string name="c430_screen">При чтении показывать также экран, буфер обмена и уведомления телефона</string>
+    <string name="c430_screen_note">Будут видны и окна, данные специальных возможностей и вывод запущенных программ.</string>
+    <string name="idc_cat_build">Сборка проекта</string>
+    <string name="idc_cat_script">Запуск скрипта</string>
+    <string name="c430_vault">Разблокировать ключи отпечатком пальца</string>
+    <string name="c430_note">Отпечаток или код телефона открывает ключи SSH и пароли к ним на 5 минут. Токен сервера хранится отдельно, чтобы расписание и уведомления работали всегда.</string>
+    <string name="c430_failed">Не удалось обновить ключи. Разблокируйте телефон и попробуйте снова.</string>
+    <string name="c430_lock">Защитите приложение отпечатком пальца</string>
+    <string name="c430_enable">Включить</string>
+    <string name="c430_clock">Время на телефоне и на сервере расходится. Проверьте дату и время на обоих.</string>
+</resources>

@@ -1,0 +1,25 @@
+<resources>
+    <string name="c430_protected">Protected by the signature of this phone · %1$s</string>
+    <string name="c430_other">Another phone protects this computer. Run this command on the computer to add this phone.</string>
+    <string name="c430_add">Add via SSH · %1$s</string>
+    <string name="c430_required">This computer needs a signature. Check the phone key on its card.</string>
+    <string name="c430_left">After the access something stays in autostart: %1$s</string>
+    <string name="c430_task">Scheduled task</string>
+    <string name="c430_registry">Registry</string>
+    <string name="c430_auto">Startup folder</string>
+    <string name="c430_systemd">System service</string>
+    <string name="c430_cron">Scheduled command</string>
+    <string name="c430_shell">Shell startup</string>
+    <string name="c430_ssh">SSH access</string>
+    <string name="c430_git">Git hook</string>
+    <string name="c430_screen">In reading only, show also the screen, clipboard and phone notifications</string>
+    <string name="c430_screen_note">This also shares windows, accessibility data and running process output.</string>
+    <string name="idc_cat_build">Build a project</string>
+    <string name="idc_cat_script">Run a script</string>
+    <string name="c430_vault">Unlock the keys with the fingerprint</string>
+    <string name="c430_note">Screen lock or fingerprint unlocks SSH keys and their passphrases for 5 minutes. The server token stays separate so schedules and notifications keep working.</string>
+    <string name="c430_failed">Could not update the keys. Unlock the phone and try again.</string>
+    <string name="c430_lock">Protect the app with the fingerprint</string>
+    <string name="c430_enable">Enable</string>
+    <string name="c430_clock">The clocks of the phone and the server differ. Check the date and time on both.</string>
+</resources>

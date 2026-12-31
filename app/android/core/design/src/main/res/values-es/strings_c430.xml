@@ -1,0 +1,25 @@
+<resources>
+    <string name="c430_protected">Protegido por la firma de este teléfono · %1$s</string>
+    <string name="c430_other">Otro teléfono protege este equipo. Para añadir este teléfono, ejecuta el comando en el equipo.</string>
+    <string name="c430_add">Añadir por SSH · %1$s</string>
+    <string name="c430_required">Se necesita una firma. Revisa la clave del teléfono en la tarjeta del equipo.</string>
+    <string name="c430_left">Tras el acceso quedan elementos en el inicio automático · %1$s</string>
+    <string name="c430_task">Tarea programada</string>
+    <string name="c430_registry">Registro</string>
+    <string name="c430_auto">Carpeta de inicio</string>
+    <string name="c430_systemd">Servicio del sistema</string>
+    <string name="c430_cron">Comando programado</string>
+    <string name="c430_shell">Inicio del intérprete</string>
+    <string name="c430_ssh">Acceso SSH</string>
+    <string name="c430_git">Hook de Git</string>
+    <string name="c430_screen">En solo lectura, mostrar también pantalla, portapapeles y avisos del teléfono</string>
+    <string name="c430_screen_note">También se verán las ventanas, los datos de accesibilidad y la salida de los procesos activos.</string>
+    <string name="idc_cat_build">Compilar proyecto</string>
+    <string name="idc_cat_script">Ejecutar script</string>
+    <string name="c430_vault">Desbloquear claves con la huella</string>
+    <string name="c430_note">La huella o el código desbloquean las claves SSH y sus contraseñas durante 5 minutos. El token del servidor va aparte para mantener horarios y avisos.</string>
+    <string name="c430_failed">No se pudieron actualizar las claves. Desbloquea el teléfono y vuelve a intentarlo.</string>
+    <string name="c430_lock">Proteger la aplicación con la huella</string>
+    <string name="c430_enable">Activar</string>
+    <string name="c430_clock">La hora del teléfono y la del servidor no coinciden. Compruebe la fecha y la hora en ambos.</string>
+</resources>

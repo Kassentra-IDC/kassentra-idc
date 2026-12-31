@@ -87,6 +87,8 @@ object L10n {
     const val SYSTEM = "system"
 
     @Volatile private var appContext: Context? = null
+    /** The application context, once the language is set up. */
+    fun app(): Context? = appContext
     @Volatile private var language: AppLanguage = AppLanguage.En
     private val cache = ConcurrentHashMap<String, Resources>()
 

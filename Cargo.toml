@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/idc-core", "crates/idc-agent", "crates/idc-gateway", "crates/idc-device", "crates/idc-setup"]
 
 [workspace.package]
-version = "0.1.6"
+version = "0.1.7"
 edition = "2021"
 license = "PolyForm-Noncommercial-1.0.0"
 rust-version = "1.85"

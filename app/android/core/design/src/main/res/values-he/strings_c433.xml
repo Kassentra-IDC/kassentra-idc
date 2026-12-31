@@ -1,0 +1,4 @@
+<resources>
+    <string name="c433_key_windows">Windows, משתמש עם הרשאות מנהל: %1$s</string>
+    <string name="c433_no_profile">%1$s: לא נמצא ב«פרופילים», לא עודכן</string>
+</resources>

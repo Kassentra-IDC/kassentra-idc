@@ -54,7 +54,10 @@ fn system() -> PathBuf {
 }
 fn cmd(exe: &str) -> Command {
     let mut c = Command::new(system().join(exe));
-    c.creation_flags(CREATE_NO_WINDOW).stdin(Stdio::null());
+    // The modules of PowerShell 7 must not be offered to Windows PowerShell.
+    c.creation_flags(CREATE_NO_WINDOW)
+        .stdin(Stdio::null())
+        .env_remove("PSModulePath");
     c
 }
 fn ok(step: &str, c: &mut Command) -> Result<()> {

@@ -2,6 +2,39 @@
 
 **English** · **[Русский](CHANGELOG.ru.md)**
 
+## 0.1.7
+
+**The second security update. It closes what 0.1.6 left open.**
+
+**How to update:** the server first (take the new code and run `sh scripts/idc-server.sh local` or `sh scripts/idc-server.sh cloudflare` again), then the app, then the program on your computers. A computer is protected by the signature once the app and its program are both new; the app shows «Protected by the signature of this phone» on its card.
+
+**Fixed: security**
+- Your phone now signs every access. The computer checks the signature itself, so a server that was broken into cannot open, prolong or widen an access. From the web page such a computer can only be closed.
+- A second phone is added only from the computer itself (`idc-agent owner-key add`) or over SSH from the app.
+- An access that has ended never opens again, even with its old signature.
+- «Read only» no longer gives the screen, windows, clipboard, output of running programs and the phone. If you need them, there is a separate switch.
+- Commands, their results and confirmations are encrypted in the server's database.
+- After an access the app tells you what was left in autostart: tasks, services, shell files, SSH keys, Git hooks. «Review» shows what each of them starts and what the AI did in that access.
+- Building an Android project and continuing another AI's session that may change files now ask first. You can also turn on a question before a script with dangerous commands is written.
+- Pairing of new computers cannot be blocked by a flood of requests from one address.
+- SSH keys in the app can be locked with your fingerprint. It is off until you turn it on in Settings.
+- The strict file mode on Windows no longer follows a link at the end of a path.
+- Libraries with a known weakness are updated.
+
+**Added**
+- Several windows in the terminal: «+» opens a new one, a second tap on the open window lets you name or close it. Names stay after a restart of the app.
+- Help in the app: the signature, a new or lost phone, «Review», terminal windows and locking the SSH keys.
+
+**Improved**
+- Windows: the app shows the temperature of the board, corrects the system in the profile by itself and names the right key file for administrators.
+- «Retry» shows at once that the app is connecting. «Update the service everywhere» also names computers that are not in «Profiles».
+- The line with CPU, memory and temperature is gone from the terminal: the text no longer jumps, and there is more room for it. The numbers are on «Home» and in «Machines».
+- «Allow» also works when an AI asks for a computer that is already open, and an access can be prolonged after the time of the phone in it is over.
+
+**Good to know**
+- An open access still gives the AI the rights of your user. While it is open, somebody who controls your server could send commands within the time and limits you signed.
+- The computer trusts the first phone it sees. Compare the code in the app with `idc-agent owner-key list` once.
+
 ## 0.1.6
 
 **This is a security update. We recommend it to everyone; it covers 0.1.5 and older.**

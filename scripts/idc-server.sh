@@ -68,6 +68,10 @@ EOF
   "$WR" deploy > "$CONF/cloudflare-deploy.log" 2>&1 || { tail -15 "$CONF/cloudflare-deploy.log" >&2; exit 1; }
   URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' "$CONF/cloudflare-deploy.log" | head -1)
   [ -n "$URL" ] || { tail -15 "$CONF/cloudflare-deploy.log" >&2; echo "deploy: no workers.dev URL" >&2; exit 1; }
+  if [ ! -f "$CONF/cloudflare-data-set" ]; then
+    python3 -c 'import base64,secrets,sys;sys.stdout.write(base64.b64encode(secrets.token_bytes(32)).decode())' | "$WR" secret put IDC_DATA_KEY >/dev/null
+    touch "$CONF/cloudflare-data-set"
+  fi
   owner_key | "$WR" secret put IDC_OWNER_KEY_SHA256 >/dev/null
   [ -f "$CONF/cloudflare-csrf-set" ] || { rand_hex | "$WR" secret put KASSENTRA_LINUX_READ_CSRF_KEY >/dev/null; touch "$CONF/cloudflare-csrf-set"; }
   echo "$URL" > "$CONF/cloudflare-url"
@@ -80,9 +84,25 @@ local)
   ORIGIN=${IDC_PUBLIC_ORIGIN:-$(cat "$CONF/local-origin" 2>/dev/null || echo "https://localhost.invalid")}
   CSRF=$(cat "$CONF/local-csrf" 2>/dev/null || { rand_hex > "$CONF/local-csrf"; cat "$CONF/local-csrf"; })
   SHA=$(owner_key)
-  printf '{"listen_port":%s,"database":"%s/idc.sqlite","env":{"IDC_PUBLIC_ORIGIN":"%s","IDC_OWNER_KEY_SHA256":"%s","KASSENTRA_LINUX_READ_CSRF_KEY":"%s"}}\n' \
-    "${IDC_PORT:-8787}" "$DATA" "$ORIGIN" "$SHA" "$CSRF" > "$CONF/config.json"
-  chmod 600 "$CONF/config.json"
+  python3 - "$CONF/config.json" "${IDC_PORT:-8787}" "$DATA" "$ORIGIN" "$SHA" "$CSRF" <<'PYTHON'
+import base64, json, os, secrets, sys, tempfile
+path, port, data, origin, owner, csrf = sys.argv[1:]
+key = None
+if os.path.exists(path):
+    with open(path) as f:
+        key = json.load(f)["env"].get("IDC_DATA_KEY")
+if key is None:
+    key = base64.b64encode(secrets.token_bytes(32)).decode()
+if len(base64.b64decode(key, validate=True)) != 32:
+    raise SystemExit("Invalid data key")
+env = {"IDC_PUBLIC_ORIGIN": origin, "IDC_OWNER_KEY_SHA256": owner,
+       "KASSENTRA_LINUX_READ_CSRF_KEY": csrf, "IDC_DATA_KEY": key}
+with tempfile.NamedTemporaryFile(mode="w", dir=os.path.dirname(path), delete=False) as f:
+    json.dump(dict(listen_port=int(port), database=data+"/idc.sqlite", env=env), f)
+    f.flush()
+    os.fsync(f.fileno())
+os.replace(f.name, path)
+PYTHON
   U="$HOME/.config/systemd/user"; mkdir -p "$U"
   cat > "$U/kassentra-idc-server.service" <<EOF
 [Unit]

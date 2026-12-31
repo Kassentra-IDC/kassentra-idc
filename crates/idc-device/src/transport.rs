@@ -12,8 +12,11 @@ pub enum TransportError {
 use reqwest::{header::HeaderValue, Client, Url};
 use serde_json::{json, Value};
 use std::{
+    collections::VecDeque,
     error::Error,
     fmt,
+    path::{Path, PathBuf},
+    sync::{Arc, Mutex},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 use TransportError::{Fatal, Retryable};
@@ -76,10 +79,26 @@ pub enum Route {
 }
 #[cfg(test)]
 pub(crate) type Fixture = std::sync::Arc<dyn Fn(reqwest::Request) -> Result<Value> + Send + Sync>;
+struct SignedEnd {
+    issued: u64,
+    until: u64,
+    end: u64,
+}
+
 #[derive(Clone)]
 pub struct HttpsQueue {
     #[cfg(test)]
     pub(crate) fixture: Option<Fixture>,
+    dirs: Option<(PathBuf, PathBuf)>,
+    pub(crate) permit: Option<crate::owner::Permit>,
+    screen: bool,
+    signed_end: Option<Arc<Mutex<SignedEnd>>>,
+    refused: Arc<Mutex<VecDeque<u64>>>,
+    /// The last answer of the server was "no access is open".
+    no_grant: bool,
+    /// Right after an access the first question is not a long one: its end must be written down at once.
+    pub(crate) quick: bool,
+    next_offer: u64,
     client: Client,
     origin: Url,
     token: String,
@@ -111,6 +130,40 @@ fn deadline(v: &Value) -> Result<u64> {
         .filter(|x| (1..1 << 53).contains(x))
         .ok_or_else(|| fatal("invalid grant response"))
 }
+fn leftover_report(path: &Path) -> Option<Value> {
+    let epoch: u64 = path
+        .file_name()?
+        .to_str()?
+        .strip_prefix("leftovers-")?
+        .strip_suffix(".json")?
+        .parse()
+        .ok()?;
+    let file = crate::bridge::options().read(true).open(path).ok()?;
+    let mut v: Value = serde_json::from_reader(&file).ok()?;
+    // Earlier versions saved just the array at the end of the access.
+    let ended = v["ended"].as_u64().or_else(|| {
+        let time = file.metadata().ok()?.modified().ok()?;
+        Some(time.duration_since(UNIX_EPOCH).ok()?.as_millis() as u64)
+    })?;
+    let changes = if v.is_array() {
+        v.as_array_mut()?
+    } else {
+        v["changes"].as_array_mut()?
+    };
+    changes.truncate(50);
+    for c in changes.iter_mut() {
+        c["path"] = json!(c["path"].as_str()?.chars().take(200).collect::<String>());
+        if let Some(text) = c["detail"].as_str() {
+            let text: String = text
+                .chars()
+                .take(crate::terminal::leftovers::DETAIL)
+                .collect();
+            c["detail"] = json!(text);
+        }
+    }
+    Some(json!({"epoch": epoch, "ended": ended, "changes": changes}))
+}
+
 impl HttpsQueue {
     pub fn new(origin: &str, token: &str, service: &str, device: Option<&str>) -> Result<Self> {
         let bad = || fatal("HTTPS origin required");
@@ -152,6 +205,14 @@ impl HttpsQueue {
         Ok(Self {
             #[cfg(test)]
             fixture: None,
+            dirs: None,
+            permit: None,
+            screen: false,
+            signed_end: None,
+            refused: Default::default(),
+            no_grant: false,
+            quick: false,
+            next_offer: 0,
             client,
             origin: url,
             token: token.into(),
@@ -173,18 +234,206 @@ impl HttpsQueue {
         let mut q = self.clone();
         q.until = Some(q.bounded(end));
         q.epoch = Some(epoch);
+        if let Some(p) = &self.permit {
+            q.signed_end = Some(Arc::new(Mutex::new(SignedEnd {
+                issued: p.issued,
+                until: p.until,
+                end: q.until.unwrap(),
+            })));
+        }
         Ok(q)
     }
     /// The end of the shift as this computer accepts it.
     fn bounded(&self, end: u64) -> u64 {
+        let end = self.permit.as_ref().map_or(end, |p| end.min(p.until));
         if self.read_only {
             end
         } else {
             end.min(now() + WORK_LEFT_MAX)
         }
     }
+    pub(crate) fn configure(&mut self, conf: &Path, state: &Path) {
+        self.dirs = Some((conf.into(), state.into()));
+    }
+
+    fn closed(&self) -> anyhow::Result<Vec<u64>> {
+        let Some((_, state)) = &self.dirs else {
+            return Ok(Vec::new());
+        };
+        let path = state.join("closed-epochs.json");
+        match crate::bridge::options().read(true).open(path) {
+            Ok(f) => Ok(serde_json::from_reader(f)?),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Vec::new()),
+            Err(e) => Err(e.into()),
+        }
+    }
+
+    /// Remembers the open access, so that its end is noticed after a restart too.
+    pub(crate) fn mark_open(&self) -> anyhow::Result<()> {
+        if let (Some(_), Some((_, state)), Some(epoch)) = (&self.permit, &self.dirs, self.epoch) {
+            crate::owner::save(state, "open-epoch.json", &epoch)?;
+        }
+        Ok(())
+    }
+
+    /// Called while no access is open: when the server has answered "no access" the last one is spent.
+    pub(crate) fn close_ended(&mut self) -> anyhow::Result<()> {
+        let Some((_, state)) = &self.dirs else {
+            return Ok(());
+        };
+        let path = state.join("open-epoch.json");
+        if !self.no_grant || !path.exists() {
+            return Ok(());
+        }
+        let epoch: u64 = serde_json::from_reader(crate::bridge::options().read(true).open(&path)?)?;
+        self.spend(epoch)?;
+        std::fs::remove_file(path)?;
+        Ok(())
+    }
+
+    pub(crate) fn close_epoch(&self) -> anyhow::Result<()> {
+        match (&self.permit, self.epoch) {
+            (Some(_), Some(epoch)) => self.spend(epoch),
+            _ => Ok(()),
+        }
+    }
+
+    fn spend(&self, epoch: u64) -> anyhow::Result<()> {
+        if let Some((_, state)) = &self.dirs {
+            let mut history = self.closed()?;
+            if !history.contains(&epoch) {
+                history.insert(0, epoch);
+                history.truncate(200);
+                crate::owner::save(state, "closed-epochs.json", &history)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// True when a key was accepted just now.
+    async fn fetch_offer(&mut self, dir: &Path) -> bool {
+        self.next_offer = now() + 60_000;
+        let Ok(keys) = crate::owner::Keys::load(dir) else {
+            return false;
+        };
+        let ids: Vec<_> = keys.keys.iter().map(|k| &k.id).collect();
+        let body = json!({"device_id": self.device, "token": self.token, "pinned": ids});
+        match self
+            .post("/device-agent/owner-key", body, false, false)
+            .await
+        {
+            Ok(v) if v["offer"].is_object() => {
+                let origin = self.origin.as_str().trim_end_matches('/');
+                let device = self.device.as_deref().unwrap();
+                if let Ok(Some(id)) = crate::owner::offer(dir, origin, device, &v["offer"]) {
+                    println!("OWNER_KEY_PINNED {id}");
+                    return true;
+                }
+            }
+            Err(Fatal(s)) if s == "HTTP 404" => self.next_offer = now() + 3_600_000,
+            _ => {}
+        }
+        false
+    }
+
+    pub(crate) async fn maintenance(&mut self) {
+        let Some((dir, state)) = self.dirs.clone() else {
+            return;
+        };
+        if now() >= self.next_offer {
+            // A new key is reported in the same breath: from then on the server asks for a permit.
+            if self.fetch_offer(&dir).await {
+                self.fetch_offer(&dir).await;
+            }
+        }
+        let Ok(entries) = std::fs::read_dir(state) else {
+            return;
+        };
+        for entry in entries.flatten() {
+            let Some(mut body) = leftover_report(&entry.path()) else {
+                continue;
+            };
+            body["device_id"] = json!(self.device);
+            body["token"] = json!(self.token);
+            let result = self
+                .post("/device-agent/leftovers", body, false, false)
+                .await;
+            if result.is_ok() || matches!(result, Err(Fatal(ref s)) if s == "HTTP 404") {
+                let _ = std::fs::remove_file(entry.path());
+            }
+            break;
+        }
+    }
+
+    pub(crate) fn allows(&self, op: &str) -> bool {
+        let phone = op.starts_with("idc_adb_");
+        if self.until.is_some_and(|end| end <= now()) {
+            return false;
+        }
+        if let Some(p) = &self.permit {
+            let phone_scope = matches!(
+                p.scope.as_str(),
+                "terminal-session-android" | "phone-session"
+            );
+            if phone && (!phone_scope || p.phone_until != 0 && now() >= p.phone_until)
+                || !phone && p.scope == "phone-session"
+            {
+                return false;
+            }
+        }
+        let sensitive = phone
+            || matches!(
+                op,
+                "idc_window_list"
+                    | "idc_screen_screenshot"
+                    | "idc_a11y_tree"
+                    | "idc_clipboard_get"
+                    | "idc_process_output"
+            );
+        !self.read_only || crate::terminal::READ_OPS.contains(&op) && (self.screen || !sensitive)
+    }
+
+    fn checked_permit(
+        &self,
+        epoch: u64,
+        v: &Value,
+    ) -> anyhow::Result<Option<crate::owner::Permit>> {
+        let Some((dir, _)) = &self.dirs else {
+            return Ok(None);
+        };
+        let permit = crate::owner::check(
+            dir,
+            self.origin.as_str().trim_end_matches('/'),
+            self.device.as_deref().unwrap(),
+            epoch,
+            &v["permit"],
+        )?;
+        if permit.is_some() {
+            anyhow::ensure!(!self.closed()?.contains(&epoch), "closed epoch");
+        }
+        anyhow::ensure!(
+            self.until.is_none() || self.permit.is_some() == permit.is_some(),
+            "owner keys changed"
+        );
+        Ok(permit)
+    }
+
+    fn apply_header(&mut self, value: &str) -> Result<()> {
+        let end = parse_end(value, self.epoch.unwrap_or(1))?;
+        let end = if let Some(shared) = &self.signed_end {
+            let mut limit = shared.lock().map_err(|_| fatal("deadline state"))?;
+            limit.end = limit.end.min(end);
+            limit.end
+        } else {
+            end
+        };
+        self.until = Some(self.bounded(end));
+        Ok(())
+    }
+
     fn accept_grant(&mut self, v: &Value) -> Result<Option<u64>> {
-        let end = match v.get("grant_until") {
+        self.no_grant = v["grant_until"].is_null() && v.get("grant_until").is_some();
+        let mut end = match v.get("grant_until") {
             Some(Value::Null) => return Ok(None),
             Some(n) => deadline(n)?,
             None => return Err(fatal("invalid grant response")),
@@ -193,19 +442,64 @@ impl HttpsQueue {
         if epoch > end {
             return Err(fatal("invalid shift identity"));
         }
-        if self.until.is_some() {
-            if self.epoch != Some(epoch) {
+        let active = self.until.is_some();
+        if active && self.epoch != Some(epoch) {
+            return Ok(None);
+        }
+        let permit = match self.checked_permit(epoch, v) {
+            Ok(p) => p,
+            Err(e) => {
+                if let Ok(mut seen) = self.refused.lock() {
+                    if !seen.contains(&epoch) {
+                        println!("PERMIT_REFUSED {e}");
+                        seen.push_front(epoch);
+                        seen.truncate(200);
+                    }
+                }
                 return Ok(None);
             }
-            self.read_only |= v["readonly"] == true;
-            let end = self.bounded(end);
+        };
+        let mut sandbox = v["sandbox"] == true;
+        let mut home = v["files_home"] == true;
+        let mut ro = v["readonly"] == true;
+        let mut screen = v["readonly_screen"] == true;
+        if let Some(p) = &permit {
+            let bits = p.limits.as_bytes();
+            end = end.min(p.until);
+            if let Some(shared) = &self.signed_end {
+                let mut limit = shared.lock().map_err(|_| fatal("deadline state"))?;
+                if p.issued < limit.issued {
+                    return Ok(None);
+                }
+                if p.issued == limit.issued && p.until == limit.until {
+                    end = end.min(limit.end);
+                }
+                *limit = SignedEnd {
+                    issued: p.issued,
+                    until: p.until,
+                    end,
+                };
+            }
+            ro |= bits[0] == b'1' || p.scope == "workspace-read";
+            sandbox |= bits[1] == b'1';
+            home &= bits[2] == b'1';
+            screen &= bits[3] == b'1';
+        }
+        home &= !sandbox;
+        if active && (sandbox && !self.sandbox || self.files_home && !home) {
+            return Ok(None);
+        }
+        self.permit = permit;
+        self.screen = screen;
+        if active {
+            self.read_only |= ro;
+            end = self.bounded(end);
             self.until = Some(end);
-            return Ok(Some(end));
         } else {
             self.epoch = Some(epoch);
-            self.read_only = v["readonly"] == true || end > now() + WORK_LEFT_MAX;
-            self.sandbox = v["sandbox"] == true;
-            self.files_home = v["files_home"] == true && !self.sandbox;
+            self.read_only = ro || end > now() + WORK_LEFT_MAX;
+            self.sandbox = sandbox;
+            self.files_home = home;
         }
         Ok(Some(end))
     }
@@ -213,11 +507,12 @@ impl HttpsQueue {
         if self.device.is_none() {
             return Err(fatal("device identity required"));
         }
+        let long = self.until.is_none() && !std::mem::take(&mut self.quick);
         let v = self
             .post(
                 "/device-agent/grant",
                 json!({"device_id":self.device,"token":self.token}),
-                self.until.is_none(),
+                long,
                 false,
             )
             .await?;
@@ -256,7 +551,7 @@ impl HttpsQueue {
         if crate::terminal::ascii_len(&body)
             > if path.ends_with("/blob") {
                 65536
-            } else if path.ends_with("/result") {
+            } else if path.ends_with("/result") || path.ends_with("/leftovers") {
                 1048576
             } else {
                 4096
@@ -310,6 +605,9 @@ impl HttpsQueue {
         }
         let start = Instant::now();
         let mut res = req.send().await.map_err(network)?;
+        if path.ends_with("/leftovers") && res.status().as_u16() == 204 {
+            return Ok(Value::Null);
+        }
         status(
             res.status().as_u16(),
             res.headers()
@@ -325,8 +623,7 @@ impl HttpsQueue {
         )?;
         if self.until.is_some() && path != "/device-agent/grant" {
             if let Some(v) = res.headers().get("x-idc-deadline") {
-                let end = parse_end(v.to_str().unwrap_or(""), self.epoch.unwrap_or(1))?;
-                self.until = Some(self.bounded(end));
+                self.apply_header(v.to_str().unwrap_or(""))?;
             }
         }
         let mut raw = Vec::new();
@@ -495,3 +792,195 @@ mod request_tests {
 #[cfg(all(unix, feature = "test-http"))]
 #[path = "../tests/support/http.rs"]
 mod test_http;
+
+#[cfg(test)]
+mod protocol_tests {
+    use super::*;
+    use crate::{extra::base64, owner};
+    use ring::{
+        rand::SystemRandom,
+        signature::{EcdsaKeyPair, KeyPair, ECDSA_P256_SHA256_ASN1_SIGNING as ALG},
+    };
+    const ID: &str = "11111111-1111-4111-8111-111111111111";
+    fn key() -> (EcdsaKeyPair, String, String) {
+        let rng = SystemRandom::new();
+        let pk = EcdsaKeyPair::generate_pkcs8(&ALG, &rng).unwrap();
+        let pair = EcdsaKeyPair::from_pkcs8(&ALG, pk.as_ref(), &rng).unwrap();
+        let mut der = vec![
+            0x30, 0x59, 0x30, 0x13, 6, 7, 42, 134, 72, 206, 61, 2, 1, 6, 8, 42, 134, 72, 206, 61,
+            3, 1, 7, 3, 66, 0,
+        ];
+        der.extend(pair.public_key().as_ref());
+        (
+            pair,
+            base64(&der),
+            crate::pairing::sha256_hex(&der)[..16].into(),
+        )
+    }
+    #[tokio::test]
+    async fn signed_access_and_delivery() {
+        let root = std::env::temp_dir().join(format!("signed-{}-{}", std::process::id(), now()));
+        crate::platform::private_dir(&root).unwrap();
+        let mut q = HttpsQueue::new("https://A/", "", "", Some(ID)).unwrap();
+        q.configure(&root, &root);
+        let (pair, spki, id) = key();
+        q.fixture = Some(std::sync::Arc::new(move |r| {
+            assert_eq!(r.url().path(), "/device-agent/owner-key");
+            Ok(json!({"offer": {"spki": spki, "name": "phone"}}))
+        }));
+        q.maintenance().await;
+        let mut probe = q.clone();
+        probe.fixture = Some(std::sync::Arc::new(|_| panic!("offer interval")));
+        probe.maintenance().await;
+        let epoch = now() + 50000;
+        let mut v = json!({"grant_until": epoch+1000, "shift_id": epoch, "files_home": true});
+        assert_eq!(q.accept_grant(&v).unwrap(), None);
+        let sign = |s: &str| {
+            base64(
+                pair.sign(&SystemRandom::new(), s.as_bytes())
+                    .unwrap()
+                    .as_ref(),
+            )
+        };
+        let issued = now();
+        let permit = |scope: &str, phone: u64, limits: &str| json!({"key": id, "until": epoch, "issued": issued, "scope": scope, "phone_until": phone, "limits": limits, "sig": sign(&format!("kassentra-idc-permit-v1\nhttps://a\n{ID}\n{epoch}\n{epoch}\n{scope}\n{phone}\n{limits}\n{issued}"))});
+        v["permit"] = permit("terminal-session", 0, "1100");
+        assert_eq!(q.accept_grant(&v).unwrap(), Some(epoch));
+        assert!(q.read_only && q.sandbox && !q.files_home);
+        assert!(
+            !q.allows("idc_adb_info") && !q.allows("idc_window_list") && q.allows("idc_file_read")
+        );
+        assert_eq!(q.bounded(epoch + 1000), epoch);
+        for field in [
+            "key",
+            "sig",
+            "limits",
+            "scope",
+            "phone_until",
+            "until",
+            "issued",
+        ] {
+            let mut invalid = v.clone();
+            invalid["permit"][field] = json!("other");
+            assert_eq!(q.accept_grant(&invalid).unwrap(), None);
+        }
+        let mut other = q.clone();
+        other.origin = Url::parse("https://b").unwrap();
+        assert_eq!(other.accept_grant(&v).unwrap(), None);
+        other = q.clone();
+        other.device = Some("22222222-2222-4222-8222-222222222222".into());
+        assert_eq!(other.accept_grant(&v).unwrap(), None);
+        let mut wrong_epoch = v.clone();
+        wrong_epoch["shift_id"] = json!(epoch - 1);
+        assert_eq!(q.accept_grant(&wrong_epoch).unwrap(), None);
+        v["permit"] = permit("phone-session", 0, "0000");
+        assert!(q.accept_grant(&v).unwrap().is_some());
+        assert!(q.allows("idc_adb_info") && !q.allows("idc_file_read"));
+        v["permit"] = permit("terminal-session-android", 1, "0000");
+        q.accept_grant(&v).unwrap();
+        assert!(!q.allows("idc_adb_info"));
+        v["permit"] = permit("workspace-read", 0, "0001");
+        v["readonly_screen"] = json!(true);
+        q.accept_grant(&v).unwrap();
+        assert!(q.read_only && q.allows("idc_window_list"));
+        v["permit"]["issued"] = json!(issued + 1);
+        assert_eq!(q.accept_grant(&v).unwrap(), None);
+        let (_, next, next_id) = key();
+        let mut offer = json!({"spki": next, "name": "second"});
+        assert!(owner::offer(&root, "https://a", ID, &offer)
+            .unwrap()
+            .is_none());
+        offer["by"] = json!({"key": id, "sig": sign(&format!("kassentra-idc-owner-key-v1\nhttps://a\n{ID}\n{next_id}"))});
+        assert!(owner::offer(&root, "https://a", ID, &offer)
+            .unwrap()
+            .is_some());
+        v["permit"] = permit("terminal-session", 0, "0000");
+        let mut retry = q.clone();
+        retry.next_offer = 0;
+        retry.fixture = Some(std::sync::Arc::new(|_| Err(fatal("HTTP 404"))));
+        retry.maintenance().await;
+        assert!(retry.next_offer >= now() + 3599000);
+        let mut until = q.pinned(epoch).unwrap();
+        until.apply_header(&epoch.to_string()).unwrap();
+        assert_eq!(until.until, Some(epoch));
+        let end = epoch + 1000;
+        let mut extension = v.clone();
+        extension["permit"]["until"] = json!(end);
+        extension["permit"]["sig"] = json!(sign(&format!("kassentra-idc-permit-v1\nhttps://a\n{ID}\n{epoch}\n{end}\nterminal-session\n0\n0000\n{issued}")));
+        assert_eq!(until.accept_grant(&extension).unwrap(), Some(end));
+        let mut monitor = until.clone();
+        until.apply_header(&epoch.to_string()).unwrap();
+        assert_eq!(monitor.accept_grant(&extension).unwrap(), Some(epoch));
+        assert_eq!(until.until, Some(epoch));
+        assert_eq!(until.accept_grant(&extension).unwrap(), Some(epoch));
+        // The end told by the server is remembered, a pause in the connection or a restart is not an end.
+        q.epoch = Some(epoch);
+        q.mark_open().unwrap();
+        q.close_ended().unwrap();
+        assert!(q.closed().unwrap().is_empty());
+        let mut later = HttpsQueue::new("https://A/", "", "", Some(ID)).unwrap();
+        later.configure(&root, &root);
+        later.accept_grant(&json!({"grant_until": null})).unwrap();
+        later.close_ended().unwrap();
+        assert_eq!(q.closed().unwrap(), [epoch]);
+        assert_eq!(q.accept_grant(&v).unwrap(), None);
+        std::fs::write(root.join("owner-keys.json"), "{").unwrap();
+        assert_eq!(
+            q.accept_grant(&json!({"grant_until": epoch+1})).unwrap(),
+            None
+        );
+        owner::command(&root, &["reset".into()]).unwrap();
+        owner::command(&root, &["add".into(), next.clone(), "second".into()]).unwrap();
+        assert_eq!(owner::Keys::load(&root).unwrap().keys.len(), 1);
+        owner::command(&root, &["remove".into(), next_id.clone()]).unwrap();
+        assert!(owner::Keys::load(&root).unwrap().keys.is_empty());
+        let p = root.join("leftovers-17.json");
+        std::fs::write(
+            &p,
+            json!(vec![
+                json!({"kind": "shell", "path": "x".repeat(300), "change": "added"});
+                51
+            ])
+            .to_string(),
+        )
+        .unwrap();
+        q.fixture = Some(std::sync::Arc::new(|_| Err(Retryable("offline".into()))));
+        q.maintenance().await;
+        assert!(p.exists());
+        q.fixture = Some(std::sync::Arc::new(|r| {
+            assert_eq!(r.url().path(), "/device-agent/leftovers");
+            let v: Value = serde_json::from_slice(r.body().unwrap().as_bytes().unwrap()).unwrap();
+            assert_eq!(v["changes"].as_array().unwrap().len(), 50);
+            assert_eq!(v["changes"][0]["path"].as_str().unwrap().len(), 200);
+            Ok(Value::Null)
+        }));
+        q.maintenance().await;
+        assert!(!p.exists());
+        std::fs::remove_dir_all(root).unwrap();
+    }
+}
+
+#[test]
+fn readonly_screen_defaults_to_private() {
+    let mut q = HttpsQueue::new("https://a", "", "", None).unwrap();
+    let mut v = json!({"grant_until": now()+10000, "readonly": true});
+    for allow in [false, true] {
+        if allow {
+            v["readonly_screen"] = json!(true);
+        }
+        q.accept_grant(&v).unwrap();
+        for op in [
+            "idc_process_output",
+            "idc_window_list",
+            "idc_screen_screenshot",
+            "idc_clipboard_get",
+            "idc_a11y_tree",
+            "idc_adb_screenshot",
+            "idc_adb_info",
+        ] {
+            assert_eq!(q.allows(op), allow);
+        }
+        assert!(q.allows("idc_file_read"));
+        assert!(!q.allows("idc_run"));
+    }
+}

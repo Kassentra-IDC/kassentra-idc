@@ -151,6 +151,7 @@ pub fn run_capture_raw(argv: &[&str], raw: Option<&str>, timeout: Duration) -> C
         // The service has no console: without CREATE_NO_WINDOW a window would flash.
         use std::os::windows::process::CommandExt;
         command.creation_flags(0x08000000);
+        command.env_remove("PSModulePath");
         if let Some(raw) = raw {
             command.raw_arg(raw);
         }

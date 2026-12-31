@@ -38,7 +38,7 @@ export class DevicePairing {
       "AND NOT EXISTS(SELECT 1 FROM stage1b_device_credentials WHERE device=? OR digest=?) RETURNING device",
       device,credential,code,now+600000,device,credential).first());
   }
-  async limitedRequest(device,credential,code,source){
+  async limitedRequest(device,credential,code,source,hash=null,modern=true){
     if(!valid(device,UUID)||!valid(credential,HASH)||!valid(code,HASH))return false;
     const now=this.clock();
     const retry=()=>this.stmt(`SELECT device FROM stage1b_device_pairing p
@@ -47,6 +47,26 @@ export class DevicePairing {
       device,credential,code,now).first();
     if(await retry())return true;
     await this.stmt("DELETE FROM idc_pair_rate WHERE expires<=?",now).run();
+    if(modern){
+      await this.stmt("DELETE FROM stage1b_device_pairing WHERE expires<=?",now).run();
+      const window=hash&&await this.stmt("SELECT 1 FROM idc_pair_window WHERE hash=? AND expires>?",hash,now).first();
+      if(!window){
+        const slot=await this.stmt(`INSERT INTO idc_pair_rate(source,expires,reserve)
+          SELECT ?,?,full FROM (SELECT count(*)>=8 AS full FROM idc_pair_rate WHERE reserve=0)
+          WHERE (SELECT count(*) FROM idc_pair_rate WHERE source=?)<3
+          AND (NOT full OR (? IS NOT NULL AND NOT EXISTS(SELECT 1 FROM stage1b_device_pairing WHERE source=?)
+            AND (SELECT count(*) FROM idc_pair_rate WHERE reserve=1)<4)) RETURNING reserve`,
+          source,now+60000,source,source,source).first();
+        if(!slot)return await retry()?true:null;
+      }
+      const added=await this.stmt(`INSERT OR IGNORE INTO stage1b_device_pairing(device,credential_digest,code_digest,expires,source)
+        SELECT ?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM stage1b_device_credentials WHERE device=? OR digest=?)
+        AND ((SELECT count(*) FROM stage1b_device_pairing)<16 OR
+          EXISTS(SELECT 1 FROM idc_pair_window WHERE hash=? AND expires>?) OR
+          (? IS NOT NULL AND NOT EXISTS(SELECT 1 FROM stage1b_device_pairing WHERE source=?))) RETURNING device`,
+        device,credential,code,now+600000,source,device,credential,hash,now,source,source).first();
+      return Boolean(added||await retry());
+    }
     // One atomic reservation per new submission, including conflicts. Never trust forwarded headers on Node.
     const slot=await this.stmt(`INSERT INTO idc_pair_rate(source,expires)
       SELECT ?,? WHERE (SELECT count(*) FROM idc_pair_rate)<8

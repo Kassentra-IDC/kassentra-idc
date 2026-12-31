@@ -1,0 +1,7 @@
+<resources>
+    <string name="c431_window">النافذة %1$d</string>
+    <string name="c431_window_new">نافذة جديدة</string>
+    <string name="c431_window_name">اسم النافذة</string>
+    <string name="c431_window_close">إغلاق النافذة</string>
+    <string name="c431_window_close_note">سيتوقف البرنامج في هذه النافذة.</string>
+</resources>

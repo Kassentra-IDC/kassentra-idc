@@ -619,12 +619,14 @@ fn oem_to_string(data: &[u8]) -> Option<String> {
     Some(String::from_utf16_lossy(&buf[..m as usize]))
 }
 
-/// Every kind of change Landlock can stop; reading stays allowed.
+/// Write rights handled in both Landlock modes.
 #[cfg(target_os = "linux")]
 const LANDLOCK_WRITE: &str = "write-file,remove-dir,remove-file,make-char,make-dir,make-reg,make-sock,make-fifo,make-block,make-sym,refer,truncate";
 
 /// The shell, limited to changes inside `dirs` when the list is not empty.
-fn confined(shell: &str, dirs: &[std::path::PathBuf]) -> Result<Command> {
+fn confined(shell: &str, dirs: &[std::path::PathBuf], strict: bool) -> Result<Command> {
+    #[cfg(not(target_os = "linux"))]
+    let _ = strict;
     if dirs.is_empty() {
         return Ok(Command::new(shell));
     }
@@ -634,11 +636,38 @@ fn confined(shell: &str, dirs: &[std::path::PathBuf]) -> Result<Command> {
         cmd.args([
             "--no-new-privs",
             "--landlock-access",
-            &format!("fs:{LANDLOCK_WRITE}"),
+            &format!(
+                "fs:{LANDLOCK_WRITE}{}",
+                if strict { ",read-file,read-dir" } else { "" }
+            ),
         ]);
         for dir in dirs {
             cmd.arg("--landlock-rule")
                 .arg(format!("path-beneath:{LANDLOCK_WRITE}:{}", dir.display()));
+        }
+        if strict {
+            let system = [
+                "/usr",
+                "/bin",
+                "/lib",
+                "/lib32",
+                "/lib64",
+                "/libx32",
+                "/etc",
+                "/opt",
+                "/proc",
+                "/sys",
+                "/dev",
+                "/run/systemd/resolve",
+                "/tmp",
+            ]
+            .into_iter()
+            .map(std::path::Path::new)
+            .filter(|p| p.is_dir());
+            for dir in dirs.iter().map(|p| p.as_path()).chain(system) {
+                cmd.arg("--landlock-rule")
+                    .arg(format!("path-beneath:read-file,read-dir:{}", dir.display()));
+            }
         }
         cmd.arg("--").arg(shell);
         Ok(cmd)
@@ -753,6 +782,7 @@ impl Tool for RunTool {
             let client_id = ctx.client_id.clone();
             let command_display = sanitize(&command);
             let write_dirs = ctx.limits.shell_write_dirs.clone();
+            let strict = ctx.limits.read_only_workspace_view;
             let sid = session_id.clone();
 
             let sessions = ctx.sessions.clone();
@@ -760,7 +790,7 @@ impl Tool for RunTool {
             let slot = session_id.clone();
             let launch = move || -> Result<Session> {
                 let shell = shell.unwrap_or_else(|| default_shell().to_string());
-                let mut cmd = confined(&shell, &write_dirs)?;
+                let mut cmd = confined(&shell, &write_dirs, strict)?;
                 #[cfg(unix)]
                 {
                     cmd.arg("-c").arg(&command);
@@ -1126,4 +1156,19 @@ mod tests {
             Some(libc::ESRCH)
         );
     }
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn strict_view_limits_read_rules() {
+    let c = confined("sh", &["/workspace".into(), "/scratch".into()], true).unwrap();
+    let args = format!("{c:?}");
+    assert!(args.contains("read-file,read-dir:/usr"));
+    assert!(args.contains("read-file,read-dir:/workspace"));
+    assert!(!args.contains(":/home"));
+    assert!(!format!(
+        "{:?}",
+        confined("sh", &["/workspace".into()], false).unwrap()
+    )
+    .contains("read-file"));
 }

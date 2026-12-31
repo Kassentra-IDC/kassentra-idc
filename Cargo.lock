@@ -1789,7 +1789,7 @@ dependencies = [
 
 [[package]]
 name = "idc-agent"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -1818,7 +1818,7 @@ dependencies = [
 
 [[package]]
 name = "idc-core"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "cap-std",
  "libc",
@@ -1832,12 +1832,13 @@ dependencies = [
 
 [[package]]
 name = "idc-device"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "anyhow",
  "cap-std",
  "idc-core",
  "reqwest",
+ "ring",
  "serde",
  "serde_json",
  "tokio",
@@ -1846,7 +1847,7 @@ dependencies = [
 
 [[package]]
 name = "idc-gateway"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "anyhow",
  "axum",
@@ -1870,7 +1871,7 @@ dependencies = [
 
 [[package]]
 name = "idc-setup"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "anyhow",
  "eframe",

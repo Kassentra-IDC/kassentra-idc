@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.unit.dp
 import com.kassentra.idc.core.design.R
 import kotlinx.coroutines.delay
@@ -238,7 +239,7 @@ fun RunningAgents(machines: List<Pair<String, String>>, view: (device: String, p
 /** Buttons above the terminal: the plain shell and every live agent session; a summary with View / Control. */
 @Composable
 fun androidx.compose.foundation.layout.ColumnScope.AgentBar(deviceId: String, pick: AgentPick?, panelOpen: Boolean = false,
-    onOpened: () -> Unit = {}, onPick: (AgentPick?) -> Unit) {
+    onOpened: () -> Unit = {}, shells: @Composable (close: () -> Unit) -> Unit, onPick: (AgentPick?) -> Unit) {
     val context = LocalContext.current
     val p = LocalPalette.current
     var agents by remember(deviceId) { mutableStateOf<List<AgentInfo>?>(null) }
@@ -256,14 +257,14 @@ fun androidx.compose.foundation.layout.ColumnScope.AgentBar(deviceId: String, pi
     val live = list.count { it.kind != null }
     val current = pick?.let { pk -> list.firstOrNull { a -> a.target == pk.target || a.windows.any { it.first == pk.target } } }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Action(tr(R.string.term_shell), selected = pick == null) { onPick(null); open = false }
+        androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { shells { open = false } }
         val label = when {
             current != null -> tr(R.string.term_agent_line, current.kind ?: tr(R.string.term_shell), current.session)
             pick != null -> pick.target.substringBeforeLast(":")
             agents == null -> tr(R.string.term_agents_loading)
             else -> tr(R.string.term_agents_count, live)
         }
-        Action(label + if (open) "  ▴" else "  ▾", Modifier.weight(1f), selected = pick != null || open,
+        Action(label + if (open) "  ▴" else "  ▾", Modifier.widthIn(max = 180.dp), selected = pick != null || open,
             dot = current?.let { stateColor(it) }) { open = !open; if (open) onOpened() }
     }
     if (!open) return

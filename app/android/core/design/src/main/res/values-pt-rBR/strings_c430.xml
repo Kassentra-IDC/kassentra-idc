@@ -1,0 +1,25 @@
+<resources>
+    <string name="c430_protected">Protegido pela assinatura deste telefone · %1$s</string>
+    <string name="c430_other">Outro telefone protege este computador. Para adicionar este telefone, execute o comando no computador.</string>
+    <string name="c430_add">Adicionar via SSH · %1$s</string>
+    <string name="c430_required">É preciso assinar. Confira a chave do telefone no cartão do computador.</string>
+    <string name="c430_left">Após o acesso, há itens na inicialização automática · %1$s</string>
+    <string name="c430_task">Tarefa agendada</string>
+    <string name="c430_registry">Registro</string>
+    <string name="c430_auto">Pasta de inicialização</string>
+    <string name="c430_systemd">Serviço do sistema</string>
+    <string name="c430_cron">Comando agendado</string>
+    <string name="c430_shell">Inicialização do shell</string>
+    <string name="c430_ssh">Acesso SSH</string>
+    <string name="c430_git">Hook do Git</string>
+    <string name="c430_screen">Na leitura, mostrar também a tela, a área de transferência e as notificações do telefone</string>
+    <string name="c430_screen_note">Também mostra janelas, dados de acessibilidade e a saída dos processos ativos.</string>
+    <string name="idc_cat_build">Compilar projeto</string>
+    <string name="idc_cat_script">Executar script</string>
+    <string name="c430_vault">Desbloquear chaves com a digital</string>
+    <string name="c430_note">A digital ou o código libera as chaves SSH e suas senhas por 5 minutos. O token do servidor fica separado para manter agendamentos e notificações.</string>
+    <string name="c430_failed">Falha ao atualizar chaves. Desbloqueie o telefone e tente novamente.</string>
+    <string name="c430_lock">Proteger o app com a digital</string>
+    <string name="c430_enable">Ativar</string>
+    <string name="c430_clock">Os relógios do telefone e do servidor são diferentes. Verifique a data e a hora nos dois.</string>
+</resources>

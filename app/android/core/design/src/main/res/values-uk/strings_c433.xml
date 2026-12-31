@@ -1,0 +1,4 @@
+<resources>
+    <string name="c433_key_windows">Windows, користувач з правами адміністратора: %1$s</string>
+    <string name="c433_no_profile">%1$s: немає в «Профілях», не оновлювався</string>
+</resources>

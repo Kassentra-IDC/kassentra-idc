@@ -1,0 +1,11 @@
+<resources>
+    <string name="c432_review">Ver</string>
+    <string name="c432_more">y %1$d más</string>
+    <string name="c432_ended">El acceso terminó: %1$s</string>
+    <string name="c432_note">Si no lo pidió, elimínelo en el ordenador. La tarjeta desaparece al cerrar esta ventana.</string>
+    <string name="c432_added">añadido</string>
+    <string name="c432_changed">modificado</string>
+    <string name="c432_removed">eliminado</string>
+    <string name="c432_starts">Inicia:</string>
+    <string name="c432_journal">Qué hizo la IA en este acceso</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="c435_q_sign" formatted="false">“受本手机签名保护”是什么意思？</string>
+    <string name="c435_a_sign" formatted="false">每次访问都由本手机签名，电脑会自行验证签名。被攻破的服务器无法打开、延长或扩大访问。\n1) 打开“AI 访问”：电脑的卡片上有一个四组的代码。\n2) 在电脑上运行此命令并比对代码。\n$ ~/.local/lib/kassentra-idc/idc-agent owner-key list\n! Windows：%LOCALAPPDATA%\\KassentraIDC\\idc-agent.exe owner-key list\n! 电脑会直接接受第一部手机，因此请在设置后比对一次代码。</string>
+    <string name="c435_q_phone" formatted="false">我换了新手机或有第二部手机，签名怎么办？</string>
+    <string name="c435_a_phone" formatted="false">1) 旧手机丢失或更换：在电脑上运行此命令。\n$ ~/.local/lib/kassentra-idc/idc-agent owner-key reset\n2) 立即在新手机上打开应用：电脑会接受下一部联系它的手机。\n3) 与第一部同时使用第二部手机：在第二部手机上打开电脑的卡片，上面有现成的命令，请在电脑上运行。\n! 之后请将“AI 访问”中的代码与电脑上的代码比对。</string>
+    <string name="c435_q_left" formatted="false">访问结束后的“查看”是什么？</string>
+    <string name="c435_a_left" formatted="false">访问结束后，电脑会比较所有自动启动的内容：任务、服务、Shell 文件、SSH 密钥、Git 钩子。如有变化，卡片上会显示消息。\n1) 点按“查看”：可以看到添加、更改或删除了什么、它会启动什么，以及 AI 在该次访问中做了什么。\n2) 点按“关闭”：消息消失。\n! 应用本身不会删除任何内容。如果这不是您要求的，请在电脑上删除。</string>
+    <string name="c435_q_win" formatted="false">如何打开多个终端窗口？</string>
+    <string name="c435_a_win" formatted="false">1) 打开“终端”，点按“Shell”旁边的“+”。每台电脑最多六个窗口，各有自己的会话。\n2) 再次点按已打开的窗口，可以命名或关闭它。\n! 关闭窗口会停止其中的程序。重启应用后名称保留，会话重新开始。</string>
+    <string name="c435_q_lock" formatted="false">如何用指纹锁定 SSH 密钥？</string>
+    <string name="c435_a_lock" formatted="false">打开“更多”→“设置”，开启“用指纹解锁密钥”。\n= 验证指纹或手机密码后，SSH 密钥开放 5 分钟。\n! 服务器令牌不受此锁定，以便计划和通知继续工作。\n! 如果更改指纹或取消屏幕锁定，Android 可能会删除此保护密钥。这时请新建 SSH 密钥并添加到您的电脑。</string>
+</resources>

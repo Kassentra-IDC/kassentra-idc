@@ -119,6 +119,13 @@ fn detach_console(state: &std::path::Path) -> Result<()> {
     Ok(())
 }
 
+#[cfg(any(windows, test))]
+fn acl_failure(_: io::Error) -> TransportError {
+    TransportError::Fatal(
+        "ACL: other users may change the config or state folder. Allow writing only to yourself, SYSTEM and Administrators.".into(),
+    )
+}
+
 pub async fn run(args: Service) -> Result<()> {
     // Match the Python service for files created by child processes as well.
     #[cfg(unix)]
@@ -126,6 +133,11 @@ pub async fn run(args: Service) -> Result<()> {
         libc::umask(0o077);
     }
     let (conf, state, lib) = platform::app_dirs();
+    #[cfg(windows)]
+    {
+        platform::private_dir_checked(&conf).map_err(acl_failure)?;
+        platform::private_dir_checked(&state).map_err(acl_failure)?;
+    }
     let token = args
         .token_file
         .unwrap_or_else(|| conf.join("service-token"));
@@ -144,6 +156,8 @@ pub async fn run(args: Service) -> Result<()> {
         platform::is_private(&parent.symlink_metadata()?, true),
         "private directory required"
     );
+    #[cfg(windows)]
+    platform::check_acl(parent).map_err(acl_failure)?;
     let identity = pairing::load(&path)?;
     let mut cfg = shift::Config::new(&lib, &state, &platform::home_dir());
     if let Some(agent) = args.agent {
@@ -154,6 +168,11 @@ pub async fn run(args: Service) -> Result<()> {
     }
     if let Some(dir) = args.state_dir {
         cfg.state_dir = std::path::absolute(dir)?;
+    }
+    #[cfg(windows)]
+    {
+        platform::private_dir(&cfg.state_dir)?;
+        platform::check_acl(&cfg.state_dir).map_err(acl_failure)?;
     }
     cfg.gradle = args.gradle.or(cfg.gradle);
     cfg.java_home = args.java_home.or(cfg.java_home);
@@ -193,4 +212,10 @@ pub fn failed(error: anyhow::Error, pairing: bool) -> ! {
     };
     eprintln!("{prefix} {kind}");
     std::process::exit(1);
+}
+
+#[test]
+fn acl_failure_has_a_public_reason() {
+    let error = acl_failure(io::Error::from(io::ErrorKind::PermissionDenied));
+    assert!(matches!(error, TransportError::Fatal(reason) if reason.contains("ACL")));
 }

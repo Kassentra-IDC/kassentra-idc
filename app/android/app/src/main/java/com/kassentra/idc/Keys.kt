@@ -33,7 +33,13 @@ fun Keys() {
         Heading(tr(R.string.mach_key_new_heading), 17)
         Field(newName, { newName = it }, tr(R.string.mach_key_name_label), singleLine = true, hint = tr(R.string.mach_key_name_hint))
         Action(tr(R.string.mach_action_create_key), kind = Kind.Primary, enabled = newName.isNotBlank()) {
-            KeyVault.generate(context, newName); keys = KeyVault.list(context); newName = ""
+            fun create() {
+                runCatching { KeyVault.generate(context, newName) }
+                    .onSuccess { keys = KeyVault.list(context); newName = "" }
+                    .onFailure { android.widget.Toast.makeText(context, str(R.string.c430_failed), android.widget.Toast.LENGTH_LONG).show() }
+            }
+            if (KeyVault.protectedKeys(context)) BiometricGate.authenticate(context, str(R.string.c430_vault)) { create() }
+            else create()
         }
     }
     Panel {
@@ -48,18 +54,22 @@ fun Keys() {
             Field(importText, { importText = it }, tr(R.string.mach_key_private_label), singleLine = false, mono = true, hint = tr(R.string.mach_key_private_hint, "-----BEGIN … PRIVATE KEY-----"), ltr = true)
             Field(importPass, { importPass = it }, tr(R.string.mach_key_passphrase_label), singleLine = true, secret = true, hint = tr(R.string.mach_key_passphrase_hint), ltr = true)
             Action(tr(R.string.mach_action_import_key), kind = Kind.Primary, enabled = importName.isNotBlank() && importText.contains("PRIVATE KEY")) {
-                val result = runCatching { KeyVault.import(context, importName, importText, importPass) }
-                val imported = result.getOrNull()
-                if (imported != null) {
-                    keys = KeyVault.list(context)
-                    importedName = imported.name
-                    importError = null
-                    importText = ""; importPass = ""; importName = ""; importOpen = false
-                } else {
-                    val error = result.exceptionOrNull()
-                    importedName = null
-                    importError = error?.message ?: error?.javaClass?.simpleName.orEmpty()
+                fun importKey() {
+                    val result = runCatching { KeyVault.import(context, importName, importText, importPass) }
+                    val imported = result.getOrNull()
+                    if (imported != null) {
+                        keys = KeyVault.list(context)
+                        importedName = imported.name
+                        importError = null
+                        importText = ""; importPass = ""; importName = ""; importOpen = false
+                    } else {
+                        val error = result.exceptionOrNull()
+                        importedName = null
+                        importError = error?.message ?: error?.javaClass?.simpleName.orEmpty()
+                    }
                 }
+                if (KeyVault.protectedKeys(context)) BiometricGate.authenticate(context, str(R.string.c430_vault)) { importKey() }
+                else importKey()
             }
         }
         val message = importedName?.let { tr(R.string.mach_imported_ok, it) } ?: importError?.let { tr(R.string.mach_import_failed, it) }

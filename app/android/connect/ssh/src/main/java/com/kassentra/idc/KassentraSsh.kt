@@ -247,6 +247,8 @@ object SshHub {
                 connected()
                 conn.value = Conn.Online("$label · $host", pin, false, takeNote())
                 val win = isWindows(client)
+                // The system in the profile is typed by hand; the computer itself has just answered that it is Windows.
+                if (win && !dev.os.contains("windows", true)) KassentraData.setOs(context, dev.id, "Windows")
                 coroutineScope {
                     // Tasks (top needs 0.5 s) run on their own channel so metrics keep a steady 2 s rhythm.
                     val taskLoop = launch {
@@ -429,6 +431,8 @@ ${D}d=Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
 "DISK " + ${D}d.Size + " " + (${D}d.Size - ${D}d.FreeSpace)
 "UP " + [int]((Get-Date) - ${D}o.LastBootUpTime).TotalSeconds
 "CORES " + [Environment]::ProcessorCount
+# The thermal zones of the board, in tenths of a kelvin; readable without administrator rights. Boards without a sensor give a constant or nothing.
+Get-CimInstance Win32_PerfFormattedData_Counters_ThermalZoneInformation -ErrorAction SilentlyContinue | ForEach-Object { ${D}c=[int](${D}_.HighPrecisionTemperature * 100 - 273150); if (${D}c -gt 10000 -and ${D}c -lt 125000) { "TEMP acpitz " + ${D}c } }
 "HOST " + ${D}env:COMPUTERNAME
 ${D}n=@(Get-NetAdapterStatistics -ErrorAction SilentlyContinue)
 "NET " + (${D}n | Measure-Object ReceivedBytes -Sum).Sum + " " + (${D}n | Measure-Object SentBytes -Sum).Sum

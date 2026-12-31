@@ -2,16 +2,11 @@
 <resources>
     <!-- Terminal-Bildschirm -->
     <string name="term_state_connecting">wird verbunden…</string>
-    <string name="term_state_unavailable">Nicht verfügbar</string>
-    <string name="term_action_hide_metrics">Metriken ausblenden</string>
-    <string name="term_action_show_metrics">Metriken anzeigen</string>
     <string name="term_action_reconnect">Neu verbinden</string>
     <string name="term_action_scroll_bottom">⤓ nach unten</string>
     <string name="term_action_clear">Leeren</string>
     <string name="term_action_really_clear">Leeren bestätigen</string>
     <string name="term_action_history">Verlauf</string>
-    <string name="term_section_metrics">Metriken</string>
-    <string name="term_metric_temp">TEMP</string>
     <string name="term_notice_not_connected">Keine Verbindung. Tippen Sie auf „Neu verbinden“.</string>
     <string name="term_notice_no_multiline_paste">Mehrzeiliges Einfügen ist hier nicht möglich: Das Programm hat keinen sicheren Einfügemodus.</string>
     <string name="term_notice_template_saved">★ Vorlage gespeichert: %1$s</string>

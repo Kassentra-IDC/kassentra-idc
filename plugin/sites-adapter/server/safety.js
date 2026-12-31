@@ -22,6 +22,8 @@ const WIN={
 };
 // C421: work handed to another program that then acts on its own, and commands whose text does not show what they do.
 CATEGORIES.push(
+  {id:"build",ru:"Сборка Android запускает код проекта",re:/(?!)/},
+  {id:"script",ru:"Запись скрипта с опасными командами",re:/(?!)/},
   {id:"agent",ru:"Запуск другого ИИ с правом изменять",re:/(?!)/},
   {id:"hidden",ru:"Команда, скрытая от чтения",re:/\b(?:base64|xxd|openssl)\b[^\n]*\|\s*(?:\S*\/)?(?:env\s+)?(?:ba|z|da|k)?sh\b|\$'[^']*\\(?:x[0-9a-f]{2}|[0-7]{3}|u[0-9a-f]{4})|\b(?:powershell|pwsh)(?:\.exe)?\b[^\n]*\s-e(?:c|nc|ncodedcommand)?\s+[A-Za-z0-9+\/=]{8,}|\bfrombase64string\b/i});
 const IDS=CATEGORIES.map(c=>c.id);
@@ -42,7 +44,11 @@ const CODE=[
 function kinds(op,args){
   if(op==="idc_adb_install")return new Set(["install"]);
   const hit=new Set();
-  if(op==="idc_agent_start"&&args?.mode==="edit")hit.add("agent");
+  if(op==="idc_agent_start"&&(args?.mode==="edit"||args?.resume===true))hit.add("agent");
+  if(op==="idc_android_build")hit.add("build");
+  const script=written(op,args);
+  if(typeof script==="string"&&(/\.(?:sh|bash|zsh|fish|ksh|bat|cmd|ps1|psm1|py|pl|rb|js|mjs|cjs|ts|vbs|php|lua|groovy|kts)$/i.test(args.path)||script.startsWith("#!"))&&
+    [...kinds("idc_run",{command:script})].some(id=>["delete","sudo","power","disk","system","hidden"].includes(id)))hit.add("script");
   const text=textOf(op,args);
   if(!text)return hit;
   const program=op==="idc_app_launch"?text.split(/[\\/]/).pop().replace(/\.exe$/i,"").toLowerCase():"";
@@ -53,13 +59,14 @@ function kinds(op,args){
 }
 // Which argument of a tool is the text that will be executed.
 import {publicName} from "../worker/device-worker.js";
+const written=(op,a)=>a?.[({idc_write_file:"content",idc_edit_file:"new_string",idc_edit_lines:"new_text"})[op]];
 const TEXT_OF={idc_app_launch:"app",idc_run:"command",idc_process_input:"data",idc_adb_shell:"command",idc_shell_exec:"command",idc_batch:"commands",idc_agent_start:"prompt",idc_screen_input:"text",idc_adb_input:"text"};
 const textOf=(op,args)=>{
   if(op==="idc_screen_batch"){const list=Array.isArray(args?.actions)?args.actions:Array.isArray(args?.steps)?args.steps:[];return list.map(x=>x?.text).filter(x=>typeof x==="string").join("\n")||null}
   const v=args?.[TEXT_OF[op]];return Array.isArray(v)?v.filter(x=>typeof x==="string").join("\n"):typeof v==="string"?v:null};
 export function classify(op,args,rules){
   op=publicName(op);
-  const off=new Set(rules?.off||[]),custom=rules?.custom||[];
+  const off=new Set(rules?.off||["script"]),custom=rules?.custom||[];
   const hit=[...kinds(op,args)].filter(id=>!off.has(id));
   const low=(textOf(op,args)||"").toLowerCase();
   if(low&&custom.some(s=>s&&low.includes(s.toLowerCase())))hit.push("custom");
@@ -69,6 +76,8 @@ export const DETAIL_MAX=40000;
 /** The whole text the owner decides about; never shortened. */
 export const detailOf=(name,args)=>{
   const op=publicName(name);
+  if(written(op,args))return args.path+"\n"+written(op,args);
+  if(op==="idc_android_build")return "Android build runs code of the project\n"+JSON.stringify(args);
   return String(textOf(op,args)??(op==="idc_adb_install"?"adb install "+(args?.apk||""):op));
 };
 /** How it will run, for the owner: part of what is confirmed. */
@@ -82,30 +91,32 @@ export function cleanDeviceRules(b){
   if(!b||typeof b!=="object")return null;
   if(typeof b.readonly!=="boolean"||!Array.isArray(b.deny)||!Array.isArray(b.folders))return null;
   if(b.workspace_only!==undefined&&typeof b.workspace_only!=="boolean")return null;
+  if(b.readonly_screen!==undefined&&typeof b.readonly_screen!=="boolean")return null;
   if(b.files_home!==undefined&&typeof b.files_home!=="boolean")return null;
   const deny=[...new Set(b.deny)];
   if(!deny.every(x=>IDS.includes(x))||b.folders.length>20)return null;
   const folders=b.folders.map(f=>typeof f==="string"?f.trim().replace(/^\.\//,"").replace(/\/+$/,""):null);
   if(folders.some(f=>f===null||!f||f.length>200||f.startsWith("/")||f.split("/").some(x=>x===".."||x==="")||/[\u0000-\u001f]/.test(f)))return null;
-  return {readonly:b.readonly,workspace_only:b.workspace_only===true,files_home:b.files_home===true,deny,folders:[...new Set(folders)]};
+  return {...(b.readonly_screen?{readonly_screen:true}:{}),readonly:b.readonly,workspace_only:b.workspace_only===true,files_home:b.files_home===true,deny,folders:[...new Set(folders)]};
 }
 export async function deviceRulesOf(db,owner,device){
   try{
     // owner null: asked on behalf of the device itself (only its own owner can change its rules).
-    const r=owner===null?await db.prepare("SELECT readonly,workspace_only,files_home,deny,folders FROM idc_device_rules WHERE device=? ORDER BY updated DESC LIMIT 1").bind(device).first()
-      :await db.prepare("SELECT readonly,workspace_only,files_home,deny,folders FROM idc_device_rules WHERE owner=? AND device=?").bind(owner,device).first();
-    return {readonly:!!r?.readonly,workspace_only:!!r?.workspace_only,files_home:!!r?.files_home,deny:r?JSON.parse(r.deny):[],folders:r?JSON.parse(r.folders):[]};
-  }catch{return {unavailable:true,readonly:true,workspace_only:true,files_home:false,deny:[],folders:[]}}
+    const r=owner===null?await db.prepare("SELECT * FROM idc_device_rules WHERE device=? ORDER BY updated DESC LIMIT 1").bind(device).first()
+      :await db.prepare("SELECT * FROM idc_device_rules WHERE owner=? AND device=?").bind(owner,device).first();
+    return {readonly_screen:!!r?.readonly_screen,readonly:!!r?.readonly,workspace_only:!!r?.workspace_only,files_home:!!r?.files_home,deny:r?JSON.parse(r.deny):[],folders:r?JSON.parse(r.folders):[]};
+  }catch{return {unavailable:true,readonly_screen:false,readonly:true,workspace_only:true,files_home:false,deny:[],folders:[]}}
 }
 export async function saveDeviceRules(db,owner,device,r){
-  await db.prepare("INSERT INTO idc_device_rules(owner,device,readonly,workspace_only,files_home,deny,folders,updated) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(owner,device) DO UPDATE SET readonly=excluded.readonly,workspace_only=excluded.workspace_only,files_home=excluded.files_home,deny=excluded.deny,folders=excluded.folders,updated=excluded.updated")
-    .bind(owner,device,r.readonly?1:0,r.workspace_only?1:0,r.files_home?1:0,JSON.stringify(r.deny),JSON.stringify(r.folders),Date.now()).run();
+  await db.prepare("INSERT INTO idc_device_rules(owner,device,readonly_screen,readonly,workspace_only,files_home,deny,folders,updated) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(owner,device) DO UPDATE SET readonly_screen=excluded.readonly_screen,readonly=excluded.readonly,workspace_only=excluded.workspace_only,files_home=excluded.files_home,deny=excluded.deny,folders=excluded.folders,updated=excluded.updated")
+    .bind(owner,device,r.readonly_screen?1:0,r.readonly?1:0,r.workspace_only?1:0,r.files_home?1:0,JSON.stringify(r.deny),JSON.stringify(r.folders),Date.now()).run();
 }
 /** Why the owner's limits refuse this call on this machine, or null. */
 export function deviceDenial(op,args,r){
   op=publicName(op);
   // C421: limits that cannot be read are not "no limits".
   if(r.unavailable&&!READ_TOOLS.has(op))return "unavailable";
+  if(r.readonly&&!r.readonly_screen&&(op.startsWith("idc_adb_")||["idc_window_list","idc_screen_screenshot","idc_clipboard_get","idc_a11y_tree","idc_process_output"].includes(op)))return "read-only";
   if(r.readonly&&!READ_TOOLS.has(op))return "read-only";
   if(r.deny.length)for(const id of kinds(op,args))if(r.deny.includes(id))return id;
   // A backup knows its path only on the computer, so with a list of folders it is not restored.
@@ -129,11 +140,11 @@ export function cleanRules(b){
 }
 export async function rulesOf(db,owner){
   const r=await db.prepare("SELECT stopped,off,custom FROM idc_owner_safety WHERE owner=?").bind(owner).first();
-  return {stopped:!!r?.stopped,off:r?JSON.parse(r.off):[],custom:r?JSON.parse(r.custom):[]};
+  return {stopped:!!r?.stopped,off:r?JSON.parse(r.off):["script"],custom:r?JSON.parse(r.custom):[]};
 }
 export async function saveRules(db,owner,patch){
   const cur=await rulesOf(db,owner),n={...cur,...patch};
-  await db.prepare("INSERT INTO idc_owner_safety(owner,stopped,off,custom,updated) VALUES(?,?,?,?,?) ON CONFLICT(owner) DO UPDATE SET stopped=excluded.stopped,off=excluded.off,custom=excluded.custom,updated=excluded.updated")
+  await db.prepare(`INSERT INTO idc_owner_safety(owner,stopped,off,custom,updated) VALUES(?,?,?,?,?) ON CONFLICT(owner) DO UPDATE SET ${patch.stopped===undefined?"off=excluded.off,custom=excluded.custom":"stopped=excluded.stopped"},updated=max(idc_owner_safety.updated+1,excluded.updated)`)
     .bind(owner,n.stopped?1:0,JSON.stringify(n.off),JSON.stringify(n.custom),Date.now()).run();
   return n;
 }

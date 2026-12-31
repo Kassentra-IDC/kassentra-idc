@@ -20,22 +20,34 @@ import org.bouncycastle.crypto.params.Ed25519PublicKeyParameters
 /** Seals small secrets with a non-exportable AES-256-GCM key in Android Keystore. */
 object Vault {
     private const val ALIAS = "nova_vault"
-    private fun key(): SecretKey {
+    private const val AUTH_ALIAS = "idc_ssh_authenticated"
+    @Synchronized private fun key(auth: Boolean): SecretKey {
+        val alias = if (auth) AUTH_ALIAS else ALIAS
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getKey(ALIAS, null) as? SecretKey)?.let { return it }
+        (ks.getKey(alias, null) as? SecretKey)?.let { return it }
         val gen = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-        gen.init(KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+        gen.init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
             .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).setKeySize(256).build())
+            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).setKeySize(256).apply {
+                if (auth) {
+                    setUserAuthenticationRequired(true)
+                    if (android.os.Build.VERSION.SDK_INT >= 30) {
+                        setUserAuthenticationParameters(300, KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL)
+                    } else {
+                        @Suppress("DEPRECATION")
+                        setUserAuthenticationValidityDurationSeconds(300)
+                    }
+                }
+            }.build())
         return gen.generateKey()
     }
-    fun seal(plain: ByteArray): ByteArray {
-        val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, key())
+    fun seal(plain: ByteArray, auth: Boolean = false): ByteArray {
+        val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, key(auth))
         return c.iv + c.doFinal(plain)
     }
-    fun open(sealed: ByteArray): ByteArray {
+    fun open(sealed: ByteArray, auth: Boolean = false): ByteArray {
         val c = Cipher.getInstance("AES/GCM/NoPadding")
-        c.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, sealed, 0, 12))
+        c.init(Cipher.DECRYPT_MODE, key(auth), GCMParameterSpec(128, sealed, 0, 12))
         return c.doFinal(sealed, 12, sealed.size - 12)
     }
 }

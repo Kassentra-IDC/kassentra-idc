@@ -2,16 +2,11 @@
 <resources>
     <!-- Tela do terminal -->
     <string name="term_state_connecting">conectando…</string>
-    <string name="term_state_unavailable">Indisponível</string>
-    <string name="term_action_hide_metrics">Ocultar métricas</string>
-    <string name="term_action_show_metrics">Mostrar métricas</string>
     <string name="term_action_reconnect">Reconectar</string>
     <string name="term_action_scroll_bottom">⤓ para baixo</string>
     <string name="term_action_clear">Limpar</string>
     <string name="term_action_really_clear">Confirmar limpeza</string>
     <string name="term_action_history">Histórico</string>
-    <string name="term_section_metrics">Métricas</string>
-    <string name="term_metric_temp">TEMP</string>
     <string name="term_notice_not_connected">Sem conexão. Toque em “Reconectar”.</string>
     <string name="term_notice_no_multiline_paste">Não é possível colar várias linhas aqui: o programa não tem um modo de colagem segura</string>
     <string name="term_notice_template_saved">★ Modelo salvo: %1$s</string>

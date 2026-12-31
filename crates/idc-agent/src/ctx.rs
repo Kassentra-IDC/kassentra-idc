@@ -26,6 +26,7 @@ pub struct Limits {
     /// C421: when not empty, a shell command may change files only inside these folders (Landlock,
     /// Linux). The agent itself is not confined: its own state stays out of reach of the command.
     pub shell_write_dirs: Vec<std::path::PathBuf>,
+    pub read_only_workspace_view: bool,
 }
 
 impl Default for Limits {
@@ -39,6 +40,7 @@ impl Default for Limits {
             search_timeout_ms: 10_000,
             list_max_entries: 10_000,
             search_max_results: 5_000,
+            read_only_workspace_view: false,
             shell_write_dirs: Vec::new(),
         }
     }

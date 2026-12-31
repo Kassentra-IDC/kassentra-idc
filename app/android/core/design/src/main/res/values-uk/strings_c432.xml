@@ -1,0 +1,11 @@
+<resources>
+    <string name="c432_review">Огляд</string>
+    <string name="c432_more">і ще %1$d</string>
+    <string name="c432_ended">Доступ завершився: %1$s</string>
+    <string name="c432_note">Якщо ви цього не просили, видаліть це на комп’ютері. Коли закриєте вікно, картка зникне.</string>
+    <string name="c432_added">додано</string>
+    <string name="c432_changed">змінено</string>
+    <string name="c432_removed">видалено</string>
+    <string name="c432_starts">Запускає:</string>
+    <string name="c432_journal">Що робив ШІ в цьому доступі</string>
+</resources>

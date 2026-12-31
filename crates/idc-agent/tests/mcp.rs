@@ -526,7 +526,14 @@ async fn stop_resume_background_session(corrupt_state: bool) {
                 )
                 .await
                 .unwrap();
-            if corrupt_state || !text_of(&result).starts_with("stopped:") {
+            // A call that is under way when STOP arrives is cancelled, the next one goes through.
+            let text = text_of(&result);
+            if corrupt_state && text.starts_with("stopped:")
+                || !corrupt_state
+                    && !["stopped:", "cancelled:"]
+                        .iter()
+                        .any(|s| text.starts_with(s))
+            {
                 break result;
             }
             tokio::time::sleep(Duration::from_millis(10)).await;

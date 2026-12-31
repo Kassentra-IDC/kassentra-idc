@@ -38,6 +38,18 @@ object KeyVault {
     private fun dir(c: Context) = File(c.filesDir, "keys").apply { mkdirs() }
     private fun index(c: Context) = File(dir(c), "index.json")
 
+    private fun migration(c: Context) = KeyMigration(dir(c))
+    fun protectedKeys(c: Context) = migration(c).enabled
+    @Synchronized fun protect(c: Context, on: Boolean) {
+        ensureDefault(c)
+        val data = migration(c)
+        data.switch(on, { Vault.seal(it, on) }, { Vault.open(it, on) }, { Vault.open(it, !on) })
+        if (on) {
+            val legacy = File(c.filesDir, "app_key.sealed")
+            if (File(data.active, "$DEFAULT_ID.sealed").exists()) legacy.delete()
+        }
+    }
+
     fun fingerprint(publicLine: String): String {
         val blob = Base64.getDecoder().decode(publicLine.trim().split(Regex("\\s+"))[1])
         return "SHA256:" + Base64.getEncoder().withoutPadding().encodeToString(MessageDigest.getInstance("SHA-256").digest(blob))
@@ -45,9 +57,13 @@ object KeyVault {
 
     @Synchronized fun list(c: Context): List<SshKeyInfo> {
         migrateLegacy(c)
+        val data = migration(c)
+        data.tidy()
+        if (data.enabled && File(data.active, "$DEFAULT_ID.sealed").exists()) File(c.filesDir, "app_key.sealed").delete()
         val a = runCatching { JSONArray(index(c).readText()) }.getOrElse { JSONArray() }
         return (0 until a.length()).map { i -> a.getJSONObject(i).let { o ->
-            SshKeyInfo(o.getString("id"), o.getString("name"), o.getString("pub"), o.getString("fp"),
+            // The note at the end of an old key carried the first name of the app; the key itself stays the same.
+            SshKeyInfo(o.getString("id"), o.getString("name"), o.getString("pub").replace(Regex(" nova-terminal-pro@android$"), " kassentra-idc@android"), o.getString("fp"),
                 o.getLong("created"), o.optBoolean("imported"), o.optBoolean("pass"))
         } }
     }
@@ -76,7 +92,7 @@ object KeyVault {
 
     @Synchronized fun generate(c: Context, name: String, id: String = UUID.randomUUID().toString()): SshKeyInfo {
         val (pem, line) = AppKey.newEd25519()
-        File(dir(c), "$id.sealed").writeBytes(Vault.seal(pem.toByteArray()))
+        File(migration(c).active, "$id.sealed").writeBytes(Vault.seal(pem.toByteArray(), protectedKeys(c)))
         val k = SshKeyInfo(id, name.trim(), line, fingerprint(line), System.currentTimeMillis(), false, false)
         writeIndex(c, list(c) + k); return k
     }
@@ -100,19 +116,28 @@ object KeyVault {
         val type = KeyType.fromKey(pk).toString()
         val line = type + " " + Base64.getEncoder().encodeToString(Buffer.PlainBuffer().putPublicKey(pk).compactData) + " " + name.trim()
         val id = UUID.randomUUID().toString()
-        File(dir(c), "$id.sealed").writeBytes(Vault.seal(pemText.toByteArray()))
-        if (pass != null) File(dir(c), "$id.pass").writeBytes(Vault.seal(pass.toByteArray()))
+        File(migration(c).active, "$id.sealed").writeBytes(Vault.seal(pemText.toByteArray(), protectedKeys(c)))
+        if (pass != null) File(migration(c).active, "$id.pass").writeBytes(Vault.seal(pass.toByteArray(), protectedKeys(c)))
         val k = SshKeyInfo(id, name.trim(), line, fingerprint(line), System.currentTimeMillis(), true, pass != null)
         writeIndex(c, list(c) + k); return k
     }
 
-    fun privatePem(c: Context, id: String): String = String(Vault.open(File(dir(c), "$id.sealed").readBytes()), Charsets.UTF_8)
-    fun passphrase(c: Context, id: String): String? =
-        File(dir(c), "$id.pass").takeIf { it.exists() }?.let { String(Vault.open(it.readBytes()), Charsets.UTF_8) }
+    @Volatile var onLocked: (suspend () -> Boolean)? = null
+
+    suspend fun privatePem(c: Context, id: String): String = try {
+        readPem(c, id)
+    } catch (locked: android.security.keystore.UserNotAuthenticatedException) {
+        if (onLocked?.invoke() != true) throw locked
+        readPem(c, id)
+    }
+
+    @Synchronized private fun readPem(c: Context, id: String): String = String(Vault.open(File(migration(c).active, "$id.sealed").readBytes(), protectedKeys(c)), Charsets.UTF_8)
+    @Synchronized fun passphrase(c: Context, id: String): String? =
+        File(migration(c).active, "$id.pass").takeIf { it.exists() }?.let { String(Vault.open(it.readBytes(), protectedKeys(c)), Charsets.UTF_8) }
 
     @Synchronized fun delete(c: Context, id: String) {
         require(id != DEFAULT_ID) { "default key cannot be deleted" }
-        File(dir(c), "$id.sealed").delete(); File(dir(c), "$id.pass").delete()
+        File(migration(c).active, "$id.sealed").delete(); File(migration(c).active, "$id.pass").delete()
         writeIndex(c, list(c).filter { it.id != id })
     }
 }

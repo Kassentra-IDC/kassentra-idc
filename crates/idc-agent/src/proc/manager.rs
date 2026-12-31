@@ -301,7 +301,21 @@ mod win {
         }
         let job = unsafe { OwnedHandle::from_raw_handle(h as RawHandle) };
         let mut info: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = unsafe { zeroed() };
-        info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        use windows_sys::Win32::System::{
+            JobObjects::{JOB_OBJECT_LIMIT_ACTIVE_PROCESS, JOB_OBJECT_LIMIT_JOB_MEMORY},
+            SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX},
+        };
+        let mut memory: MEMORYSTATUSEX = unsafe { zeroed() };
+        memory.dwLength = size_of::<MEMORYSTATUSEX>() as u32;
+        if unsafe { GlobalMemoryStatusEx(&mut memory) } == 0 {
+            return Err(io::Error::last_os_error());
+        }
+        let (bytes, count) = idc_device::platform::job_limits(memory.ullTotalPhys);
+        info.JobMemoryLimit = bytes;
+        info.BasicLimitInformation.ActiveProcessLimit = count;
+        info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+            | JOB_OBJECT_LIMIT_ACTIVE_PROCESS
+            | JOB_OBJECT_LIMIT_JOB_MEMORY;
         let ok = unsafe {
             SetInformationJobObject(
                 h,

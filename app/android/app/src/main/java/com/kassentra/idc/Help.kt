@@ -61,6 +61,7 @@ private val topics = listOf(
         Faq(R.string.help_q_access_rules, R.string.help_a_access_rules),
         Faq(R.string.help_q_access_schedule, R.string.help_a_access_schedule),
         Faq(R.string.help_q_access_summary, R.string.help_a_access_summary),
+        Faq(R.string.c435_q_left, R.string.c435_a_left),
         Faq(R.string.help_q_access_restore, R.string.help_a_access_restore),
         Faq(R.string.help_q_access_frames, R.string.help_a_access_frames),
         Faq(R.string.help_q_access_tiles, R.string.help_a_access_tiles),
@@ -158,6 +159,7 @@ private val topics = listOf(
     )),
     Topic(R.string.help_topic_terminal, HelpSystem.App, listOf(
         Faq(R.string.help_q_terminal_how, R.string.help_a_terminal_how),
+        Faq(R.string.c435_q_win, R.string.c435_a_win),
         Faq(R.string.help_q_terminal_agents, R.string.help_a_terminal_agents),
         Faq(R.string.help_q_terminal_select, R.string.help_a_terminal_select),
         Faq(R.string.help_q_terminal_history, R.string.help_a_terminal_history),
@@ -193,6 +195,9 @@ private val topics = listOf(
     )),
     Topic(R.string.help_topic_security, HelpSystem.App, listOf(
         Faq(R.string.help_q_security_keys, R.string.help_a_security_keys),
+        Faq(R.string.c435_q_sign, R.string.c435_a_sign),
+        Faq(R.string.c435_q_phone, R.string.c435_a_phone),
+        Faq(R.string.c435_q_lock, R.string.c435_a_lock),
         Faq(R.string.help_q_security_host_key, R.string.help_a_security_host_key),
     )),
     Topic(R.string.help_topic_network, HelpSystem.App, listOf(

@@ -59,7 +59,7 @@ fun duration(sec: Long, ru: Boolean): String = duration(sec)
 private fun fmt(value: Float, decimals: Int = 1): String =
     String.format(LocalAppLanguage.current.locale, "%.${decimals}f", value)
 
-private fun tempLabel(n: String) = when (n) { "k10temp", "coretemp" -> "CPU"; "amdgpu", "nouveau" -> "GPU"; "nvme" -> "NVMe"; else -> n }
+private fun tempLabel(n: String) = when (n) { "k10temp", "coretemp" -> "CPU"; "amdgpu", "nouveau" -> "GPU"; "nvme" -> "NVMe"; "acpitz" -> "ACPI"; else -> n }
 
 @Composable
 fun Dot(color: Color) = Box(Modifier.size(9.dp).clip(RoundedCornerShape(5.dp)).background(color))
@@ -70,8 +70,12 @@ fun ConnBanner() {
     val context = LocalContext.current
     val p = LocalPalette.current
     val scope = rememberCoroutineScope()
+    // A refused key comes back in a moment and looks the same: without this a tap on "Retry" seemed to do nothing.
+    var trying by remember { mutableStateOf(false) }
     Panel {
-        when (val s = c) {
+        if (trying) Row(verticalAlignment = Alignment.CenterVertically) {
+            Dot(p.muted); Spacer(Modifier.width(8.dp)); Txt(tr(R.string.term_state_connecting), 13)
+        } else when (val s = c) {
             Conn.Idle -> Caption(tr(R.string.mach_conn_not_started))
             is Conn.Connecting -> Row(verticalAlignment = Alignment.CenterVertically) {
                 Dot(p.muted); Spacer(Modifier.width(8.dp)); Txt(tr(R.string.mach_conn_connecting, s.route), 13)
@@ -119,9 +123,14 @@ fun ConnBanner() {
                 // The flag is stable, the text of the reason changes with the language.
                 if (s.publicKey != null && s.appKeyRejected) {
                     Caption(tr(R.string.mach_conn_app_public_key, "~/.ssh/authorized_keys"))
+                    Caption(tr(R.string.c433_key_windows, "C:\\ProgramData\\ssh\\administrators_authorized_keys"))
                     s.publicKey?.let { Ltr { Txt(it, 11, mono = true) } }
                 }
-                Action(tr(R.string.common_action_retry)) { SshHub.restart(context) }
+                Action(tr(R.string.common_action_retry)) {
+                    trying = true
+                    SshHub.restart(context)
+                    scope.launch { kotlinx.coroutines.delay(1_200); trying = false }
+                }
             }
         }
     }
@@ -194,7 +203,8 @@ fun LiveMonitor() {
     Panel {
         StatRow("CPU", tr(R.string.mach_percent_value, fmt(glide(x.cpu))))
         Spark(x.cpuHistory, x.cpuTimes)
-        Caption(trPlural(R.plurals.mach_cores, x.cores) + " · " + tr(R.string.mach_load_average, x.load))
+        // Windows has no load average.
+        Caption(trPlural(R.plurals.mach_cores, x.cores) + if (x.load.isBlank()) "" else " · " + tr(R.string.mach_load_average, x.load))
     }
     x.gpus.forEach { g ->
         val stuck = g.busy != null && g.history.size >= 5 && g.history.all { it >= 99.5f } && (g.clockMhz ?: Int.MAX_VALUE) <= 400
@@ -304,7 +314,7 @@ fun LiveDeviceCard(go: (Screen) -> Unit, name: String = "", os: String = "") {
                 Tile(tr(R.string.mach_tile_temp), t?.let { tr(R.string.mach_degrees, it.roundToInt()) } ?: "—", t ?: 0f, ((t ?: 0f) / 100f), Modifier.weight(1f),
                     if ((t ?: 0f) >= 80f) p.bad else if ((t ?: 0f) >= 65f) p.warn else null)
             }
-            Caption(tr(R.string.mach_uptime_value, duration(x.uptimeSec)) + " · " + tr(R.string.mach_load_average, x.load))
+            Caption(tr(R.string.mach_uptime_value, duration(x.uptimeSec)) + if (x.load.isBlank()) "" else " · " + tr(R.string.mach_load_average, x.load))
         } else Caption(tr(R.string.mach_data_after_ssh))
         Action(tr(R.string.mach_machine_details), Modifier.fillMaxWidth(), icon = Glyph.Pulse) { go(Screen.Monitor) }
     }

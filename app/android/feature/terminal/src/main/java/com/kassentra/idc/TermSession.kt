@@ -170,12 +170,13 @@ class TermSession(val deviceId: String, cols: Int, rows: Int, private val initia
     companion object { const val SCROLLBACK = 10_000 }
 }
 
-/** Terminal sessions by device (one per device in P1.10б; tabs arrive in P1.10в). */
+/** Live terminal sessions: the windows of every computer and the agent sessions. */
 object TermSessions {
     private val map = HashMap<String, TermSession>()
     /** [key] is the device id for the plain shell, or an agent key from [AgentPick.key]. */
     @Synchronized fun peek(key: String): TermSession? = map[key]
     @Synchronized fun obtain(context: Context, key: String, deviceId: String, cols: Int, rows: Int, initial: String? = null): TermSession =
         map.getOrPut(key) { TermSession(deviceId, cols, rows, initial).also { it.start(context) } }
+    @Synchronized fun close(key: String) { map.remove(key)?.close() }
     @Synchronized fun closeAll() { map.values.forEach { it.close() }; map.clear() }
 }

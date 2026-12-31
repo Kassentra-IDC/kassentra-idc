@@ -1,0 +1,4 @@
+<resources>
+    <string name="c433_key_windows">Windows, usuario con derechos de administrador: %1$s</string>
+    <string name="c433_no_profile">%1$s: no está en «Perfiles», no se actualizó</string>
+</resources>

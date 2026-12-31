@@ -2,16 +2,11 @@
 <resources>
     <!-- Terminal screen -->
     <string name="term_state_connecting">connecting…</string>
-    <string name="term_state_unavailable">Unavailable</string>
-    <string name="term_action_hide_metrics">Hide metrics</string>
-    <string name="term_action_show_metrics">Show metrics</string>
     <string name="term_action_reconnect">Reconnect</string>
     <string name="term_action_scroll_bottom">⤓ bottom</string>
     <string name="term_action_clear">Clear</string>
     <string name="term_action_really_clear">Confirm clear</string>
     <string name="term_action_history">History</string>
-    <string name="term_section_metrics">Metrics</string>
-    <string name="term_metric_temp">TEMP</string>
     <string name="term_notice_not_connected">No connection. Tap “Reconnect”.</string>
     <string name="term_notice_no_multiline_paste">Multi-line paste is not available here: the program has no safe paste mode</string>
     <string name="term_notice_template_saved">★ Template saved: %1$s</string>

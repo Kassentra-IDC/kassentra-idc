@@ -1,0 +1,7 @@
+<resources>
+    <string name="c431_window">窗口 %1$d</string>
+    <string name="c431_window_new">新窗口</string>
+    <string name="c431_window_name">窗口名称</string>
+    <string name="c431_window_close">关闭窗口</string>
+    <string name="c431_window_close_note">此窗口中的程序将停止。</string>
+</resources>

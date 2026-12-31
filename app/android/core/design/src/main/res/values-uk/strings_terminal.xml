@@ -2,16 +2,11 @@
 <resources>
     <!-- Екран термінала -->
     <string name="term_state_connecting">підключення…</string>
-    <string name="term_state_unavailable">Недоступно</string>
-    <string name="term_action_hide_metrics">Сховати метрики</string>
-    <string name="term_action_show_metrics">Показати метрики</string>
     <string name="term_action_reconnect">Перепідключити</string>
     <string name="term_action_scroll_bottom">⤓ вниз</string>
     <string name="term_action_clear">Очистити</string>
     <string name="term_action_really_clear">Підтвердити очищення</string>
     <string name="term_action_history">Історія</string>
-    <string name="term_section_metrics">Метрики</string>
-    <string name="term_metric_temp">ТЕМП</string>
     <string name="term_notice_not_connected">Немає з\'єднання. Натисніть «Перепідключити».</string>
     <string name="term_notice_no_multiline_paste">Кілька рядків тут вставити не можна: застосунок не підтримує безпечне вставляння</string>
     <string name="term_notice_template_saved">★ Шаблон збережено: %1$s</string>

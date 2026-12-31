@@ -918,7 +918,8 @@ impl TerminalAgent {
             ];
             writeln!(
                 config,
-                "[limits]\nshell_write_dirs = {}",
+                "[limits]\nread_only_workspace_view = {}\nshell_write_dirs = {}",
+                cfg.limits.read_only_workspace_view,
                 serde_json::to_string(&dirs)?
             )?;
         }
@@ -1267,13 +1268,14 @@ impl TerminalAgent {
             op if FILE_SESSION_OPS.contains(&op) => self.file(op, a).await,
             "idc_agent_list" | "idc_system_health" => {
                 let health = op == "idc_system_health";
+                let ws = self.cfg.workspace.clone();
                 let output = timeout(
                     Duration::from_secs(15),
                     tokio::task::spawn_blocking(move || {
                         if health {
                             crate::health::snapshot().to_string()
                         } else {
-                            crate::agents::list()
+                            crate::agents::list_in(crate::platform::Os::current(), None, Some(&ws))
                                 .into_iter()
                                 .map(|(name, v)| format!("{name} {v}\n"))
                                 .collect()
@@ -1335,6 +1337,12 @@ impl TerminalAgent {
                     .starts_with(self.cfg.workspace.canonicalize()?),
             "invalid agent workdir"
         );
+        let mark = crate::agents::session_mark(
+            &self.cfg.state_dir,
+            &cwd,
+            string(&a["agent"])?,
+            a["resume"] == true,
+        )?;
         let plan = crate::agents::start_argv(
             string(&a["agent"])?,
             match a["mode"].as_str().unwrap_or("read") {
@@ -1382,7 +1390,15 @@ impl TerminalAgent {
         cmd.push_str(&quote(
             prompt.to_str().ok_or_else(|| anyhow!("invalid path"))?,
         )?);
-        self.run_command(&cmd, true, &cwd).await
+        let out = self.run_command(&cmd, true, &cwd).await?;
+        if (out["running"] == true || out["exit_code"] == 0) && !mark.try_exists()? {
+            options()
+                .write(true)
+                .create_new(true)
+                .open(mark)?
+                .write_all(b"started")?;
+        }
+        Ok(out)
     }
     #[cfg(unix)]
     async fn helper_call(&mut self, op: &str, a: &Value, q: &mut HttpsQueue) -> Result<Value> {
@@ -2911,6 +2927,7 @@ async fn doc_read(workspace: &Path, scratch: &Path, a: &Value) -> Result<Value> 
         // C326: Windows has no python3 by default; PowerShell reads DOCX/XLSX (zip + XML) the same way.
         "docx" | "xlsx" if cfg!(windows) => {
             let mut c = Command::new("powershell.exe");
+            c.env_remove("PSModulePath");
             c.args([
                 "-NoProfile",
                 "-NonInteractive",

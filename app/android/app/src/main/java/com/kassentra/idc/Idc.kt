@@ -70,14 +70,14 @@ data class IdcDevice(val id: String, val label: String, val online: Boolean, val
                      /** C413: when the phone (ADB) closes; [phoneControl]: this server can change it inside an open access. */
                      val phoneUntil: Long? = null, val phoneControl: Boolean = false,
                      /** C414: only the phone is open, the computer is closed; [phoneOnlyControl]: this server can open such an access. */
-                     val phoneOnly: Boolean = false, val phoneOnlyControl: Boolean = false)
-/** The owner's limits for one machine (C325): read-only, forbidden kinds of commands, allowed folders. */
-data class DeviceRules(val readonly: Boolean = false, val deny: List<String> = emptyList(), val folders: List<String> = emptyList(),
-                       val workspaceOnly: Boolean = false, val filesHome: Boolean = false) {
-    val any get() = readonly || workspaceOnly || deny.isNotEmpty() || folders.isNotEmpty()
-}
-data class IdcExtension(val id: String, val client: String, val device: String, val minutes: Int, val reason: String, val expires: Long)
-data class IdcRequest(val id: String, val client: String, val device: String, val hours: Int, val phone: Boolean)
+                     val phoneOnly: Boolean = false, val phoneOnlyControl: Boolean = false,
+                     val ownerKeys: List<String>? = null, val leftovers: List<Leftover> = emptyList(),
+                     val serverNow: Long = 0, val received: Long = 0)
+private fun IdcDevice.timeAt(tick: Long) = if (serverNow > 0) serverNow + (tick - received) else System.currentTimeMillis()
+data class Leftover(val epoch: Long, val ended: Long, val changes: List<AccessChange>)
+data class AccessChange(val kind: String, val path: String, val change: String, val detail: String = "")
+data class IdcExtension(val id: String, val client: String, val device: String, val minutes: Int, val reason: String, val expires: Long, val deviceId: String = "")
+data class IdcRequest(val id: String, val client: String, val device: String, val hours: Int, val phone: Boolean, val deviceId: String = "")
 /** A3: a dangerous action an AI wants to run; the owner allows or denies it (2 minutes). */
 data class IdcConfirm(val id: String, val client: String, val device: String, val tool: String, val detail: String,
     val categories: List<String>, val expires: Long, val mode: String = "")
@@ -85,7 +85,8 @@ data class IdcSafety(val off: List<String> = emptyList(), val custom: List<Strin
 data class IdcState(val devices: List<IdcDevice>, val requests: List<IdcRequest>, val pendingHash: String = "",
     val confirms: List<IdcConfirm> = emptyList(), val stopped: Boolean = false, val safety: IdcSafety = IdcSafety(), val serverNow: Long = 0, val extensions: List<IdcExtension> = emptyList(),
     val pendingDevices: List<PendingDevice> = emptyList())
-class IdcError(val code: Int, msg: String) : Exception(msg)
+class IdcError(val code: Int, val reasonCode: String) :
+    Exception(when (reasonCode) { "permit_required" -> str(R.string.c430_required); "clock" -> str(R.string.c430_clock); else -> reasonCode })
 
 object Idc {
     private fun file(c: Context) = File(c.filesDir, "idc.sealed")
@@ -203,6 +204,9 @@ object Idc {
     private suspend fun fetchState(l: IdcLink, path: String, readMs: Int): IdcState = withContext(Dispatchers.IO) {
         val j = call(l.origin, path, "GET", l.token, null, readMs)
         val d = j.getJSONArray("devices"); val r = j.getJSONArray("requests")
+        val received = android.os.SystemClock.elapsedRealtime()
+        val leftovers = j.optJSONArray("leftovers") ?: JSONArray()
+        val reports = (0 until leftovers.length()).map { leftovers.getJSONObject(it) }.groupBy { it.getString("device_id") }
         IdcState(
             (0 until d.length()).map { d.getJSONObject(it) }.map { o ->
                 val s = o.optJSONObject("shift")
@@ -210,12 +214,20 @@ object Idc {
                 fun strs(k: String) = ru?.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList()
                 IdcDevice(o.getString("device_id"), o.getString("label"), o.optBoolean("online"),
                     s?.getLong("until"), s?.optBoolean("phone") == true, s?.let { it.optLong("shift_id", it.getLong("until")) },
-                    s?.optBoolean("readonly") == true, DeviceRules(ru?.optBoolean("readonly") == true, strs("deny"), strs("folders"), ru?.optBoolean("workspace_only") == true, ru?.optBoolean("files_home") == true),
+                    s?.optBoolean("readonly") == true, DeviceRules(ru?.optBoolean("readonly") == true, strs("deny"), strs("folders"), ru?.optBoolean("workspace_only") == true, ru?.optBoolean("files_home") == true, ru?.optBoolean("readonly_screen") == true),
                     s?.takeIf { it.has("phone_until") && !it.isNull("phone_until") }?.getLong("phone_until"), s?.has("phone_until") == true || j.optBoolean("phone_only"),
-                    s?.optBoolean("phone_only") == true, j.optBoolean("phone_only"))
+                    s?.optBoolean("phone_only") == true, j.optBoolean("phone_only"),
+                    o.optJSONArray("owner_keys")?.let { keys -> List(keys.length()) { keys.getString(it) } },
+                    reports[o.getString("device_id")].orEmpty().map { report ->
+                        val changes = report.getJSONArray("changes")
+                        Leftover(report.getLong("epoch"), report.optLong("ended"), List(changes.length()) { i ->
+                            val item = changes.getJSONObject(i)
+                            AccessChange(item.getString("kind"), item.getString("path"), item.optString("change"), item.optString("detail"))
+                        })
+                    }, j.optLong("now"), received)
             },
             (0 until r.length()).map { r.getJSONObject(it) }.map { o ->
-                IdcRequest(o.getString("id"), o.getString("client"), o.getString("device_label"), o.getInt("hours"), o.optBoolean("phone"))
+                IdcRequest(o.getString("id"), o.getString("client"), o.getString("device_label"), o.getInt("hours"), o.optBoolean("phone"), o.optString("device_id"))
             }, j.optString("pending_hash", ""),
             j.optJSONArray("confirmations")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) }.map { o ->
                 IdcConfirm(o.getString("id"), o.optString("client"), o.optString("device_label"), o.optString("tool"), o.optString("detail"),
@@ -231,8 +243,21 @@ object Idc {
             j.optJSONArray("extensions")?.let { a -> (0 until a.length()).map { i ->
                 val x = a.getJSONObject(i)
                 IdcExtension(x.getString("id"), x.getString("client"), x.getString("device_label"),
-                    x.getInt("minutes"), x.getString("reason"), x.getLong("expires"))
-            } } ?: emptyList(), parsePendingDevices(j))
+                    x.getInt("minutes"), x.getString("reason"), x.getLong("expires"), x.optString("device_id"))
+            } } ?: emptyList(), parsePendingDevices(j)).also { state ->
+            state.devices.filter { it.ownerKeys?.isEmpty() == true }.forEach { device ->
+                val key = l.origin to device.id
+                val last = offered[key]
+                if (last == null || received - last >= 60000) {
+                    offered[key] = received
+                    try {
+                        call(l.origin, "/app/v1/devices/${device.id}/owner-key", "PUT", l.token,
+                            JSONObject().put("spki", OwnerKey.spki).put("name", android.os.Build.MODEL))
+                    } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                    catch (_: Exception) { offered.remove(key) }
+                }
+            }
+        }
     }
     suspend fun decideDevice(link: IdcLink, request: PendingDevice, label: String?) = withContext(Dispatchers.IO) {
         val body = JSONObject().put("device_id", request.id)
@@ -251,33 +276,107 @@ object Idc {
         call(l.origin, "/app/v1/safety", "PUT", l.token, JSONObject().put("off", org.json.JSONArray(off)).put("custom", org.json.JSONArray(custom))); Unit
     }
 
-    suspend fun decide(l: IdcLink, id: String, allow: Boolean, phone: Boolean) = withContext(Dispatchers.IO) {
-        call(l.origin, "/app/v1/requests/$id", "POST", l.token, JSONObject().put("decision", if (allow) "allow" else "deny").put("phone", phone)); Unit
+    private val offered = java.util.concurrent.ConcurrentHashMap<Pair<String,String>, Long>()
+
+    suspend fun seen(l: IdcLink, device: String, epoch: Long) = withContext(Dispatchers.IO) {
+        call(l.origin, "/app/v1/leftovers/seen", "POST", l.token,
+            JSONObject().put("device_id", device).put("epoch", epoch))
+        Unit
     }
-    suspend fun openShift(l: IdcLink, device: String, minutes: Int, what: OpenWhat) = withContext(Dispatchers.IO) {
-        call(l.origin, "/app/v1/devices/$device/shift", "POST", l.token, JSONObject().put("minutes", minutes).put("phone", what != OpenWhat.Computer)
-            .also { if (what == OpenWhat.Phone) it.put("phone_only", true) }); Unit
+
+    private suspend fun access(l: IdcLink, path: String, body: JSONObject, device: String = "",
+        minutes: Int = 0, epoch: Long? = null, rules: DeviceRules? = null,
+        expectedRequest: IdcRequest? = null, extension: String? = null, window: Boolean = false,
+        expectedMinutes: Int = 0, expectedTarget: String = "",
+        authorize: Boolean = true) = withContext(Dispatchers.IO) {
+        var remember: Pair<String, String>? = null
+        if (authorize) {
+            val st = state(l)
+            val req = expectedRequest?.let { review -> st.requests.singleOrNull { it.id == review.id } }
+            if (req != expectedRequest) throw IdcError(409, "expired")
+            val ext = extension?.let { id -> st.extensions.single { it.id == id } }
+            if (ext != null && (ext.minutes != expectedMinutes ||
+                    ext.deviceId.ifEmpty { ext.device } != expectedTarget)) throw IdcError(409, "expired")
+            val target = req?.deviceId ?: ext?.deviceId ?: device
+            val d = st.devices.single {
+                if (target.isNotEmpty()) it.id == target else it.label == (req?.device ?: ext?.device)
+            }
+            // An AI asks for a computer that is open already: at most the phone is added, the end stays where it is.
+            val open = req != null && d.epoch != null && !d.phoneOnly && (d.shiftUntil ?: 0L) > st.serverNow
+            val addPhone = open && body.optBoolean("phone") && !d.phone
+            val continuing = epoch != null || ext != null || rules != null || open
+            val within = window || addPhone
+            if (epoch != null && d.epoch != epoch) throw IdcError(409, "expired")
+            // A phone without a hardware key still opens computers that no phone protects.
+            val able = d.ownerKeys?.isNotEmpty() == true || runCatching { OwnerKey.der }.isSuccess
+            if (d.ownerKeys != null && able && (!open || addPhone) && (rules == null || d.shiftUntil != null && d.rules.widenedBy(rules))) {
+                val clock = System.currentTimeMillis()
+                val now = trustedNow(st.serverNow, clock) ?: throw IdcError(0, "clock")
+                val memory = L10n.app()?.getSharedPreferences("idc_signed", 0)
+                val slot = l.origin + "|" + d.id
+                val signed = Signed.parse(memory?.getString(slot, null))?.takeIf { continuing && it.epoch == d.epoch }
+                val own = memory?.getString("rules|$slot", null)?.takeIf { it.length == 4 }?.let {
+                    DeviceRules(readonly = it[0] == '1', workspaceOnly = it[1] == '1', filesHome = it[2] == '1', readonlyScreen = it[3] == '1') }
+                val duration = req?.hours?.let { Math.multiplyExact(it, 60) } ?: ext?.minutes ?: minutes
+                val asked = when {
+                    within -> true
+                    signed != null -> signed.scope == "terminal-session-android" || signed.scope == "phone-session"
+                    continuing -> d.phone
+                    else -> body.optBoolean("phone")
+                }
+                val phoneEnd = when {
+                    within && duration > 0 -> minOf(requireNotNull(d.shiftUntil), now + duration * 60000L)
+                    within || !continuing -> 0L
+                    signed != null -> signed.phoneUntil
+                    else -> d.phoneUntil ?: 0L
+                }
+                // The time of the phone is over: it does not come back with a longer access.
+                val phone = asked && (phoneEnd == 0L || phoneEnd > now)
+                val p = permit(l.origin, d.id, now, duration, rules ?: d.rules.withOwn(own),
+                    if (continuing) requireNotNull(d.epoch) else null,
+                    if (within || rules != null) requireNotNull(d.shiftUntil) else null,
+                    phone, if (continuing) d.phoneOnly else body.optBoolean("phone_only"),
+                    phoneEnd, if (continuing) d.readonly else body.optBoolean("readonly"))
+                if (!endAllowed(p.until, clock, p.scope == "workspace-read")) throw IdcError(0, "clock")
+                remember = slot to Signed(p.epoch, p.scope, p.phoneUntil).text()
+                body.put("until", p.until).put("permit", JSONObject(p.wire(ownerId(OwnerKey.der), OwnerKey.sign(p.text()))))
+            }
+        }
+        call(l.origin, "/app/v1/$path", if (rules == null) "POST" else "PUT", l.token, body)
+        // Only what the server has accepted is remembered.
+        remember?.let { (key, text) -> L10n.app()?.getSharedPreferences("idc_signed", 0)?.edit()?.putString(key, text)?.apply() }
+        if (rules != null) L10n.app()?.getSharedPreferences("idc_signed", 0)?.edit()?.putString("rules|${l.origin}|$device",
+            listOf(rules.readonly, rules.workspaceOnly, rules.filesHome, rules.readonlyScreen).joinToString("") { if (it) "1" else "0" })?.apply()
+        Unit
     }
-    /** C325: the read-only access (files and health only), up to 30 days. */
-    suspend fun openReadonly(l: IdcLink, device: String, minutes: Int) = withContext(Dispatchers.IO) {
-        call(l.origin, "/app/v1/devices/$device/shift", "POST", l.token, JSONObject().put("minutes", minutes).put("readonly", true)); Unit
-    }
-    suspend fun saveRules(l: IdcLink, device: String, r: DeviceRules) = withContext(Dispatchers.IO) {
-        call(l.origin, "/app/v1/devices/$device/rules", "PUT", l.token, JSONObject().put("readonly", r.readonly).put("workspace_only", r.workspaceOnly).put("files_home", r.filesHome)
-            .put("deny", org.json.JSONArray(r.deny)).put("folders", org.json.JSONArray(r.folders))); Unit
-    }
-    /** C413: the phone inside an open access: [minutes] from now, 0 takes it away, null keeps it until the access ends. */
-    suspend fun phone(l: IdcLink, device: String, epoch: Long, minutes: Int?) = withContext(Dispatchers.IO) {
-        call(l.origin, "/app/v1/devices/$device/phone", "POST", l.token,
-            JSONObject().put("minutes", minutes ?: "end").put("shift_id", epoch)); Unit
-    }
-    suspend fun extend(l: IdcLink, device: String, epoch: Long, minutes: Int) = withContext(Dispatchers.IO) {
-        call(l.origin, "/app/v1/devices/$device/extend", "POST", l.token,
-            JSONObject().put("minutes", minutes).put("shift_id", epoch)); Unit
-    }
-    suspend fun extension(l: IdcLink, id: String, allow: Boolean) = withContext(Dispatchers.IO) {
-        call(l.origin, "/app/v1/extensions/$id", "POST", l.token, JSONObject().put("decision", if (allow) "allow" else "deny")); Unit
-    }
+
+    suspend fun decide(l: IdcLink, review: IdcRequest, allow: Boolean, phone: Boolean) =
+        access(l, "requests/${review.id}", JSONObject().put("decision", if (allow) "allow" else "deny").put("phone", phone),
+            expectedRequest = review, authorize = allow)
+
+    suspend fun openShift(l: IdcLink, device: String, minutes: Int, what: OpenWhat) =
+        access(l, "devices/$device/shift", JSONObject().put("minutes", minutes).put("phone", what != OpenWhat.Computer)
+            .also { if (what == OpenWhat.Phone) it.put("phone_only", true) }, device, minutes)
+
+    suspend fun openReadonly(l: IdcLink, device: String, minutes: Int) =
+        access(l, "devices/$device/shift", JSONObject().put("minutes", minutes).put("readonly", true), device, minutes)
+
+    suspend fun saveRules(l: IdcLink, device: String, r: DeviceRules) =
+        access(l, "devices/$device/rules", JSONObject().put("readonly", r.readonly).put("workspace_only", r.workspaceOnly)
+            .put("files_home", r.filesHome).put("readonly_screen", r.readonlyScreen)
+            .put("deny", JSONArray(r.deny)).put("folders", JSONArray(r.folders)), device, rules = r)
+
+    suspend fun phone(l: IdcLink, device: String, epoch: Long, minutes: Int?) =
+        access(l, "devices/$device/phone", JSONObject().put("minutes", minutes ?: "end").put("shift_id", epoch),
+            device, minutes ?: 0, epoch, window = true, authorize = minutes != 0)
+
+    suspend fun extend(l: IdcLink, device: String, epoch: Long, minutes: Int) =
+        access(l, "devices/$device/extend", JSONObject().put("minutes", minutes).put("shift_id", epoch), device, minutes, epoch)
+
+    suspend fun extension(l: IdcLink, id: String, allow: Boolean, expectedMinutes: Int, expectedTarget: String) =
+        access(l, "extensions/$id", JSONObject().put("decision", if (allow) "allow" else "deny"),
+            extension = id, authorize = allow, expectedMinutes = expectedMinutes, expectedTarget = expectedTarget)
+
     suspend fun renameDevice(l: IdcLink, device: String, label: String) = withContext(Dispatchers.IO) {
         call(l.origin, "/app/v1/devices/$device/label", "POST", l.token, JSONObject().put("label", label)); Unit
     }
@@ -285,8 +384,8 @@ object Idc {
         call(l.origin, "/app/v1/devices/$device", "DELETE", l.token, null); Unit
     }
     /** What the AI did on this machine, newest first (the server keeps the owner's journal). */
-    suspend fun journal(l: IdcLink, device: String): List<JournalEntry> = withContext(Dispatchers.IO) {
-        JournalEntry.parse(call(l.origin, "/app/v1/journal?device=" + java.net.URLEncoder.encode(device, "UTF-8"), "GET", l.token, null).toString())
+    suspend fun journal(l: IdcLink, device: String, epoch: Long? = null): List<JournalEntry> = withContext(Dispatchers.IO) {
+        JournalEntry.parse(call(l.origin, "/app/v1/journal?device=" + java.net.URLEncoder.encode(device, "UTF-8") + (epoch?.let { "&epoch=$it" } ?: ""), "GET", l.token, null).toString())
     }
     suspend fun closeShift(l: IdcLink, device: String) = withContext(Dispatchers.IO) {
         call(l.origin, "/app/v1/devices/$device/shift", "DELETE", l.token, null); Unit
@@ -380,6 +479,8 @@ private fun idcMessage(e: Throwable): String {
     val chain = generateSequence(e) { it.cause }.take(6).toList()
     fun has(name: String) = chain.any { it.javaClass.name.endsWith(name) }
     return when {
+        e is IdcError && e.reasonCode == "permit_required" -> tr(R.string.c430_required)
+        e is IdcError && e.reasonCode == "clock" -> tr(R.string.c430_clock)
         e is IdcError && e.code == 401 -> tr(R.string.idc_error_disconnected)
         e is IdcError && e.message == "invalid_pairing" -> tr(R.string.idc_error_code_mismatch)
         e is IdcError && e.message == "invalid_arguments" -> tr(R.string.idc_error_check_values)
@@ -490,9 +591,9 @@ private fun ExtendAll(active: List<Pair<IdcLink, IdcDevice>>, busy: Boolean, pho
     var byMachine by remember { mutableStateOf(false) }
     var choice by remember { mutableIntStateOf(1) }
     var custom by remember { mutableStateOf("") }
-    var now by remember { mutableStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); delay(5_000) } }
-    val live = active.filter { (_, d) -> !d.readonly && d.epoch != null && (d.shiftUntil ?: 0L) > now }
+    var now by remember { mutableLongStateOf(android.os.SystemClock.elapsedRealtime()) }
+    LaunchedEffect(Unit) { while (true) { now = android.os.SystemClock.elapsedRealtime(); delay(5_000) } }
+    val live = active.filter { (_, d) -> !d.readonly && d.epoch != null && (d.shiftUntil ?: 0L) > d.timeAt(now) }
     if (live.isEmpty()) return
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (!open) {
@@ -504,7 +605,7 @@ private fun ExtendAll(active: List<Pair<IdcLink, IdcDevice>>, busy: Boolean, pho
             if (choice == 3) Field(custom, { custom = it.filter(Char::isDigit).take(3) }, tr(R.string.idc_minutes_range), singleLine = true)
             val minutes = listOf(15, 60, 240).getOrNull(choice) ?: custom.toIntOrNull() ?: 0
             // C413: the time is added to the end of each access, so every computer gets its own new end.
-            val take = live.mapNotNull { (l, d) -> ShiftTime.extend(now, d.shiftUntil ?: 0L, minutes)?.let { Triple(l, d, it) } }
+            val take = live.mapNotNull { (l, d) -> ShiftTime.extend(d.timeAt(now), d.shiftUntil ?: 0L, minutes)?.let { Triple(l, d, it) } }
             if (minutes in 5..720) {
                 take.forEach { (_, d, e) -> Caption((if (live.size > 1) d.label + ": " else "") + tr(R.string.idc_extend_new_end, L10n.time(e.until))) }
                 if (take.size < live.size || take.any { it.third.capped }) Caption(tr(R.string.idc_extend_max))
@@ -562,9 +663,9 @@ private fun ExtendShift(d: IdcDevice, busy: Boolean, title: String? = null, subm
     if (choice == 3) Field(custom, { custom = it.filter(Char::isDigit).take(3) },
         tr(R.string.idc_minutes_range), singleLine = true)
     val minutes = listOf(15, 60, 240).getOrNull(choice) ?: custom.toIntOrNull() ?: 0
-    var now by remember { mutableStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(end) { while (true) { now = System.currentTimeMillis(); delay(5_000) } }
-    val next = ShiftTime.extend(now, end, minutes)
+    var now by remember { mutableLongStateOf(android.os.SystemClock.elapsedRealtime()) }
+    LaunchedEffect(end) { while (true) { now = android.os.SystemClock.elapsedRealtime(); delay(5_000) } }
+    val next = ShiftTime.extend(d.timeAt(now), end, minutes)
     if (minutes in 5..720) {
         if (next != null) Caption(tr(R.string.idc_extend_new_end, L10n.time(next.until)))
         if (next == null || next.capped) Caption(tr(R.string.idc_extend_max))
@@ -769,8 +870,8 @@ fun IdcScreen(directory: MachineDirectory) {
                 Caption(tr(R.string.idc_extension_details, x.device, duration(x.minutes), L10n.time(st.serverNow + x.minutes * 60_000L)))
                 if (x.reason.isNotBlank()) Txt(x.reason, 14)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Action(tr(R.string.common_action_no), Modifier.weight(1f), enabled = !busy) { act { Idc.extension(l, x.id, false) } }
-                    Action(tr(R.string.common_action_extend), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy) { act { Idc.extension(l, x.id, true) } }
+                    Action(tr(R.string.common_action_no), Modifier.weight(1f), enabled = !busy) { act { Idc.extension(l, x.id, false, x.minutes, x.deviceId.ifEmpty { x.device }) } }
+                    Action(tr(R.string.common_action_extend), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy) { act { Idc.extension(l, x.id, true, x.minutes, x.deviceId.ifEmpty { x.device }) } }
                 }
             }
         }
@@ -789,8 +890,8 @@ fun IdcScreen(directory: MachineDirectory) {
                 // C414: the AI did not ask for the phone; the owner may add it to this one request.
                 if (!r.phone) CheckRow(phone, tr(R.string.idc_phone_debugging)) { phone = !phone }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Action(tr(R.string.idc_deny_request), Modifier.weight(1f), enabled = !busy) { act { Idc.decide(l, r.id, false, false) } }
-                    Action(tr(R.string.common_action_allow), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy) { act { Idc.decide(l, r.id, true, phone) } }
+                    Action(tr(R.string.idc_deny_request), Modifier.weight(1f), enabled = !busy) { act { Idc.decide(l, r, false, false) } }
+                    Action(tr(R.string.common_action_allow), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy) { act { Idc.decide(l, r, true, phone) } }
                 }
             }
         }
@@ -937,6 +1038,8 @@ fun categoryName(id: String, fallback: String): String = when (id) {
     "system" -> tr(R.string.idc_cat_system)
     "disk" -> tr(R.string.idc_cat_disk)
     "agent" -> tr(R.string.idc_cat_agent)
+    "build" -> tr(R.string.idc_cat_build)
+    "script" -> tr(R.string.idc_cat_script)
     "hidden" -> tr(R.string.idc_cat_hidden)
     else -> fallback
 }
@@ -1267,6 +1370,7 @@ private fun ShiftPanel(l: IdcLink, d: IdcDevice, busy: Boolean, effective: Int, 
             Spacer(Modifier.width(4.dp))
             MachineMenu(d.label, removable) { menu = it }
         }
+        AccessProtection(l, d, busy, act)
         if (d.shiftUntil != null) {
             if (!d.readonly) d.epoch?.let { epoch ->
                 ExtendShift(d, busy) { m -> act { Idc.extend(l, d.id, epoch, m) } }
@@ -1343,6 +1447,7 @@ private fun MachineRules(d: IdcDevice, names: Map<String, String>, busy: Boolean
     val p = LocalPalette.current
     var readonly by remember(d.id) { mutableStateOf(d.rules.readonly) }
     var workspaceOnly by remember(d.id) { mutableStateOf(d.rules.workspaceOnly) }
+    var screen by remember(d.id) { mutableStateOf(d.rules.readonlyScreen) }
     var filesHome by remember(d.id) { mutableStateOf(d.rules.filesHome) }
     var deny by remember(d.id) { mutableStateOf(d.rules.deny.toSet()) }
     var folders by remember(d.id) { mutableStateOf(d.rules.folders.joinToString("\n")) }
@@ -1353,6 +1458,7 @@ private fun MachineRules(d: IdcDevice, names: Map<String, String>, busy: Boolean
             Txt(tr(R.string.idc_rules_title, d.label), 18, display = true, bold = true)
             Caption(tr(R.string.idc_rules_note))
             CheckRow(readonly, tr(R.string.idc_rules_readonly), tr(R.string.idc_rules_readonly_note)) { readonly = !readonly }
+            CheckRow(screen, tr(R.string.c430_screen), tr(R.string.c430_screen_note)) { screen = !screen }
             CheckRow(workspaceOnly, tr(R.string.idc_rules_workspace_only), tr(R.string.idc_rules_workspace_only_note)) { workspaceOnly = !workspaceOnly }
             // C378: where the AI file tools work. Commands are not changed by this.
             Txt(tr(R.string.idc_rules_files), 15, bold = true)
@@ -1371,7 +1477,7 @@ private fun MachineRules(d: IdcDevice, names: Map<String, String>, busy: Boolean
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Action(tr(R.string.common_action_cancel), Modifier.weight(1f)) { close() }
                 Action(tr(R.string.common_action_save), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy) {
-                    close(); save(DeviceRules(readonly, deny.toList().sorted(), list, workspaceOnly, filesHome && !workspaceOnly))
+                    close(); save(DeviceRules(readonly, deny.toList().sorted(), list, workspaceOnly, filesHome && !workspaceOnly, screen))
                 }
             }
         }
@@ -1513,6 +1619,10 @@ private fun Scenarios() {
                             }, { str(R.string.idc_scen_unreachable, d.name) to false })
                             ScenarioRun.lines = out.toList()
                         }
+                        // Computers of the servers that have no SSH profile here are named, or the count looks as if they were forgotten.
+                        val known = Idc.links(c).flatMap { l -> runCatching { Idc.state(l).devices.map { it.label } }.getOrDefault(emptyList()) }
+                        known.distinct().filter { sshProfileFor(it, list) == null }.forEach { out += str(R.string.c433_no_profile, it) to false }
+                        ScenarioRun.lines = out.toList()
                         ScenarioRun.progress = 100
                         ScenarioRun.title = str(R.string.idc_scen_upd_title_done, good, list.size)
                         ScenarioRun.busy = false
@@ -1662,24 +1772,31 @@ private fun AiJournalDialog(l: IdcLink, d: IdcDevice, onClose: () -> Unit) {
                             if (prev == null || L10n.date(prev.created) != L10n.date(e.created)) {
                                 Txt(L10n.date(e.created), 13, p.accent, bold = true)
                             }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Txt(L10n.time(e.created), 12, p.muted)
-                                Txt(journalOp(e.op), 12, p.muted, mono = !e.op.startsWith("owner_"))
-                                e.client?.let { Txt(it, 12, p.muted, maxLines = 1) }
-                            }
-                            if (e.summary.isNotBlank()) Ltr { Txt(localStamps(journalText(e.summary)), 13, mono = true, maxLines = 3) }
-                            Caption(when (e.result) {
-                                "running" -> tr(R.string.idc_journal_running)
-                                "no_result" -> tr(R.string.idc_journal_no_result)
-                                else -> tr(R.string.idc_journal_result, localStamps(journalText(e.result)))
-                            })
-                            BackupRestore.idIn(e.result)?.let { id -> JournalRestore(d, id) }
+                            JournalRow(d, e)
                         }
                     }
                 }
             }
         }
     }
+}
+
+/** One action: when, what, by which AI and how it ended. */
+@Composable
+private fun JournalRow(d: IdcDevice, e: JournalEntry) {
+    val p = LocalPalette.current
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Txt(L10n.time(e.created), 12, p.muted)
+        Txt(journalOp(e.op), 12, p.muted, mono = !e.op.startsWith("owner_"))
+        e.client?.let { Txt(it, 12, p.muted, maxLines = 1) }
+    }
+    if (e.summary.isNotBlank()) Ltr { Txt(localStamps(journalText(e.summary)), 13, mono = true, maxLines = 3) }
+    Caption(when (e.result) {
+        "running" -> tr(R.string.idc_journal_running)
+        "no_result" -> tr(R.string.idc_journal_no_result)
+        else -> tr(R.string.idc_journal_result, localStamps(journalText(e.result)))
+    })
+    BackupRestore.idIn(e.result)?.let { id -> JournalRestore(d, id) }
 }
 
 /** "Put the file back": the service's backup of a file the AI changed, restored over the machine's SSH profile. */
@@ -1813,5 +1930,116 @@ private fun ConnectAi(origin: String) {
             }
         }
         if (commands.claude != null) Caption(tr(R.string.c418_hint))
+    }
+}
+
+@Composable
+private fun AccessProtection(l: IdcLink, d: IdcDevice, busy: Boolean, act: (suspend () -> Unit) -> Unit) {
+    val c = LocalContext.current
+    var review by remember(d.id) { mutableStateOf<Leftover?>(null) }
+    d.leftovers.forEach { report ->
+        Panel {
+            Txt(tr(R.string.c430_left, d.label), 15, bold = true)
+            report.changes.take(3).forEach { Caption(changeKind(it) + " · " + it.path.substringAfterLast('\\')) }
+            if (report.changes.size > 3) Caption(tr(R.string.c432_more, report.changes.size - 3))
+            Action(tr(R.string.c432_review), Modifier.fillMaxWidth(), kind = Kind.Primary) { review = report }
+        }
+    }
+    review?.let { LeftoverDialog(l, d, it, busy) { review = null; act { Idc.seen(l, d.id, it.epoch) } } }
+    val keys = d.ownerKeys ?: return
+    var identity by remember { mutableStateOf<Pair<String, String>?>(null) }
+    LaunchedEffect(Unit) {
+        identity = withContext(Dispatchers.IO) { runCatching { ownerId(OwnerKey.der) to OwnerKey.spki }.getOrNull() }
+    }
+    val (id, spki) = identity ?: return
+    if (id in keys) {
+        Caption(tr(R.string.c430_protected, ownerCode(id)))
+    } else if (keys.isNotEmpty()) {
+        val devices by KassentraData.devices(c).collectAsState(initial = emptyList())
+        val profile = sshProfileFor(d.label, devices)
+        val args = "owner-key add $spki"
+        val command = "idc-agent $args"
+        Caption(tr(R.string.c430_other))
+        Caption(command)
+        Action(tr(R.string.c418_copy)) {
+            c.getSystemService(android.content.ClipboardManager::class.java)
+                ?.setPrimaryClip(android.content.ClipData.newPlainText("idc-agent", command))
+        }
+        if (profile != null) Action(tr(R.string.c430_add, profile.name), enabled = !busy) {
+            act {
+                val cmd = if (profile.os.contains("windows", true))
+                    """cmd.exe /d /c ""%LOCALAPPDATA%\KassentraIDC\idc-agent.exe" $args && echo IDC_OK""""
+                else "~/.local/lib/kassentra-idc/idc-agent $args && echo IDC_OK"
+                check(ShellChannel.run(c, profile.id, cmd).trimEnd().endsWith("IDC_OK"))
+            }
+        }
+    }
+}
+
+@Composable
+private fun changeKind(item: AccessChange) = when (item.kind) {
+    "task" -> R.string.c430_task
+    "registry" -> R.string.c430_registry
+    "autostart" -> R.string.c430_auto
+    "systemd" -> R.string.c430_systemd
+    "crontab", "at" -> R.string.c430_cron
+    "shell" -> R.string.c430_shell
+    "ssh" -> R.string.c430_ssh
+    "git", "git_hook", "git-hook" -> R.string.c430_git
+    else -> null
+}?.let { tr(it) } ?: item.kind
+
+/** What was left after one access and what the AI did in it. Closing it is the owner's "I have seen this". */
+@Composable
+private fun LeftoverDialog(l: IdcLink, d: IdcDevice, report: Leftover, busy: Boolean, onClose: () -> Unit) {
+    val p = LocalPalette.current
+    var rows by remember { mutableStateOf<List<JournalEntry>?>(null) }
+    var err by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(report.epoch) {
+        try { rows = Idc.journal(l, d.id, report.epoch) }
+        catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        catch (e: Exception) { err = e.message ?: e.javaClass.simpleName }
+    }
+    AppDialog(onDismissRequest = { if (!busy) onClose() }, wide = true) {
+        val shape = RoundedCornerShape(22.dp)
+        Column(Modifier.fillMaxSize().padding(12.dp).clip(shape).background(p.surface)
+            .border(1.dp, p.line, shape).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Txt(d.label, 18, display = true, bold = true, modifier = Modifier.weight(1f))
+                Action(tr(R.string.common_action_close), enabled = !busy) { onClose() }
+            }
+            LazyColumn(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        if (report.ended > 0) Caption(tr(R.string.c432_ended, L10n.date(report.ended) + ", " + L10n.time(report.ended)))
+                        Caption(tr(R.string.c432_note))
+                    }
+                }
+                itemsIndexed(report.changes) { _, item ->
+                    Panel(console = true) {
+                        Txt(changeKind(item) + " · " + when (item.change) {
+                            "added" -> tr(R.string.c432_added)
+                            "removed" -> tr(R.string.c432_removed)
+                            else -> tr(R.string.c432_changed)
+                        }, 14, bold = true)
+                        Ltr { Txt(item.path, 13, mono = true) }
+                        if (item.detail.isNotBlank()) {
+                            Caption(tr(R.string.c432_starts))
+                            Ltr { Txt(item.detail, 13, mono = true) }
+                        }
+                    }
+                }
+                item { Txt(tr(R.string.c432_journal), 15, bold = true) }
+                val list = rows
+                when {
+                    err != null -> item { Txt(tr(R.string.idc_journal_error, err.orEmpty()), 13, p.bad) }
+                    list == null -> item { Caption(tr(R.string.idc_journal_loading)) }
+                    list.isEmpty() -> item { Caption(tr(R.string.idc_journal_empty)) }
+                    else -> itemsIndexed(list) { _, e ->
+                        Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { JournalRow(d, e) }
+                    }
+                }
+            }
+        }
     }
 }

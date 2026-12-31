@@ -27,8 +27,13 @@ object BiometricGate {
     /** Runs [ok] after a successful check, or at once when the check is off. A failed or cancelled check does nothing. */
     fun check(c: Context, title: String, ok: () -> Unit) {
         if (!enabled(c)) { ok(); return }
-        val a = c.activity() ?: return
-        val b = BiometricPrompt.Builder(a).setTitle(title).setSubtitle(str(R.string.idc_bio_subtitle))
+        authenticate(c, title, ok = ok)
+    }
+
+    fun authenticate(c: Context, title: String, cancelled: () -> Unit = {}, ok: () -> Unit) {
+        val a = c.activity() ?: return cancelled()
+        val b = BiometricPrompt.Builder(a).setTitle(title)
+        if (title == str(R.string.idc_bio_title)) b.setSubtitle(str(R.string.idc_bio_subtitle))
         if (Build.VERSION.SDK_INT >= 30) {
             b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
         } else {
@@ -36,8 +41,9 @@ object BiometricGate {
         }
         try {
             b.build().authenticate(CancellationSignal(), a.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) = cancelled()
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult?) { ok() }
             })
-        } catch (e: Exception) { android.util.Log.w("BiometricCheck", e) }
+        } catch (e: Exception) { cancelled() }
     }
 }

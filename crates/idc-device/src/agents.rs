@@ -99,6 +99,13 @@ pub fn list() -> Vec<(String, String)> {
 
 /// The installed agents and their versions, with an extra directory in the PATH.
 pub fn list_with(os: Os, extra: Option<&Path>) -> Vec<(String, String)> {
+    list_in(os, extra, None)
+}
+pub(crate) fn list_in(
+    os: Os,
+    extra: Option<&Path>,
+    workspace: Option<&Path>,
+) -> Vec<(String, String)> {
     let mut found = Vec::new();
     for name in agent_names(os) {
         let executable = match os {
@@ -108,6 +115,9 @@ pub fn list_with(os: Os, extra: Option<&Path>) -> Vec<(String, String)> {
         let Some(executable) = executable else {
             continue;
         };
+        if workspace.is_some_and(|ws| !trusted(&executable, ws)) {
+            continue;
+        }
         let version = agent_version(&executable, os);
         found.push((name.to_string(), version));
     }
@@ -498,4 +508,99 @@ pub fn windows_normpath(path: &str) -> String {
 /// The path of Windows in lower case (the comparison of the PATH entries).
 pub fn windows_normcase(path: &str) -> String {
     path.replace('/', "\\").to_lowercase()
+}
+
+#[cfg(unix)]
+#[test]
+fn local_agent_paths_and_marks() {
+    use std::os::unix::fs::PermissionsExt;
+    let root = std::env::temp_dir().join(format!(
+        "agent-check-{}-{}",
+        std::process::id(),
+        crate::transport::now()
+    ));
+    let ws = root.join("workspace");
+    std::fs::create_dir_all(&ws).unwrap();
+    let exe = root.join("fake");
+    std::fs::write(&exe, "#!/bin/sh\n").unwrap();
+    std::fs::set_permissions(&exe, std::fs::Permissions::from_mode(0o700)).unwrap();
+    assert!(trusted(&exe, &ws));
+    assert!(!trusted(&exe, &root));
+    std::fs::set_permissions(&exe, std::fs::Permissions::from_mode(0o722)).unwrap();
+    assert!(!trusted(&exe, &ws));
+    assert!(session_mark(&root, &ws, "codex", true).is_err());
+    let mark = session_mark(&root, &ws, "codex", false).unwrap();
+    std::fs::write(&mark, "invalid").unwrap();
+    assert!(session_mark(&root, &ws, "codex", true).is_err());
+    std::fs::write(mark, "started").unwrap();
+    assert!(session_mark(&root, &ws, "codex", true).is_ok());
+    assert!(session_mark(&root, &root, "codex", true).is_err());
+    assert!(session_mark(&root, &ws, "claude", true).is_err());
+    std::fs::remove_dir_all(root).unwrap();
+}
+
+fn trusted(path: &Path, workspace: &Path) -> bool {
+    let (Ok(real), Ok(ws)) = (path.canonicalize(), workspace.canonicalize()) else {
+        return false;
+    };
+    if !path.is_absolute()
+        || path.starts_with(workspace)
+        || real.starts_with(&ws)
+        || !real.is_file()
+    {
+        return false;
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        for p in [path, real.as_path()] {
+            for ancestor in p.ancestors() {
+                let Ok(m) = ancestor.metadata() else {
+                    return false;
+                };
+                // The private group of the user (the usual umask 002) is the user.
+                let group = m.gid() != crate::platform::current_gid() || m.gid() == 0;
+                let shared = m.mode() & 0o002 != 0 || group && m.mode() & 0o020 != 0;
+                if m.is_file() && ![0, crate::platform::current_uid()].contains(&m.uid())
+                    || shared && !(m.is_dir() && m.mode() & 0o1000 != 0)
+                {
+                    return false;
+                }
+            }
+        }
+        true
+    }
+    #[cfg(windows)]
+    {
+        !windows_normcase(&real.to_string_lossy())
+            .starts_with(&windows_normcase(&ws.to_string_lossy()))
+            && crate::platform::check_acl(&real).is_ok()
+            && real
+                .parent()
+                .is_some_and(|p| crate::platform::check_acl(p).is_ok())
+    }
+}
+
+pub(crate) fn session_mark(state: &Path, cwd: &Path, agent: &str, resume: bool) -> Result<PathBuf> {
+    use std::io::Read;
+    let dir = cwd.canonicalize()?;
+    let dir = dir.to_str().ok_or_else(|| anyhow!("invalid workspace"))?;
+    let key = crate::pairing::sha256_hex(format!("{agent}\0{dir}").as_bytes());
+    let path = state.join(format!("agent-{key}.started"));
+    if resume {
+        let valid = crate::bridge::options()
+            .read(true)
+            .open(&path)
+            .is_ok_and(|mut f| {
+                let mut buf = [0; 7];
+                f.metadata()
+                    .is_ok_and(|m| crate::platform::is_private(&m, false) && m.len() == 7)
+                    && f.read_exact(&mut buf).is_ok()
+                    && &buf == b"started"
+            });
+        if !valid {
+            bail!("No IDC session for this agent in this workspace")
+        }
+    }
+    Ok(path)
 }

@@ -1,0 +1,25 @@
+<resources>
+    <string name="c430_protected">מוגן בחתימה של הטלפון הזה · %1$s</string>
+    <string name="c430_other">טלפון אחר מגן על המחשב. כדי להוסיף את הטלפון הזה יש להריץ את הפקודה במחשב.</string>
+    <string name="c430_add">הוספה דרך SSH · %1$s</string>
+    <string name="c430_required">נדרשת חתימה. יש לבדוק את מפתח הטלפון בכרטיס המחשב.</string>
+    <string name="c430_left">לאחר הגישה נשארו פריטים בהפעלה האוטומטית · %1$s</string>
+    <string name="c430_task">משימה מתוזמנת</string>
+    <string name="c430_registry">רישום המערכת</string>
+    <string name="c430_auto">תיקיית הפעלה</string>
+    <string name="c430_systemd">שירות מערכת</string>
+    <string name="c430_cron">פקודה מתוזמנת</string>
+    <string name="c430_shell">הפעלת מעטפת</string>
+    <string name="c430_ssh">גישת SSH</string>
+    <string name="c430_git">הפעלת Git</string>
+    <string name="c430_screen">בקריאה בלבד להציג גם את המסך, הלוח והתראות הטלפון</string>
+    <string name="c430_screen_note">יוצגו גם חלונות, נתוני נגישות ופלט של תהליכים פעילים.</string>
+    <string name="idc_cat_build">בניית פרויקט</string>
+    <string name="idc_cat_script">הרצת סקריפט</string>
+    <string name="c430_vault">פתיחת מפתחות בטביעת אצבע</string>
+    <string name="c430_note">טביעת אצבע או קוד המכשיר פותחים מפתחות SSH וסיסמאות שלהם לחמש דקות. אסימון השרת נשאר בנפרד לתזמון ולהתראות.</string>
+    <string name="c430_failed">עדכון המפתחות נכשל. יש לפתוח את הטלפון ולנסות שוב.</string>
+    <string name="c430_lock">הגנה על האפליקציה בטביעת אצבע</string>
+    <string name="c430_enable">הפעלה</string>
+    <string name="c430_clock">השעה בטלפון ובשרת שונה. בדקו את התאריך והשעה בשניהם.</string>
+</resources>

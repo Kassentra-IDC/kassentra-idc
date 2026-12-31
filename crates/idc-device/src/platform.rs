@@ -173,6 +173,8 @@ pub fn private_dir(path: &Path) -> io::Result<()> {
 
 /// Creates the directory private to the current user and checks the result.
 pub fn private_dir_checked(path: &Path) -> io::Result<()> {
+    #[cfg(windows)]
+    let fresh = !path.try_exists()?;
     private_dir(path)?;
     let meta = fs::symlink_metadata(path)?;
     if !is_private(&meta, true) {
@@ -181,6 +183,13 @@ pub fn private_dir_checked(path: &Path) -> io::Result<()> {
             "directory is not private",
         ));
     }
+    #[cfg(windows)]
+    if matches!(
+        path.file_name().and_then(|n| n.to_str()),
+        Some("state" | "config")
+    ) {
+        windows_acl(path, fresh)?;
+    }
     Ok(())
 }
 
@@ -188,6 +197,16 @@ pub fn private_dir_checked(path: &Path) -> io::Result<()> {
 extern "C" {
     fn getuid() -> u32;
     fn geteuid() -> u32;
+}
+
+/// The main group of the user.
+#[cfg(unix)]
+pub fn current_gid() -> u32 {
+    unsafe extern "C" {
+        fn getgid() -> u32;
+    }
+    // SAFETY: getgid takes no arguments and cannot fail.
+    unsafe { getgid() }
 }
 
 /// Real uid of the process (Linux: the owner of the state files).
@@ -289,4 +308,71 @@ mod tests {
         }
         assert_eq!(ordinary_user(), current_euid() != 0);
     }
+}
+
+#[test]
+fn windows_access_limits() {
+    assert_eq!(job_limits(4096), (3072, 2048));
+    assert!(!shared_write("S-1-5-32-545", 0x1200a9));
+    for sid in ["S-1-1-0", "S-1-5-11", "S-1-5-32-545"] {
+        assert!(shared_write(sid, 2));
+    }
+}
+
+#[cfg(any(test, windows))]
+pub fn job_limits(total: u64) -> (usize, u32) {
+    (usize::try_from(total / 4 * 3).unwrap_or(usize::MAX), 2048)
+}
+#[cfg(any(test, windows))]
+fn shared_write(sid: &str, rights: u32) -> bool {
+    matches!(sid, "S-1-1-0" | "S-1-5-11" | "S-1-5-32-545") && rights & 0x500d0156 != 0
+}
+
+#[cfg(windows)]
+pub fn check_acl(path: &Path) -> io::Result<()> {
+    windows_acl(path, false)
+}
+#[cfg(windows)]
+fn windows_acl(path: &Path, initialize: bool) -> io::Result<()> {
+    use std::os::windows::process::CommandExt;
+    let script = r#"
+$ErrorActionPreference='Stop'
+$p=$env:IDC_ACL_PATH
+if($env:IDC_ACL_INIT -eq '1'){
+ $acl=New-Object System.Security.AccessControl.DirectorySecurity
+ $acl.SetAccessRuleProtection($true,$false)
+ foreach($id in @([System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value,'S-1-5-18','S-1-5-32-544')){
+  $sid=[System.Security.Principal.SecurityIdentifier]::new($id)
+  $acl.AddAccessRule([System.Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl','ContainerInherit,ObjectInherit','None','Allow'))
+ }
+ Set-Acl -LiteralPath $p -AclObject $acl
+}
+$a=Get-Acl -LiteralPath $p
+if($a.Sddl -notmatch 'D:' -or $a.Sddl -match 'NO_ACCESS_CONTROL'){exit 1}
+foreach($r in $a.GetAccessRules($true,$true,[System.Security.Principal.SecurityIdentifier])){
+ if($r.AccessControlType -eq 'Allow' -and !($r.PropagationFlags -band 2)){
+  Write-Output ($r.IdentityReference.Value+' '+[int]$r.FileSystemRights)
+ }
+}
+"#;
+    let out =
+        std::process::Command::new(r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe")
+            .args(["-NoProfile", "-NonInteractive", "-Command", script])
+            // Started from PowerShell 7 this variable points to its modules, and Get-Acl of Windows PowerShell does not load.
+            .env_remove("PSModulePath")
+            .env("IDC_ACL_PATH", path)
+            .env("IDC_ACL_INIT", if initialize { "1" } else { "0" })
+            .creation_flags(0x08000000)
+            .output()?;
+    if !out.status.success()
+        || String::from_utf8_lossy(&out.stdout).lines().any(|line| {
+            line.split_once(' ').is_none_or(|(sid, n)| {
+                n.parse::<i32>()
+                    .map_or(true, |mask| shared_write(sid, mask as u32))
+            })
+        })
+    {
+        return Err(io::Error::new(io::ErrorKind::PermissionDenied, format!("{}: other users may change this folder. Allow writing only to yourself, SYSTEM and Administrators.", path.display())));
+    }
+    Ok(())
 }

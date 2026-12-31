@@ -80,6 +80,23 @@ fun Settings(theme: Theme, uiScale: Float, setScale: (Float) -> Unit, lang: Stri
             }, tr(R.string.lock_custom_minutes), singleLine = true)
             if (mins < 0) Caption(tr(R.string.lock_never_note))
         }
+        var keysLocked by remember { mutableStateOf(KeyVault.protectedKeys(context)) }
+        var moving by remember { mutableStateOf(false) }
+        var failed by remember { mutableStateOf(false) }
+        SwitchRow(tr(R.string.c430_vault), tr(R.string.c430_note), keysLocked, enabled = secure && !moving) {
+            BiometricGate.authenticate(context, str(R.string.c430_vault)) {
+                scope.launch {
+                    moving = true
+                    try {
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { KeyVault.protect(context, !keysLocked) }
+                        failed = false
+                    } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                    catch (_: Exception) { failed = true }
+                    finally { keysLocked = KeyVault.protectedKeys(context); moving = false }
+                }
+            }
+        }
+        if (failed) Caption(tr(R.string.c430_failed), p.warn)
         var bio by remember { mutableStateOf(BiometricGate.enabled(context)) }
         SwitchRow(tr(R.string.idc_bio_setting), tr(R.string.idc_bio_setting_note), bio) { bio = !bio; BiometricGate.set(context, bio) }
 

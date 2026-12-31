@@ -1,3 +1,4 @@
+import {keys as pinnedKeys} from "../server/permits.js";
 // Isolated candidate: registration is not consent to system data.
 import {deviceRulesOf} from "../server/safety.js";
 import {scopedFetch} from "../worker/device-worker.js";
@@ -84,8 +85,10 @@ async function ownerPage(env,who,primary,csrfEnv,status=200,tr=translator("en"))
     let journal="";try{journal=journalHtml(await new DeviceQueue(env.DB,undefined,undefined,"linux-read").journal(who,d.device),tz,tr)}catch{}
     const dev='<input type="hidden" name="device" value="'+d.device+'">';
     html+='<section style="border-top:2px solid #334354;margin-top:18px"><h2>'+esc(labels[d.device]??tr("owner.device_name",{id:d.device.slice(0,8)}))+'</h2><p><code>'+d.device+'</code></p>';
+    const pinned=env.IDC_SERVER==="1"&&(await pinnedKeys(env.DB,d.device))?.length;
+    if(pinned)html+='<p>Доступ к этому компьютеру открывается и продлевается только в приложении Kassentra IDC.<br>Open or extend access to this computer in the Kassentra IDC app only.</p>';
     if(active)html+='<p>'+tr("owner.access_open_until",{time:"<b>"+new Date(until).toISOString()+"</b>"})+(shift.scope==="terminal-session-android"?tr("owner.phone_on"):tr("owner.phone_off"))+'</p><form method="post" action="/owner/revoke"><input type="hidden" name="csrf" value="'+proof+'">'+dev+'<button class="stop" name="confirm" value="yes">'+tr("owner.close_now")+'</button></form>';
-    else html+='<p>'+tr("owner.open_hint")+'</p><form method="post" action="/owner/approve"><input type="hidden" name="csrf" value="'+proof+'">'+dev+'<p>'+SHIFT_HOURS.map(h=>'<label style="margin-right:14px"><input type="radio" name="hours" value="'+h+'"'+(h===8?" checked":"")+'> '+tr("hours_short",{n:h})+'</label>').join("")+'</p><p><label><input type="checkbox" name="android" value="1">'+tr("owner.phone_checkbox")+'</label></p><button name="confirm" value="yes">'+tr("owner.open_shift")+'</button></form>';
+    else if(!pinned)html+='<p>'+tr("owner.open_hint")+'</p><form method="post" action="/owner/approve"><input type="hidden" name="csrf" value="'+proof+'">'+dev+'<p>'+SHIFT_HOURS.map(h=>'<label style="margin-right:14px"><input type="radio" name="hours" value="'+h+'"'+(h===8?" checked":"")+'> '+tr("hours_short",{n:h})+'</label>').join("")+'</p><p><label><input type="checkbox" name="android" value="1">'+tr("owner.phone_checkbox")+'</label></p><button name="confirm" value="yes">'+tr("owner.open_shift")+'</button></form>';
     html+='<form method="post" action="/owner/label" style="margin-top:8px"><input type="hidden" name="csrf" value="'+(await issue(csrfEnv,who,d.device,k("label"),0))+'">'+dev+'<input name="label" maxlength="40" placeholder="'+esc(tr("owner.name_placeholder"))+'" style="width:60%;padding:8px"> <button name="confirm" value="yes" style="display:inline;width:auto;padding:8px 14px">'+tr("owner.rename")+'</button></form>'+journal+'</section>';
   }
   const {results:pending}=await env.DB.prepare("SELECT device,expires,credential_digest,code_digest FROM stage1b_device_pairing p WHERE expires>? AND NOT EXISTS(SELECT 1 FROM stage1b_device_credentials c WHERE c.device=p.device) ORDER BY expires").bind(Date.now()).all();
@@ -154,16 +157,18 @@ export default {async fetch(request,env){
       const readonly=rules.readonly||(current?.scope??"workspace-read")==="workspace-read";
       // C378: the owner's "files for the AI: home folder"; the workspace-only limit wins over it.
       const home=!sandbox&&rules.files_home;
-      return Response.json({grant_until:until>Date.now()?until:null,...(current?.deadline?{shift_id:epoch}:{}),...(sandbox?{sandbox:true}:{}),...(until>Date.now()&&readonly?{readonly:true}:{}),...(home?{files_home:true}:{})},{headers:security});
+      const signed=current&&env.IDC_SERVER==="1"?await env.DB.prepare("SELECT permit FROM stage1b_linux_grant_epochs WHERE device=? AND generation=? AND expires=? AND revoked=0").bind(id,current.generation,epoch).first():null;
+      return Response.json({...(signed?.permit?{permit:JSON.parse(signed.permit)}:{}),...(rules.readonly_screen?{readonly_screen:true}:{}),grant_until:until>Date.now()?until:null,...(current?.deadline?{shift_id:epoch}:{}),...(sandbox?{sandbox:true}:{}),...(until>Date.now()&&readonly?{readonly:true}:{}),...(home?{files_home:true}:{})},{headers:security});
     }
     if(release&&path==="/device-pair/request"){
       // New device asks to be paired: only digests, bounded pending rows, owner approval required.
       if(request.method!=="POST"||!request.headers.get("content-type")?.startsWith("application/json"))return error(400);
       let data;try{data=JSON.parse(await read(request,1024))}catch{return error(400)}
-      if(!data||typeof data!=="object"||Object.keys(data).sort().join(",")!=="code_digest,credential_digest,device_id")return error(400);
+      if(!data||typeof data!=="object"||!["code_digest,credential_digest,device_id","code_digest,credential_digest,device_id,short_code_hash"].includes(Object.keys(data).sort().join(","))||
+        (data.short_code_hash!==undefined&&!/^[a-f0-9]{64}$/.test(data.short_code_hash)))return error(400);
       const pairing=new DevicePairing(env.DB);
       const ok=await pairing.limitedRequest(data.device_id,data.credential_digest,data.code_digest,
-        env.pairSource??await pairSource(request));
+        env.pairSource??await pairSource(request),data.short_code_hash,env.IDC_SERVER==="1");
       if(ok===null)return error(429);
       return Response.json({pending:ok},{status:ok?202:409,headers:security});
     }
@@ -213,7 +218,8 @@ export default {async fetch(request,env){
       if(approve){
         const hours=Number(form.get("hours"));
         if(!SHIFT_HOURS.includes(hours))return error(400);
-        if(!await grant.approve(who,target.device,target.digest,target.generation,Date.now()+hours*3600000,phone?"terminal-session-android":"terminal-session"))return error(409);
+        if(env.sessionOwner&&(await pinnedKeys(env.DB,target.device))?.length)return Response.json({error:"permit_required"},{status:409,headers:security});
+        if(!await grant.approve(who,target.device,target.digest,target.generation,Date.now()+hours*3600000,phone?"terminal-session-android":"terminal-session",null,env.sessionOwner?{owner:env.sessionOwner}:null))return error(409);
         return ownerPage(env,who,primary,csrfEnv,200,tr);
       }
       if(!active||!await grant.revoke(who,target.device,target.digest,target.generation,shift.expires))return error(409);
