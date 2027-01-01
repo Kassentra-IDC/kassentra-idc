@@ -97,6 +97,17 @@ pub(crate) fn save(dir: &Path, name: &str, value: &impl Serialize) -> Result<()>
     result
 }
 
+/// A program that is being started holds a copy of the lock for a moment; that is no reason to refuse.
+fn wait_lock(file: &fs::File) -> Result<()> {
+    for _ in 0..50 {
+        if crate::bridge::lock(file).is_ok() {
+            return Ok(());
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    Ok(crate::bridge::lock(file)?)
+}
+
 fn update(
     dir: &Path,
     reset: bool,
@@ -108,7 +119,7 @@ fn update(
         .create(true)
         .truncate(false)
         .open(dir.join(".owner-lock"))?;
-    crate::bridge::lock(&lock)?;
+    wait_lock(&lock)?;
     let mut keys = if reset {
         Keys::default()
     } else {
@@ -235,4 +246,72 @@ pub(crate) fn check(
     );
     keys.verify(&p.key, &p.sig, &text)?;
     Ok(Some(p))
+}
+
+#[derive(Deserialize, Serialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+struct High {
+    issued: u64,
+    epoch: u64,
+    sig: String,
+}
+
+fn stored<T: serde::de::DeserializeOwned>(path: &Path) -> Result<Option<T>> {
+    match options().read(true).open(path) {
+        Ok(file) => Ok(Some(serde_json::from_reader(file)?)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(e.into()),
+    }
+}
+
+pub(crate) fn accept(
+    state: &Path,
+    epoch: u64,
+    p: &Permit,
+    spend: impl FnOnce(u64) -> Result<()>,
+) -> Result<()> {
+    let name = "permit-high.json";
+    let same = |last: &High| last.issued == p.issued && last.epoch == epoch && last.sig == p.sig;
+    if stored::<High>(&state.join(name))
+        .context("damaged permit-high.json")?
+        .is_some_and(|last| same(&last))
+        && stored::<u64>(&state.join("open-epoch.json"))? == Some(epoch)
+    {
+        return Ok(());
+    }
+    let lock = options()
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(state.join(".permit-lock"))?;
+    wait_lock(&lock)?;
+    let high = High {
+        issued: p.issued,
+        epoch,
+        sig: p.sig.clone(),
+    };
+    let old = stored::<High>(&state.join(name)).context("damaged permit-high.json")?;
+    if let Some(last) = &old {
+        ensure!(
+            last.epoch > 0
+                && last.epoch < 1 << 53
+                && last.issued < 1 << 53
+                && decode(&last.sig).is_some_and(|b| b.first() == Some(&0x30)
+                    && b.len() >= 8
+                    && b.len() == b[1] as usize + 2),
+            "damaged permit-high.json"
+        );
+        ensure!(high.issued > last.issued || high == *last, "stale permit");
+    }
+    let open = stored::<u64>(&state.join("open-epoch.json"))?;
+    if let Some(previous) = open.filter(|n| *n != epoch) {
+        spend(previous)?;
+    }
+    if old.as_ref() != Some(&high) {
+        save(state, name, &high)?;
+    }
+    if open != Some(epoch) {
+        save(state, "open-epoch.json", &epoch)?;
+    }
+    Ok(())
 }

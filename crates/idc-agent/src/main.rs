@@ -268,7 +268,9 @@ fn build_runtime(
         .validate(&state_dir, &data_dir)
         .map_err(|e| anyhow::anyhow!(e))?;
 
-    let protected = vec![state_dir.clone(), data_dir.clone()];
+    let mut protected = vec![state_dir.clone(), data_dir.clone()];
+    protected.extend(idc_device::platform::protected_dirs());
+    protected.extend(config.protected_dirs.iter().cloned());
     let allow_symlinks = config.policy.profile == Profile::Trusted;
     let guard = Guard::open_with_denied(&config.roots, allow_symlinks, &protected)?;
     let roots = guard.root_paths();

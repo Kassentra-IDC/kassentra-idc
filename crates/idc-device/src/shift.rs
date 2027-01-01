@@ -230,7 +230,21 @@ pub fn servers(
             file.display()
         ),
     })?;
-    let multi = origins.len() > 1;
+    let root = &config.state_dir;
+    private_dir(root)?;
+    let marker = root.join("state-origin.json");
+    let first = sha256(origins[0].as_bytes());
+    let previous: String = if marker.try_exists()? {
+        serde_json::from_reader(options().read(true).open(&marker)?)?
+    } else {
+        crate::owner::save(root, "state-origin.json", &first)?;
+        first.clone()
+    };
+    ensure!(
+        previous.len() == 64 && previous.bytes().all(|c| c.is_ascii_hexdigit()),
+        "invalid state origin"
+    );
+    let multi = origins.len() > 1 || first != previous || root.join(&first[..12]).is_dir();
     let mut service = String::new();
     if token_file.try_exists()? {
         let f = options().read(true).open(token_file)?;
@@ -245,7 +259,7 @@ pub fn servers(
         );
     }
     if multi {
-        spread_state(&config.state_dir, &origins)?;
+        spread_state(root, &origins, &previous)?;
     }
     origins
         .into_iter()
@@ -273,8 +287,8 @@ pub fn servers(
         .collect()
 }
 /// With a second server every server gets a folder of its own. What the only server had written stays valid:
-/// spent accesses for all of them, reports that were not sent yet for the first one.
-fn spread_state(root: &Path, origins: &[String]) -> anyhow::Result<()> {
+/// spent accesses for all of them, the open epoch, permit and pending reports for the original server.
+fn spread_state(root: &Path, origins: &[String], previous: &str) -> anyhow::Result<()> {
     let folder = |origin: &String| root.join(&sha256(origin.as_bytes())[..12]);
     let spent = root.join("closed-epochs.json");
     if spent.is_file() {
@@ -288,9 +302,16 @@ fn spread_state(root: &Path, origins: &[String]) -> anyhow::Result<()> {
             }
         }
     }
-    let Some(first) = origins.first().map(folder) else {
-        return Ok(());
-    };
+    let first = root.join(&previous[..12]);
+    for name in ["permit-high.json", "open-epoch.json"] {
+        let old = root.join(name);
+        if old.try_exists()? {
+            private_dir(&first)?;
+            if !first.join(name).try_exists()? {
+                fs::rename(old, first.join(name))?;
+            }
+        }
+    }
     for entry in fs::read_dir(root).into_iter().flatten().flatten() {
         let name = entry.file_name();
         let text = name.to_string_lossy();
@@ -386,7 +407,8 @@ pub async fn run_shift(
     } else {
         None
     };
-    q.read_only |= server.config.limits.readonly;
+    q.local_read_only = server.config.limits.readonly;
+    q.read_only |= q.local_read_only;
     // Counted from the first start of this shift here, so a restart does not begin the time anew.
     let own_end = server.config.limits.max_hours.map(|hours| {
         let full = u64::from(hours) * 3_600_000;
@@ -400,11 +422,18 @@ pub async fn run_shift(
     let monitor = watch_apps(q.clone(), agent.apps.subscribe(), 2000);
     let work = async {
         let mut delay = 1000;
+        // What the owner takes back in the middle of an access counts at once, not only at the next one.
+        let mut check = now() + 15_000;
         loop {
             let step = async {
-                if now() >= q.until.unwrap_or(0) && q.grant().await?.is_none_or(|end| end <= now())
+                let due = q.permit.is_some() && now() >= check;
+                if (due || now() >= q.until.unwrap_or(0))
+                    && q.grant().await?.is_none_or(|end| end <= now())
                 {
                     return Ok(None);
+                }
+                if due {
+                    check = now() + 15_000;
                 }
                 bridge.step(&mut q, &mut agent).await.map(Some)
             }
@@ -491,7 +520,6 @@ pub async fn serve(server: &mut Server, stop: &mut watch::Receiver<bool>) -> any
                 }
                 waiting = false;
                 server.emit(&format!("SHIFT_ACTIVE {end}"));
-                server.queue.mark_open()?;
                 let before = stop_generation(&data);
                 let result = run_shift(server, q, stop).await;
                 let result = match result {
@@ -772,4 +800,30 @@ mod limit_tests {
         assert_eq!(started_at(&home), None);
         fs::remove_dir_all(home).unwrap();
     }
+}
+
+#[test]
+fn signed_state_stays_with_the_original_server() -> anyhow::Result<()> {
+    let root = std::env::temp_dir().join(format!("servers-{}-{}", std::process::id(), now()));
+    private_dir(&root)?;
+    let servers = server_origins("https://new.invalid https://old.invalid")?;
+    let previous = sha256(servers[1].as_bytes());
+    let old = root.join(&previous[..12]);
+    let new = root.join(&sha256(servers[0].as_bytes())[..12]);
+    for name in ["permit-high.json", "open-epoch.json"] {
+        fs::write(root.join(name), "original")?;
+    }
+    spread_state(&root, &servers, &previous)?;
+    private_dir(&new)?;
+    fs::write(new.join("permit-high.json"), "second")?;
+    spread_state(&root, &servers, &previous)?;
+    assert_eq!(
+        fs::read_to_string(old.join("permit-high.json"))?,
+        "original"
+    );
+    assert_eq!(fs::read_to_string(old.join("open-epoch.json"))?, "original");
+    assert_eq!(fs::read_to_string(new.join("permit-high.json"))?, "second");
+    assert!(!new.join("open-epoch.json").exists());
+    fs::remove_dir_all(root)?;
+    Ok(())
 }

@@ -17,3 +17,14 @@ data class AppSettings(
     /** The machine of the master server chosen by the owner (null = find the first with the command). */
     val repairServer: String? = null,
 )
+
+fun importedOrigin(raw: String): String? {
+    val u = runCatching { java.net.URI(raw).parseServerAuthority() }.getOrNull() ?: return null
+    if (!u.scheme.equals("https", true) || u.host.isNullOrBlank() || u.rawUserInfo != null ||
+        u.rawPath !in listOf("", "/") || u.rawQuery != null || u.rawFragment != null ||
+        u.rawAuthority.endsWith(':') || u.port != -1 && u.port !in 1..65535) return null
+    return "https://" + u.rawAuthority.lowercase()
+}
+
+fun Device.sameEndpoint(other: Device) = port == other.port && lanHost == other.lanHost &&
+    tailscaleHost == other.tailscaleHost && user == other.user

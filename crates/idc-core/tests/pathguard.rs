@@ -464,10 +464,13 @@ fn protected_directory_is_denied_directly_and_through_symlink() {
     assert_eq!(err.code(), "path_denied");
 
     std::os::unix::fs::symlink(&state, root.path().join("link")).unwrap();
-    let (idx, rel) = g
+    let err = g
         .locate(&format!("{}/link/audit.jsonl", root.path().display()))
-        .unwrap();
-    let err = g.open_file(idx, &rel, &open_opts()).unwrap_err();
+        .unwrap_err();
+    assert_eq!(err.code(), "path_denied");
+    let err = g
+        .open_file(0, std::path::Path::new("state/audit.jsonl"), &open_opts())
+        .unwrap_err();
     assert_eq!(err.code(), "path_denied");
 }
 
@@ -491,4 +494,18 @@ fn hard_linked_file_is_denied_in_restricted_profile() {
     let g = guard(root.path(), true);
     let (idx, rel) = g.locate(&link.to_string_lossy()).unwrap();
     assert!(g.open_file(idx, &rel, &open_opts()).is_ok());
+}
+
+#[cfg(unix)]
+#[test]
+fn owned_folder_alias() {
+    let root = tempfile::tempdir().unwrap();
+    let private = root.path().join("state");
+    std::fs::create_dir(&private).unwrap();
+    std::os::unix::fs::symlink("state", root.path().join("alias")).unwrap();
+    let g = Guard::open_with_denied(&[root.path().into()], true, &[private]).unwrap();
+    for path in ["state", "alias", "alias/new/file"] {
+        let result = g.locate(root.path().join(path).to_str().unwrap());
+        assert!(result.unwrap_err().to_string().contains("Kassentra IDC"));
+    }
 }

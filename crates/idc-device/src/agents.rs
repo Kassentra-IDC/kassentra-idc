@@ -99,12 +99,13 @@ pub fn list() -> Vec<(String, String)> {
 
 /// The installed agents and their versions, with an extra directory in the PATH.
 pub fn list_with(os: Os, extra: Option<&Path>) -> Vec<(String, String)> {
-    list_in(os, extra, None)
+    list_in(os, extra, None, false)
 }
 pub(crate) fn list_in(
     os: Os,
     extra: Option<&Path>,
     workspace: Option<&Path>,
+    read_only: bool,
 ) -> Vec<(String, String)> {
     let mut found = Vec::new();
     for name in agent_names(os) {
@@ -115,6 +116,10 @@ pub(crate) fn list_in(
         let Some(executable) = executable else {
             continue;
         };
+        if read_only {
+            found.push((name.to_string(), String::new()));
+            continue;
+        }
         if workspace.is_some_and(|ws| !trusted(&executable, ws)) {
             continue;
         }
@@ -603,4 +608,20 @@ pub(crate) fn session_mark(state: &Path, cwd: &Path, agent: &str, resume: bool) 
         }
     }
     Ok(path)
+}
+
+#[cfg(unix)]
+#[test]
+fn read_only_inventory() {
+    use std::os::unix::fs::PermissionsExt;
+    let root = std::env::temp_dir().join(format!("inventory-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let name = agent_names(Os::Linux)[0];
+    let exe = root.join(name);
+    std::fs::write(&exe, "#!/bin/sh\ntouch \"$0.ran\"\necho version\n").unwrap();
+    std::fs::set_permissions(&exe, std::fs::Permissions::from_mode(0o700)).unwrap();
+    let found = list_in(Os::Linux, Some(&root), None, true);
+    assert!(!exe.with_extension("ran").exists());
+    std::fs::remove_dir_all(root).unwrap();
+    assert!(found.contains(&(name.to_owned(), String::new())));
 }

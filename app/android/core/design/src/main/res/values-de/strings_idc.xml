@@ -227,7 +227,7 @@
     <string name="idc_alert_setting">Hinweise zu den Computern</string>
     <string name="idc_alert_setting_note">Alle 30 Minuten per SSH, ohne KI: Datenträger zu 90 % voll, Hitze ab 85 °C, fehlgeschlagene Dienste. Höchstens einmal in 12 Stunden je Hinweis.</string>
     <string name="idc_scen_title">Alle Computer</string>
-    <string name="idc_scen_note">Ein Tippen für alle Computer aus Profile, per SSH, ohne KI. Prüfen und Suchen: Linux und SteamOS; Dienst aktualisieren: auch Windows.</string>
+    <string name="idc_scen_note">Computer aus „Profile“, per SSH, ohne KI. Prüfung und Dateisuche laufen unter Linux und SteamOS, Dienstversion und Update auch unter Windows.</string>
     <string name="idc_scen_check">Alle Computer prüfen</string>
     <string name="idc_scen_unreachable">%1$s: nicht erreichbar</string>
     <string name="idc_scen_no_machines">Keine Linux- oder SteamOS-Computer in Profile</string>

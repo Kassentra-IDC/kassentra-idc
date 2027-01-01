@@ -340,7 +340,15 @@ impl Bridge {
             terminal
                 .execute(op, &j["args"], reply["command_hash"].as_str(), q)
                 .await
-                .unwrap_or_else(|_| json!({"error":true}))
+                .unwrap_or_else(|err| {
+                    if err
+                        .to_string()
+                        .contains(idc_core::pathguard::PRIVATE_FOLDER)
+                    {
+                        eprintln!("{}", idc_core::pathguard::PRIVATE_FOLDER);
+                    }
+                    json!({"error":true})
+                })
         };
         if out.get("_blob").is_some() {
             if let (Some(dir), Some(raw)) = (&self.frames, out["_blob"].as_str().and_then(decode)) {

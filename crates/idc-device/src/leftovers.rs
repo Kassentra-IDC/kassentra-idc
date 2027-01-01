@@ -214,7 +214,7 @@ fn visit(result: &mut Snapshot, kind: &'static str, home: &Path, rel: &Path) {
         let Ok(target) = fs::read_link(path) else {
             return;
         };
-        sha256_hex(target.to_string_lossy().as_bytes())
+        format!("link:{}", sha256_hex(target.as_os_str().as_encoded_bytes()))
     } else if meta.is_file() {
         let mut bytes = Vec::new();
         let Ok(mut file) = crate::bridge::options().read(true).open(path) else {
@@ -230,6 +230,11 @@ fn visit(result: &mut Snapshot, kind: &'static str, home: &Path, rel: &Path) {
                 .filter_map(|l| l.strip_prefix("ExecStart=").or(l.strip_prefix("Exec=")))
                 .collect();
             result.about(kind, &rel.to_string_lossy(), starts.join("\n"));
+        }
+        #[cfg(unix)]
+        if kind == "git-hook" {
+            use std::os::unix::fs::PermissionsExt;
+            bytes.push(u8::from(meta.permissions().mode() & 0o111 != 0));
         }
         sha256_hex(&bytes)
     } else {
@@ -363,6 +368,11 @@ fn extra_files(s: &mut Snapshot, home: &Path, ws: &Path) {
     for (kind, name) in [
         ("git", ".gitconfig"),
         ("git", ".config/git/config"),
+        #[cfg(windows)]
+        ("shell", ".profile"),
+        ("shell", ".bash_login"),
+        ("shell", ".zshenv"),
+        ("shell", ".zlogin"),
         ("shell", ".zprofile"),
         ("shell", ".config/fish/config.fish"),
     ] {
@@ -406,4 +416,30 @@ fn extra_files(s: &mut Snapshot, home: &Path, ws: &Path) {
         }
     }
     scan(s, ws, Path::new(""), 0, &mut 200);
+}
+
+#[cfg(unix)]
+#[test]
+fn login_files_and_hook_mode() {
+    use std::os::unix::fs::{symlink, PermissionsExt};
+    let root = std::env::temp_dir().join(format!("login-{}", std::process::id()));
+    fs::create_dir_all(root.join(".git/hooks")).unwrap();
+    let hook = root.join(".git/hooks/post");
+    fs::write(&hook, "post").unwrap();
+    let read = || {
+        let mut s = collect(&root, &root);
+        extra_files(&mut s, &root, &root);
+        s
+    };
+    symlink("a", root.join(".profile")).unwrap();
+    let before = read();
+    fs::remove_file(root.join(".profile")).unwrap();
+    symlink("b", root.join(".profile")).unwrap();
+    for path in [".zshenv", ".zprofile", ".zlogin", ".bash_login"] {
+        fs::write(root.join(path), "login").unwrap();
+    }
+    fs::set_permissions(hook, fs::Permissions::from_mode(0o700)).unwrap();
+    let changes = diff(&before, &read());
+    fs::remove_dir_all(root).unwrap();
+    assert_eq!(changes.len(), 6);
 }

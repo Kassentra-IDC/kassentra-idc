@@ -5,6 +5,7 @@
 //! file name, so a folder replaced in the meantime does not change where the data goes.
 use anyhow::{anyhow, ensure, Result};
 use cap_std::fs::{Dir, File, Metadata, OpenOptions};
+use idc_core::pathguard::Guard;
 use std::ffi::OsString;
 use std::io::{Read, Write};
 use std::path::{Component, Path, PathBuf};
@@ -18,11 +19,14 @@ pub struct Opened {
     pub rel: PathBuf,
 }
 
-fn root(workspace: &Path) -> Result<Dir> {
-    Ok(Dir::open_ambient_dir(
-        workspace,
-        cap_std::ambient_authority(),
-    )?)
+pub fn guard(workspace: &Path, rel: &Path) -> Result<Guard> {
+    let guard = Guard::open_with_denied(
+        &[workspace.to_owned()],
+        true,
+        &crate::platform::protected_dirs(),
+    )?;
+    guard.check_path(&workspace.join(rel), false)?;
+    Ok(guard)
 }
 
 fn plain(rel: &str) -> Result<&Path> {
@@ -37,18 +41,6 @@ fn plain(rel: &str) -> Result<&Path> {
     Ok(path)
 }
 
-fn parent(root: &Dir, rel: &Path) -> Result<(Dir, OsString)> {
-    let name = rel
-        .file_name()
-        .ok_or_else(|| anyhow!("invalid file path"))?
-        .to_owned();
-    let dir = match rel.parent().filter(|p| !p.as_os_str().is_empty()) {
-        Some(p) => root.open_dir(p).map_err(|_| anyhow!("folder not found"))?,
-        None => root.try_clone()?,
-    };
-    Ok((dir, name))
-}
-
 /// The last name is never followed and a pipe does not block the open.
 fn last(options: &mut OpenOptions) -> &mut OpenOptions {
     #[cfg(target_os = "linux")]
@@ -61,15 +53,17 @@ fn last(options: &mut OpenOptions) -> &mut OpenOptions {
 
 /// An existing regular file of the workspace, open for reading.
 pub fn open(workspace: &Path, rel: &str) -> Result<Opened> {
-    let root = root(workspace)?;
-    let rel = root
+    let guard = guard(workspace, plain(rel)?)?;
+    let rel = guard
+        .dir(0)
         .canonicalize(plain(rel)?)
         .map_err(|_| anyhow!("file not found"))?;
-    let (dir, name) = parent(&root, &rel)?;
+    let (dir, name) = guard.open_parent(0, &rel)?;
     let file = dir
         .open_with(&name, last(OpenOptions::new().read(true)))
         .map_err(|_| anyhow!("invalid file path"))?;
     let meta = file.metadata()?;
+    guard.verify_file(&file, &meta, "workspace file")?;
     ensure!(meta.is_file(), "invalid file path");
     Ok(Opened {
         dir,
@@ -82,8 +76,8 @@ pub fn open(workspace: &Path, rel: &str) -> Result<Opened> {
 
 /// Where a file will be written: its folder exists, the name is free or a regular file (not a link).
 pub fn target(workspace: &Path, rel: &str) -> Result<(Dir, OsString)> {
-    let root = root(workspace)?;
-    let (dir, name) = parent(&root, plain(rel)?)?;
+    let guard = guard(workspace, plain(rel)?)?;
+    let (dir, name) = guard.open_parent(0, plain(rel)?)?;
     if let Ok(meta) = dir.symlink_metadata(&name) {
         ensure!(meta.is_file(), "not a regular file");
     }
@@ -91,7 +85,8 @@ pub fn target(workspace: &Path, rel: &str) -> Result<(Dir, OsString)> {
 }
 
 pub fn create_dirs(workspace: &Path, rel: &Path) -> Result<()> {
-    root(workspace)?
+    guard(workspace, rel)?
+        .dir(0)
         .create_dir_all(rel)
         .map_err(|_| anyhow!("invalid file path"))
 }

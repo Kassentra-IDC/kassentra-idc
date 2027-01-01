@@ -142,7 +142,7 @@ fn relative(s: &str) -> bool {
 /// Names Windows would change or treat as a device. The server does not know the system of the
 /// computer, so this is an ordinary refusal of one call and not an invalid lease.
 fn names_ok(a: &Value) -> bool {
-    ["path", "from", "to", "apk", "local", "workdir"]
+    ["path", "from", "to", "apk", "local", "workdir", "project"]
         .iter()
         .filter_map(|key| a[*key].as_str())
         .flat_map(|path| path.split('/'))
@@ -724,6 +724,13 @@ impl Mcp {
         let r = self
             .rpc("tools/call", json!({"name":op,"arguments":args}), secs)
             .await?;
+        if r["isError"] == true
+            && r["content"][0]["text"]
+                .as_str()
+                .is_some_and(|s| s.contains(idc_core::pathguard::PRIVATE_FOLDER))
+        {
+            bail!(idc_core::pathguard::PRIVATE_FOLDER);
+        }
         ensure!(
             r["isError"] != true
                 && r["content"].as_array().is_some_and(|a| a.len() == 1)
@@ -887,6 +894,11 @@ impl TerminalAgent {
         let temp = Scratch(path);
         let file = temp.0.join("config.toml");
         let mut config = options().write(true).create_new(true).open(&file)?;
+        writeln!(
+            config,
+            "protected_dirs = {}",
+            serde_json::to_string(&crate::platform::protected_dirs())?
+        )?;
         writeln!(config,"profile = \"trusted\"\nshell_enabled = true\nremote_shell_enabled = true\nroots = [{}]\npolicy_default = \"deny\"\n[policy.tools]",serde_json::to_string(&files)?)?;
         for name in [
             "run",
@@ -1262,12 +1274,13 @@ impl TerminalAgent {
             "idc_shell_exec" => self.shell_exec(a).await,
             "idc_read_lines" => crate::extra::read_lines(&self.files, a),
             "idc_edit_lines" => crate::extra::edit_lines(&self.files, &self.data, a),
-            "idc_backup_list" => crate::extra::backup_list(&self.data, a),
+            "idc_backup_list" => crate::extra::backup_list(&self.files, &self.data, a),
             "idc_restore" => crate::extra::restore(&self.files, &self.data, a),
             "idc_image_read" => crate::extra::image_read(&self.files, &self.temp.0, a).await,
             op if FILE_SESSION_OPS.contains(&op) => self.file(op, a).await,
             "idc_agent_list" | "idc_system_health" => {
                 let health = op == "idc_system_health";
+                let read_only = q.read_only;
                 let ws = self.cfg.workspace.clone();
                 let output = timeout(
                     Duration::from_secs(15),
@@ -1275,10 +1288,15 @@ impl TerminalAgent {
                         if health {
                             crate::health::snapshot().to_string()
                         } else {
-                            crate::agents::list_in(crate::platform::Os::current(), None, Some(&ws))
-                                .into_iter()
-                                .map(|(name, v)| format!("{name} {v}\n"))
-                                .collect()
+                            crate::agents::list_in(
+                                crate::platform::Os::current(),
+                                None,
+                                Some(&ws),
+                                read_only,
+                            )
+                            .into_iter()
+                            .map(|(name, v)| format!("{name} {v}\n"))
+                            .collect()
                         }
                     }),
                 )
@@ -1424,7 +1442,7 @@ impl TerminalAgent {
             Duration::from_secs(if op == "idc_screen_batch" { 90 } else { 35 }),
             async {
                 helper.send(&json!({"op":op,"args":a})).await?;
-                relay(helper, &mut self.mcp, q).await
+                relay(helper, &mut self.mcp, q, op).await
             },
         )
         .await;
@@ -1476,7 +1494,12 @@ fn quote(s: &str) -> Result<String> {
 // The helper has no credentials or MCP child. Tool requests go through this
 // shift's one audited agent. Each guarded batch step rechecks the pinned epoch.
 #[cfg(unix)]
-async fn relay(helper: &mut Pipe, mcp: &mut Mcp, queue: &mut HttpsQueue) -> Result<Value> {
+async fn relay(
+    helper: &mut Pipe,
+    mcp: &mut Mcp,
+    queue: &mut HttpsQueue,
+    op: &str,
+) -> Result<Value> {
     loop {
         let msg = helper.recv().await?;
         if let Some(out) = msg.get("outcome") {
@@ -1487,7 +1510,8 @@ async fn relay(helper: &mut Pipe, mcp: &mut Mcp, queue: &mut HttpsQueue) -> Resu
             let active = queue
                 .grant()
                 .await
-                .is_ok_and(|v| v.is_some_and(|end| end > now()));
+                .is_ok_and(|v| v.is_some_and(|end| end > now()))
+                && queue.allows(op);
             json!(active)
         } else {
             let name = string(&msg["tool"])?;
@@ -1989,6 +2013,7 @@ mod windows {
             q.grant()
                 .await
                 .is_ok_and(|end| end.is_some_and(|v| v > now()))
+                && !q.read_only
                 && stop_generation(&self.data).is_ok_and(|v| v == self.generation)
         }
         pub(super) async fn desktop(
@@ -2269,7 +2294,11 @@ fn path_arg(path: &Path) -> Result<String> {
 impl TerminalAgent {
     fn inside(&self, rel: &str, parent_only: bool) -> Result<PathBuf> {
         ensure!(relative(rel));
+        let guard = crate::wsdir::guard(&self.cfg.workspace, Path::new(rel))?;
         let target = self.cfg.workspace.join(rel);
+        for name in ["settings.gradle", "settings.gradle.kts"] {
+            guard.check_path(&target.join(name), false)?;
+        }
         let check = if parent_only {
             target.parent().ok_or_else(|| anyhow!("missing parent"))?
         } else {
@@ -2395,7 +2424,7 @@ impl TerminalAgent {
             {
                 continue;
             }
-            if !phones.contains(name) && !phones.contains(&address) {
+            if !phones.contains(&address) && (endpoint(name).is_some() || !phones.contains(name)) {
                 output.push_str(&format!("a new phone was found; to connect it, ask the owner and call idc_adb_connect with the address {address}\n"));
                 continue;
             }
@@ -2907,8 +2936,7 @@ foreach($sh in $sheets){
 
 /// Text of a PDF, DOCX or XLSX file inside the workspace, in pages of 8000 characters.
 async fn doc_read(workspace: &Path, scratch: &Path, a: &Value) -> Result<Value> {
-    let mut opened = crate::wsdir::open(workspace, string(&a["path"])?)
-        .map_err(|_| anyhow!("document not found"))?;
+    let mut opened = crate::wsdir::open(workspace, string(&a["path"])?)?;
     ensure!(opened.meta.len() <= 50 << 20, "document too large");
     let ext = opened
         .rel
@@ -3152,6 +3180,7 @@ esac
             .contains("a new phone was found"));
         let log = || fs::read_to_string(dir.join("log")).unwrap();
         assert!(!log().contains("connect "));
+        assert!(known(dir).unwrap().is_empty());
         terminal
             .phone("idc_adb_connect", &json!({"address": "010.0.0.001:01234"}))
             .await
@@ -3178,6 +3207,13 @@ esac
         let addr = "10.0.0.1:1234";
         let services = "phone _adb-tls-connect._tcp. 10.0.0.1:1234\nother _adb-tls-connect._tcp. 10.0.0.2:1234";
         assert!(!known(&d.0).unwrap().contains(addr));
+        remember(
+            &d.0,
+            addr,
+            &format!("{services}\nextra _adb-tls-connect._tcp. {addr}"),
+        )
+        .unwrap();
+        assert_eq!(known(&d.0).unwrap(), HashSet::from([addr.to_string()]));
         remember(&d.0, addr, services).unwrap();
         let set = known(&d.0).unwrap();
         assert!(set.contains(addr) && set.contains("phone") && !set.contains("other"));
@@ -3391,10 +3427,16 @@ fn save_phones(root: &Path, values: impl IntoIterator<Item = String>) -> Result<
     save_state(&root.join("known-phones.json"), &set)
 }
 fn remember(root: &Path, address: &str, lines: &str) -> Result<()> {
-    let names = services(lines, true)
-        .filter(|(_, a)| a == address)
-        .map(|(name, _)| name.to_owned());
-    save_phones(root, std::iter::once(address.to_owned()).chain(names))
+    let names: HashSet<_> = services(lines, true)
+        .filter(|(name, a)| a == address && endpoint(name).is_none())
+        .map(|(name, _)| name.to_owned())
+        .collect();
+    // Conflicting advertisements do not identify the phone that answered.
+    let unique = names.len() == 1;
+    save_phones(
+        root,
+        std::iter::once(address.to_owned()).chain(names.into_iter().filter(|_| unique)),
+    )
 }
 fn reserve_pair(root: &Path, stamp: u64) -> Result<()> {
     update_pairs(root, stamp, true)
@@ -3537,6 +3579,7 @@ impl TerminalAgent {
         }
     }
     async fn phone_download(&mut self, rel: &str, command: &str, tail: &str) -> Result<Value> {
+        crate::wsdir::guard(&self.cfg.workspace, Path::new(rel))?;
         let dest = PhonePath::new(&self.cfg.workspace, rel)?;
         dest.destination()?;
         let name = format!("download-{}", self.mcp.id);
@@ -3553,6 +3596,7 @@ impl TerminalAgent {
         Ok(result)
     }
     fn phone_upload(&self, rel: &str) -> Result<String> {
+        crate::wsdir::guard(&self.cfg.workspace, Path::new(rel))?;
         let source = PhonePath::new(&self.cfg.workspace, rel)?;
         let mut input = source.regular()?;
         let dir = self.temp.0.join(format!("upload-{}", self.mcp.id));

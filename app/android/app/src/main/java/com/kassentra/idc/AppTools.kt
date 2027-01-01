@@ -189,10 +189,10 @@ object Transfer {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.DECRYPT_MODE, key(password, salt), GCMParameterSpec(128, iv)) }
         val j = JSONObject(String(cipher.doFinal(all, 33, all.size - 33), Charsets.UTF_8))
         val profiles = j.getString("profiles")
-        KassentraData.restoreProfiles(c, profiles)
         val arr = j.optJSONArray("servers") ?: JSONArray()
         val links = (0 until arr.length()).map { arr.getJSONObject(it) }
-            .map { IdcLink(it.getString("origin"), it.getString("token"), it.optString("name").ifBlank { null }) }
+            .map { IdcLink(requireNotNull(importedOrigin(it.getString("origin"))), it.getString("token"), it.optString("name").ifBlank { null }) }
+        KassentraData.restoreProfiles(c, profiles)
         Idc.restore(c, links)
         (JSONObject(profiles).optJSONArray("machines")?.length() ?: 0) to links.size
     }

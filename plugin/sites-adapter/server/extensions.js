@@ -1,4 +1,4 @@
-import {exact,check,pending as pendingAccess,pinGuard,scopeNow} from "./permits.js";
+import {exact,check,pending as pendingAccess,pinGuard,scopeNow,settle} from "./permits.js";
 // The original deadline stays the immutable queue pin. Only owner routes call decide().
 export const extensionTool={
   name:"idc_request_extension",title:"Request a shift extension",
@@ -65,6 +65,7 @@ export async function setPhone(db,owner,hash,device,body,rid=null){
     AND (generation,expires) IN (SELECT generation,expires FROM stage1b_linux_authorized_devices_v3 WHERE owner=? AND device=? AND expires=? AND deadline=?)
     RETURNING coalesce(extended_until,expires) AS deadline`).bind(until,proof,rid,hash,device,epoch??cur.expires,cur.phone_until,owner,
       rid,rid,owner,device,wider?1:0,proof,device,hash,device,cur.expires,cur.deadline).first();
+  if(row&&until)await settle(db,device);
   return row?{phone_until:until?Math.min(until,row.deadline):null}:{error:"no_shift"};
 }
 
@@ -105,7 +106,7 @@ export async function decide(db,owner,hash,device,body,rid=null){
   const proof=body.permit?JSON.stringify(body.permit):null;
   // Recheck the live epoch, STOP and decision inside the write. The trigger records the
   // journal and resolves the matching request in the very same SQLite statement.
-  const changed=await db.prepare(`UPDATE stage1b_linux_grant_epochs SET extended_until=?,extension_request=?,permit=?
+  const changed=await db.prepare(`UPDATE stage1b_linux_grant_epochs SET extended_until=?,extension_request=?,permit=coalesce(?,permit)
     WHERE owner=? AND device=? AND revoked=0 AND expires=? AND ${pinGuard}
     AND scope IN ('terminal-session','terminal-session-android') AND ${running}
     AND (generation,expires) IN (SELECT generation,expires FROM stage1b_linux_authorized_devices_v3
@@ -113,5 +114,6 @@ export async function decide(db,owner,hash,device,body,rid=null){
     AND (? IS NULL OR EXISTS(SELECT 1 FROM idc_extensions WHERE id=? AND owner=? AND state='pending'
       AND device=stage1b_linux_grant_epochs.device AND epoch=stage1b_linux_grant_epochs.expires AND expires>(${clock}) AND generation=stage1b_linux_grant_epochs.generation))
     RETURNING expires`).bind(until,rid,proof,hash,device,epoch??cur.expires,proof,device,owner,hash,device,cur.scope,until,until,rid,rid,owner).first();
+  if(changed)await db.prepare("UPDATE idc_extensions SET state='approved' WHERE device=? AND owner=? AND state='pending'").bind(device,owner).run();
   return changed?{state:"approved",until}:{error:"no_extension"};
 }

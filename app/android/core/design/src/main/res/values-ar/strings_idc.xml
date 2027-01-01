@@ -239,7 +239,7 @@
     <string name="idc_alert_setting">تنبيهات الحواسيب</string>
     <string name="idc_alert_setting_note">يفحص التطبيق الحواسيب كل 30 دقيقة عبر SSH دون استخدام الذكاء الاصطناعي. يصلك تنبيه عند امتلاء القرص بنسبة 90% أو بلوغ الحرارة 85 °C أو أكثر أو تعطّل الخدمات، مرة واحدة على الأكثر كل 12 ساعة لكل حالة.</string>
     <string name="idc_scen_title">كل الحواسيب</string>
-    <string name="idc_scen_note">بضغطة واحدة، يمكنك تنفيذ الإجراء على كل الحواسيب في «ملفات التعريف» عبر SSH دون استخدام الذكاء الاصطناعي. يتوفر الفحص والبحث على Linux وSteamOS، وتحديث الخدمة على Windows أيضًا.</string>
+    <string name="idc_scen_note">حواسيب «ملفات التعريف» عبر SSH دون ذكاء اصطناعي. يعمل الفحص والبحث على Linux وSteamOS، أما إصدار الخدمة وتحديثها فعلى Windows أيضًا.</string>
     <string name="idc_scen_check">فحص كل الحواسيب</string>
     <string name="idc_scen_unreachable">%1$s: لا يوجد اتصال</string>
     <string name="idc_scen_no_machines">لا توجد حواسيب تعمل بنظام Linux أو SteamOS ضمن «ملفات التعريف»</string>

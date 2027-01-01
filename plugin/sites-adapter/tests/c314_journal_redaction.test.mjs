@@ -146,3 +146,16 @@ test("C314 migration clears legacy journal summaries but keeps op, time and resu
     assert.deepEqual({...after},{op:"rdc_run",created,summary:"",state:"done",result:"код 0",client:"Claude"});
   }finally{sqlite.close()}
 });
+
+test("journal masks credential formats before truncation",()=>{
+ for(const prefix of ["sk_live_","rk_test_","pk_live_","ASIA","AKIA","AIza","ya29.","glpat-","npm_","pypi-","xoxb-","SG."+"b".repeat(22)+".","123456789:","ghp_","gho_","ghs_","ghr_","github_pat_","sk-","eyJabc.def.","-----BEGIN PGP PRIVATE KEY BLOCK-----\n","AGE-SECRET-KEY-","password=","token="]){
+  const secret="A".repeat(36);
+  assert.ok(!journalSummary("rdc_file_read",{path:prefix+secret}).includes(secret),prefix);
+ }
+});
+test("journal also masks old entries when displayed",async()=>{
+ const {journalWords}=await import("../server/journal-words.js");
+ assert.doesNotMatch(journalWords("{file_read} "+"ghs_"+"example".repeat(4),"en"),/example/);
+ for(const plain of ["df; disk-usage-of-all-mounted-folders","task-list-for-the-next-release-of-app","npm_config_cache=/tmp/x","token bucket","79d959d1c0ffee0079d959d1c0ffee0079d959d1","11111111-1111-4111-8111-111111111111","10:45:12 2027-01-01"])
+  assert.equal(journalWords(plain,"en"),plain);
+});

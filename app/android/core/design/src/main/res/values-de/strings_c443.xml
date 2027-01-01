@@ -1,0 +1,15 @@
+<resources>
+    <string name="c443_title">Wartung</string>
+    <string name="c443_summary">Prüfung, Dienstversion, Update, Dateisuche</string>
+    <string name="c443_computer">Computer</string>
+    <string name="c443_check">Zustand prüfen</string>
+    <string name="c443_version">Dienstversion prüfen</string>
+    <string name="c443_update">Dienst installieren oder aktualisieren</string>
+    <string name="c443_find">Datei suchen</string>
+    <string name="c443_newest">Neueste Version: %1$s</string>
+    <string name="c443_old">%1$s: %2$s, es gibt eine neuere</string>
+    <string name="c443_stopped">%1$s: %2$s, der Dienst läuft nicht</string>
+    <string name="c443_none">%1$s: kein Dienst. Tippen Sie auf „Dienst installieren oder aktualisieren“.</string>
+    <string name="c443_none_windows">%1$s: kein Dienst. Unter Windows den Setup-Assistenten nutzen.</string>
+    <string name="c443_installed">%1$s: installiert. Bestätigen Sie den neuen Computer unter „Start“, Code %2$s</string>
+</resources>

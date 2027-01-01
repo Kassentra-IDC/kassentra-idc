@@ -7,7 +7,7 @@ const O="https://idc.example.test",KEY="owner-key-0123456789-abcdef";
 const b64url=b=>Buffer.from(b).toString("base64url");
 async function setup(t){
   const {sqlite,db}=openDatabase(":memory:");t.after(()=>sqlite.close());
-  const env={localPolls:new Set(),DB:db,KASSENTRA_LINUX_READ_MODE:"release",IDC_PUBLIC_ORIGIN:O,IDC_OWNER_KEY_SHA256:await sha256(KEY),
+  const env={IDC_DATA_KEY:btoa("k".repeat(32)),localPolls:new Set(),DB:db,KASSENTRA_LINUX_READ_MODE:"release",IDC_PUBLIC_ORIGIN:O,IDC_OWNER_KEY_SHA256:await sha256(KEY),
     KASSENTRA_LINUX_READ_CSRF_KEY:"c".repeat(64),IDC_FETCH_CLIENT_METADATA:"0"};
   const req=(path,{method="GET",body,signal,headers={}}={})=>entry.fetch(new Request(O+path,{method,headers:{"accept-language":"ru",...headers},body,signal,redirect:"manual"}),env);
   return {env,req,sqlite};
@@ -30,6 +30,7 @@ test("any MCP client: discovery, DCR, owner-key consent, PKCE code, refresh rota
   const challenge=b64url(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier)));
   const q={response_type:"code",client_id:reg.client_id,redirect_uri:"https://claude.ai/api/mcp/auth_callback",code_challenge:challenge,code_challenge_method:"S256",state:"st-1",resource:O+"/mcp"};
   const pageHtml=await (await req("/oauth/authorize?"+form(q))).text();
+  assert.match(pageHtml,/Claude<\/b>[^<]*не проверено.*claude\.ai/i);
   assert.match(pageHtml,/Claude/);assert.match(pageHtml,/claude\.ai/);
   assert.match(await (await req("/oauth/authorize?"+form({...q,redirect_uri:"https://evil.example/cb"}))).text(),/не совпадает/);
   assert.match(await (await req("/oauth/authorize",{method:"POST",headers:F,body:form({...q,owner_key:"wrong-key-wrong-key",decision:"allow"})})).text(),/Неверный ключ/);
@@ -147,7 +148,7 @@ test("one held request per device, abort frees the slot",async t=>{
 
 test("approved shift wakes a held poll promptly on insertion",async t=>{
   const {poll,env,A,until,DeviceQueue,ownerHash,call}=await approvedShift(t);
-  const q=new DeviceQueue(env.DB,undefined,undefined,"linux-read",until);
+  const q=new DeviceQueue(env.DB,undefined,undefined,"linux-read",until,until,env.IDC_DATA_KEY);
   const t1=Date.now(),waiting=poll(10);
   await new Promise(res=>setTimeout(res,500));
   assert.equal((await q.enqueue(ownerHash,A,crypto.randomUUID(),"rdc_run",{command:"true",background:true})).kind,"job");
@@ -467,7 +468,7 @@ test("past original deadline the epoch still fences jobs and cannot be replaced"
   const grant=new LinuxGrant(env.DB),epoch=Date.now()-1000,end=Date.now()+360000;
   sqlite.prepare("INSERT INTO stage1b_linux_grant_epochs(device,owner,generation,granted,expires,scope,extended_until) VALUES(?,?,1,?,?,'terminal-session',?)").run(id,owner,epoch-300000,epoch,end);
   assert.equal(await grant.approve(owner,id,digest,1,end+60000,"terminal-session"),false);
-  const q=new DeviceQueue(env.DB,undefined,undefined,"linux-read",epoch,end);
+  const q=new DeviceQueue(env.DB,undefined,undefined,"linux-read",epoch,end,env.IDC_DATA_KEY);
   await q.enqueue(owner,id,crypto.randomUUID(),"rdc_run",{command:"echo ok",background:true});
   const poll=grant_until=>req("/device-agent/poll",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({device_id:id,token,grant_until})});
   assert.equal((await poll(end)).status,401);

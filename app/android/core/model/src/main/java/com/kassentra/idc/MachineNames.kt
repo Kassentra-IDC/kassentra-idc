@@ -30,3 +30,12 @@ fun <T> mergeMachines(sshNames: List<String>, remote: List<T>, id: (T) -> String
     }
     return groups.filter { group -> group.none { machineNameKey(label(it)) in ssh } }.map { it.maxBy(priority) }
 }
+
+/**
+ * What a prolonged access looks like: one line for a computer, also when it is open on two servers (the later end counts),
+ * and a single line without a name when the end is the same for all.
+ */
+fun extendLines(ends: List<Pair<String, Long>>, time: (Long) -> String): List<Pair<String?, String>> {
+    val lines = ends.groupBy { machineNameKey(it.first) }.values.map { it.first().first to time(it.maxOf { e -> e.second }) }
+    return if (lines.distinctBy { it.second }.size == 1) listOf(null to lines[0].second) else lines
+}

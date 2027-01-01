@@ -323,6 +323,12 @@ fun KassentraApp(shared: ImportPreview?, visible: Boolean) {
                     }
                 } else {
                     val scroll = rememberScrollState()
+                    val waiting = directory.hero?.remote.orEmpty().filter { machine ->
+                        machine.fresh && machine.requests.isNotEmpty() &&
+                            (machine.device.id == selected?.device?.id || machine.id == selected?.id ||
+                                activeDevice != null && machineNameKey(machine.device.label) == machineNameKey(activeDevice.name))
+                    }
+                    val status = screen == Screen.Machines && (machineTab == 0 || idc && machineTab != 3)
                     Column(
                         Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll)
                             .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 20.dp),
@@ -330,6 +336,7 @@ fun KassentraApp(shared: ImportPreview?, visible: Boolean) {
                     ) {
                         when (screen) {
                             Screen.Home -> {
+                                waiting.forEach { MachineRequests(it, directory) }
                                 IdcHero(directory) { go(Screen.Idc) }
                                 UpdateCard()
                                 LockOffer()
@@ -351,6 +358,7 @@ fun KassentraApp(shared: ImportPreview?, visible: Boolean) {
                             }
                             Screen.Idc -> IdcScreen(directory)
                             Screen.Machines -> {
+                                if (status) waiting.forEach { MachineRequests(it, directory) }
                                 if (idc) {
                                     Segments(listOf(tr(R.string.common_tab_status), tr(R.string.common_tab_profiles)),
                                         if (machineTab == 3) 1 else 0) { machineTab = if (it == 1) 3 else 0 }

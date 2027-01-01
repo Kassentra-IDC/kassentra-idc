@@ -230,7 +230,7 @@
     <string name="idc_alert_setting">Alertas sobre os computadores</string>
     <string name="idc_alert_setting_note">A cada 30 minutos via SSH, sem IA: disco 90% cheio, calor a partir de 85 °C, serviços com falha. No máximo uma vez a cada 12 horas por alerta.</string>
     <string name="idc_scen_title">Todos os computadores</string>
-    <string name="idc_scen_note">Um toque para todos os computadores dos Perfis, via SSH, sem IA. Verificar e buscar: Linux e SteamOS; atualizar o serviço: Windows também.</string>
+    <string name="idc_scen_note">Computadores de “Perfis”, via SSH, sem IA. A verificação e a busca funcionam no Linux e SteamOS; a versão e a atualização do serviço, também no Windows.</string>
     <string name="idc_scen_check">Verificar todos</string>
     <string name="idc_scen_unreachable">%1$s: sem conexão</string>
     <string name="idc_scen_no_machines">Não há computadores Linux ou SteamOS nos Perfis</string>

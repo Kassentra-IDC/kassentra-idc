@@ -119,7 +119,7 @@ Optional files in the same folder (Linux):
 
 ### Updating the service
 
-- The «AI access» → «Update the service everywhere» button updates the service on all computers at once.
+- From the app: «AI access» → «Maintenance» → «Install or update the service», on one computer or on all at once. On Linux and SteamOS this also installs the service for the first time, if the computer is already in «Machines» → «Profiles»: then confirm its code on «Home».
 
 - Update: run the wizard again → «Update or reinstall». The binding is kept. After the first update, «Restore the previous version» appears.
 - On Linux the wizard does not update the service while the AI is running tasks: close access first.

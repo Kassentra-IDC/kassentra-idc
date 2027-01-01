@@ -230,7 +230,7 @@
     <string name="idc_alert_setting">התראות על מחשבים</string>
     <string name="idc_alert_setting_note">בדיקה כל 30 דקות דרך SSH ללא מעורבות AI. התראה תישלח אם הכונן מלא ב־90%, הטמפרטורה מגיעה ל־85 °C ומעלה או ששירותים קרסו. לכל בעיה תישלח לכל היותר התראה אחת ב־12 שעות.</string>
     <string name="idc_scen_title">כל המחשבים</string>
-    <string name="idc_scen_note">פעולה בלחיצה אחת בכל המחשבים שבקטע ״פרופילים״, דרך SSH וללא מעורבות AI. בדיקה וחיפוש זמינים במערכות Linux ו־SteamOS. עדכון השירות זמין גם במערכת Windows.</string>
+    <string name="idc_scen_note">מחשבים מתוך ״פרופילים״, דרך SSH, ללא AI. הבדיקה וחיפוש הקובץ פועלים ב־Linux וב־SteamOS, גרסת השירות והעדכון גם ב־Windows.</string>
     <string name="idc_scen_check">בדיקת כל המחשבים</string>
     <string name="idc_scen_unreachable">%1$s: אין חיבור</string>
     <string name="idc_scen_no_machines">אין מחשבים עם מערכת Linux או SteamOS בקטע ״פרופילים״</string>

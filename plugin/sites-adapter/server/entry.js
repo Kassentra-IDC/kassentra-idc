@@ -1,5 +1,6 @@
-import {keys,deviceReport,validOffer,check,exact,running,scopeNow} from "./permits.js";
+import {settle,keys,deviceReport,validOffer,check,exact,running,scopeNow} from "./permits.js";
 import {seal,unseal} from "./data.js";
+import {maskJournal} from "./journal-words.js";
 import {deviceDigest} from "../worker/device-scope.js";
 // Kassentra IDC server entry (Cloudflare Workers and self-hosted Node share this file).
 // One MCP URL for any AI client: standard OAuth 2.1 (PKCE S256, dynamic registration or
@@ -158,7 +159,7 @@ async function authorize(request,env,url,base){
   if(p.resource&&p.resource!==base+"/mcp"&&p.resource!==base)return back({error:"invalid_target"});
   const host=new URL(p.redirect_uri).host;
   const hidden=AUTH_FIELDS.filter(k=>p[k]!==undefined).map(k=>`<input type="hidden" name="${k}" value="${esc(p[k])}">`).join("");
-  const head=`<p class="app"><b>${esc(c.name)}</b><br>${esc(t("auth.return_to",{host}))}</p>`;
+  const head=`<p class="app"><b>${esc(c.name)}</b> (${t("auth.unverified")}) · ${esc(t("auth.return_to",{host}))}</p>`;
   if(request.method==="POST"){
     if(p.decision!=="allow")return back({error:"access_denied"});
     const gate=await ownerKeyGate(env,request,p.owner_key);
@@ -243,7 +244,7 @@ function taggedDB(db,client){
     const st=db.prepare(sql);
     if(!client||!sql.startsWith("INSERT OR IGNORE INTO stage1b_linux_journal("))return st;
     const wrap=args=>{const b=st.bind(...args);return {...b,first:(...x)=>b.first(...x),all:(...x)=>b.all(...x),
-      run:async()=>{const r=await b.run();try{await db.prepare("UPDATE stage1b_linux_journal SET client=? WHERE id=? AND client IS NULL").bind(client,args[args.length-1]).run()}catch{}return r}}};
+      run:async()=>{const r=await b.run();try{await db.prepare("UPDATE stage1b_linux_journal SET client=? WHERE id=? AND client IS NULL").bind(maskJournal(client).slice(0,100),args[args.length-1]).run()}catch{}return r}}};
     return {bind:(...args)=>wrap(args)};
   }};
 }
@@ -322,7 +323,7 @@ async function longPoll(request,env,base,path){
 
 // ---- Access requests: the AI asks, the owner approves with one tap on a link (works in every client).
 const REQUEST_TOOL={name:"idc_request_access",title:"Request access to a device",
-  description:"Ask the owner to open a shift on a device so you can work on it. Returns a link the owner taps to approve (1, 8 or 12 hours, optionally with the phone via ADB). Tell the owner to open the link, then check idc_get_access_status. Use when operations are denied because no shift is open.",
+  description:"Ask the owner to open a shift on a device so you can work on it. Returns app or link instructions for 1, 8 or 12 hours, optionally with the phone via ADB. Show them to the owner, then check idc_get_access_status. Use when operations are denied because no shift is open.",
   inputSchema:{type:"object",additionalProperties:false,properties:{device_id:{type:"string",pattern:"^[0-9a-f-]{36}$",description:"Device to open: device_id from idc_list_devices. Omit for the primary device."},hours:{type:"integer",enum:[1,8,12],description:"How long to ask for, in hours."},phone:{type:"boolean",description:"true also asks for the Android phone over ADB. Default false."}},required:["hours"]},
   annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false},
   // MCP Apps (C174): clients that render ui:// resources (ChatGPT) show the approval card in chat; others use the text link.
@@ -350,6 +351,10 @@ function show(d){if(closed||decided)return;if(d&&typeof d.approved==="boolean"){
  $("t").textContent=ok?(d.hours?T("approvedHours",{hours:d.hours}):M.approved):M.notApproved;
  $("m").textContent=ok?M.closedHint:M.declined;
  $("b").hidden=true;$("a").hidden=true;size();return}
+ if(d&&d.instructions){
+  url="";$("b").hidden=$("a").hidden=true;
+  $("t").textContent=T("title",{device:d.device_label,hours:d.hours,phone:d.phone?M.phoneWith:""});
+  $("m").textContent=d.instructions;size();return}
  if(!d||typeof d.approval_url!=="string"||d.approval_url.indexOf("https://")!==0)return;url=d.approval_url;
  $("t").textContent=T("title",{device:d.device_label||M.device,hours:d.hours,phone:d.phone?M.phoneWith:""});
  $("m").textContent=M.instructions;
@@ -373,7 +378,7 @@ post({id:++n,method:"ui/initialize",params:{protocolVersion:"2026-01-26",appInfo
 function uiResource(id,method,params,tr=translator("en")){
   if(method==="resources/list")return rpc(id,{resources:[{uri:ACCESS_UI_URI,name:"access-card",title:"Access request",mimeType:UI_MIME}]});
   if(params?.uri!==ACCESS_UI_URI)return json({jsonrpc:"2.0",id,error:{code:-32002,message:"Resource not found"}});
-  return rpc(id,{contents:[{uri:ACCESS_UI_URI,mimeType:UI_MIME,text:accessUi(tr),_meta:{ui:{prefersBorder:true,csp:{}},"openai/widgetDescription":"Card with a button that opens the owner's approval page."}}]});
+  return rpc(id,{contents:[{uri:ACCESS_UI_URI,mimeType:UI_MIME,text:accessUi(tr),_meta:{ui:{prefersBorder:true,csp:{}},"openai/widgetDescription":"Shows how the owner can approve access in the app or on the web."}}]});
 }
 const rpc=(id,result)=>json({jsonrpc:"2.0",id,result});
 const toolText=(id,text,data,isError=false)=>rpc(id,{content:[{type:"text",text}],...(data?{structuredContent:data}:{}),isError});
@@ -390,19 +395,37 @@ const canUrl=(msg,who)=>{const e=metaOf(msg)["io.modelcontextprotocol/clientCapa
   if(/^openai-mcp/i.test(client)||/^ChatGPT/i.test(String(who?.name||"")))return false;
   return !!(e&&typeof e==="object"&&e.url&&typeof e.url==="object")};
 // MRTR retry of idc_request_access: requestState names our access request; it only reads that owner's own row, so tampering just fails.
-async function accessRetry(env,who,id,params){
+async function accessRetry(env,base,who,id,params,t){
   const rid=String(params.requestState).slice(3);
   const r=/^[A-Za-z0-9_-]{43}$/.test(rid)?await env.DB.prepare("SELECT * FROM idc_access_requests WHERE id=? AND owner=?").bind(rid,who.owner).first():null;
   if(!r)return toolText(id,"This access request is unknown or expired. Call idc_request_access again.",null,true);
   const how={device_id:r.device,hours:r.hours,phone:!!r.android};
-  if(r.state==="approved")return toolText(id,`The owner approved access for ${r.hours} h${r.android?" with the phone (ADB)":""}. Continue the task on device ${r.device}.`,{approved:true,...how});
+  if(r.state==="approved")return openedText(env,who.owner,id,how);
   if(r.state!=="pending")return toolText(id,"The owner declined this access request. Do not retry unless the owner asks.",{approved:false,...how},true);
+  const instructions=await appInstructions(env,base,who.owner,r.device,null,t);
+  if(instructions)return toolText(id,instructions,{instructions,...how,device_label:r.device});
   const act=params.inputResponses?.access?.action;
   if(act==="decline"||act==="cancel")return toolText(id,"The owner did not open the approval link. Ask whether they want to grant access, then call idc_request_access again.",{approved:false,...how},true);
   if(r.expires<Date.now())return toolText(id,"The approval link expired. Call idc_request_access again.",null,true);
   return toolText(id,"Not approved yet: the owner has to tap Allow on the approval page first. Ask them to do it, then call idc_get_access_status.",{approved:false,...how},true);
 }
-async function requestAccess(env,base,who,id,args,url=false){
+const OPENED={"terminal-session":"the computer","terminal-session-android":"the computer and the phone (ADB)","phone-session":"only the phone (ADB), the computer stays closed","workspace-read":"reading only"};
+// The owner may have opened another access than the AI asked for, so the answer tells what is really open.
+async function openedText(env,owner,id,how,hint=""){
+  const d=(await ownerDevices(env,await sha256(owner))).find(x=>x.device===how.device_id);
+  const cur=d&&await new LinuxGrant(env.DB).current(d.device,d.digest),left=cur?cur.deadline-Date.now():0;
+  if(!OPENED[cur?.scope]||left<=0)return toolText(id,"The owner answered this request, but no access is open now. Check idc_get_access_status.",{approved:false,...how},true);
+  const {hours,...rest}=how,asked=Math.abs(left-hours*3600_000)<300_000;
+  return toolText(id,`The owner opened access to ${OPENED[cur.scope]} until ${new Date(cur.deadline).toISOString().slice(0,16)}Z (${Math.ceil(left/60000)} min left). Continue the task on device ${d.device}.${hint}`,
+    {approved:true,...rest,...(asked?{hours}:{}),phone:["terminal-session-android","phone-session"].includes(cur.scope),scope:cur.scope,until:cur.deadline});
+}
+async function appInstructions(env,base,owner,device,label,t){
+  if(!(await keys(env.DB,device))?.length)return null;
+  const linked=await env.DB.prepare("SELECT 1 FROM idc_owner_apps WHERE owner=? AND kind='token' AND revoked=0 AND expires>? LIMIT 1").bind(owner,Date.now()).first();
+  const url=base+"/owner/app-code";
+  return (linked?"":t("access.link_app",{url})+" ")+t("access.in_app",{device:label||device,allow:t("allow")});
+}
+async function requestAccess(env,base,who,id,args,url,t){
   const a=args&&typeof args==="object"?args:{};
   if(Object.keys(a).some(k=>!["device_id","hours","phone"].includes(k))||![1,8,12].includes(a.hours)||(a.phone!==undefined&&typeof a.phone!=="boolean"))return toolText(id,"Invalid arguments: hours must be 1, 8 or 12.",null,true);
   if((await rulesOf(env.DB,who.owner)).stopped)return toolText(id,"STOPPED: the owner paused all AI access in the Kassentra IDC app. Do not ask again until the owner resumes it.",{stopped:true},true);
@@ -410,6 +433,9 @@ async function requestAccess(env,base,who,id,args,url=false){
   const list=devices.map(d=>({device_id:d.device,label:d.label||d.device.slice(0,8)}));
   const d=a.device_id?devices.find(x=>x.device===a.device_id):devices.length===1?devices[0]:null;
   if(!d)return toolText(id,devices.length?"Choose a device_id: "+list.map(x=>x.label+" = "+x.device_id).join("; "):"No paired devices. The owner pairs one at "+base+"/owner.",{devices:list},true);
+  const open=await new LinuxGrant(env.DB).current(d.device,d.digest);
+  if(open&&(open.scope==="terminal-session-android"||open.scope==="terminal-session"&&!a.phone)&&open.deadline>Date.now())
+    return openedText(env,who.owner,id,{device_id:d.device,hours:a.hours,phone:!!a.phone}," It was open already, no request was sent. For more time use idc_request_extension.");
   const rid=random(32),now=Date.now(),name=(who.name||"AI client").slice(0,100);
   if((await env.DB.prepare("SELECT count(*) AS n FROM idc_access_requests WHERE owner=? AND state='pending' AND expires>?").bind(who.owner,now).first()).n>=5)
     return toolText(id,"Several access requests already wait for the owner. Wait for an answer before asking again.",null,true);
@@ -426,10 +452,12 @@ async function requestAccess(env,base,who,id,args,url=false){
       await sleep(Math.min(1500,end-Date.now()));
     }
     const how={device_id:d.device,hours:a.hours,phone:!!a.phone};
-    if(state==="approved")return toolText(id,`The owner approved access for ${a.hours} h${a.phone?" with the phone (ADB)":""}. Continue the task on device ${d.device}.`,{approved:true,...how});
+    if(state==="approved")return openedText(env,who.owner,id,how);
     if(state!=="pending")return toolText(id,"The owner declined this access request. Do not retry unless the owner asks.",{approved:false,...how},true);
     url=false;
   }
+  const instructions=await appInstructions(env,base,who.owner,d.device,d.label,t);
+  if(instructions)return toolText(id,instructions,{instructions,device_label:d.label||d.device,device_id:d.device,hours:a.hours,phone:!!a.phone,expires_in:1800});
   if(url)return rpc(id,{resultType:"input_required",inputRequests:{access:{method:"elicitation/create",params:{mode:"url",url:link,
     message:`${name} asks to work on ${d.label||d.device} for ${a.hours} h${a.phone?" with the phone (ADB)":""}. Open the link, sign in if asked, and tap Allow; then continue here.`}}},requestState:"v1."+rid});
   // The device name comes first so the AI reports the machine the request was actually made for (C173: ChatGPT named another one).
@@ -457,7 +485,7 @@ const CONFIRM_TTL=120_000,CONFIRM_HOLD=45_000,ALLOW_TTL=600_000;
 import {internalName,publicName} from "../worker/device-worker.js";
 import {CMD_MAX} from "../worker/device-scope.js";
 async function resume(env,owner){if((await rulesOf(env.DB,owner)).stopped)await saveRules(env.DB,owner,{stopped:false})}
-async function guard(env,who,msg){
+async function guard(env,who,msg,request){
   const op=publicName(msg.params.name),args=msg.params.arguments&&typeof msg.params.arguments==="object"?msg.params.arguments:{};
   const rules=await rulesOf(env.DB,who.owner);
   if(rules.stopped&&!["idc_get_access_status","idc_list_devices"].includes(op))
@@ -468,6 +496,7 @@ async function guard(env,who,msg){
   }
   const cats=classify(op,args,rules);
   if(!cats.length)return null;
+  if(!env.IDC_DATA_KEY)return keyRequired(request);
   // C424: what the computer would refuse anyway is not shown to the owner for an answer.
   if(typeof args.command==="string"&&new TextEncoder().encode(args.command).length>CMD_MAX)
     return toolText(msg.id,"NOT RUN: a command may have at most 16 KB. Write the script to a workspace file with idc_write_file and run it, or split it.",{confirmation:"too_long"},true);
@@ -486,7 +515,7 @@ async function guard(env,who,msg){
     row={id:random(32),expires:now+CONFIRM_TTL};
     await env.DB.prepare("DELETE FROM idc_confirmations WHERE expires<?").bind(now-86400_000).run();
     await env.DB.prepare("INSERT INTO idc_confirmations(id,owner,device,client,tool,detail,mode,categories,args_hash,created,expires,sealed) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")
-      .bind(row.id,who.owner,typeof args.device_id==="string"?args.device_id.slice(0,36):"",(who.name||"AI").slice(0,100),op.slice(0,64),await seal(env.IDC_DATA_KEY,row.id,"detail",detail),modeOf(op,args),JSON.stringify(cats),h,now,row.expires,env.IDC_DATA_KEY==null?0:1).run();
+      .bind(row.id,who.owner,typeof args.device_id==="string"?args.device_id.slice(0,36):"",(who.name||"AI").slice(0,100),op.slice(0,64),await seal(env.IDC_DATA_KEY,row.id,"detail",detail),modeOf(op,args),JSON.stringify(cats),h,now,row.expires,1).run();
   }
   // Hold the call while the owner decides, so a quick tap on the phone needs no retry.
   const deadline=Math.min(now+CONFIRM_HOLD,row.expires);let state="pending";
@@ -521,17 +550,24 @@ async function mcp(request,env,base,who){
   if(msg?.jsonrpc==="2.0"&&msg.method==="server/discover")
     return rpc(msg.id,{resultType:"complete",supportedVersions:VERSIONS,capabilities:{tools:{},resources:{}},_meta:{"io.modelcontextprotocol/serverInfo":{name:"Kassentra IDC",version:"0.3.1-u3",icons:icons(base)}},ttlMs:300000,cacheScope:"private"});
   if(msg?.jsonrpc==="2.0"&&msg.method==="tools/call"&&msg.params?.name==="idc_request_access"){
-    if(typeof msg.params.requestState==="string"&&msg.params.requestState.startsWith("v1."))return accessRetry(env,who,msg.id,msg.params);
-    return v26Result(await requestAccess(env,base,who,msg.id,msg.params.arguments,v26&&canUrl(msg,who)),v26,msg);
+    if(typeof msg.params.requestState==="string"&&msg.params.requestState.startsWith("v1."))return accessRetry(env,base,who,msg.id,msg.params,requestTranslator(request));
+    return v26Result(await requestAccess(env,base,who,msg.id,msg.params.arguments,v26&&canUrl(msg,who),requestTranslator(request)),v26,msg);
   }
   if(msg?.jsonrpc==="2.0"&&(msg.method==="resources/list"||msg.method==="resources/read"))
     return v26Result(uiResource(msg.id,msg.method,msg.params,requestTranslator(request)),v26,msg);
   if(msg?.jsonrpc==="2.0"&&msg.method==="tools/call"&&typeof msg.params?.name==="string"){
     if(msg.params.name===extensionTool.name){
       const data=await ask(env.DB,who.owner,await sha256(who.owner),(who.name||"AI").slice(0,100),random(32),msg.params.arguments);
+      if(data.status==="pending"){
+        const device=msg.params.arguments.device_id;
+        const d=(await ownerDevices(env,await sha256(who.owner))).find(x=>x.device===device);
+        const instructions=await appInstructions(env,base,who.owner,device,d?.label,requestTranslator(request));
+        if(instructions)data.instructions=instructions;
+      }
       return v26Result(toolText(msg.id,JSON.stringify(data),data,!!data.error),v26,msg);
     }
-    const held=await guard(env,who,msg);
+    if(!env.IDC_DATA_KEY&&!["idc_get_access_status","idc_list_devices","idc_list_tasks","idc_cancel_task"].includes(publicName(msg.params.name)))return keyRequired(request);
+    const held=await guard(env,who,msg,request);
     if(held)return v26Result(held,v26,msg);
   }
   // What each AI client can show in chat (elicitation forms/URLs); names and capability keys only, no secrets.
@@ -576,6 +612,8 @@ async function accessPage(request,env,base,rid,s){
     const link=`<a href="/owner">${t("owner_page_link_inline")}</a>`;
     return page(t("access.opened_title"),what+`<p>${t("access.opened_until",{time:when})} ${t("access.close_hint",{link})}</p>`,null,tr);
   }
+  const instructions=await appInstructions(env,base,s.owner,d.device,d.label,t);
+  if(instructions)return page(t("access.request_title"),what+`<p>${esc(instructions)}</p><form method="post"><button class="no" name="decision" value="deny">${t("deny")}</button></form>`,null,tr);
   return page(t("access.request_title"),what+`<form method="post"><button name="decision" value="allow">${t("allow")}</button><button class="no" name="decision" value="deny">${t("deny")}</button></form>`,null,tr);
 }
 
@@ -806,7 +844,8 @@ async function appApi(request,env,path,owner){
       const cur=await grant.current(d.device,d.digest);
       // A device holds its long poll ~25 s between contacts (measured C175), so "online" for the app means contact within 60 s.
       const last=presence[d.device]?.last_contact_ms??null;
-      out.push({device_id:d.device,owner_keys:await keys(env.DB,d.device),label:d.label||d.device.slice(0,8),online:Number.isSafeInteger(last)&&now-last>=0&&now-last<=60_000,last_contact:last,
+      const {permit_issued}=await env.DB.prepare("SELECT max(json_extract(permit,'$.issued')) AS permit_issued FROM stage1b_linux_grant_epochs WHERE owner=? AND device=? AND permit IS NOT NULL").bind(ownerHash,d.device).first();
+      out.push({device_id:d.device,permit_issued,owner_keys:await keys(env.DB,d.device),label:d.label||d.device.slice(0,8),online:Number.isSafeInteger(last)&&now-last>=0&&now-last<=60_000,last_contact:last,
         shift:cur&&cur.deadline>now?{until:cur.deadline,shift_id:cur.expires,scope:cur.scope,phone:["terminal-session-android","phone-session"].includes(cur.scope),phone_only:cur.scope==="phone-session",phone_until:phoneEnd(cur,now),readonly:cur.scope==="workspace-read"}:null,
         rules:await deviceRulesOf(env.DB,owner,d.device)});
     }
@@ -818,10 +857,10 @@ async function appApi(request,env,path,owner){
     const pending_devices=await Promise.all(rows.results.map(async row=>({
       device_id:row.device,short_code:await shortCode(row),expires:row.expires
     })));
-    for(const c of conf)if(c.sealed)c.detail=await unseal(env.IDC_DATA_KEY,c.id,"detail",c.detail);
+    for(const c of conf)if(c.sealed)c.detail=env.IDC_DATA_KEY?await unseal(env.IDC_DATA_KEY,c.id,"detail",c.detail):requestTranslator(request)("data.required");
     const leftovers=(await env.DB.prepare("SELECT device AS device_id,epoch,ended,changes,created FROM idc_leftovers WHERE owner=? AND seen=0 ORDER BY created LIMIT 50").bind(ownerHash).all()).results;
     for(const item of leftovers)item.changes=JSON.parse(await unseal(env.IDC_DATA_KEY,item.device_id+":"+item.epoch,"changes",item.changes).catch(()=>"[]"));
-    return json({leftovers,phone_only:true,pending_devices,devices:out,requests:results.map(r=>({id:r.id,client:r.client_name,device_id:r.device,device_label:label(r.device),hours:r.hours,phone:!!r.android,created:r.created,expires:r.expires})),
+    return json({...(env.IDC_DATA_KEY?{}:{warning:requestTranslator(request)("data.required")}),leftovers,phone_only:true,pending_devices,devices:out,requests:results.map(r=>({id:r.id,client:r.client_name,device_id:r.device,device_label:label(r.device),hours:r.hours,phone:!!r.android,created:r.created,expires:r.expires})),
       confirmations:conf.map(c=>({id:c.id,client:c.client,device_id:c.device,device_label:c.device?label(c.device):"",tool:c.tool,detail:c.detail,mode:c.mode,categories:JSON.parse(c.categories),created:c.created,expires:c.expires})),
       stopped:rules.stopped,safety:{off:rules.off,custom:rules.custom,categories:[...CATEGORIES.map(c=>({id:c.id,name:c.ru})),{id:"custom",name:"Свои слова"}]},
       pending_hash,now,extensions:(await pending(env.DB,owner,now)).map(r=>({...r,device_label:label(r.device_id)}))});
@@ -870,6 +909,7 @@ async function appApi(request,env,path,owner){
       }else if(!await env.DB.prepare(`UPDATE idc_access_requests SET state='approved' WHERE id=? AND owner=? AND state='pending' AND expires>? AND ${running}
         AND EXISTS(SELECT 1 FROM stage1b_linux_authorized_devices_v3 WHERE device=? AND expires=?) RETURNING id`)
         .bind(r.id,owner,Date.now(),owner,d.device,cur.expires).first())return json({error:"expired"},409);
+      await settle(env.DB,d.device);
       return json({state:"approved",until:cur.deadline,already:true});
     }
     return json({state:"approved",until,scope});
@@ -942,6 +982,8 @@ async function appApi(request,env,path,owner){
   m=path.match(/^\/app\/v1\/confirmations\/([A-Za-z0-9_-]{43})$/);
   if(m&&request.method==="POST"){
     const b=await jsonBody(request);if(!["allow","deny"].includes(b?.decision))return json({error:"bad_decision"},400);
+    // Without the key the owner has not seen what is asked.
+    if(b.decision==="allow"&&!env.IDC_DATA_KEY)return keyRequired(request);
     const r=await env.DB.prepare("UPDATE idc_confirmations SET state=?,expires=? WHERE id=? AND owner=? AND state='pending' AND expires>? AND "+running+" RETURNING id")
       .bind(b.decision==="allow"?"allowed":"denied",b.decision==="allow"?now+ALLOW_TTL:now,m[1],owner,now,owner).first();
     return r?json({state:b.decision==="allow"?"allowed":"denied"}):json({error:"not_pending"},409);
@@ -968,6 +1010,7 @@ async function appApi(request,env,path,owner){
   return json({error:"not_found"},404);
 }
 
+const keyRequired=request=>json({error:"data_key_required",message:requestTranslator(request)("data.required")},503);
 export default {async fetch(request,env){
   const url=new URL(request.url),base=origin(env,url),path=url.pathname;
   if(path==="/.well-known/oauth-protected-resource"||path==="/.well-known/oauth-protected-resource/mcp")
@@ -978,6 +1021,7 @@ export default {async fetch(request,env){
     token_endpoint_auth_methods_supported:["none","client_secret_post","client_secret_basic"],scopes_supported:["idc"],client_id_metadata_document_supported:true});
   if((path==="/icon.png"||path==="/favicon.ico")&&["GET","HEAD"].includes(request.method))return iconResponse(request);
   if(!env.DB)return json({error:"not_configured"},503);
+  if(!env.IDC_DATA_KEY&&["/device-agent/poll","/device-agent/result","/device-agent/blob","/device-agent/leftovers"].includes(path))return keyRequired(request);
   if(path==="/oauth/register"&&request.method==="POST")return register(request,env);
   if(path==="/oauth/authorize"&&["GET","POST"].includes(request.method))return authorize(request,env,url,base);
   if(path==="/oauth/token"&&request.method==="POST")return token(request,env);
@@ -1006,7 +1050,7 @@ export default {async fetch(request,env){
       return new Response(null,{status:303,headers:{...sec,Location:next,"Set-Cookie":`idc_session=${s}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${WEB_TTL/1000}`}});
     }
     const nx=/^\/owner\/access\/[A-Za-z0-9_-]{43}$/.test(url.searchParams.get("next")||"")?`<input type="hidden" name="next" value="${esc(url.searchParams.get("next"))}">`:"";
-    return page(t("login.title"),`<form method="post">${nx}<input type="password" name="owner_key" autocomplete="current-password" placeholder="${t("owner_key")}" required><button>${t("login.submit")}</button></form>`,null,tr);
+    return page(t("login.title"),`${env.IDC_DATA_KEY?"":"<p>"+t("data.required")+"</p>"}<form method="post">${nx}<input type="password" name="owner_key" autocomplete="current-password" placeholder="${t("owner_key")}" required><button>${t("login.submit")}</button></form>`,null,tr);
   }
   if(path==="/owner"||path.startsWith("/owner/")){
     const s=await session(request,env);
@@ -1020,7 +1064,7 @@ export default {async fetch(request,env){
     if(!["/owner","/owner/approve","/owner/revoke","/owner/pair","/owner/label"].includes(path)||res.status!==200||!(res.headers.get("content-type")||"").includes("text/html"))return res;
     const tr=requestTranslator(request),t=tr.t;
     const html=(await res.text()).replace("</h1>",'</h1><p><a href="/owner/apps">'+esc(t("nav.connected_apps"))+'</a> · <a href="/owner/app-code">'+esc(t("nav.connect_phone"))+'</a></p>');
-    const forms=await extensionPage(env,s,tr);
+    const forms=(env.IDC_DATA_KEY?"":"<p>"+t("data.required")+"</p>")+await extensionPage(env,s,tr);
     return new Response(html.replace("</h1>",()=>"</h1>"+forms),{status:200,headers:res.headers});
   }
   if(request.method==="POST"&&["/device-agent/owner-key","/device-agent/leftovers"].includes(path)){

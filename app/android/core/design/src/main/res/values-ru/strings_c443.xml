@@ -1,0 +1,15 @@
+<resources>
+    <string name="c443_title">Обслуживание</string>
+    <string name="c443_summary">Проверка, версия службы, обновление, поиск файла</string>
+    <string name="c443_computer">Компьютер</string>
+    <string name="c443_check">Проверить состояние</string>
+    <string name="c443_version">Проверить версию службы</string>
+    <string name="c443_update">Установить или обновить службу</string>
+    <string name="c443_find">Найти файл</string>
+    <string name="c443_newest">Последняя версия: %1$s</string>
+    <string name="c443_old">%1$s: %2$s, есть новее</string>
+    <string name="c443_stopped">%1$s: %2$s, служба не запущена</string>
+    <string name="c443_none">%1$s: службы нет. Нажмите «Установить или обновить службу».</string>
+    <string name="c443_none_windows">%1$s: службы нет. В Windows поставьте её мастером установки.</string>
+    <string name="c443_installed">%1$s: установлена. Подтвердите новый компьютер на «Главной», код %2$s</string>
+</resources>

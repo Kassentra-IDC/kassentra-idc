@@ -131,13 +131,19 @@ object KassentraData {
         val data = JSONObject(json)
         val machines = data.getJSONArray("machines")
         val dao = db(c).devices()
-        val restored = mutableSetOf<String>()
+        val restored = restoredMachines(c).toMutableSet()
+        val present = dao.observe().first().map { it.toModel() }
         repeat(machines.length()) { i ->
             val d = machines.getJSONObject(i)
-            restored.add(d.getString("id"))
-            dao.upsert(DeviceEntity(d.getString("id"), d.getString("name"), d.getString("user"),
+            val profile = DeviceEntity(d.getString("id"), d.getString("name"), d.getString("user"),
                 d.getInt("port"), d.getString("lan"), d.getString("tailscale"), d.getString("os"),
-                d.getLong("color"), null, i, System.currentTimeMillis()))
+                d.getLong("color"), null, i, System.currentTimeMillis())
+            val old = dao.get(profile.id)
+            // Imported once already: the same file again adds nothing.
+            if (present.any { it.sameEndpoint(profile.toModel()) && (it.id == profile.id || it.name == profile.name) }) return@repeat
+            val row = if (old == null) profile else profile.copy(id = UUID.randomUUID().toString())
+            check(dao.insertProfile(row) != -1L)
+            restored.add(row.id)
         }
         c.getSharedPreferences("nova_data", Context.MODE_PRIVATE).edit()
             .putBoolean("seeded", true).putStringSet("restored_machines", restored).apply()

@@ -22,7 +22,7 @@ test("dangerous command rules: broad on real danger, quiet on ordinary work",()=
 
 test("A3: owner confirms a dangerous AI action on the phone; denial and STOP block it",async t=>{
   const {sqlite,db}=openDatabase(":memory:");t.after(()=>sqlite.close());
-  const env={DB:db,KASSENTRA_LINUX_READ_MODE:"release",IDC_PUBLIC_ORIGIN:O,IDC_OWNER_KEY_SHA256:await sha256("k".repeat(24)),KASSENTRA_LINUX_READ_CSRF_KEY:"c".repeat(64),IDC_FETCH_CLIENT_METADATA:"0"};
+  const env={IDC_DATA_KEY:btoa("k".repeat(32)),DB:db,KASSENTRA_LINUX_READ_MODE:"release",IDC_PUBLIC_ORIGIN:O,IDC_OWNER_KEY_SHA256:await sha256("k".repeat(24)),KASSENTRA_LINUX_READ_CSRF_KEY:"c".repeat(64),IDC_FETCH_CLIENT_METADATA:"0"};
   const req=(path,{method="GET",body,headers={}}={})=>entry.fetch(new Request(O+path,{method,headers,body}),env);
   const {DeviceRegistry,deviceDigest}=await import("../worker/device-scope.js");
   const {LinuxGrant}=await import("../worker/linux-grant.js");

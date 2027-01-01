@@ -233,7 +233,7 @@
     <string name="idc_alert_setting">Alerts about computers</string>
     <string name="idc_alert_setting_note">Every 30 minutes over SSH, without AI: a disk 90% full, heat from 85 °C, failed services. At most once in 12 hours for each.</string>
     <string name="idc_scen_title">All computers</string>
-    <string name="idc_scen_note">One tap for every computer in Profiles, over SSH, without AI. Check and search: Linux and SteamOS; the service update: Windows too.</string>
+    <string name="idc_scen_note">Computers from “Profiles”, over SSH, without AI. The check and the file search work on Linux and SteamOS; the service version and update on Windows too.</string>
     <string name="idc_scen_check">Check all computers</string>
     <string name="idc_scen_unreachable">%1$s: not reachable</string>
     <string name="idc_scen_no_machines">No Linux or SteamOS computers in Profiles</string>

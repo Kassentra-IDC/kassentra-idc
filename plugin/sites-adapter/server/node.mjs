@@ -8,8 +8,8 @@ import https from "node:https";
 import {lookup} from "node:dns";
 import {isIP} from "node:net";
 import {DatabaseSync} from "node:sqlite";
-import {readFileSync,statSync,readdirSync} from "node:fs";
-import {createHash} from "node:crypto";
+import {readFileSync,statSync,readdirSync,writeFileSync,renameSync,unlinkSync} from "node:fs";
+import {createHash,randomBytes} from "node:crypto";
 import {homedir} from "node:os";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -116,12 +116,30 @@ export function createServer(config){
   });
 }
 
-if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const file=process.argv[2];
-  if(!file){console.error("usage: node.mjs CONFIG.json");process.exit(2)}
+export function loadConfig(file){
   const st=statSync(file);
   if((st.mode&0o077)!==0||st.uid!==process.getuid()){console.error("config must be private (0600) and owned by this user");process.exit(2)}
   const config=JSON.parse(readFileSync(file,"utf8"));
+  if(!config.env.IDC_DATA_KEY){
+    const tmp=file+".new";
+    writeFileSync(tmp,"",{flag:"wx",mode:0o600});
+    try{
+      // Another startup may have completed between the read and exclusive creation.
+      const latest=JSON.parse(readFileSync(file,"utf8"));
+      if(latest.env.IDC_DATA_KEY){unlinkSync(tmp);return latest}
+      latest.env.IDC_DATA_KEY=randomBytes(32).toString("base64");
+      writeFileSync(tmp,JSON.stringify(latest)+"\n",{flush:true});
+      renameSync(tmp,file);
+      return latest;
+    }catch(e){unlinkSync(tmp);throw e}
+  }
+  return config;
+}
+
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+  const file=process.argv[2];
+  if(!file){console.error("usage: node.mjs CONFIG.json");process.exit(2)}
+  const config=loadConfig(file);
   const port=config.listen_port||8787;
   createServer(config).listen(port,"127.0.0.1",()=>console.log("IDC_SERVER_LISTENING 127.0.0.1:"+port));
 }

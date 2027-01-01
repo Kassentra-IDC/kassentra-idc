@@ -10,6 +10,21 @@ class PermitTest {
     private val rules = DeviceRules(workspaceOnly = true)
     private val first = permit("HTTPS://Host.Example/", "pc-1", now, 60, rules)
 
+    @Test fun clockAndSequence() {
+        for (delta in listOf(-300_000L, 300_000L)) assertEquals(now + delta, trustedNow(now + delta, now))
+        assertEquals(now, trustedNow(Long.MIN_VALUE, now))
+        assertEquals(now, nextIssued(now, 0, null))
+        assertEquals(now + 1, nextIssued(now, now, null))
+        assertEquals(now + 3, nextIssued(now, now + 2, now))
+        assertEquals(now + 240000, nextIssued(now, now, now + 239999))
+        assertNull(nextIssued(now, now + 240000, null))
+        assertNull(nextIssued(now, 0, Long.MAX_VALUE))
+        val p = permit("https://h", "d", now, 60, rules, issued = now + 1)
+        assertEquals(end, p.until)
+        assertEquals((now + 1).toString(), p.text().substringAfterLast('\n'))
+        assertEquals(now + 1, p.wire("k", "s")["issued"])
+    }
+
     @Test fun canonicalEncoding() {
         val bytes = first.text().toByteArray()
         assertEquals("76c9bf9ed7fee498ba00f12b1abb0ee5ea41801e3763f0ef119b77a53514eb72",
@@ -57,8 +72,8 @@ class PermitTest {
     @org.junit.Test fun thePhoneTrustsItsOwnClockAndItsOwnRecord() {
         val now = 1_700_000_000_000L; val hour = 3_600_000L
         org.junit.Assert.assertEquals(now + 1000, trustedNow(now + 1000, now))
-        org.junit.Assert.assertNull(trustedNow(now + hour, now))
-        org.junit.Assert.assertNull(trustedNow(now - hour, now))
+        org.junit.Assert.assertEquals(now, trustedNow(now + hour, now))
+        org.junit.Assert.assertEquals(now, trustedNow(now - hour, now))
         org.junit.Assert.assertTrue(endAllowed(now + 12 * hour, now, false))
         org.junit.Assert.assertFalse(endAllowed(now + 13 * hour, now, false))
         org.junit.Assert.assertTrue(endAllowed(now + 720 * hour, now, true))

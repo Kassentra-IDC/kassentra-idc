@@ -122,7 +122,8 @@ pub fn valid_id(s: &str) -> bool {
             .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
 }
 
-pub fn backup_list(data: &Path, a: &Value) -> Result<Value> {
+pub fn backup_list(workspace: &Path, data: &Path, a: &Value) -> Result<Value> {
+    let guard = wsdir::guard(workspace, Path::new(a["path"].as_str().unwrap_or(".")))?;
     let dir = backup_dir(data)?;
     let filter = a["path"].as_str();
     let mut rows = Vec::new();
@@ -140,7 +141,9 @@ pub fn backup_list(data: &Path, a: &Value) -> Result<Value> {
             continue;
         };
         let path = info["path"].as_str().unwrap_or("").to_owned();
-        if filter.is_some_and(|f| f != path) {
+        if filter.is_some_and(|f| f != path)
+            || guard.check_path(&workspace.join(&path), false).is_err()
+        {
             continue;
         }
         rows.push(json!({"id": id, "path": path.chars().take(1000).collect::<String>(),
@@ -634,7 +637,7 @@ mod tests {
             fs::read_to_string(ws.join("a.txt")).unwrap(),
             "zero\none\nTWO\nfour\n"
         );
-        let list = backup_list(&data, &json!({})).unwrap();
+        let list = backup_list(&ws, &data, &json!({})).unwrap();
         assert_eq!(list["backups"].as_array().unwrap().len(), 2);
         restore(&ws, &data, &json!({"backup_id": id})).unwrap();
         assert_eq!(

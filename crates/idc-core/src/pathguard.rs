@@ -2,8 +2,8 @@
 //!
 //! Содержание обеспечивается самим открытием относительно дескриптора корня (`Dir`):
 //! на Linux это `openat2(RESOLVE_BENEATH | RESOLVE_NO_MAGICLINKS)`, на остальных ОС —
-//! пошаговое разрешение компонентов внутри cap-primitives. Отдельной проверки пути
-//! до открытия нет, поэтому гонки «проверка — использование» не существует.
+//! пошаговое разрешение компонентов внутри cap-primitives. Проверка имени для
+//! исключения служебных папок дополняет проверки открытых дескрипторов.
 //!
 //! Дополнительные проверки после открытия (уже по дескриптору, без повторного
 //! разрешения пути):
@@ -24,6 +24,8 @@ use std::sync::Arc;
 use cap_std::fs::{Dir, File, Metadata, OpenOptions};
 
 use crate::error::{IdcError, Result};
+
+pub const PRIVATE_FOLDER: &str = "This folder belongs to Kassentra IDC.";
 
 pub struct Root {
     pub path: PathBuf,
@@ -171,10 +173,16 @@ impl Guard {
                 dev,
             });
         }
-        let denied = denied
-            .iter()
-            .map(|p| canonical(p).unwrap_or_else(|_| p.clone()))
-            .collect();
+        let mut denied = denied.to_vec();
+        denied.sort();
+        denied.dedup();
+        for index in 0..denied.len() {
+            if let Ok(real) = canonical(&denied[index]) {
+                if !denied.contains(&real) {
+                    denied.push(real);
+                }
+            }
+        }
         Ok(Self {
             roots: out,
             allow_symlinks,
@@ -220,6 +228,36 @@ impl Guard {
             .collect()
     }
 
+    pub fn check_path(&self, path: &Path, moving: bool) -> Result<()> {
+        let check = |p: &Path| {
+            if self.is_denied_path(p)
+                || moving && self.denied.iter().any(|d| strip_root(d, p).is_some())
+            {
+                return Err(denied(PRIVATE_FOLDER));
+            }
+            Ok(())
+        };
+        check(path)?;
+        if !self.denied.is_empty() {
+            for parent in path.ancestors() {
+                match canonical(parent) {
+                    Ok(real) => {
+                        check(&real.join(path.strip_prefix(parent).unwrap()))?;
+                        break;
+                    }
+                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+                    Err(e) => return Err(IdcError::Io(e.to_string())),
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// Для обхода каталогов: ссылки обход не раскрывает, поэтому достаточно имени.
+    pub fn hides(&self, p: &Path) -> bool {
+        self.is_denied_path(p)
+    }
+
     fn is_denied_path(&self, p: &Path) -> bool {
         self.denied.iter().any(|d| strip_root(p, d).is_some())
     }
@@ -229,12 +267,14 @@ impl Guard {
     /// `st_dev` у файла не проверяется: на overlayfs обычные файлы и каталоги
     /// возвращают разные устройства, и проверка давала бы ложные отказы.
     /// Точки монтирования проверяются по каталогам (`verify_dir`, `verify_chain`).
-    fn verify_file(&self, file: &File, meta: &Metadata, what: &str) -> Result<()> {
+    pub fn verify_file(&self, file: &File, meta: &Metadata, what: &str) -> Result<()> {
         #[cfg(unix)]
         {
             use std::os::unix::io::AsRawFd;
             self.check_denied_fd(file.as_raw_fd(), what)?;
         }
+        #[cfg(windows)]
+        self.check_handle(file)?;
         #[cfg(windows)]
         if !self.allow_symlinks && is_reparse(meta) {
             return Err(denied(format!("{what} is a link")));
@@ -290,9 +330,46 @@ impl Guard {
             }
             self.check_denied_fd(dir.as_raw_fd(), what)?;
         }
+        #[cfg(windows)]
+        self.check_handle(dir)?;
         #[cfg(not(unix))]
         {
             let _ = (index, dir, what);
+        }
+        Ok(())
+    }
+
+    #[cfg(windows)]
+    fn check_handle(&self, object: &impl std::os::windows::io::AsRawHandle) -> Result<()> {
+        use std::os::windows::ffi::OsStringExt;
+        #[link(name = "kernel32")]
+        extern "system" {
+            fn GetFinalPathNameByHandleW(
+                handle: *mut std::ffi::c_void,
+                path: *mut u16,
+                len: u32,
+                flags: u32,
+            ) -> u32;
+        }
+        if self.denied.is_empty() {
+            return Ok(());
+        }
+        let mut buf = vec![0u16; 32768];
+        // The handle stays open and the buffer holds len UTF-16 units.
+        let n = unsafe {
+            GetFinalPathNameByHandleW(
+                object.as_raw_handle(),
+                buf.as_mut_ptr(),
+                buf.len() as u32,
+                0,
+            )
+        } as usize;
+        if n == 0 || n >= buf.len() {
+            return Err(denied("cannot resolve file handle"));
+        }
+        let real = normal_path(PathBuf::from(std::ffi::OsString::from_wide(&buf[..n])));
+        if self.is_denied_path(&real) {
+            return Err(denied(PRIVATE_FOLDER));
         }
         Ok(())
     }
@@ -305,12 +382,10 @@ impl Guard {
         }
         #[cfg(target_os = "linux")]
         {
-            if let Ok(real) = std::fs::read_link(format!("/proc/self/fd/{fd}")) {
-                if self.is_denied_path(&real) {
-                    return Err(denied(format!(
-                        "{what} resolves into a protected directory"
-                    )));
-                }
+            let real = std::fs::read_link(format!("/proc/self/fd/{fd}"))
+                .map_err(|e| IdcError::Io(e.to_string()))?;
+            if self.is_denied_path(&real) {
+                return Err(denied(PRIVATE_FOLDER));
             }
         }
         let _ = (fd, what);
@@ -318,7 +393,7 @@ impl Guard {
     }
 
     /// Сопоставляет абсолютный путь с корнем и возвращает относительный путь.
-    /// Путь не канонизируется: содержание обеспечивается открытием относительно `Dir`.
+    /// При наличии закрытых каталогов проверяет также разрешённый путь.
     pub fn locate(&self, candidate: &str) -> Result<(usize, PathBuf)> {
         if candidate.trim().is_empty() {
             return Err(IdcError::InvalidArgs("path is empty".into()));
@@ -341,14 +416,10 @@ impl Guard {
                 "this file name is not allowed on Windows".into(),
             ));
         }
-        if self.is_denied_path(raw) {
-            return Err(denied(format!(
-                "{candidate} is inside a protected directory"
-            )));
-        }
 
         for (i, root) in self.roots.iter().enumerate() {
             if let Some(rel) = strip_root(raw, &root.path) {
+                self.check_path(raw, false)?;
                 if rel.as_os_str().is_empty() {
                     return Ok((i, PathBuf::from(".")));
                 }
@@ -528,6 +599,7 @@ impl Guard {
             let parent = dir
                 .try_clone()
                 .map_err(|e| IdcError::Io(format!("{what}: {e}")))?;
+            self.verify_dir(index, &parent, &what)?;
             return Ok((parent, name));
         }
         let parent_rel: PathBuf = comps[..comps.len() - 1].iter().collect();
@@ -623,18 +695,21 @@ impl Guard {
 /// Канонический путь корня. На Windows `canonicalize` даёт форму `\\?\C:\...`,
 /// а пути от клиентов приходят как `C:\...`: приводим к обычной форме (C206).
 pub fn canonical(p: &Path) -> std::io::Result<PathBuf> {
-    let c = std::fs::canonicalize(p)?;
+    std::fs::canonicalize(p).map(normal_path)
+}
+
+fn normal_path(c: PathBuf) -> PathBuf {
     #[cfg(windows)]
     {
         let s = c.to_string_lossy();
         if let Some(rest) = s.strip_prefix(r"\\?\UNC\") {
-            return Ok(PathBuf::from(format!(r"\\{rest}")));
+            return PathBuf::from(format!(r"\\{rest}"));
         }
         if let Some(rest) = s.strip_prefix(r"\\?\") {
-            return Ok(PathBuf::from(rest));
+            return PathBuf::from(rest);
         }
     }
-    Ok(c)
+    c
 }
 
 /// Относительный путь `p` внутри `root` или None. На Windows сравнение без учёта

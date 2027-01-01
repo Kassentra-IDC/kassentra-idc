@@ -91,8 +91,9 @@ test("C413: an AI request for the phone is honest when an access is already open
   const {until}=(await send("/app/v1/devices/"+A+"/shift",{minutes:480})).j;
   const ask=phone=>send("/mcp",{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"idc_request_access",arguments:{device_id:A,hours:1,phone}}},ai);
   const allow=async()=>{const s=(await send("/app/v1/state")).j;return (await send("/app/v1/requests/"+s.requests[0].id,{decision:"allow"})).j};
-  await ask(false);
-  assert.equal((await allow()).already,true);assert.equal((await shift()).phone,false);
+  // The computer is open already: no request appears for the owner, the AI goes on.
+  assert.match((await ask(false)).j.result.content[0].text,/open already/);assert.deepEqual((await send("/app/v1/state")).j.requests,[]);
+  assert.equal((await shift()).phone,false);
   await ask(true);
   const r=await allow();assert.equal(r.already,true);
   const s=await shift();assert.equal(s.phone,true);assert.equal(s.until,until);assert.ok(Math.abs(s.phone_until-Date.now()-3600000)<3000);

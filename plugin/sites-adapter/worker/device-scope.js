@@ -1,4 +1,5 @@
-import {seal,unseal} from "../server/data.js";
+import {maskJournal} from "../server/journal-words.js";
+import {seal,unseal,sealLegacy} from "../server/data.js";
 // Independent scoped transport candidate. No admin route or real operation.
 import {TTL_MS} from "./queue.js";
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -186,7 +187,7 @@ const HOUSEKEEP_MS=600000, HOUSEKEPT=new WeakMap();
 export function journalSummary(op,args){
   const a=args&&typeof args==="object"&&!Array.isArray(args)?args:{};
   const str=v=>typeof v==="string"?v:"";
-  const text=v=>str(v).slice(0,120);
+  const text=v=>maskJournal(str(v)).slice(0,120);
   const len=v=>str(v).length;
   const num=v=>Number.isSafeInteger(v)?String(v):"";
   const program=()=>{
@@ -330,7 +331,7 @@ export function journalSummary(op,args){
     case "rdc_adb_launch":add("{adb_launch} "+text(a.package));break;
     default:add("{action_other}");
   }
-  return parts.join("; ").slice(0,200);
+  return maskJournal(parts.join("; ")).slice(0,200);
 }
 export function journalResult(r){
   if(!r||typeof r!=="object"||r.error)return "{error}";
@@ -434,6 +435,7 @@ export class DeviceQueue extends Sql {
     const last=HOUSEKEPT.get(this.db);
     if(this.linux&&(force||!(last!==undefined&&now>=last&&now-last<HOUSEKEEP_MS))){
       HOUSEKEPT.set(this.db,now);
+      if(this.dataKey)await sealLegacy(this.db,this.dataKey,now);
       await this.db.prepare("DELETE FROM stage1b_linux_blobs WHERE job NOT IN (SELECT id FROM stage1b_linux_jobs)").bind().run();
       try{
         await this.db.prepare("DELETE FROM stage1b_linux_journal WHERE created<?").bind(now-JOURNAL_DAYS*86400000).run();
@@ -496,7 +498,7 @@ export class DeviceQueue extends Sql {
       "SELECT j.created,j.op,j.summary,j.state,j.result,"+c+"(SELECT state FROM stage1b_linux_jobs x WHERE x.id=j.id) AS live FROM stage1b_linux_journal j "+
       "WHERE j.owner=? AND j.device=?"+(epoch===null?"":" AND j.epoch=?")+" ORDER BY j.created DESC,j.id DESC LIMIT ?").bind(...[owner,device,...(epoch===null?[]:[epoch]),limit]).all();
     let results;try{({results}=await q("j.client,"))}catch{({results}=await q(""))}
-    return results.map(r=>({created:r.created,op:r.op,summary:r.summary,...(r.client?{client:r.client}:{}),result:r.result??(r.live==="pending"||r.live==="leased"||r.live==="started"?"{running}":r.live?r.live:now-r.created>60000?"{no_result}":"{running}")}));
+    return results.map(r=>({created:r.created,op:r.op,summary:maskJournal(r.summary),...(r.client?{client:maskJournal(r.client)}:{}),result:r.result??(r.live==="pending"||r.live==="leased"||r.live==="started"?"{running}":r.live?r.live:now-r.created>60000?"{no_result}":"{running}")}));
   }
   // Rank images, not chunks. A burst can exceed the cap until its upload window
   // has been closed for ten minutes. Deleting the job also removes all chunks.
@@ -523,8 +525,16 @@ export class DeviceQueue extends Sql {
       " ORDER BY created,id LIMIT 1) RETURNING id,op,lease,expires"+(this.linux?",request_args":""),
       this.uuid(),now+LEASE,device,now,now,digest).first();
     if(!row||!this.linux)return row;
-    const {request_args,...job}=await this.decoded(row.id,row);
-    return request_args===null?job:{...job,args:JSON.parse(request_args)};
+    try{
+      const {request_args,...job}=await this.decoded(row.id,row);
+      return request_args===null?job:{...job,args:JSON.parse(request_args)};
+    }catch(e){
+      if(!this.dataKey)throw e;
+      const outcome=await seal(this.dataKey,row.id,"outcome",JSON.stringify({error:"failed"}));
+      const failed=await this.stmt("UPDATE stage1b_device_jobs SET state='done',outcome=? WHERE id=? AND lease=? AND state='leased' RETURNING id",outcome,row.id,row.lease).first();
+      if(failed)await this.db.prepare("UPDATE stage1b_linux_journal SET state='done',result='{error}' WHERE id=?").bind(row.id).run();
+      return null;
+    }
   }
   // Image chunks for a started screenshot task only; same lease/credential/epoch fence as results.
   async blob(device,digest,id,lease,seq,data){

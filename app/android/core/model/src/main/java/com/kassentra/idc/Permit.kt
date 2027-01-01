@@ -25,7 +25,7 @@ class Permit internal constructor(private val origin: String, private val device
 
 fun permit(origin: String, device: String, now: Long, minutes: Int, rules: DeviceRules,
     epoch: Long? = null, currentEnd: Long? = null, phone: Boolean = false, phoneOnly: Boolean = false,
-    phoneUntil: Long = 0, readOnly: Boolean = false): Permit {
+    phoneUntil: Long = 0, readOnly: Boolean = false, issued: Long = now): Permit {
     require(phoneUntil >= 0 && now > 0 && device.isNotBlank() && (origin + device).none { it == '\n' || it == '\r' })
     val until = currentEnd ?: Math.addExact(now, minutes * 60000L)
     require(until > now && (epoch == null || epoch in 1..until))
@@ -38,11 +38,17 @@ fun permit(origin: String, device: String, now: Long, minutes: Int, rules: Devic
     val limits = listOf(readOnly || rules.readonly, rules.workspaceOnly, rules.filesHome, rules.readonlyScreen)
         .joinToString("") { if (it) "1" else "0" }
     return Permit(origin.lowercase().trimEnd('/'), device, epoch ?: until, until, scope,
-        if (!readOnly && (phone || phoneOnly)) minOf(phoneUntil, until) else 0, limits, now)
+        if (!readOnly && (phone || phoneOnly)) minOf(phoneUntil, until) else 0, limits, issued)
 }
 
-/** The clock of the server may differ from the phone by five minutes: with more the phone would sign a wrong end. */
-fun trustedNow(server: Long, phone: Long): Long? = server.takeIf { kotlin.math.abs(it - phone) <= 300_000L }
+fun trustedNow(server: Long, phone: Long) =
+    if (server > 0 && server - phone in -300_000L..300_000L) server else phone
+
+fun nextIssued(now: Long, saved: Long, reported: Long?): Long? {
+    val last = maxOf(saved, reported ?: 0L)
+    if (last < now) return now
+    return if (last - now < 240_000L && last < Long.MAX_VALUE) last + 1 else null
+}
 
 /** Never sign further than the longest access: 12 hours, 30 days for reading only (and ten minutes for the clocks). */
 fun endAllowed(until: Long, phone: Long, readOnly: Boolean) =

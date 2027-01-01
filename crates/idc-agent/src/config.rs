@@ -85,6 +85,7 @@ impl SessionConfig {
 #[serde(default)]
 struct RawConfig {
     roots: Vec<PathBuf>,
+    protected_dirs: Vec<PathBuf>,
     profile: Option<Profile>,
     policy_default: Option<Decision>,
     shell_enabled: Option<bool>,
@@ -102,6 +103,7 @@ struct RawConfig {
 pub struct Config {
     /// Разрешённые корни файловых операций.
     pub roots: Vec<PathBuf>,
+    pub protected_dirs: Vec<PathBuf>,
     /// Сокращение для `policy.default`.
     pub policy_default: Option<Decision>,
     pub policy: PolicyConfig,
@@ -131,6 +133,7 @@ impl From<RawConfig> for Config {
         }
         Self {
             roots: raw.roots,
+            protected_dirs: raw.protected_dirs,
             policy_default: raw.policy_default,
             policy,
             audit: raw.audit,

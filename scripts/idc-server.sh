@@ -68,9 +68,13 @@ EOF
   "$WR" deploy > "$CONF/cloudflare-deploy.log" 2>&1 || { tail -15 "$CONF/cloudflare-deploy.log" >&2; exit 1; }
   URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' "$CONF/cloudflare-deploy.log" | head -1)
   [ -n "$URL" ] || { tail -15 "$CONF/cloudflare-deploy.log" >&2; echo "deploy: no workers.dev URL" >&2; exit 1; }
-  if [ ! -f "$CONF/cloudflare-data-set" ]; then
+  secrets=$("$WR" secret list --format json)
+  present=$(printf '%s' "$secrets" | python3 -c 'import json,sys
+rows=json.load(sys.stdin)
+if not isinstance(rows,list): raise SystemExit("Invalid secret list")
+print("yes" if "IDC_DATA_KEY" in [r["name"] for r in rows] else "no")')
+  if [ "$present" = no ]; then
     python3 -c 'import base64,secrets,sys;sys.stdout.write(base64.b64encode(secrets.token_bytes(32)).decode())' | "$WR" secret put IDC_DATA_KEY >/dev/null
-    touch "$CONF/cloudflare-data-set"
   fi
   owner_key | "$WR" secret put IDC_OWNER_KEY_SHA256 >/dev/null
   [ -f "$CONF/cloudflare-csrf-set" ] || { rand_hex | "$WR" secret put KASSENTRA_LINUX_READ_CSRF_KEY >/dev/null; touch "$CONF/cloudflare-csrf-set"; }

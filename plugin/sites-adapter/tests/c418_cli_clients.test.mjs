@@ -10,7 +10,7 @@ const O="https://idc.example.test",KEY="k".repeat(24),F={"Content-Type":"applica
 const form=o=>new URLSearchParams(o).toString();
 async function setup(t){
   const {sqlite,db}=openDatabase(":memory:");t.after(()=>sqlite.close());
-  const env={DB:db,KASSENTRA_LINUX_READ_MODE:"release",IDC_PUBLIC_ORIGIN:O,IDC_OWNER_KEY_SHA256:await sha256(KEY),KASSENTRA_LINUX_READ_CSRF_KEY:"c".repeat(64),IDC_FETCH_CLIENT_METADATA:"0"};
+  const env={IDC_DATA_KEY:btoa("k".repeat(32)),DB:db,KASSENTRA_LINUX_READ_MODE:"release",IDC_PUBLIC_ORIGIN:O,IDC_OWNER_KEY_SHA256:await sha256(KEY),KASSENTRA_LINUX_READ_CSRF_KEY:"c".repeat(64),IDC_FETCH_CLIENT_METADATA:"0"};
   return {sqlite,db,env,req:(path,init={})=>entry.fetch(new Request(O+path,{redirect:"manual",...init}),env,{waitUntil(){}})};
 }
 const verifier="v".repeat(50),challenge=createHash("sha256").update(verifier).digest("base64url");
@@ -47,7 +47,7 @@ test("C418: input of up to 16 KB into a running program is accepted, the size is
   await new DeviceRegistry(db).register(owner,A,digest);
   const until=Date.now()+3600000,dev=(await new DeviceRegistry(db).auth(A,digest));
   assert.ok(await new LinuxGrant(db).approve(owner,A,digest,dev.generation,until,"terminal-session"));
-  const q=new DeviceQueue(db,undefined,undefined,"linux-read",until,until);
+  const q=new DeviceQueue(db,undefined,undefined,"linux-read",until,until,env.IDC_DATA_KEY);
   const post=(path,b)=>entry.fetch(new Request(O+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({device_id:A,token,grant_until:until,...b})}),env,{waitUntil(){}});
   for(const [size,ok] of [[16385,true],[16386,false]]){
     const job=await q.enqueue(owner,A,crypto.randomUUID(),"rdc_process_input",{session_id:"s-"+"0".repeat(32),data:"x".repeat(16384),add_newline:true});

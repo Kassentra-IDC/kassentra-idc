@@ -44,10 +44,13 @@ object KeyVault {
         ensureDefault(c)
         val data = migration(c)
         data.switch(on, { Vault.seal(it, on) }, { Vault.open(it, on) }, { Vault.open(it, !on) })
-        if (on) {
-            val legacy = File(c.filesDir, "app_key.sealed")
-            if (File(data.active, "$DEFAULT_ID.sealed").exists()) legacy.delete()
-        }
+        tidy(c)
+    }
+
+    private fun tidy(c: Context) {
+        val data = migration(c)
+        data.tidy()
+        if (data.enabled && File(data.active, "$DEFAULT_ID.sealed").exists()) File(c.filesDir, "app_key.sealed").delete()
     }
 
     fun fingerprint(publicLine: String): String {
@@ -57,9 +60,7 @@ object KeyVault {
 
     @Synchronized fun list(c: Context): List<SshKeyInfo> {
         migrateLegacy(c)
-        val data = migration(c)
-        data.tidy()
-        if (data.enabled && File(data.active, "$DEFAULT_ID.sealed").exists()) File(c.filesDir, "app_key.sealed").delete()
+        tidy(c)
         val a = runCatching { JSONArray(index(c).readText()) }.getOrElse { JSONArray() }
         return (0 until a.length()).map { i -> a.getJSONObject(i).let { o ->
             // The note at the end of an old key carried the first name of the app; the key itself stays the same.
@@ -72,7 +73,9 @@ object KeyVault {
         val a = JSONArray()
         keys.forEach { k -> a.put(JSONObject().put("id", k.id).put("name", k.name).put("pub", k.publicLine).put("fp", k.fingerprint)
             .put("created", k.createdAt).put("imported", k.imported).put("pass", k.hasPassphrase)) }
-        index(c).writeText(a.toString())
+        val next = File(dir(c), "index.tmp")
+        next.outputStream().use { it.write(a.toString().toByteArray()); it.fd.sync() }
+        check(next.renameTo(index(c)))
     }
 
     @Synchronized private fun migrateLegacy(c: Context) {
@@ -80,7 +83,14 @@ object KeyVault {
         val old = File(c.filesDir, "app_key.sealed"); val pub = File(c.filesDir, "app_key.pub")
         val keys = mutableListOf<SshKeyInfo>()
         if (old.exists() && pub.exists()) {
-            old.copyTo(File(dir(c), "$DEFAULT_ID.sealed"), overwrite = true)
+            val target = File(migration(c).active, "$DEFAULT_ID.sealed")
+            if (!target.exists()) {
+                check(!protectedKeys(c))
+                val copy = File(dir(c), "legacy.tmp")
+                copy.outputStream().use { it.write(old.readBytes()); it.fd.sync() }
+                check(copy.readBytes().contentEquals(old.readBytes()))
+                check(copy.renameTo(target))
+            }
             val line = pub.readText().trim()
             keys += SshKeyInfo(DEFAULT_ID, "Ключ приложения", line, fingerprint(line), old.lastModified(), false, false)
         }

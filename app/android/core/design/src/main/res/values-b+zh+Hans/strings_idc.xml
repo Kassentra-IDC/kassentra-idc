@@ -224,7 +224,7 @@
     <string name="idc_alert_setting">电脑提醒</string>
     <string name="idc_alert_setting_note">每 30 分钟通过 SSH 检查，无需 AI：磁盘占用 90%、温度达 85 °C、服务失败。每项 12 小时内最多提醒一次。</string>
     <string name="idc_scen_title">所有电脑</string>
-    <string name="idc_scen_note">一键处理“配置”中的所有电脑，通过 SSH，无需 AI。检查和搜索：Linux 和 SteamOS；更新服务：也包括 Windows。</string>
+    <string name="idc_scen_note">“配置”中的电脑，通过 SSH，无需 AI。检查和查找文件适用于 Linux 和 SteamOS，服务版本和更新也适用于 Windows。</string>
     <string name="idc_scen_check">检查所有电脑</string>
     <string name="idc_scen_unreachable">%1$s：无法连接</string>
     <string name="idc_scen_no_machines">“配置”中没有 Linux 或 SteamOS 电脑</string>

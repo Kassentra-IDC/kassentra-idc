@@ -233,7 +233,7 @@
     <string name="idc_alert_setting">Оповещения о компьютерах</string>
     <string name="idc_alert_setting_note">Каждые 30 минут по SSH, без ИИ: диск заполнен на 90%, нагрев от 85 °C, упавшие службы. Не чаще раза в 12 часов на каждое.</string>
     <string name="idc_scen_title">Все компьютеры</string>
-    <string name="idc_scen_note">Одно касание для всех компьютеров из «Профилей», по SSH, без ИИ. Проверка и поиск: Linux и SteamOS; обновление службы: и Windows.</string>
+    <string name="idc_scen_note">Компьютеры из «Профилей», по SSH, без ИИ. Проверка и поиск файла работают на Linux и SteamOS, версия и обновление службы ещё и в Windows.</string>
     <string name="idc_scen_check">Проверить все компьютеры</string>
     <string name="idc_scen_unreachable">%1$s: нет связи</string>
     <string name="idc_scen_no_machines">В «Профилях» нет компьютеров Linux или SteamOS</string>

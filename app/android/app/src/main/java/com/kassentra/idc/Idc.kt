@@ -72,7 +72,7 @@ data class IdcDevice(val id: String, val label: String, val online: Boolean, val
                      /** C414: only the phone is open, the computer is closed; [phoneOnlyControl]: this server can open such an access. */
                      val phoneOnly: Boolean = false, val phoneOnlyControl: Boolean = false,
                      val ownerKeys: List<String>? = null, val leftovers: List<Leftover> = emptyList(),
-                     val serverNow: Long = 0, val received: Long = 0)
+                     val serverNow: Long = 0, val received: Long = 0, val permitIssued: Long? = null)
 private fun IdcDevice.timeAt(tick: Long) = if (serverNow > 0) serverNow + (tick - received) else System.currentTimeMillis()
 data class Leftover(val epoch: Long, val ended: Long, val changes: List<AccessChange>)
 data class AccessChange(val kind: String, val path: String, val change: String, val detail: String = "")
@@ -86,7 +86,7 @@ data class IdcState(val devices: List<IdcDevice>, val requests: List<IdcRequest>
     val confirms: List<IdcConfirm> = emptyList(), val stopped: Boolean = false, val safety: IdcSafety = IdcSafety(), val serverNow: Long = 0, val extensions: List<IdcExtension> = emptyList(),
     val pendingDevices: List<PendingDevice> = emptyList())
 class IdcError(val code: Int, val reasonCode: String) :
-    Exception(when (reasonCode) { "permit_required" -> str(R.string.c430_required); "clock" -> str(R.string.c430_clock); else -> reasonCode })
+    Exception(when (reasonCode) { "data_key_required" -> str(R.string.c440_data_key); "permit_required" -> str(R.string.c430_required); "clock" -> str(R.string.c430_clock); else -> reasonCode })
 
 object Idc {
     private fun file(c: Context) = File(c.filesDir, "idc.sealed")
@@ -224,7 +224,7 @@ object Idc {
                             val item = changes.getJSONObject(i)
                             AccessChange(item.getString("kind"), item.getString("path"), item.optString("change"), item.optString("detail"))
                         })
-                    }, j.optLong("now"), received)
+                    }, j.optLong("now"), received, (o.opt("permit_issued") as? Number)?.toLong())
             },
             (0 until r.length()).map { r.getJSONObject(it) }.map { o ->
                 IdcRequest(o.getString("id"), o.getString("client"), o.getString("device_label"), o.getInt("hours"), o.optBoolean("phone"), o.optString("device_id"))
@@ -288,8 +288,9 @@ object Idc {
         minutes: Int = 0, epoch: Long? = null, rules: DeviceRules? = null,
         expectedRequest: IdcRequest? = null, extension: String? = null, window: Boolean = false,
         expectedMinutes: Int = 0, expectedTarget: String = "",
-        authorize: Boolean = true) = withContext(Dispatchers.IO) {
+        authorize: Boolean = true, phoneOff: Boolean = false) = withContext(Dispatchers.IO) {
         var remember: Pair<String, String>? = null
+        var narrower = phoneOff
         if (authorize) {
             val st = state(l)
             val req = expectedRequest?.let { review -> st.requests.singleOrNull { it.id == review.id } }
@@ -302,23 +303,26 @@ object Idc {
                 if (target.isNotEmpty()) it.id == target else it.label == (req?.device ?: ext?.device)
             }
             // An AI asks for a computer that is open already: at most the phone is added, the end stays where it is.
-            val open = req != null && d.epoch != null && !d.phoneOnly && (d.shiftUntil ?: 0L) > st.serverNow
+            val clock = System.currentTimeMillis()
+            val now = trustedNow(st.serverNow, clock)
+            val open = req != null && d.epoch != null && !d.phoneOnly && (d.shiftUntil ?: 0L) > now
             val addPhone = open && body.optBoolean("phone") && !d.phone
             val continuing = epoch != null || ext != null || rules != null || open
             val within = window || addPhone
             if (epoch != null && d.epoch != epoch) throw IdcError(409, "expired")
             // A phone without a hardware key still opens computers that no phone protects.
             val able = d.ownerKeys?.isNotEmpty() == true || runCatching { OwnerKey.der }.isSuccess
-            if (d.ownerKeys != null && able && (!open || addPhone) && (rules == null || d.shiftUntil != null && d.rules.widenedBy(rules))) {
-                val clock = System.currentTimeMillis()
-                val now = trustedNow(st.serverNow, clock) ?: throw IdcError(0, "clock")
-                val memory = L10n.app()?.getSharedPreferences("idc_signed", 0)
+            if (d.ownerKeys != null && able && (!open || addPhone) && (rules == null || d.shiftUntil != null)) try {
+                // The server refuses an end that differs from its own time: say what is wrong instead of sending it.
+                if (st.serverNow > 0 && now != st.serverNow) throw IdcError(0, "clock")
+                val memory = checkNotNull(L10n.app()).getSharedPreferences("idc_signed", 0)
                 val slot = l.origin + "|" + d.id
-                val signed = Signed.parse(memory?.getString(slot, null))?.takeIf { continuing && it.epoch == d.epoch }
-                val own = memory?.getString("rules|$slot", null)?.takeIf { it.length == 4 }?.let {
+                val signed = Signed.parse(memory.getString(slot, null))?.takeIf { continuing && it.epoch == d.epoch }
+                val own = memory.getString("rules|$slot", null)?.takeIf { it.length == 4 }?.let {
                     DeviceRules(readonly = it[0] == '1', workspaceOnly = it[1] == '1', filesHome = it[2] == '1', readonlyScreen = it[3] == '1') }
                 val duration = req?.hours?.let { Math.multiplyExact(it, 60) } ?: ext?.minutes ?: minutes
                 val asked = when {
+                    phoneOff -> false
                     within -> true
                     signed != null -> signed.scope == "terminal-session-android" || signed.scope == "phone-session"
                     continuing -> d.phone
@@ -332,17 +336,35 @@ object Idc {
                 }
                 // The time of the phone is over: it does not come back with a longer access.
                 val phone = asked && (phoneEnd == 0L || phoneEnd > now)
+                val counter = "issued|" + l.origin.lowercase().trimEnd('/') + "|" + d.id
+                // Reserve before signing, even if the response is lost.
+                val issued = synchronized(memory) {
+                    val next = nextIssued(now, memory.getLong(counter, 0L), d.permitIssued) ?: throw IdcError(0, "clock")
+                    check(memory.edit().putLong(counter, next).commit())
+                    next
+                }
                 val p = permit(l.origin, d.id, now, duration, rules ?: d.rules.withOwn(own),
                     if (continuing) requireNotNull(d.epoch) else null,
                     if (within || rules != null) requireNotNull(d.shiftUntil) else null,
                     phone, if (continuing) d.phoneOnly else body.optBoolean("phone_only"),
-                    phoneEnd, if (continuing) d.readonly else body.optBoolean("readonly"))
+                    phoneEnd, if (continuing) d.readonly else body.optBoolean("readonly"), issued)
                 if (!endAllowed(p.until, clock, p.scope == "workspace-read")) throw IdcError(0, "clock")
                 remember = slot to Signed(p.epoch, p.scope, p.phoneUntil).text()
                 body.put("until", p.until).put("permit", JSONObject(p.wire(ownerId(OwnerKey.der), OwnerKey.sign(p.text()))))
+            } catch (e: Exception) {
+                if (!phoneOff && (rules == null || d.rules.widenedBy(rules))) throw e
             }
+            narrower = phoneOff || rules != null && !d.rules.widenedBy(rules)
         }
-        call(l.origin, "/app/v1/$path", if (rules == null) "POST" else "PUT", l.token, body)
+        val method = if (rules == null) "POST" else "PUT"
+        try {
+            call(l.origin, "/app/v1/$path", method, l.token, body)
+        } catch (e: IdcError) {
+            // Stricter limits are signed so that the earlier signature is void, but they never fail because of a signature.
+            if (!narrower || !body.has("permit")) throw e
+            body.remove("permit"); body.remove("until"); remember = null
+            call(l.origin, "/app/v1/$path", method, l.token, body)
+        }
         // Only what the server has accepted is remembered.
         remember?.let { (key, text) -> L10n.app()?.getSharedPreferences("idc_signed", 0)?.edit()?.putString(key, text)?.apply() }
         if (rules != null) L10n.app()?.getSharedPreferences("idc_signed", 0)?.edit()?.putString("rules|${l.origin}|$device",
@@ -368,7 +390,7 @@ object Idc {
 
     suspend fun phone(l: IdcLink, device: String, epoch: Long, minutes: Int?) =
         access(l, "devices/$device/phone", JSONObject().put("minutes", minutes ?: "end").put("shift_id", epoch),
-            device, minutes ?: 0, epoch, window = true, authorize = minutes != 0)
+            device, minutes ?: 0, epoch, window = true, phoneOff = minutes == 0)
 
     suspend fun extend(l: IdcLink, device: String, epoch: Long, minutes: Int) =
         access(l, "devices/$device/extend", JSONObject().put("minutes", minutes).put("shift_id", epoch), device, minutes, epoch)
@@ -479,6 +501,7 @@ private fun idcMessage(e: Throwable): String {
     val chain = generateSequence(e) { it.cause }.take(6).toList()
     fun has(name: String) = chain.any { it.javaClass.name.endsWith(name) }
     return when {
+        e is IdcError && e.reasonCode == "data_key_required" -> tr(R.string.c440_data_key)
         e is IdcError && e.reasonCode == "permit_required" -> tr(R.string.c430_required)
         e is IdcError && e.reasonCode == "clock" -> tr(R.string.c430_clock)
         e is IdcError && e.code == 401 -> tr(R.string.idc_error_disconnected)
@@ -595,9 +618,11 @@ private fun ExtendAll(active: List<Pair<IdcLink, IdcDevice>>, busy: Boolean, pho
     LaunchedEffect(Unit) { while (true) { now = android.os.SystemClock.elapsedRealtime(); delay(5_000) } }
     val live = active.filter { (_, d) -> !d.readonly && d.epoch != null && (d.shiftUntil ?: 0L) > d.timeAt(now) }
     if (live.isEmpty()) return
+    // The same computer may be open on two servers: for the owner it is one computer.
+    val computers = live.distinctBy { (_, d) -> machineNameKey(d.label) }.size
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (!open) {
-            Action(if (live.size == 1) tr(R.string.common_action_extend) else tr(R.string.idc_extend_all, live.size),
+            Action(if (computers == 1) tr(R.string.common_action_extend) else tr(R.string.idc_extend_all, computers),
                 Modifier.fillMaxWidth(), enabled = !busy) { open = true }
         } else {
             Segments(listOf(tr(R.string.idc_extend_plus_minutes, 15), tr(R.string.idc_extend_plus_hours, 1),
@@ -607,7 +632,8 @@ private fun ExtendAll(active: List<Pair<IdcLink, IdcDevice>>, busy: Boolean, pho
             // C413: the time is added to the end of each access, so every computer gets its own new end.
             val take = live.mapNotNull { (l, d) -> ShiftTime.extend(d.timeAt(now), d.shiftUntil ?: 0L, minutes)?.let { Triple(l, d, it) } }
             if (minutes in 5..720) {
-                take.forEach { (_, d, e) -> Caption((if (live.size > 1) d.label + ": " else "") + tr(R.string.idc_extend_new_end, L10n.time(e.until))) }
+                extendLines(take.map { (_, d, e) -> d.label to e.until }) { L10n.time(it) }.forEach { (name, end) ->
+                    Caption((name?.let { "$it: " } ?: "") + tr(R.string.idc_extend_new_end, end)) }
                 if (take.size < live.size || take.any { it.third.capped }) Caption(tr(R.string.idc_extend_max))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -751,6 +777,31 @@ fun HomePairing(directory: MachineDirectory) {
     error?.let { Caption(idcMessage(it)) }
 }
 
+@Composable
+private fun AccessRequests(l: IdcLink, requests: List<IdcRequest>, busy: Boolean, act: (suspend () -> Unit) -> Unit) {
+    val p = LocalPalette.current
+    requests.forEach { r ->
+        var phone by remember(l.origin, r) { mutableStateOf(r.phone) }
+        Panel(highlight = true) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(p.accentSoft), contentAlignment = Alignment.Center) { Icon(Glyph.Shield, p.accent, 22.dp) }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Txt(r.client, 16, bold = true, maxLines = 1)
+                    Caption(if (r.phone) tr(R.string.idc_request_access_with_phone, r.device, r.hours)
+                        else tr(R.string.idc_request_access, r.device, r.hours))
+                }
+            }
+            // C414: the AI did not ask for the phone; the owner may add it to this one request.
+            if (!r.phone) CheckRow(phone, tr(R.string.idc_phone_debugging)) { phone = !phone }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Action(tr(R.string.idc_deny_request), Modifier.weight(1f), enabled = !busy) { act { Idc.decide(l, r, false, false) } }
+                Action(tr(R.string.common_action_allow), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy) { act { Idc.decide(l, r, true, phone) } }
+            }
+        }
+    }
+}
+
 /** AI access: requests first (they wait for the owner), then machines and shifts, then shift settings and servers. */
 @Composable
 fun IdcScreen(directory: MachineDirectory) {
@@ -835,6 +886,7 @@ fun IdcScreen(directory: MachineDirectory) {
     val total = (hText.toIntOrNull() ?: 0) * 60 + (mText.toIntOrNull() ?: 0)
     val effective = if (custom) total else minutes
     val st = state
+    if (st != null) AccessRequests(l, st.requests, busy, ::act)
     Section(tr(R.string.idc_section_open))
     Panel {
         Segments(listOf(duration(60), duration(480), duration(720), tr(R.string.idc_duration_custom)),
@@ -862,8 +914,8 @@ fun IdcScreen(directory: MachineDirectory) {
                 }
             }
         }
-        if (st.requests.isNotEmpty() || st.extensions.isNotEmpty())
-            Section(tr(R.string.idc_section_requests), trailing = { Badge((st.requests.size + st.extensions.size).toString(), p.warn) })
+        if (st.extensions.isNotEmpty())
+            Section(tr(R.string.idc_section_requests), trailing = { Badge(st.extensions.size.toString(), p.warn) })
         st.extensions.forEach { x ->
             Panel(highlight = true) {
                 Txt(tr(R.string.idc_requests_extension, x.client), 16, bold = true)
@@ -872,26 +924,6 @@ fun IdcScreen(directory: MachineDirectory) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Action(tr(R.string.common_action_no), Modifier.weight(1f), enabled = !busy) { act { Idc.extension(l, x.id, false, x.minutes, x.deviceId.ifEmpty { x.device }) } }
                     Action(tr(R.string.common_action_extend), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy) { act { Idc.extension(l, x.id, true, x.minutes, x.deviceId.ifEmpty { x.device }) } }
-                }
-            }
-        }
-        st.requests.forEach { r ->
-            var phone by remember(r.id) { mutableStateOf(r.phone) }
-            Panel(highlight = true) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(p.accentSoft), contentAlignment = Alignment.Center) { Icon(Glyph.Shield, p.accent, 22.dp) }
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Txt(r.client, 16, bold = true, maxLines = 1)
-                        Caption(if (r.phone) tr(R.string.idc_request_access_with_phone, r.device, r.hours)
-                            else tr(R.string.idc_request_access, r.device, r.hours))
-                    }
-                }
-                // C414: the AI did not ask for the phone; the owner may add it to this one request.
-                if (!r.phone) CheckRow(phone, tr(R.string.idc_phone_debugging)) { phone = !phone }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Action(tr(R.string.idc_deny_request), Modifier.weight(1f), enabled = !busy) { act { Idc.decide(l, r, false, false) } }
-                    Action(tr(R.string.common_action_allow), Modifier.weight(1f), kind = Kind.Primary, enabled = !busy) { act { Idc.decide(l, r, true, phone) } }
                 }
             }
         }
@@ -1103,7 +1135,14 @@ class MachineDirectory(val links: List<IdcLink>) {
             states[link]?.pendingDevices.orEmpty().map { link to it }
         }
         val remote = links.flatMap { server ->
-            states[server]?.devices.orEmpty().map { RemoteMachine(server, it, server !in errors) }
+            val state = states[server] ?: return@flatMap emptyList()
+            state.devices.map { d ->
+                val waiting = state.requests.filter { r ->
+                    if (r.deviceId.isNotEmpty()) r.deviceId == d.id
+                    else state.devices.singleOrNull { it.label == r.device } == d
+                }
+                RemoteMachine(server, d, server !in errors, waiting)
+            }
         }
         val devs = mergeMachines(emptyList(), remote, { it.device.id }, { it.device.label },
             { it.priority }).map { it.device }
@@ -1235,8 +1274,14 @@ fun IdcHero(directory: MachineDirectory, open: () -> Unit) {
                 extending = true
                 extendError = null
                 scope.launch {
-                    try { list.forEach { (link, device, m) -> Idc.extend(link, device.id, requireNotNull(device.epoch), m) } }
-                    catch (e: Exception) { extendError = e }
+                    try {
+                        // A server that does not answer must not keep the others from being prolonged.
+                        list.forEach { (link, device, m) ->
+                            try { Idc.extend(link, device.id, requireNotNull(device.epoch), m) }
+                            catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                            catch (e: Exception) { extendError = e }
+                        }
+                    }
                     finally { extending = false; directory.refresh++ }
                 }
             }
@@ -1551,6 +1596,7 @@ object ScenarioRun {
 
 /** "UPDATED a -> b", "UPDATED b", "INSTALLED b", "BUSY" from the install script, in the app's language. */
 internal fun updateLine(name: String, raw: String): String {
+    Regex("""CODE:\s*(\S+)""").find(raw)?.let { return str(R.string.c443_installed, name, it.groupValues[1]) }
     Regex("""(?:UPDATED|INSTALLED)\s+(\S+)\s*->\s*(\S+)""").find(raw)?.let { m ->
         val (a, b) = m.destructured
         return if (a == b) str(R.string.idc_scen_upd_same, name, b) else str(R.string.idc_scen_upd_from_to, name, a, b)
@@ -1565,14 +1611,22 @@ private fun Scenarios() {
     val c = LocalContext.current.applicationContext
     val p = LocalPalette.current
     var ask by remember { mutableStateOf(false) }
+    var open by rememberSaveable { mutableStateOf(false) }
+    var target by rememberSaveable { mutableStateOf("") }
+    val all by remember { KassentraData.devices(c) }.collectAsState(initial = emptyList())
+    val one = all.firstOrNull { it.id == target }
+    suspend fun chosen(): List<Device> = runCatching { KassentraData.devices(c).first() }.getOrDefault(emptyList()).filter { one == null || it.id == one.id }
     Panel {
-        Txt(tr(R.string.idc_scen_title), 17, display = true, bold = true)
+        Collapse(tr(R.string.c443_title), if (ScenarioRun.busy) ScenarioRun.title else tr(R.string.c443_summary), open) { open = !open }
+        if (open) {
         Caption(tr(R.string.idc_scen_note))
-        Action(tr(R.string.idc_scen_check), Modifier.fillMaxWidth(), enabled = !ScenarioRun.busy) {
-            ScenarioRun.busy = true; ScenarioRun.title = str(R.string.idc_scen_check); ScenarioRun.lines = emptyList(); ScenarioRun.health = emptyList()
+        if (all.size > 1) Dropdown(one?.name ?: tr(R.string.idc_scen_title), listOf(DropdownItem(tr(R.string.idc_scen_title), one == null)) + all.map { DropdownItem(it.name, it.id == one?.id) },
+            { target = if (it == 0) "" else all[it - 1].id; ask = false }, Modifier.fillMaxWidth(), tr(R.string.c443_computer), enabled = !ScenarioRun.busy)
+        Action(tr(R.string.c443_check), Modifier.fillMaxWidth(), enabled = !ScenarioRun.busy) {
+            ScenarioRun.busy = true; ScenarioRun.title = str(R.string.c443_check); ScenarioRun.lines = emptyList(); ScenarioRun.health = emptyList()
             ScenarioRun.scope.launch {
                 // C347: Linux scripts; Windows is told apart by the computer itself, not by the owner's "OS" words.
-                val list = runCatching { KassentraData.devices(c).first() }.getOrDefault(emptyList()).filter { !it.os.contains("windows", true) && runCatching { !ServiceUpdate.isWindows(c, it) }.getOrDefault(true) }
+                val list = chosen().filter { !it.os.contains("windows", true) && runCatching { !ServiceUpdate.isWindows(c, it) }.getOrDefault(true) }
                 for (d in list) {
                     val found = runCatching { MachineAlerts.findings(MachineAlerts.parse(ShellChannel.run(c, d.id, MachineAlerts.SCRIPT, max = 8192, timeoutSec = 15))) }.getOrNull()
                     ScenarioRun.health = ScenarioRun.health + (d.name to found)
@@ -1581,13 +1635,36 @@ private fun Scenarios() {
                 ScenarioRun.busy = false
             }
         }
-        if (!ask) Action(tr(R.string.idc_scen_update), Modifier.fillMaxWidth(), enabled = !ScenarioRun.busy) { ask = true }
+        Action(tr(R.string.c443_version), Modifier.fillMaxWidth(), enabled = !ScenarioRun.busy) {
+            ScenarioRun.busy = true; ScenarioRun.title = str(R.string.c443_version); ScenarioRun.lines = emptyList(); ScenarioRun.health = emptyList(); ScenarioRun.progress = -1
+            ScenarioRun.scope.launch {
+                val latest = ServiceUpdate.latest(c)
+                val out = mutableListOf((latest?.let { str(R.string.c443_newest, it) } ?: str(R.string.idc_scen_no_bundle)) to (latest != null))
+                ScenarioRun.lines = out.toList()
+                for (d in chosen()) {
+                    out += runCatching {
+                        val win = ServiceUpdate.isWindows(c, d)
+                        val now = ServiceUpdate.installed(c, d, win)
+                        when {
+                            now == null -> str(if (win) R.string.c443_none_windows else R.string.c443_none, d.name) to false
+                            !now.running -> str(R.string.c443_stopped, d.name, now.version) to false
+                            latest == null -> "${d.name}: ${now.version}" to true
+                            now.version == latest -> str(R.string.idc_scen_upd_same, d.name, now.version) to true
+                            else -> str(R.string.c443_old, d.name, now.version) to false
+                        }
+                    }.getOrElse { str(R.string.idc_scen_unreachable, d.name) to false }
+                    ScenarioRun.lines = out.toList()
+                }
+                ScenarioRun.busy = false
+            }
+        }
+        if (!ask) Action(tr(R.string.c443_update), Modifier.fillMaxWidth(), enabled = !ScenarioRun.busy) { ask = true }
         else {
             Caption(tr(R.string.idc_scen_update_note))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Action(tr(R.string.common_action_cancel), Modifier.weight(1f)) { ask = false }
                 Action(tr(R.string.idc_scen_update_go), Modifier.weight(1f), kind = Kind.Primary, enabled = !ScenarioRun.busy) {
-                    ask = false; ScenarioRun.busy = true; ScenarioRun.title = str(R.string.idc_scen_update); ScenarioRun.health = emptyList(); ScenarioRun.progress = 0; ScenarioRun.lines = listOf(str(R.string.idc_scen_downloading) to true)
+                    ask = false; ScenarioRun.busy = true; ScenarioRun.title = str(R.string.c443_update); ScenarioRun.health = emptyList(); ScenarioRun.progress = 0; ScenarioRun.lines = listOf(str(R.string.idc_scen_downloading) to true)
                     ScenarioRun.scope.launch {
                         var failure = R.string.idc_scen_no_bundle
                         val b = ServiceUpdate.fetch(c) { failure = R.string.c420_signature }
@@ -1596,7 +1673,7 @@ private fun Scenarios() {
                         val out = mutableListOf(str(R.string.idc_scen_bundle, ServiceUpdate.version(b.name)) to true)
                         ScenarioRun.lines = out.toList()
                         // C345: Windows machines too; the system is asked from the computer, the Windows service is fetched once.
-                        val list = runCatching { KassentraData.devices(c).first() }.getOrDefault(emptyList())
+                        val list = chosen()
                         var winBundle: ServiceUpdate.Bundle? = null
                         var done = 0; var good = 0
                         for (d in list) {
@@ -1610,17 +1687,20 @@ private fun Scenarios() {
                             }
                             val wb = winBundle
                             if (win && wb == null) { out += (d.name + ": " + str(failure)) to false; ScenarioRun.lines = out.toList(); continue }
+                            if (win && runCatching { ServiceUpdate.installed(c, d, true) == null }.getOrDefault(false)) {
+                                out += str(R.string.c443_none_windows, d.name) to false; ScenarioRun.lines = out.toList(); continue
+                            }
                             val r = runCatching { if (win && wb != null) ServiceUpdate.installWindows(c, d, wb) else ServiceUpdate.install(c, d, b) }
                             out += r.fold({ t ->
                                 val last = t.lines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("RC=") }
-                                val ok = last.any { it.startsWith("UPDATED") || it.startsWith("INSTALLED") }
+                                val ok = last.any { it.startsWith("UPDATED") || it.startsWith("INSTALLED") || it.startsWith("CODE:") }
                                 if (ok) good++
-                                updateLine(d.name, last.lastOrNull { it.startsWith("UPDATED") || it.startsWith("INSTALLED") || it.contains("BUSY") || it.contains("ERROR") } ?: last.lastOrNull() ?: "?") to ok
+                                updateLine(d.name, last.lastOrNull { it.startsWith("CODE:") } ?: last.lastOrNull { it.startsWith("UPDATED") || it.startsWith("INSTALLED") || it.contains("BUSY") || it.contains("ERROR") } ?: last.lastOrNull() ?: "?") to ok
                             }, { str(R.string.idc_scen_unreachable, d.name) to false })
                             ScenarioRun.lines = out.toList()
                         }
                         // Computers of the servers that have no SSH profile here are named, or the count looks as if they were forgotten.
-                        val known = Idc.links(c).flatMap { l -> runCatching { Idc.state(l).devices.map { it.label } }.getOrDefault(emptyList()) }
+                        val known = if (one != null) emptyList() else Idc.links(c).flatMap { l -> runCatching { Idc.state(l).devices.map { it.label } }.getOrDefault(emptyList()) }
                         known.distinct().filter { sshProfileFor(it, list) == null }.forEach { out += str(R.string.c433_no_profile, it) to false }
                         ScenarioRun.lines = out.toList()
                         ScenarioRun.progress = 100
@@ -1633,13 +1713,13 @@ private fun Scenarios() {
         }
         var query by remember { mutableStateOf("") }
         Field(query, { query = it.take(80) }, tr(R.string.idc_scen_find_hint), singleLine = true, ltr = true)
-        Action(tr(R.string.idc_scen_find), Modifier.fillMaxWidth(), enabled = !ScenarioRun.busy && query.isNotBlank()) {
-            ScenarioRun.busy = true; ScenarioRun.title = str(R.string.idc_scen_find); ScenarioRun.lines = emptyList(); ScenarioRun.health = emptyList()
+        Action(tr(R.string.c443_find), Modifier.fillMaxWidth(), enabled = !ScenarioRun.busy && query.isNotBlank()) {
+            ScenarioRun.busy = true; ScenarioRun.title = str(R.string.c443_find); ScenarioRun.lines = emptyList(); ScenarioRun.health = emptyList()
             val q = query.trim()
             ScenarioRun.scope.launch {
                 val out = mutableListOf<Pair<String, Boolean>>()
                 // C347: Linux scripts; Windows is told apart by the computer itself, not by the owner's "OS" words.
-                val list = runCatching { KassentraData.devices(c).first() }.getOrDefault(emptyList()).filter { !it.os.contains("windows", true) && runCatching { !ServiceUpdate.isWindows(c, it) }.getOrDefault(true) }
+                val list = chosen().filter { !it.os.contains("windows", true) && runCatching { !ServiceUpdate.isWindows(c, it) }.getOrDefault(true) }
                 // The name goes in single quotes; a quote inside it is closed, escaped and opened again.
                 val pat = "'*" + q.replace("'", "'\\''") + "*'"
                 val script = "find \"\$HOME\" -xdev \\( -name .cache -o -name node_modules -o -name .git -o -name .gradle \\) -prune -o -iname $pat -print 2>/dev/null | head -n 40"
@@ -1655,17 +1735,18 @@ private fun Scenarios() {
                 ScenarioRun.busy = false
             }
         }
+        }
         if (ScenarioRun.busy && ScenarioRun.progress in 0..100) {
             Txt(tr(R.string.idc_scen_upd_progress, ScenarioRun.progress), 14, p.accent, bold = true)
             Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(p.raised)) {
                 Box(Modifier.fillMaxWidth(ScenarioRun.progress / 100f).height(6.dp).clip(RoundedCornerShape(3.dp)).background(p.accent))
             }
         }
-        if (ScenarioRun.health.isNotEmpty()) {
+        if (open && ScenarioRun.health.isNotEmpty()) {
             Txt(ScenarioRun.title, 14, bold = true)
             ScenarioRun.health.forEach { (name, found) -> HealthList(name, found) }
         }
-        if (ScenarioRun.lines.isNotEmpty()) {
+        if (open && ScenarioRun.lines.isNotEmpty()) {
             Txt(ScenarioRun.title, 14, bold = true)
             ScenarioRun.lines.forEach { (t, ok) -> Ltr { Caption(t, if (ok) p.ok else p.bad) } }
         }
@@ -1833,7 +1914,8 @@ private fun JournalRestore(d: IdcDevice, id: String) {
     note?.let { (text, ok) -> Caption(text, if (ok) p.ok else p.bad) }
 }
 
-data class RemoteMachine(val link: IdcLink, val device: IdcDevice, val fresh: Boolean = true) {
+data class RemoteMachine(val link: IdcLink, val device: IdcDevice, val fresh: Boolean = true,
+                         val requests: List<IdcRequest> = emptyList()) {
     val priority = when {
         !fresh -> -1
         device.shiftUntil != null -> 2
@@ -1844,9 +1926,8 @@ data class RemoteMachine(val link: IdcLink, val device: IdcDevice, val fresh: Bo
 }
 
 @Composable
-fun RemoteCard(machine: RemoteMachine, directory: MachineDirectory, add: (String) -> Unit,
-               select: (() -> Unit)? = null) = key(machine.link.origin, machine.device.id) {
-    val c = LocalContext.current
+private fun MachineAction(directory: MachineDirectory,
+    content: @Composable (Boolean, Throwable?, (suspend () -> Unit) -> Unit) -> Unit) {
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<Throwable?>(null) }
@@ -1860,12 +1941,29 @@ fun RemoteCard(machine: RemoteMachine, directory: MachineDirectory, add: (String
             finally { busy = false }
         }
     }
-    ShiftPanel(machine.link, machine.device, busy || !machine.fresh, IdcPrefs.minutes(c), IdcPrefs.what(c), ::act, removable = false) { _, _ ->
-        if (!machine.fresh) Caption(tr(R.string.idc_server_unavailable))
+    content(busy, error, ::act)
+}
+
+@Composable
+fun MachineRequests(machine: RemoteMachine, directory: MachineDirectory) = key(machine.link.origin, machine.device.id) {
+    MachineAction(directory) { busy, error, act ->
+        AccessRequests(machine.link, machine.requests, busy, act)
         error?.let { Caption(idcMessage(it)) }
-        if (select != null) Action(tr(R.string.common_action_select), Modifier.fillMaxWidth()) { select() }
-        Caption(tr(R.string.idc_add_ssh_hint))
-        Action(tr(R.string.idc_add_ssh), Modifier.fillMaxWidth()) { add(machine.device.label) }
+    }
+}
+
+@Composable
+fun RemoteCard(machine: RemoteMachine, directory: MachineDirectory, add: (String) -> Unit,
+               select: (() -> Unit)? = null) = key(machine.link.origin, machine.device.id) {
+    val c = LocalContext.current
+    MachineAction(directory) { busy, error, act ->
+        ShiftPanel(machine.link, machine.device, busy || !machine.fresh, IdcPrefs.minutes(c), IdcPrefs.what(c), act, removable = false) { _, _ ->
+            if (!machine.fresh) Caption(tr(R.string.idc_server_unavailable))
+            error?.let { Caption(idcMessage(it)) }
+            if (select != null) Action(tr(R.string.common_action_select), Modifier.fillMaxWidth()) { select() }
+            Caption(tr(R.string.idc_add_ssh_hint))
+            Action(tr(R.string.idc_add_ssh), Modifier.fillMaxWidth()) { add(machine.device.label) }
+        }
     }
 }
 

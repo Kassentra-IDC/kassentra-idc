@@ -12,7 +12,7 @@ const A="99999999-9999-4999-8999-999999999999",TOKEN="9".repeat(64),APP="a".repe
 const form=o=>new URLSearchParams(o).toString();
 async function setup(t,extra={}){
   const {sqlite,db}=openDatabase(":memory:");t.after(()=>sqlite.close());
-  const env={DB:db,KASSENTRA_LINUX_READ_MODE:"release",IDC_PUBLIC_ORIGIN:O,IDC_OWNER_KEY_SHA256:await sha256(KEY),KASSENTRA_LINUX_READ_CSRF_KEY:"c".repeat(64),IDC_FETCH_CLIENT_METADATA:"0",...extra};
+  const env={IDC_DATA_KEY:btoa("k".repeat(32)),DB:db,KASSENTRA_LINUX_READ_MODE:"release",IDC_PUBLIC_ORIGIN:O,IDC_OWNER_KEY_SHA256:await sha256(KEY),KASSENTRA_LINUX_READ_CSRF_KEY:"c".repeat(64),IDC_FETCH_CLIENT_METADATA:"0",...extra};
   const req=(path,init={})=>entry.fetch(new Request(O+path,{redirect:"manual",...init}),env,{waitUntil(){}});
   const add=(token,kind,client,o={})=>sqlite.prepare("INSERT INTO idc_oauth_tokens(digest,kind,client,owner,expires,created) VALUES(?,?,?,'owner',?,?)").run(createHash("sha256").update(token).digest("hex"),kind,client,o.expires??Date.now()+HOUR,Date.now());
   return {sqlite,db,env,req,add};
@@ -21,7 +21,7 @@ async function machine(x,scope="terminal-session"){
   const owner=await sha256("owner"),digest=await deviceDigest(TOKEN),reg=new DeviceRegistry(x.db);
   await reg.register(owner,A,digest);const until=Date.now()+HOUR,dev=await reg.auth(A,digest);
   assert.ok(await new LinuxGrant(x.db).approve(owner,A,digest,dev.generation,until,scope));
-  const q=new DeviceQueue(x.db,undefined,undefined,"linux-read",until,until);
+  const q=new DeviceQueue(x.db,undefined,undefined,"linux-read",until,until,x.env.IDC_DATA_KEY);
   const post=(path,b)=>x.req(path,{method:"POST",headers:J,body:JSON.stringify({device_id:A,token:TOKEN,...b})});
   return {owner,digest,until,q,post,generation:dev.generation};
 }
@@ -139,6 +139,8 @@ test("C421: with the owner's app connected the access request is answered there,
   for(let i=0;i<40&&!r;i++){await new Promise(z=>setTimeout(z,50));r=(await (await own(x,"state")).json()).requests[0]}
   assert.equal((await own(x,"requests/"+r.id,"POST",{decision:"allow"})).status,200);
   const done=await wait;assert.equal(done.result.structuredContent.approved,true);assert.notEqual(done.result.resultType,"input_required");
+  assert.match((await ask()).result.content[0].text,/open already/);
+  assert.equal((await own(x,"devices/"+A+"/shift","DELETE")).status,200);
   const late=await ask();assert.match(late.result.content[0].text,/open this link/);assert.notEqual(late.result.resultType,"input_required");
 });
 

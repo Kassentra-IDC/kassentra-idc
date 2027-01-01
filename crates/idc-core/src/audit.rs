@@ -57,7 +57,7 @@ fn secret_re() -> &'static Regex {
         Regex::new(
             // Значение схемы авторизации (Bearer/Basic/Token) обязательно входит в совпадение:
             // иначе «Authorization: Bearer abc» маскируется до «*** abc» и токен утекает в журнал.
-            r#"(?i)((?:set-)?cookie[ \t]*:[^\r\n]*|https?://[^/\s@]+@|-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----(?s:.*?)(?:-----END [A-Z0-9 ]*PRIVATE KEY-----|\z)|(?:ghp_|github_pat_|gho_|sk-|xox[baprs]-)[a-z0-9_.-]+|AKIA[A-Z0-9]{16}|eyJ[\w-]+\.[\w-]+\.[\w-]+|bearer\s+\S+|(?:password|passwd|secret|token|api[_-]?key|authorization)["'\s:=]+(?:(?:bearer|basic|token)\s+)?\S+)"#,
+            r#"(?i)((?:set-)?cookie[ \t]*:[^\r\n]*|https?://[^/\s@]+@|-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----(?s:.*?)(?:-----END [A-Z0-9 ]*PRIVATE KEY-----|\z)|-----BEGIN PGP PRIVATE KEY BLOCK-----(?s:.*?)(?:-----END PGP PRIVATE KEY BLOCK-----|\z)|\b(?:gh[posr]_|github_pat_|sk[-_]|rk_|whsec_|AIza|ya29\.|glpat-|npm_|pypi-|xox[a-z]*-|SG\.|AGE-SECRET-KEY-1)[a-z0-9_.-]{4,}|\b[0-9]{7,12}:[a-z0-9_-]{16,}|(?:AKIA|ASIA)[A-Z0-9]{16}|eyJ[\w-]+\.[\w-]+\.[\w-]+|bearer\s+\S+|\b(?:[a-z_][a-z0-9_]*_)?(?:password|passwd|secret|token|api[_-]?key)\s*=\s*(?:"[^"\r\n]*"|'[^'\r\n]*')|(?:\b[a-z_][a-z0-9_]*_)?(?:password|passwd|secret|token|api[_-]?key|authorization)["'\s:=]+(?:(?:bearer|basic|token)\s+)?\S+)"#,
         )
         .expect("валидное регулярное выражение масскирования")
     })
@@ -289,5 +289,64 @@ fn private_values_are_masked() {
         "https://user:pass@",
     ] {
         assert_eq!(sanitize(item), "***", "{item}");
+    }
+}
+
+#[test]
+fn credential_formats() {
+    for prefix in [
+        "sk_",
+        "rk_",
+        "whsec_",
+        "ASIA",
+        "AKIA",
+        "AIza",
+        "ya29.",
+        "glpat-",
+        "npm_",
+        "pypi-",
+        "xoxe-",
+        "SG.",
+        "123456789:",
+        "AGE-SECRET-KEY-1",
+        "ghp_",
+        "gho_",
+        "ghs_",
+        "ghr_",
+        "github_pat_",
+        "sk-",
+        "sk-ant-",
+        "eyJheader.payload.",
+        "API_TOKEN=",
+        "PASSWORD=",
+    ] {
+        let value = [prefix, "ABCDEFGHIJKLMNOP"].concat();
+        assert_eq!(sanitize(&value), "***", "{prefix}");
+    }
+    for key in ["password", "token"] {
+        assert_eq!(
+            sanitize(&format!("https://host/?{key}=example")),
+            "https://host/?***"
+        );
+    }
+    assert_eq!(sanitize(&["DB_PASSWORD=", "'a b c'"].concat()), "***");
+    let pgp = [
+        "-----BEGIN PGP ",
+        "PRIVATE KEY BLOCK-----\nexample\n-----END PGP ",
+        "PRIVATE KEY BLOCK-----",
+    ]
+    .concat();
+    assert_eq!(sanitize(&pgp), "***");
+}
+
+#[test]
+fn ordinary_values() {
+    for text in [
+        "ordinary text",
+        "/home/user/task-list/file.txt",
+        "cba67890456789abcdef12345678901234567890",
+        "12345678-abcd-4321-8123-123456789abc",
+    ] {
+        assert_eq!(sanitize(text), text);
     }
 }

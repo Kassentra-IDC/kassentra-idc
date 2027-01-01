@@ -54,7 +54,7 @@
     <string name="help_q_access_extend">如何延长班次？</string>
     <string name="help_a_access_extend">1) 在首页或“AI 访问”中，在你需要的电脑旁点“延长”。\n2) 选择 +15 分钟、+1 小时或 +4 小时，或输入 5 到 720 分钟。时间会加到当前的结束时间上；班次从现在起最长 12 小时。\n3) 核对新的结束时间并确认。\n= 电脑卡片会显示新的结束时间。\n! 结束前 10 分钟，可以从通知中延长。如果 AI 自己请求更多时间，决定权仍在你手中。点“停止”之后，需要开启新的班次。</string>
     <string name="help_q_access_requests">请求从哪里来？</string>
-    <string name="help_a_access_requests">AI 请求访问时，服务器上会出现一条请求。你会在“AI 访问”中看到它，并收到通知，同时首页顶部栏会变成橙色。“允许”会按请求中的时长开启班次，“驳回”则拒绝请求。</string>
+    <string name="help_a_access_requests">AI 请求访问时，服务器上会出现一条请求。你会在“AI 访问”中看到它，并收到通知，同时首页顶部栏会变成橙色。“允许”会按请求中的时长开启班次，“驳回”则拒绝请求。\n! 如果你自己开放了这台电脑的访问，等待中的请求会消失。对其中一个点“允许”，其余的也一并处理。</string>
     <string name="help_q_access_server_where">服务器在哪里运行？</string>
     <string name="help_a_access_server_where">服务器以 kassentra-idc-server 服务运行在你的电脑上，并通过 Tailscale Funnel 从互联网访问。连接后它也可在 Cloudflare 云中运行。应用两者都支持。重命名、添加或断开服务器：在「AI 访问」底部 →「服务器」。</string>
     <string name="help_q_access_connect_app">如何将应用连接到服务器？</string>
@@ -334,9 +334,9 @@
     <string name="help_q_access_fingerprint">“允许”可以要求指纹吗？</string>
     <string name="help_a_access_fingerprint">1) 打开「更多」→「设置」→「安全」。\n2) 开启「用指纹确认」。\n= 对危险操作点「允许」前，手机会要求指纹或屏幕锁。通知中只剩「拒绝」：允许需在应用内操作。</string>
     <string name="help_q_files_search">如何按名称查找文件？</string>
-    <string name="help_a_files_search">1) 在“文件”中打开一个文件夹（电脑或手机）。\n2) 在“按名称搜索”中输入部分名称：列表只显示匹配项。\n3) 点“在子文件夹中搜索”深入查找；“停止”可中止。\n= 找到的文件会显示路径；点一下打开所在文件夹并选中文件。\n? 支持 * 和 ? 通配符，例如 *.pdf。要同时在所有电脑上查找，请用“AI 访问”中的“所有电脑”。</string>
-    <string name="help_q_access_all">如何一次检查或更新所有电脑？</string>
-    <string name="help_a_access_all">“AI 访问”中的“所有电脑”区块作用于“设备”→“配置”中每台 Linux 和 SteamOS 电脑，通过 SSH，无需 AI：\n1)“检查所有电脑”：每台电脑的磁盘、温度和失败的服务，每项一行。绿色正常，黄色值得留意，橙色即将出问题，红色有问题，灰色表示没有响应。\n2)“在所有电脑上更新服务”：把你服务器上的最新服务安装到每台电脑；正由 AI 工作的电脑会被跳过。\n3)“在所有电脑上查找”：按文件名查找，每台电脑最多前 40 个结果。\n! 更新只保存在你自己电脑上的服务器中，云端服务器没有。</string>
+    <string name="help_a_files_search">1) 在“文件”中打开一个文件夹（电脑或手机）。\n2) 在“按名称搜索”中输入部分名称：列表只显示匹配项。\n3) 点“在子文件夹中搜索”深入查找；“停止”可中止。\n= 找到的文件会显示路径；点一下打开所在文件夹并选中文件。\n? 支持 * 和 ? 通配符，例如 *.pdf。要同时在维护上查找，请用“AI 访问”中的“维护”。</string>
+    <string name="help_q_access_all">如何检查电脑或更新服务？</string>
+    <string name="help_a_access_all">在“AI 访问”中打开“维护”，选择“设备”→“配置”中的一台或全部电脑；通过 SSH 运行，无需 AI：\n1)“检查状态”：磁盘、温度和失败的服务。绿色正常，黄色值得留意，橙色即将出问题，红色有问题，灰色表示没有响应。适用于 Linux 和 SteamOS。\n2)“检查服务版本”：已安装的版本以及是否有更新。\n3)“安装或更新服务”：使用你服务器上的最新版本。正由 AI 工作的电脑会被跳过。没有服务的 Linux 电脑会安装它，然后在“首页”确认代码。没有服务的 Windows 需要安装向导。\n4)“查找文件”：每台电脑最多前 40 个结果，适用于 Linux 和 SteamOS。\n! 更新只保存在你自己电脑上的服务器中，云端服务器没有。</string>
     <string name="help_q_access_alerts">应用会提醒我磁盘满了或过热吗？</string>
     <string name="help_a_access_alerts">会，只要开启了 AI 请求通知。应用每 30 分钟通过 SSH 检查每台 Linux 和 SteamOS 电脑：磁盘占用 90%、温度达 85 °C、服务失败。每项提醒 12 小时内最多一次。可在“需要确认的操作”→“电脑提醒”中关闭。</string>
     <string name="help_q_ai_tools_new">开启访问时 AI 还能做什么？</string>

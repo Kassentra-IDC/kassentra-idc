@@ -1,0 +1,15 @@
+<resources>
+    <string name="c443_title">תחזוקה</string>
+    <string name="c443_summary">בדיקה, גרסת השירות, עדכון, חיפוש קובץ</string>
+    <string name="c443_computer">מחשב</string>
+    <string name="c443_check">בדיקת המצב</string>
+    <string name="c443_version">בדיקת גרסת השירות</string>
+    <string name="c443_update">התקנה או עדכון של השירות</string>
+    <string name="c443_find">חיפוש קובץ</string>
+    <string name="c443_newest">הגרסה האחרונה: %1$s</string>
+    <string name="c443_old">%1$s: %2$s, יש גרסה חדשה יותר</string>
+    <string name="c443_stopped">%1$s: %2$s, השירות לא פועל</string>
+    <string name="c443_none">%1$s: אין שירות. לחצו על ״התקנה או עדכון של השירות״.</string>
+    <string name="c443_none_windows">%1$s: אין שירות. ב־Windows יש להשתמש באשף ההתקנה.</string>
+    <string name="c443_installed">%1$s: הותקן. אשרו את המחשב החדש ב״דף הבית״, קוד %2$s</string>
+</resources>

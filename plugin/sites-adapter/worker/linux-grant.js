@@ -1,4 +1,4 @@
-import {running,pending,pinGuard} from "../server/permits.js";
+import {running,pending,pinGuard,settle} from "../server/permits.js";
 // Separate, immutable capability epochs. No old permission can be revived.
 const nowSql="(CAST(strftime('%s','now') AS INTEGER)*1000 + CAST(substr(strftime('%f','now'),4,3) AS INTEGER))";
 export class LinuxGrant {
@@ -25,7 +25,7 @@ export class LinuxGrant {
     if(scope==="terminal-command"?typeof commandHash!=="string"||!/^[0-9a-f]{64}$/.test(commandHash):commandHash!==null)return false;
     const {owner:user,rid=null,permit=null,priorStop=null}=guard||{};
     const proof=permit?JSON.stringify(permit):null;
-    return Boolean(await this.stmt(
+    const opened=Boolean(await this.stmt(
       "INSERT OR IGNORE INTO stage1b_linux_grant_epochs(device,owner,generation,granted,expires,scope,command_hash"+(guard?",permit,access_request,phone_until,resume_owner":"")+(only?",computer_off":"")+") "+
       "SELECT a.device,a.owner,a.generation,"+nowSql+",?,?,?"+(guard?",?,?,?,?":"")+(only?",1":"")+" FROM stage1b_active_devices a WHERE a.owner=? AND a.device=? AND a.generation=? AND a.digest=? "+
       (guard?`AND (${running} OR EXISTS(SELECT 1 FROM idc_owner_safety WHERE owner=? AND stopped=1 AND updated=?)) AND ${pending} AND ${pinGuard} AND NOT EXISTS(SELECT 1 FROM stage1b_linux_authorized_devices_v3 WHERE device=a.device) `:"")+
@@ -35,6 +35,8 @@ export class LinuxGrant {
       "AND NOT EXISTS(SELECT 1 FROM stage1b_linux_grant_epochs g WHERE g.device=a.device AND g.generation=a.generation AND (g.expires=? OR g.granted>"+nowSql+" OR (g.revoked=0 AND g.expires>"+nowSql+"))) "+
       "AND (SELECT count(*) FROM stage1b_linux_grant_epochs g WHERE g.device=a.device AND g.generation=a.generation)<4096 RETURNING device",
       until,only?"terminal-session-android":scope,commandHash,...(guard?[proof,rid,permit?.phone_until||null,priorStop?user:null]:[]),owner,id,generation,digest,...(guard?[user,user,priorStop?.updated??null,rid,rid,user,id,proof,id]:[]),until,until,until).first());
+    if(opened&&guard)await settle(this.db,id);
+    return opened;
   }
   async revoke(owner,id,digest,generation,until){
     return Boolean(await this.stmt(

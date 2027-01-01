@@ -2,6 +2,38 @@
 
 **English** · **[Русский](CHANGELOG.ru.md)**
 
+## 0.1.8
+
+**The third security update. Nothing new to confirm and no new windows: the protection works quietly.**
+
+**How to update:** the server first (take the new code and run `sh scripts/idc-server.sh local` or `sh scripts/idc-server.sh cloudflare` again), then the app, then the program on your computers.
+
+**Fixed: security**
+- The newest signature wins. Once your phone has signed a new access or new limits, every earlier signature is void, also after a restart. An old, wider permission cannot be brought back.
+- What you take back during an open access reaches the computer within about half a minute, not only at the next access.
+- The AI file tools never reach the folders of Kassentra IDC itself: its keys, settings and limits. This holds even when the whole home folder is allowed.
+- «Phone only» is now checked by the computer too: no files go between the phone and the computer.
+- The schedule follows the clock of your phone, whatever time the server tells.
+- The server always encrypts commands and results. A server on your own computer makes the missing key itself; on Cloudflare the setup script adds it.
+- In «Read only» the list of AI programs no longer starts them to ask for a version.
+- «Review» after an access notices more: more login files, a Git hook that was only switched on, a changed link. Important changes are never pushed out by a long list.
+- More kinds of keys and tokens are hidden in the journals.
+- When an AI app connects for the first time, the page says that its name is not verified and where it returns to.
+- Importing profiles no longer replaces a computer with the same number or its saved key. Turning the fingerprint for SSH keys on or off is safe even if the phone switches off halfway.
+
+**Improved**
+- One access, one decision. If you open an access yourself, all requests waiting for that computer disappear. If you allow one request, the others disappear too.
+- An AI that asks for a computer that is already open goes on working at once, without a new request.
+- A waiting request is shown at the top, so «Allow» is visible right away.
+- When a computer opens only from the app, the chat says so and tells where to tap. Before, it led to a page that could not help.
+- «All computers» is now «Maintenance» and folds away into one line. Inside you choose one computer or all of them: check the state, check the service version, install or update the service, find a file.
+- A Linux or SteamOS computer without the service gets it right from the app; then you confirm its code on «Home».
+- A computer that is open on two servers is shown once when you prolong access.
+
+**Good to know**
+- An open access still gives the AI the rights of your user, and its commands can read what your user can read.
+- If somebody controls your server, they can hide from the computer that you closed an access. It then runs until the time you signed. Open access for as long as you need, not with a reserve.
+
 ## 0.1.7
 
 **Correction, 31 December:** on Cloudflare the app got «HTTP 500» from a 0.1.7 server. If you use Cloudflare, take the latest code from the `main` branch and run `sh scripts/idc-server.sh cloudflare` again. A server on your own computer is not affected.

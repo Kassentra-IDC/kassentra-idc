@@ -884,3 +884,47 @@ async fn protected_parent_keeps_its_name_in_trusted_profile() {
     assert!(result.is_err());
     assert!(state.is_dir());
 }
+
+#[tokio::test]
+async fn private_tree_is_skipped_and_cannot_be_moved() {
+    let dir = tempfile::tempdir().unwrap();
+    let state = dir.path().join("parent/state");
+    std::fs::create_dir_all(&state).unwrap();
+    let file = state.join("hidden");
+    std::fs::write(&file, "hidden").unwrap();
+    let visible = dir.path().join("visible");
+    std::fs::write(&visible, "visible").unwrap();
+    for trusted in [false, true] {
+        let mut c = ctx(dir.path());
+        c.guard = Arc::new(
+            Guard::open_with_denied(&[dir.path().into()], trusted, std::slice::from_ref(&state))
+                .unwrap(),
+        );
+        for mode in ["filename", "content"] {
+            let out = call(
+                "idc_search",
+                json!({"path":dir.path(),"pattern":"hidden|visible","mode":mode}),
+                &c,
+            )
+            .await
+            .unwrap();
+            assert_eq!(out["results"].as_array().unwrap().len(), 1);
+        }
+        for (op, args) in [
+            ("idc_file_info", json!({"path":file})),
+            ("idc_read_file", json!({"path":file})),
+            ("idc_write_file", json!({"path":file,"content":"changed"})),
+            (
+                "idc_edit_file",
+                json!({"path":file,"old_string":"hidden","new_string":"changed"}),
+            ),
+            ("idc_move", json!({"from":file,"to":visible})),
+            ("idc_move", json!({"from":visible,"to":state.join("new")})),
+            ("idc_move", json!({"from":state.parent(),"to":visible})),
+            ("idc_move", json!({"from":visible,"to":state.parent()})),
+        ] {
+            let error = call(op, args, &c).await.unwrap_err();
+            assert!(error.contains("Kassentra IDC"), "{op} {error}");
+        }
+    }
+}

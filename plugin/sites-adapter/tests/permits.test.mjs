@@ -16,7 +16,13 @@ import {runInNewContext} from "node:vm";
 const O="https://idc.example.test",A="99999999-9999-4999-8999-999999999999",token="9".repeat(64),app="a".repeat(43),ai="at-5";
 async function setup(t){
   const {sqlite,db}=openDatabase(":memory:");t.after(()=>sqlite.close());
-  const env={DB:db,KASSENTRA_LINUX_READ_MODE:"release",IDC_PUBLIC_ORIGIN:O,IDC_OWNER_KEY_SHA256:await sha256("k".repeat(24)),KASSENTRA_LINUX_READ_CSRF_KEY:"c".repeat(64),IDC_FETCH_CLIENT_METADATA:"0"};
+  const prepare=db.prepare;
+  db.prepare=sql=>{
+    const stmt=prepare(sql),bind=stmt.bind;
+    stmt.bind=(...args)=>{assert.ok(args.length<=100,"D1 bind limit");return bind(...args)};
+    return stmt;
+  };
+  const env={IDC_DATA_KEY:btoa("k".repeat(32)),DB:db,KASSENTRA_LINUX_READ_MODE:"release",IDC_PUBLIC_ORIGIN:O,IDC_OWNER_KEY_SHA256:await sha256("k".repeat(24)),KASSENTRA_LINUX_READ_CSRF_KEY:"c".repeat(64),IDC_FETCH_CLIENT_METADATA:"0"};
   const owner=await sha256("owner"),digest=await deviceDigest(token);
   await new DeviceRegistry(db).register(owner,A,digest);
   const far=Date.now()+86400000;
@@ -174,6 +180,7 @@ test("installer keeps its local key and provisions the worker once",t=>{
  fake("wrangler",`case "$1 $2" in
  "d1 create") echo 12345678-aaaa-bbbb-cccc-123456789abc;;
  "deploy ") echo https://test.workers.dev;;
+ "secret list") if [ -f "$HOME/count" ]; then echo '[{"name":"IDC_DATA_KEY"}]'; else echo "[]"; fi;;
  "secret put") if [ "$3" = IDC_DATA_KEY ]; then wc -c >> "$HOME/count"; else cat >/dev/null; fi;;
  esac`);
  const run=mode=>execFileSync("/bin/sh",["../../scripts/idc-server.sh",mode],{env:{HOME:dir,PATH:bin+":"+dirname(process.execPath)+":/usr/bin:/bin"},stdio:["ignore","pipe","pipe"]}).toString();
@@ -183,6 +190,7 @@ test("installer keeps its local key and provisions the worker once",t=>{
    const output=run("local"),secret=JSON.parse(readFileSync(config)).env.IDC_DATA_KEY;
    assert.ok(secret&&Buffer.from(secret,"base64").length===32&&!output.includes(secret));
    assert.ok(!prior||prior===secret);prior=secret;assert.equal(statSync(config).mode&511,384);
+   if(!i)writeFileSync(dir+"/.config/kassentra-idc-server/cloudflare-data-set","");
    run("cloudflare");
  }
  assert.equal(readFileSync(dir+"/count","utf8").trim(),"44");
@@ -296,6 +304,7 @@ test("card handles host requests and keeps the final decision visible",async t=>
  runInNewContext(page.text.match(/<script>([\s\S]+?)<\/script>/)[1],{parent,document,window:{},addEventListener:(k,f)=>listeners[k]=f});
  const post=data=>listeners.message({source:parent,data:{jsonrpc:"2.0",...data}});
  const show=structuredContent=>post({method:"ui/notifications/tool-result",params:{structuredContent}});
+ show({instructions:"AI access → Allow",device_label:"PC",hours:1});assert.ok(nodes.b.hidden&&nodes.a.hidden);assert.match(nodes.m.textContent,/AI access/);
  show({approval_url:O});
  assert.deepEqual(events.map(m=>m.method),["ui/initialize"]);
  post({id:0,method:"ping"});assert.equal(events.pop().id,0);
@@ -389,4 +398,111 @@ test("the state changes when a report comes and when it is seen",async t=>{
  await send("/device-agent/leftovers",{...dev,epoch:55,ended:56,changes:[{kind:"ssh",path:"a",change:"added"}]});
  assert.notEqual(await h(),a);
  await send("/app/v1/leftovers/seen",{device_id:A,epoch:55});assert.equal(await h(),a);
+});
+
+test("last issued survives closing",async t=>{
+ const {send}=await setup(t),issued=async()=> (await send("/app/v1/state")).j.devices[0].permit_issued;
+ assert.equal(await issued(),null);
+ const until=Date.now()+600000,p=permit(until);
+ await send(base+"shift",{minutes:10,until,permit:p});
+ assert.equal(await issued(),p.issued);
+ await send(base+"shift",null,app,"DELETE");
+ assert.equal(await issued(),p.issued);
+});
+test("Node upgrades a private config once",async t=>{
+ const dir=mkdtempSync("tests/.server-");t.after(()=>rmSync(dir,{recursive:true}));
+ const file=dir+"/config.json",{loadConfig}=await import("../server/node.mjs");
+ writeFileSync(file,'{"env":{"keep":1}}',{mode:0o600});
+ const key=loadConfig(file).env.IDC_DATA_KEY;
+ assert.equal(Buffer.from(key,"base64").length,32);
+ assert.deepEqual(loadConfig(file).env,{keep:1,IDC_DATA_KEY:key});
+ assert.equal(statSync(file).mode&511,384);
+});
+test("missing worker key blocks writes but keeps state",async t=>{
+ const {send,env,sqlite}=await setup(t);delete env.IDC_DATA_KEY;
+ sqlite.prepare("insert into idc_confirmations(id,owner,tool,detail,categories,args_hash,created,expires,sealed) values(?,'owner','x','v1.hidden','[]',?,0,?,1)").run(app,token,Date.now()+60000);
+ for(const path of ["result","blob","leftovers","poll"]){
+  const r=await send("/device-agent/"+path,dev);
+  assert.equal(r.status,503);assert.equal(r.j.error,"data_key_required");
+ }
+ for(const command of ["echo example","rm example"]){
+  const r=await send("/mcp",{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"idc_run",arguments:{device_id:A,command}}},ai);
+  assert.equal(r.status,503);
+ }
+ assert.equal(sqlite.prepare("select count(*) n from idc_confirmations").get().n,1);
+ const state=(await send("/app/v1/state")).j;
+ assert.match(state.warning,/IDC_DATA_KEY/);
+ assert.equal(state.confirmations[0].detail,state.warning);
+ assert.match(await (await entry.fetch(new Request(O+"/login"),env)).text(),/IDC_DATA_KEY/);
+});
+test("plain commands fail before dispatch and finished data is sealed",async t=>{
+ const {db,sqlite,owner,digest,send}=await setup(t);await send(base+"shift",{minutes:10});
+ const key=btoa("K".repeat(32)),q=new DeviceQueue(db,Date.now,undefined,"linux-read",null,null,key);
+ const {row}=await q.enqueue(owner,A,crypto.randomUUID(),"rdc_run",{command:"true"});
+ sqlite.exec("update stage1b_linux_jobs set request_args='{}'");
+ assert.equal(await q.claim(A,digest),null);
+ assert.equal(JSON.parse((await q.get(owner,row.id)).outcome).error,"failed");
+ sqlite.exec("update stage1b_linux_jobs set outcome='{}'");
+ await q.sweep(true);
+ assert.match(sqlite.prepare("select outcome from stage1b_linux_jobs").get().outcome,/^v1\./);
+ const {unseal}=await import("../server/data.js");
+ await assert.rejects(unseal(key,row.id,"request_args","{}"));
+});
+test("pinned access and extension give app instructions",async t=>{
+ const {send,sqlite,env}=await setup(t);await report(send);
+ sqlite.prepare("update idc_owner_apps set last_used=?").run(Date.now());
+ Object.defineProperty(env,"IDC_ACCESS_HOLD_MS",{value:50,configurable:true});
+ const call=async(name,args)=>(await send("/mcp",{jsonrpc:"2.0",id:1,method:"tools/call",params:{name,arguments:{device_id:A,...args}}},ai)).j.result;
+ const r=await call("idc_request_access",{hours:1});
+ assert.match(r.content[0].text,/AI access.*Allow/);assert.doesNotMatch(r.content[0].text,/app-code/);
+ const until=Date.now()+600000;await send(base+"shift",{minutes:10,until,permit:permit(until)});
+ sqlite.exec("update idc_owner_apps set revoked=1");
+ const e=await call("idc_request_extension",{minutes:20,reason:"more"});
+ assert.ok(e.content[0].text.includes(O+"/owner/app-code"));assert.match(e.content[0].text,/AI access.*Allow/);
+ sqlite.prepare("INSERT INTO idc_oauth_tokens(digest,kind,client,owner,expires,created) VALUES(?,'web','browser','owner',?,0)").run(await sha256(app),Date.now()+60000);
+ const {id}=sqlite.prepare("update idc_access_requests set state='pending' returning id").get();
+ const html=await (await entry.fetch(new Request(O+"/owner/access/"+id,{headers:{cookie:"idc_session="+app}}),env)).text();
+ assert.match(html,/AI access.*Allow/);assert.ok(html.includes(O+"/owner/app-code"));assert.doesNotMatch(html,/value="allow"/);
+});
+test("cleanup seals retained legacy data in small batches",async t=>{
+ const {db,sqlite,owner,send,env}=await setup(t);
+ await send(base+"shift",{minutes:10});
+ const q=new DeviceQueue(db,Date.now,undefined,"linux-read",null,null,env.IDC_DATA_KEY);
+ const {row}=await q.enqueue(owner,A,crypto.randomUUID(),"rdc_run",{command:"true"});
+ sqlite.exec("update stage1b_linux_jobs set state='done',outcome='{}'");
+ sqlite.prepare("insert into stage1b_linux_blobs values(?,0,'abcd')").run(row.id);
+ for(let i=1;i<=6;i++)sqlite.prepare("insert into idc_leftovers values(?,?,?,?,?,0,0)").run(owner,A,i,i,'[{"path":"old"}]');
+ sqlite.prepare("insert into idc_confirmations(id,owner,tool,detail,categories,args_hash,created,expires) values(?,'owner','x','old','[]',?,0,1)").run(app,token);
+ await q.sweep(true);
+ assert.match(sqlite.prepare("select data from stage1b_linux_blobs").get().data,/^v1\./);
+ assert.equal(sqlite.prepare("select count(*) n from idc_leftovers where changes glob 'v1.*'").get().n,4);
+ assert.equal(sqlite.prepare("select detail from idc_confirmations").get().detail,"");
+ await q.sweep(true);
+ assert.ok((await send("/app/v1/state")).j.leftovers.every(r=>r.changes[0]?.path==="old"));
+});
+test("a legacy unsigned extension cannot erase the last issued time",async t=>{
+ const {send}=await setup(t),until=Date.now()+600000,p=permit(until);
+ await send(base+"shift",{minutes:10,until,permit:p});
+ assert.equal((await send(base+"extend",{minutes:20})).status,200);
+ assert.equal((await send("/app/v1/state")).j.devices[0].permit_issued,p.issued);
+});
+
+test("C439: an access opened by hand answers every waiting request for that computer",async t=>{
+ const {send}=await setup(t);
+ const call=async(name,args)=>(await send("/mcp",{jsonrpc:"2.0",id:1,method:"tools/call",params:{name,arguments:{device_id:A,...args}}},ai)).j.result;
+ const waiting=async()=>(await send("/app/v1/state")).j;
+ await call("idc_request_access",{hours:12,phone:true});await call("idc_request_access",{hours:1});
+ assert.equal((await waiting()).requests.length,2);
+ assert.equal((await send(base+"shift",{minutes:480})).status,200);
+ const after=await waiting();assert.deepEqual(after.requests,[]);
+ // one "Allow" answers the others too
+ await call("idc_request_access",{hours:1,phone:true});await call("idc_request_access",{hours:8,phone:true});
+ const [one]=(await waiting()).requests;
+ assert.equal((await send("/app/v1/requests/"+one.id,{decision:"allow"})).status,200);
+ assert.deepEqual((await waiting()).requests,[]);
+ // a longer end given by hand answers the request for more time
+ assert.equal((await call("idc_request_extension",{minutes:30,reason:"more"})).structuredContent.status,"pending");
+ assert.equal((await waiting()).extensions.length,1);
+ assert.equal((await send(base+"extend",{minutes:600})).status,200);
+ assert.deepEqual((await waiting()).extensions,[]);
 });

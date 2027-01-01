@@ -376,3 +376,20 @@ foreach($r in $a.GetAccessRules($true,$true,[System.Security.Principal.SecurityI
     }
     Ok(())
 }
+
+pub fn protected_dirs() -> Vec<PathBuf> {
+    let (config, state, lib) = app_dirs();
+    let home = home_dir();
+    let mut dirs = vec![config, state, lib];
+    for base in [".config", ".local/share", ".local/lib"] {
+        dirs.push(home.join(base).join("kassentra-idc-server"));
+    }
+    if cfg!(windows) {
+        let local = local_app_data().unwrap_or_else(|| home.join("AppData/Local"));
+        for base in [local, home.join("AppData/Roaming")] {
+            dirs.push(base.join("KassentraIDCServer"));
+            dirs.push(base.join("kassentra-idc-server"));
+        }
+    }
+    dirs
+}

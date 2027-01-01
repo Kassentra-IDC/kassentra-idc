@@ -64,11 +64,16 @@ export async function check(db,id,p,until,scope){
     typeof p.limits!=="string"||!/^[01]{4}$/.test(p.limits)||p.until!==until||p.scope!==scope||
     Object.keys(p).sort().join()!=="issued,key,limits,phone_until,scope,sig,until")return "invalid_arguments";
   if(p.phone_until&&(!["terminal-session-android","phone-session"].includes(scope)||p.phone_until>until||p.phone_until<=Date.now()))return "invalid_arguments";
-  return pinned?.length&&!pinned.includes(p.key)?"permit_required":null;
+  if(pinned?.length&&!pinned.includes(p.key))return "permit_required";
+  // Two phones at once: the computer takes only the newest signature, so an older one must not replace it here.
+  const last=await db.prepare("SELECT max(json_extract(permit,'$.issued')) AS n FROM stage1b_linux_grant_epochs WHERE device=?").bind(id).first();
+  return p.issued<last?.n?"expired":null;
 }
 /** The scope that a new permit has to carry: a phone whose own time is over is not part of the access any more. */
 export const scopeNow=(cur,now=Date.now())=>cur.scope==="terminal-session-android"&&cur.phone_until!=null&&cur.phone_until<=now?"terminal-session":cur.scope;
 export const running="NOT EXISTS(SELECT 1 FROM idc_owner_safety WHERE owner=? AND stopped=1)";
+// The owner has opened the access himself or answered one request: nothing else waits for this computer.
+export const settle=(db,device)=>db.prepare("UPDATE idc_access_requests SET state='approved' WHERE device=? AND state='pending'").bind(device).run();
 export const pending=`(? IS NULL OR EXISTS(SELECT 1 FROM idc_access_requests WHERE id=? AND owner=? AND device=? AND state='pending'
  AND expires>CAST((julianday('now')-2440587.5)*86400000 AS INTEGER)))`;
 export const pinGuard="(? IS NOT NULL OR NOT EXISTS(SELECT 1 FROM idc_keys WHERE device=? AND pinned IS NOT NULL AND pinned<>'[]'))";

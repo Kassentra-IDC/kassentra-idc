@@ -26,6 +26,7 @@ interface DeviceDao {
     @Query("SELECT * FROM devices ORDER BY sortOrder, createdAt") fun observe(): Flow<List<DeviceEntity>>
     @Query("SELECT * FROM devices WHERE id = :id") suspend fun get(id: String): DeviceEntity?
     @Query("SELECT COUNT(*) FROM devices") suspend fun count(): Int
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertProfile(d: DeviceEntity): Long
     @Upsert suspend fun upsert(d: DeviceEntity)
     @Query("DELETE FROM devices WHERE id = :id") suspend fun delete(id: String)
 }

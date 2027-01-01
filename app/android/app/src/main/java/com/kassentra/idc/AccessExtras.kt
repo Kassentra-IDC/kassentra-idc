@@ -36,7 +36,7 @@ object AccessAutomation {
     private fun channel(c: Context): String? = NotifyLevels.channel(c, NotifyLevels.Level.Quiet)
 
     suspend fun onState(c: Context, l: IdcLink, st: IdcState) {
-        val now = st.serverNow.takeIf { it > 0 } ?: System.currentTimeMillis()
+        val now = trustedNow(st.serverNow, System.currentTimeMillis())
         if (!st.stopped) for (s in ScheduleStore.all(c).filter { it.origin == l.origin }) {
             val d = st.devices.firstOrNull { it.id == s.device } ?: continue
             if (d.shiftUntil != null) continue

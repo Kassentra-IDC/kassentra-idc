@@ -23,7 +23,7 @@ object BackupStore {
     fun backupServers(c: Context): List<Pair<String, String>> = runCatching {
         val arr = JSONArray(file(c).readText())
         (0 until arr.length()).map { i -> arr.getJSONObject(i).let { it.optString("origin") to it.optString("name") } }
-    }.getOrDefault(emptyList()).filter { it.first.isNotBlank() }
+    }.getOrDefault(emptyList()).mapNotNull { (raw, name) -> importedOrigin(raw)?.let { it to name } }
 
     /** After a restore the settings and the machine list are back, but the keys and the server tokens are not. */
     fun notice(c: Context, devices: List<Device>): RestoreNotice {

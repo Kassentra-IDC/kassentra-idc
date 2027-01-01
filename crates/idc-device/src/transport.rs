@@ -109,7 +109,8 @@ pub struct HttpsQueue {
     pub(crate) waited: bool,
     /// C339: the owner's "change only the workspace" limit for this shift (Landlock on Linux).
     pub sandbox: bool,
-    /// C421: only reading operations for this shift; once set it stays until the shift ends.
+    pub(crate) local_read_only: bool,
+    /// C421: only reading operations for this shift. Once set it stays until the shift ends or a newer signature.
     pub read_only: bool,
     /// C378: the owner lets the file tools work from the home folder for this shift.
     pub files_home: bool,
@@ -150,7 +151,17 @@ fn leftover_report(path: &Path) -> Option<Value> {
     } else {
         v["changes"].as_array_mut()?
     };
-    changes.truncate(50);
+    if changes.len() > 50 {
+        changes.sort_by_key(|c| {
+            !matches!(
+                c["kind"].as_str(),
+                Some("ssh" | "systemd" | "crontab" | "autostart" | "task" | "registry" | "shell")
+            )
+        });
+        let omitted = changes.len() - 49;
+        changes.truncate(49);
+        changes.push(json!({"kind":"shell","change":"changed","path":format!("… +{omitted}")}));
+    }
     for c in changes.iter_mut() {
         c["path"] = json!(c["path"].as_str()?.chars().take(200).collect::<String>());
         if let Some(text) = c["detail"].as_str() {
@@ -223,6 +234,7 @@ impl HttpsQueue {
             waited: false,
             sandbox: false,
             read_only: false,
+            local_read_only: false,
             files_home: false,
         })
     }
@@ -266,14 +278,6 @@ impl HttpsQueue {
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Vec::new()),
             Err(e) => Err(e.into()),
         }
-    }
-
-    /// Remembers the open access, so that its end is noticed after a restart too.
-    pub(crate) fn mark_open(&self) -> anyhow::Result<()> {
-        if let (Some(_), Some((_, state)), Some(epoch)) = (&self.permit, &self.dirs, self.epoch) {
-            crate::owner::save(state, "open-epoch.json", &epoch)?;
-        }
-        Ok(())
     }
 
     /// Called while no access is open: when the server has answered "no access" the last one is spent.
@@ -371,12 +375,37 @@ impl HttpsQueue {
             return false;
         }
         if let Some(p) = &self.permit {
+            if let Some(shared) = &self.signed_end {
+                if !shared
+                    .lock()
+                    .is_ok_and(|last| last.issued == p.issued && last.end > now())
+                {
+                    return false;
+                }
+            }
             let phone_scope = matches!(
                 p.scope.as_str(),
                 "terminal-session-android" | "phone-session"
             );
             if phone && (!phone_scope || p.phone_until != 0 && now() >= p.phone_until)
-                || !phone && p.scope == "phone-session"
+                || p.scope == "phone-session"
+                    && !matches!(
+                        op,
+                        "idc_adb_devices"
+                            | "idc_adb_shell"
+                            | "idc_adb_install"
+                            | "idc_adb_connect"
+                            | "idc_adb_pair"
+                            | "idc_adb_screenshot"
+                            | "idc_adb_input"
+                            | "idc_adb_logcat"
+                            | "idc_adb_awake"
+                            | "idc_adb_launch"
+                            | "idc_adb_info"
+                            | "idc_adb_app_stop"
+                            | "idc_process_output"
+                            | "idc_kill"
+                    )
             {
                 return false;
             }
@@ -398,7 +427,7 @@ impl HttpsQueue {
         epoch: u64,
         v: &Value,
     ) -> anyhow::Result<Option<crate::owner::Permit>> {
-        let Some((dir, _)) = &self.dirs else {
+        let Some((dir, state)) = &self.dirs else {
             return Ok(None);
         };
         let permit = crate::owner::check(
@@ -415,6 +444,9 @@ impl HttpsQueue {
             self.until.is_none() || self.permit.is_some() == permit.is_some(),
             "owner keys changed"
         );
+        if let Some(p) = &permit {
+            crate::owner::accept(state, epoch, p, |old| self.spend(old))?;
+        }
         Ok(permit)
     }
 
@@ -480,7 +512,9 @@ impl HttpsQueue {
                     end,
                 };
             }
-            ro |= bits[0] == b'1' || p.scope == "workspace-read";
+            ro |= p.until.saturating_sub(p.issued) > WORK_LEFT_MAX
+                || bits[0] == b'1'
+                || p.scope == "workspace-read";
             sandbox |= bits[1] == b'1';
             home &= bits[2] == b'1';
             screen &= bits[3] == b'1';
@@ -489,10 +523,14 @@ impl HttpsQueue {
         if active && (sandbox && !self.sandbox || self.files_home && !home) {
             return Ok(None);
         }
+        let newer = permit
+            .as_ref()
+            .zip(self.permit.as_ref())
+            .is_some_and(|(p, old)| p.issued > old.issued);
         self.permit = permit;
         self.screen = screen;
         if active {
-            self.read_only |= ro;
+            self.read_only = ro || self.local_read_only || self.read_only && !newer;
             end = self.bounded(end);
             self.until = Some(end);
         } else {
@@ -842,8 +880,12 @@ mod protocol_tests {
                     .as_ref(),
             )
         };
-        let issued = now();
-        let permit = |scope: &str, phone: u64, limits: &str| json!({"key": id, "until": epoch, "issued": issued, "scope": scope, "phone_until": phone, "limits": limits, "sig": sign(&format!("kassentra-idc-permit-v1\nhttps://a\n{ID}\n{epoch}\n{epoch}\n{scope}\n{phone}\n{limits}\n{issued}"))});
+        let counter = std::cell::Cell::new(now());
+        let permit = |scope: &str, phone: u64, limits: &str| {
+            let issued = counter.get() + 1;
+            counter.set(issued);
+            json!({"key": id, "until": epoch, "issued": issued, "scope": scope, "phone_until": phone, "limits": limits, "sig": sign(&format!("kassentra-idc-permit-v1\nhttps://a\n{ID}\n{epoch}\n{epoch}\n{scope}\n{phone}\n{limits}\n{issued}"))})
+        };
         v["permit"] = permit("terminal-session", 0, "1100");
         assert_eq!(q.accept_grant(&v).unwrap(), Some(epoch));
         assert!(q.read_only && q.sandbox && !q.files_home);
@@ -864,6 +906,10 @@ mod protocol_tests {
             invalid["permit"][field] = json!("other");
             assert_eq!(q.accept_grant(&invalid).unwrap(), None);
         }
+        let mut collision = v.clone();
+        counter.set(counter.get() - 1);
+        collision["permit"] = permit("terminal-session", 0, "0000");
+        assert_eq!(q.accept_grant(&collision).unwrap(), None);
         let mut other = q.clone();
         other.origin = Url::parse("https://b").unwrap();
         assert_eq!(other.accept_grant(&v).unwrap(), None);
@@ -873,9 +919,22 @@ mod protocol_tests {
         let mut wrong_epoch = v.clone();
         wrong_epoch["shift_id"] = json!(epoch - 1);
         assert_eq!(q.accept_grant(&wrong_epoch).unwrap(), None);
+        let stale = v.clone();
         v["permit"] = permit("phone-session", 0, "0000");
         assert!(q.accept_grant(&v).unwrap().is_some());
         assert!(q.allows("idc_adb_info") && !q.allows("idc_file_read"));
+        assert_eq!(q.accept_grant(&stale).unwrap(), None);
+        for op in [
+            "idc_adb_push",
+            "idc_adb_pull",
+            "idc_adb_record",
+            "idc_adb_future",
+        ] {
+            assert!(!q.allows(op));
+        }
+        for op in ["idc_process_output", "idc_kill", "idc_adb_install"] {
+            assert!(q.allows(op));
+        }
         v["permit"] = permit("terminal-session-android", 1, "0000");
         q.accept_grant(&v).unwrap();
         assert!(!q.allows("idc_adb_info"));
@@ -883,7 +942,7 @@ mod protocol_tests {
         v["readonly_screen"] = json!(true);
         q.accept_grant(&v).unwrap();
         assert!(q.read_only && q.allows("idc_window_list"));
-        v["permit"]["issued"] = json!(issued + 1);
+        v["permit"]["issued"] = json!(counter.get() + 1);
         assert_eq!(q.accept_grant(&v).unwrap(), None);
         let (_, next, next_id) = key();
         let mut offer = json!({"spki": next, "name": "second"});
@@ -900,14 +959,26 @@ mod protocol_tests {
         retry.fixture = Some(std::sync::Arc::new(|_| Err(fatal("HTTP 404"))));
         retry.maintenance().await;
         assert!(retry.next_offer >= now() + 3599000);
+        assert_eq!(q.accept_grant(&v).unwrap(), Some(epoch));
         let mut until = q.pinned(epoch).unwrap();
+        let mut changed = v.clone();
+        changed["permit"] = permit("terminal-session", 0, "1000");
+        assert_eq!(until.accept_grant(&changed).unwrap(), Some(epoch));
+        assert!(until.read_only);
+        assert_eq!(until.accept_grant(&v).unwrap(), None);
+        v["permit"] = permit("terminal-session", 0, "0000");
+        assert_eq!(until.accept_grant(&v).unwrap(), Some(epoch));
+        assert!(!until.read_only);
         until.apply_header(&epoch.to_string()).unwrap();
         assert_eq!(until.until, Some(epoch));
         let end = epoch + 1000;
         let mut extension = v.clone();
+        let issued = counter.get() + 1;
+        extension["permit"]["issued"] = json!(issued);
         extension["permit"]["until"] = json!(end);
         extension["permit"]["sig"] = json!(sign(&format!("kassentra-idc-permit-v1\nhttps://a\n{ID}\n{epoch}\n{end}\nterminal-session\n0\n0000\n{issued}")));
         assert_eq!(until.accept_grant(&extension).unwrap(), Some(end));
+        assert_eq!(until.accept_grant(&v).unwrap(), None);
         let mut monitor = until.clone();
         until.apply_header(&epoch.to_string()).unwrap();
         assert_eq!(monitor.accept_grant(&extension).unwrap(), Some(epoch));
@@ -915,15 +986,43 @@ mod protocol_tests {
         assert_eq!(until.accept_grant(&extension).unwrap(), Some(epoch));
         // The end told by the server is remembered, a pause in the connection or a restart is not an end.
         q.epoch = Some(epoch);
-        q.mark_open().unwrap();
         q.close_ended().unwrap();
         assert!(q.closed().unwrap().is_empty());
         let mut later = HttpsQueue::new("https://A/", "", "", Some(ID)).unwrap();
         later.configure(&root, &root);
+        assert_eq!(later.accept_grant(&extension).unwrap(), Some(end));
+        assert_eq!(later.accept_grant(&v).unwrap(), None);
         later.accept_grant(&json!({"grant_until": null})).unwrap();
         later.close_ended().unwrap();
         assert_eq!(q.closed().unwrap(), [epoch]);
         assert_eq!(q.accept_grant(&v).unwrap(), None);
+        let next_epoch = epoch + 2000;
+        let stamp = issued + 1;
+        let long_end = stamp + WORK_LEFT_MAX + 1;
+        let new_grant = |epoch: u64, stamp: u64| {
+            json!({
+                "grant_until": epoch, "shift_id": epoch,
+                "permit": {"key":id,"issued":stamp,"until":long_end,"scope":"terminal-session",
+                "limits":"0000","phone_until":0,
+                "sig":sign(&format!("kassentra-idc-permit-v1\nhttps://a\n{ID}\n{epoch}\n{long_end}\nterminal-session\n0\n0000\n{stamp}"))}
+            })
+        };
+        assert_eq!(
+            later.accept_grant(&new_grant(next_epoch, stamp)).unwrap(),
+            Some(next_epoch)
+        );
+        assert!(later.read_only);
+        let newest = new_grant(next_epoch + 1, stamp + 1);
+        assert!(later.accept_grant(&newest).unwrap().is_some());
+        assert!(later.closed().unwrap().contains(&next_epoch));
+        assert_eq!(
+            later
+                .accept_grant(&new_grant(next_epoch, stamp + 2))
+                .unwrap(),
+            None
+        );
+        std::fs::write(root.join("permit-high.json"), "{").unwrap();
+        assert_eq!(later.accept_grant(&newest).unwrap(), None);
         std::fs::write(root.join("owner-keys.json"), "{").unwrap();
         assert_eq!(
             q.accept_grant(&json!({"grant_until": epoch+1})).unwrap(),
@@ -935,15 +1034,9 @@ mod protocol_tests {
         owner::command(&root, &["remove".into(), next_id.clone()]).unwrap();
         assert!(owner::Keys::load(&root).unwrap().keys.is_empty());
         let p = root.join("leftovers-17.json");
-        std::fs::write(
-            &p,
-            json!(vec![
-                json!({"kind": "shell", "path": "x".repeat(300), "change": "added"});
-                51
-            ])
-            .to_string(),
-        )
-        .unwrap();
+        let mut changes = vec![json!({"kind":"git-hook","path":"hook","change":"added"}); 50];
+        changes.push(json!({"kind":"ssh","path":"x".repeat(300),"change":"changed"}));
+        std::fs::write(&p, json!(changes).to_string()).unwrap();
         q.fixture = Some(std::sync::Arc::new(|_| Err(Retryable("offline".into()))));
         q.maintenance().await;
         assert!(p.exists());
@@ -951,6 +1044,8 @@ mod protocol_tests {
             assert_eq!(r.url().path(), "/device-agent/leftovers");
             let v: Value = serde_json::from_slice(r.body().unwrap().as_bytes().unwrap()).unwrap();
             assert_eq!(v["changes"].as_array().unwrap().len(), 50);
+            assert!(v["changes"][49]["path"].as_str().unwrap().contains('2'));
+            assert_eq!(v["changes"][0]["kind"], "ssh");
             assert_eq!(v["changes"][0]["path"].as_str().unwrap().len(), 200);
             Ok(Value::Null)
         }));

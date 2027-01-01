@@ -699,6 +699,9 @@ fn walk_dir(
         } else {
             rel.join(&name)
         };
+        if guard.hides(&guard.root_path(index).join(&child_rel)) {
+            continue;
+        }
         let file_type = entry.file_type().map_err(|e| IdcError::Io(e.to_string()))?;
         let kind = if file_type.is_dir() {
             "dir"
@@ -847,6 +850,9 @@ fn search_dir(
         } else {
             rel.join(&name)
         };
+        if guard.hides(&guard.root_path(index).join(&child_rel)) {
+            continue;
+        }
         let file_type = entry.file_type().map_err(|e| IdcError::Io(e.to_string()))?;
         if file_type.is_dir() {
             if depth > 1 {
@@ -993,7 +999,14 @@ impl Tool for SearchTool {
                 .unwrap_or(ctx.limits.search_timeout_ms)
                 .min(ctx.limits.search_timeout_ms);
 
-            let (index, rel) = ctx.guard.locate(path)?;
+            let (index, rel) = match ctx.guard.locate(path) {
+                Err(IdcError::PathDenied(msg)) if msg == idc_core::pathguard::PRIVATE_FOLDER => {
+                    return Ok(
+                        json!({"results":[],"truncated":false,"truncated_reason":null,"scanned_bytes":0}),
+                    )
+                }
+                other => other?,
+            };
             let guard = ctx.guard.clone();
             let rel2 = rel.clone();
             tokio::task::spawn_blocking(move || {
@@ -1144,7 +1157,9 @@ fn check_move_parent(guard: &Guard, index: usize, parent: &Dir, name: &OsStr) ->
         for ancestor in relative.ancestors().filter(|p| p.file_name() == Some(name)) {
             let (expected, _) = guard.open_parent(index, ancestor)?;
             if identity(parent)? == identity(&expected)? {
-                return Err(IdcError::PathDenied("protected directory ancestor".into()));
+                return Err(IdcError::PathDenied(
+                    idc_core::pathguard::PRIVATE_FOLDER.into(),
+                ));
             }
         }
     }
@@ -1182,21 +1197,8 @@ impl Tool for MoveTool {
             let overwrite = arg_bool(args, "overwrite")?.unwrap_or(false);
             let (idx_from, rel_from) = ctx.guard.locate(&from)?;
             let (idx_to, rel_to) = ctx.guard.locate(&to)?;
-            for denied in ctx.guard.denied_paths() {
-                let contains = |path: &str| {
-                    #[cfg(windows)]
-                    {
-                        Path::new(&denied.to_lowercase()).starts_with(path.to_lowercase())
-                    }
-                    #[cfg(not(windows))]
-                    {
-                        Path::new(&denied).starts_with(path)
-                    }
-                };
-                if contains(&from) || contains(&to) {
-                    return Err(IdcError::PathDenied("protected directory ancestor".into()));
-                }
-            }
+            ctx.guard.check_path(Path::new(&from), true)?;
+            ctx.guard.check_path(Path::new(&to), true)?;
             if idx_from != idx_to {
                 return Err(IdcError::Unsupported(
                     "move between different roots is not supported".into(),

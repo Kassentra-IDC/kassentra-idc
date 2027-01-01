@@ -1,0 +1,15 @@
+<resources>
+    <string name="c443_title">Maintenance</string>
+    <string name="c443_summary">Vérification, version du service, mise à jour, recherche</string>
+    <string name="c443_computer">Ordinateur</string>
+    <string name="c443_check">Vérifier l’état</string>
+    <string name="c443_version">Vérifier la version du service</string>
+    <string name="c443_update">Installer ou mettre à jour le service</string>
+    <string name="c443_find">Chercher un fichier</string>
+    <string name="c443_newest">Dernière version : %1$s</string>
+    <string name="c443_old">%1$s : %2$s, une version plus récente existe</string>
+    <string name="c443_stopped">%1$s : %2$s, le service ne tourne pas</string>
+    <string name="c443_none">%1$s : pas de service. Touchez « Installer ou mettre à jour le service ».</string>
+    <string name="c443_none_windows">%1$s : pas de service. Sous Windows, utilisez l’assistant d’installation.</string>
+    <string name="c443_installed">%1$s : installé. Confirmez le nouvel ordinateur sur « Accueil », code %2$s</string>
+</resources>
